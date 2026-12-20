@@ -1,5 +1,6 @@
 /* =========================================================
-   우리들의 어린이집 — v1.0.0
+   우리들의 어린이집 — v2.0.0
+   현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터
    따뜻한 파스텔 플립북 놀이터 (정적 HTML/CSS/JS)
    ========================================================= */
 
@@ -382,6 +383,19 @@ p{ margin:0; }
   font-size:clamp(14px, 1.7vw, 17px);
 }
 
+.gate-tagline{
+  margin:10px 0 0;
+  font-weight:800;
+  font-size:clamp(13px, 1.8vw, 17px);
+  line-height:1.4;
+  color:#8A6A58;
+  word-break:keep-all;
+}
+.gate-tagline b{
+  color:#C9654D;
+  font-weight:900;
+}
+
 .gate-ver{
   position:absolute;
   bottom:6px;
@@ -512,6 +526,20 @@ p{ margin:0; }
   margin-top:4px;
 }
 
+.intro-credit{
+  margin:-4px 0 0;
+  text-align:center;
+  font-weight:800;
+  font-size:clamp(12px, 1.5vw, 15px);
+  color:#9A6F57;
+  background:rgba(255,255,255,.74);
+  border:2px solid #FFE4CC;
+  border-radius:999px;
+  padding:7px 16px;
+  word-break:keep-all;
+  line-height:1.35;
+}
+
 .intro-actions{
   display:flex;
   gap:14px;
@@ -546,6 +574,15 @@ p{ margin:0; }
   color:#65412E;
   line-height:1.2;
   text-shadow:0 2px 0 #fff, 0 6px 14px rgba(255,255,255,.9);
+}
+
+.hub-credit{
+  margin:2px 16px 0;
+  text-align:center;
+  font-weight:800;
+  font-size:clamp(11.5px, 1.3vw, 14px);
+  color:#A77D64;
+  word-break:keep-all;
 }
 
 .hub-stage{
@@ -599,6 +636,32 @@ p{ margin:0; }
   }
   .corner-card:hover .card-art img{ transform:scale(1.06); }
 }
+
+.card-count{
+  position:absolute;
+  top:12px;
+  right:12px;
+  z-index:2;
+  display:inline-flex;
+  align-items:baseline;
+  justify-content:center;
+  gap:1px;
+  min-width:46px;
+  height:34px;
+  padding:0 10px;
+  border-radius:999px;
+  background:rgba(255,255,255,.94);
+  color:#D9604A;
+  font-weight:900;
+  font-size:12.5px;
+  box-shadow:0 4px 10px rgba(122,83,64,.22);
+  white-space:nowrap;
+  pointer-events:none;
+}
+.card-count b{ font-size:17px; line-height:1; }
+.card-handwash .card-count{ color:#2D9B79; }
+.card-funsong .card-count{ color:#C9871B; }
+.card-lullaby .card-count{ color:#6B5BC4; }
 
 .card-art{ position:absolute; inset:0; display:block; }
 .card-art img{
@@ -764,6 +827,224 @@ p{ margin:0; }
   padding:4px 12px;
   white-space:nowrap;
   flex:none;
+}
+
+/* =========================================================
+   4-A. 상황별 목록 (4대 코너 공용, 코너마다 10개 카드)
+   ========================================================= */
+.view-list{
+  background:
+    radial-gradient(circle at 12% 8%, #FFF6D8 0, transparent 42%),
+    linear-gradient(180deg,#FFF9EC 0%,#FFEFD9 100%);
+}
+.view-list.theme-mint{
+  background:
+    radial-gradient(circle at 86% 6%, #E4FAF0 0, transparent 42%),
+    linear-gradient(180deg,#F4FCF8 0%,#E0F4EB 65%,#CDECDF 100%);
+}
+.view-list.theme-sunny{
+  background:
+    radial-gradient(circle at 12% 6%, #FFF2C2 0, transparent 42%),
+    linear-gradient(180deg,#FFF9E6 0%,#FFEFC6 65%,#FFE3A8 100%);
+}
+.view-list.theme-night{
+  background:radial-gradient(circle at 50% 0%, #3A3480 0, #2A2666 45%, #1D1A4A 100%);
+  color:#F2EEFF;
+}
+.view-list .stars-layer{ display:none; }
+.view-list.theme-night .stars-layer{ display:block; }
+.view-list > *:not(.stars-layer){ position:relative; z-index:1; }
+
+.view-list.theme-night .corner-title{ color:#FBF7FF; text-shadow:0 2px 8px rgba(0,0,0,.35); }
+.view-list.theme-night .corner-title small{ color:#FFD88E; }
+.view-list.theme-night .btn-home{
+  background:rgba(255,255,255,.12);
+  border-color:rgba(255,255,255,.22);
+  color:#F4EEFF;
+  box-shadow:0 4px 0 rgba(0,0,0,.22);
+}
+.view-list.theme-night .page-count{
+  background:rgba(255,255,255,.12);
+  border-color:rgba(255,255,255,.22);
+  color:#F4EEFF;
+}
+.view-list.theme-night .hub-foot{ color:#C7BFF0; }
+
+.list-stage{
+  width:100%;
+  max-width:1180px;
+  margin:0 auto;
+  padding:6px clamp(12px, 3vw, 28px) 10px;
+  flex:1 0 auto;
+}
+.list-grid{
+  display:grid;
+  grid-template-columns:repeat(5, minmax(0, 1fr));
+  gap:clamp(10px, 1.5vw, 18px);
+}
+.pick-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  padding:0;
+  background:#fff;
+  border:4px solid #fff;
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  text-align:left;
+  transition:transform .16s ease, box-shadow .16s ease;
+}
+.pick-card:active{ transform:scale(.96); }
+@media (hover:hover){
+  .pick-card:hover{
+    transform:translateY(-4px) rotate(-.5deg);
+    box-shadow:0 22px 42px rgba(122,83,64,.22), 0 5px 10px rgba(122,83,64,.1);
+  }
+  .pick-card:hover .pick-thumb img{ transform:scale(1.06); }
+}
+.pick-thumb{
+  position:relative;
+  display:block;
+  width:100%;
+  aspect-ratio:4 / 3;
+  overflow:hidden;
+  background:#FFE9D4;
+}
+.pick-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .4s ease;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+.pick-num{
+  position:absolute;
+  top:8px;
+  left:8px;
+  min-width:28px;
+  height:28px;
+  padding:0 8px;
+  border-radius:999px;
+  background:rgba(255,255,255,.94);
+  color:#E8654F;
+  font-weight:900;
+  font-size:14px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 3px 8px rgba(122,83,64,.2);
+}
+.pick-body{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  padding:10px 12px 12px;
+  flex:1;
+}
+.pick-tag{
+  font-size:11.5px;
+  font-weight:900;
+  color:#C9765B;
+  letter-spacing:-.01em;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.pick-name{
+  font-size:clamp(14px, 1.25vw, 16.5px);
+  font-weight:900;
+  color:#5C4033;
+  line-height:1.25;
+  letter-spacing:-.02em;
+  word-break:keep-all;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.view-list.theme-mint .pick-tag,
+.view-list.theme-mint .pick-num{ color:#2E8E6E; }
+.view-list.theme-sunny .pick-tag,
+.view-list.theme-sunny .pick-num{ color:#C0821A; }
+.view-list.theme-story .pick-tag{ color:#C9765B; }
+
+.view-list.theme-night .pick-card{
+  background:rgba(255,255,255,.09);
+  border-color:rgba(255,255,255,.18);
+  box-shadow:0 16px 34px rgba(8,6,30,.4);
+}
+.view-list.theme-night .pick-thumb{ background:#2A2666; }
+.view-list.theme-night .pick-tag{ color:#FFE1A0; }
+.view-list.theme-night .pick-name{ color:#F3EFFF; }
+.view-list.theme-night .pick-num{ background:rgba(36,30,90,.85); color:#FFE1A0; }
+
+.view-list.is-active .pick-card{
+  animation:pickIn .45s cubic-bezier(.2,.8,.3,1.08) backwards;
+}
+@keyframes pickIn{
+  from{ opacity:0; transform:translateY(16px) scale(.95); }
+  to{ opacity:1; transform:none; }
+}
+
+/* 목록 안 이전/다음 항목 이동 */
+.item-nav{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  max-width:560px;
+  padding:0 12px;
+  flex:none;
+}
+.item-nav.song-item-nav{
+  max-width:1120px;
+  margin:0 auto 8px;
+  padding:0 clamp(12px, 3vw, 28px);
+}
+.item-nav-btn{
+  flex:none;
+  min-height:42px;
+  padding:8px 16px;
+  border-radius:999px;
+  background:#fff;
+  border:2px solid #FFE0C4;
+  color:#8A6047;
+  font-weight:900;
+  font-size:13.5px;
+  box-shadow:0 3px 0 #F0D2B8;
+  white-space:nowrap;
+  transition:transform .14s ease, box-shadow .14s ease, opacity .14s ease;
+}
+.item-nav-btn:active{ transform:translateY(2px); box-shadow:0 1px 0 #F0D2B8; }
+.item-nav-btn:disabled{ opacity:.36; pointer-events:none; }
+.item-pos{
+  flex:none;
+  min-width:58px;
+  text-align:center;
+  font-size:12.5px;
+  font-weight:900;
+  color:#B0714F;
+  background:#fff;
+  border:2px solid #FFE0C4;
+  border-radius:999px;
+  padding:6px 10px;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.view-song.theme-night .item-nav-btn{
+  background:rgba(255,255,255,.1);
+  border-color:rgba(255,255,255,.2);
+  color:#F3EFFF;
+  box-shadow:0 3px 0 rgba(0,0,0,.22);
+}
+.view-song.theme-night .item-pos{
+  background:rgba(255,255,255,.1);
+  border-color:rgba(255,255,255,.2);
+  color:#D6CEFF;
 }
 
 /* =========================================================
@@ -1174,7 +1455,7 @@ p{ margin:0; }
 /* =========================================================
    6. 자장가 모음 (밤하늘 테마)
    ========================================================= */
-.view-lullaby{
+.view-song.theme-night{
   background:radial-gradient(circle at 50% 0%, #3A3480 0, #2A2666 45%, #1D1A4A 100%);
   color:#F2EEFF;
 }
@@ -1199,78 +1480,81 @@ p{ margin:0; }
   to{ opacity:.95; transform:scale(1.1); }
 }
 
-.view-lullaby > *:not(.stars-layer){
+.view-song .stars-layer{ display:none; }
+.view-song.theme-night .stars-layer{ display:block; }
+
+.view-song.theme-night > *:not(.stars-layer){
   position:relative;
   z-index:1;
 }
 
-.view-lullaby .corner-title{
+.view-song.theme-night .corner-title{
   color:#FBF7FF;
   text-shadow:0 2px 8px rgba(0,0,0,.35);
 }
-.view-lullaby .corner-title small{ color:#FFD88E; }
+.view-song.theme-night .corner-title small{ color:#FFD88E; }
 
-.view-lullaby .btn-home{
+.view-song.theme-night .btn-home{
   background:rgba(255,255,255,.12);
   border-color:rgba(255,255,255,.22);
   color:#F4EEFF;
   box-shadow:0 4px 0 rgba(0,0,0,.22);
 }
-.view-lullaby .ver-badge{
+.view-song.theme-night .ver-badge{
   background:rgba(255,255,255,.1);
   border-color:rgba(255,255,255,.18);
   color:#D6CEFF;
 }
 
-.view-lullaby .song-cover{
+.view-song.theme-night .song-cover{
   width:min(100%, 50vh);
   max-width:470px;
   aspect-ratio:4 / 3;
   border-color:rgba(255,255,255,.85);
   box-shadow:0 24px 50px rgba(10,8,40,.45);
 }
-.view-lullaby .cover-note{
+.view-song.theme-night .cover-note{
   background:rgba(36,30,90,.8);
   color:#FFE9B8;
 }
 
-.view-lullaby .lyrics-panel{
+.view-song.theme-night .lyrics-panel{
   background:rgba(255,255,255,.09);
   border-color:rgba(255,255,255,.16);
   box-shadow:0 24px 50px rgba(10,8,40,.35);
   backdrop-filter:blur(6px);
   -webkit-backdrop-filter:blur(6px);
 }
-.view-lullaby .lyrics{ scrollbar-color:rgba(255,255,255,.3) transparent; }
-.view-lullaby .lyrics::-webkit-scrollbar-thumb{ background:rgba(255,255,255,.3); }
-.view-lullaby .lyric-section{
+.view-song.theme-night .lyrics{ scrollbar-color:rgba(255,255,255,.3) transparent; }
+.view-song.theme-night .lyrics::-webkit-scrollbar-thumb{ background:rgba(255,255,255,.3); }
+.view-song.theme-night .lyric-section{
   background:rgba(255,255,255,.08);
   border-color:rgba(255,255,255,.12);
 }
-.view-lullaby .lyric-section.chorus{
+.view-song.theme-night .lyric-section.chorus{
   background:rgba(255,238,190,.14);
   border-color:rgba(255,226,150,.32);
 }
-.view-lullaby .lyric-tag{ color:#CFC4FF; }
-.view-lullaby .lyric-line{ color:#EAE5FF; }
-.view-lullaby .lyric-line.is-current{
+.view-song.theme-night .lyric-tag{ color:#CFC4FF; }
+.view-song.theme-night .lyric-line{ color:#EAE5FF; }
+.view-song.theme-night .lyric-line.is-current{
   background:linear-gradient(180deg,#FFE8AE,#FFD077);
   color:#3B2F63;
   box-shadow:0 3px 0 #D9A647;
 }
 
-.view-lullaby .player-bar{
+.view-song.theme-night .player-bar{
   background:rgba(28,24,70,.86);
   border-color:rgba(255,255,255,.16);
   color:#F3EFFF;
   box-shadow:0 16px 36px rgba(8,6,30,.45);
 }
-.view-lullaby .player-title{ color:#F3EFFF; }
-.view-lullaby .time{ color:#C7BFF0; }
-.view-lullaby .progress{
+.view-song.theme-night .player-title{ color:#F3EFFF; }
+.view-song.theme-night .time{ color:#C7BFF0; }
+.view-song.theme-night .progress{
   background:linear-gradient(90deg, #FFDD8A var(--p, 0%), rgba(255,255,255,.18) var(--p, 0%));
 }
-.view-lullaby .mini-btn{
+.view-song.theme-night .mini-btn{
   background:rgba(255,255,255,.1);
   border-color:rgba(255,255,255,.2);
   color:#F3EFFF;
@@ -1278,7 +1562,7 @@ p{ margin:0; }
 
 .repeat-toggle{
   flex:none;
-  display:inline-flex;
+  display:none;
   align-items:center;
   gap:8px;
   min-height:46px;
@@ -1326,6 +1610,7 @@ p{ margin:0; }
   outline:3px solid #FFE9A8;
   outline-offset:2px;
 }
+.view-song.theme-night .repeat-toggle{ display:inline-flex; }
 
 /* ---------- 토스트 ---------- */
 .toast{
@@ -1385,9 +1670,28 @@ p{ margin:0; }
   .intro-actions{ width:100%; gap:10px; }
   .intro-actions .btn{ flex:1; min-width:0; padding:13px 10px; font-size:16px; }
 
+  .gate-tagline{ font-size:12.5px; margin-top:6px; }
+  .intro-credit{ font-size:11.5px; padding:6px 12px; }
+
   /* hub */
   .hub-header{ padding-top:10px; }
   .hub-title{ font-size:17px; }
+  .hub-credit{ font-size:11px; margin:0 12px; }
+  .card-count{ top:8px; right:8px; min-width:38px; height:28px; padding:0 8px; font-size:11px; }
+  .card-count b{ font-size:14px; }
+
+  /* list */
+  .list-stage{ padding:4px 12px 8px; }
+  .list-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
+  .pick-card{ border-radius:20px; border-width:3px; }
+  .pick-num{ top:6px; left:6px; min-width:24px; height:24px; padding:0 7px; font-size:12.5px; }
+  .pick-body{ padding:8px 10px 10px; gap:2px; }
+  .pick-tag{ font-size:11px; }
+  .pick-name{ font-size:14.5px; }
+  .item-nav{ gap:8px; }
+  .item-nav-btn{ min-height:40px; padding:8px 12px; font-size:12.5px; }
+  .item-pos{ min-width:52px; font-size:12px; padding:5px 8px; }
+  .item-nav.song-item-nav{ margin-bottom:6px; }
   .hub-stage{
     grid-template-columns:1fr 1fr;
     gap:10px;
@@ -1448,14 +1752,14 @@ p{ margin:0; }
     border-radius:22px;
     border-width:4px;
   }
-  .view-lullaby .song-cover{
+  .view-song.theme-night .song-cover{
     width:100%;
     max-width:none;
     aspect-ratio:16 / 7;
     max-height:158px;
   }
   .cover-note{ left:10px; bottom:10px; padding:5px 10px; font-size:11.5px; }
-  .lyrics-panel{ max-height:35vh; border-radius:22px; border-width:3px; padding:8px; }
+  .lyrics-panel{ max-height:32vh; border-radius:22px; border-width:3px; padding:8px; }
   .lyrics{ gap:8px; }
   .lyric-section{ padding:7px 10px 9px; border-radius:16px; }
   .lyric-line{ font-size:16px; padding:4px 8px; }
@@ -1505,7 +1809,7 @@ p{ margin:0; }
   .story-art-wrap{ max-width:calc(38vh * 16 / 9); }
   .song-cover{ width:min(100%, 38vh); }
   .lyrics-panel{ max-height:44vh; }
-  .view-lullaby .song-cover{ width:min(100%, 44vh); }
+  .view-song.theme-night .song-cover{ width:min(100%, 44vh); }
   .door-stage{ height:min(46vh, 380px); }
 }
 

@@ -1,4 +1,4 @@
-/* 우리들의 어린이집 — 앱 동작 v1.0.0 */
+/* 우리들의 어린이집 — 앱 동작 v2.0.0 (4대 코너 × 10개) */
 (function () {
   'use strict';
 
@@ -9,6 +9,20 @@
   var views = {};
   $$('.view').forEach(function (v) { views[v.dataset.view] = v; });
   var currentView = 'gate';
+
+  var cornerMap = {};
+  D.corners.forEach(function (c) { cornerMap[c.key] = c; });
+
+  var state = {
+    corner: 'story',      // 현재 목록 코너 (story | safetySong | funSong | lullaby)
+    storyIdx: 0,          // 현재 안전동화 번호
+    songCorner: 'safetySong',
+    songIdx: 0
+  };
+
+  function itemsFor(cornerKey) {
+    return cornerKey === 'story' ? D.stories : D.lists[cornerKey];
+  }
 
   /* ---------------- 공용 유틸 ---------------- */
   var toastTimer = null;
@@ -94,25 +108,25 @@
     });
   }
 
-  function goTo(name, param) {
-    if (!views[name]) return;
-    if (name === currentView && name !== 'intro' && !(name === 'song' && param !== songKey)) return;
-
+  function showView(name) {
     pauseAllAudio();
     if (currentView === 'intro') clearIntroTimers();
 
-    if (views[currentView]) views[currentView].classList.remove('is-active');
+    if (views[currentView] && currentView !== name) views[currentView].classList.remove('is-active');
     views[name].classList.add('is-active');
-    views[name].scrollTop = 0;
+    try { views[name].scrollTop = 0; } catch (e) {}
     currentView = name;
     document.body.dataset.view = name;
+  }
 
+  function goTo(name) {
+    if (!views[name]) return;
+    showView(name);
     if (name === 'gate') resetGate();
     else if (name === 'intro') startIntro();
-    else if (name === 'hub') { /* CSS 입장 애니메이션 */ }
+    else if (name === 'list') enterList();
     else if (name === 'story') enterStory();
-    else if (name === 'song') enterSong(param || 'handwash');
-    else if (name === 'lullaby') enterLullaby();
+    else if (name === 'song') enterSong();
   }
 
   /* =========================================================
@@ -241,28 +255,96 @@
   });
 
   /* =========================================================
-     3. 허브 (4대 놀이 코너)
+     3. 허브 (4대 놀이 코너) → 상황별 목록
      ========================================================= */
   $('#btnHubHome').addEventListener('click', function () { goTo('gate'); });
 
   $$('.corner-card').forEach(function (card) {
     card.addEventListener('click', function () {
-      var corner = card.dataset.corner;
-      if (corner === 'story') goTo('story');
-      else if (corner === 'lullaby') goTo('lullaby');
-      else goTo('song', corner);
+      state.corner = card.dataset.corner;
+      goTo('list');
     });
   });
 
-  $$('.btn-home[data-go="hub"]').forEach(function (b) {
-    b.addEventListener('click', function () { goTo('hub'); });
+  $$('[data-go]').forEach(function (b) {
+    b.addEventListener('click', function () { goTo(b.dataset.go); });
   });
 
   /* =========================================================
-     4. 안전동화
+     4. 상황별 목록 (10개 카드)
      ========================================================= */
-  var story = D.story;
-  var storyCuts = story.cuts;
+  var listView = views.list;
+  var listGrid = $('#listGrid');
+
+  function enterList() {
+    var corner = cornerMap[state.corner] || cornerMap.story;
+    var items = itemsFor(corner.key);
+
+    listView.classList.remove('theme-story', 'theme-mint', 'theme-sunny', 'theme-night');
+    listView.classList.add(corner.theme);
+    listView.setAttribute('aria-label', corner.title + ' 목록');
+
+    $('#listEmoji').textContent = corner.emoji;
+    $('#listTitle').textContent = corner.title;
+    $('#listHint').textContent = corner.listHint;
+    $('#listCount').textContent = items.length + '개';
+    $('#listFoot').textContent = corner.kind === 'story'
+      ? '이야기를 콕 누르면 선생님이 읽어 줘요!'
+      : '노래를 콕 누르면 바로 재생돼요!';
+
+    listGrid.innerHTML = '';
+    items.forEach(function (it, i) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pick-card';
+      btn.setAttribute('role', 'listitem');
+      btn.setAttribute('aria-label', (i + 1) + '번 ' + it.situation + ', ' + it.title);
+      btn.style.animationDelay = (i * 38) + 'ms';
+
+      var thumbWrap = document.createElement('span');
+      thumbWrap.className = 'pick-thumb';
+      var img = document.createElement('img');
+      img.src = corner.kind === 'story' ? it.thumb : it.cover;
+      img.alt = '';
+      img.draggable = false;
+      img.loading = 'lazy';
+      var num = document.createElement('span');
+      num.className = 'pick-num';
+      num.textContent = String(i + 1);
+      thumbWrap.appendChild(img);
+      thumbWrap.appendChild(num);
+
+      var body = document.createElement('span');
+      body.className = 'pick-body';
+      var tag = document.createElement('span');
+      tag.className = 'pick-tag';
+      tag.textContent = it.situation;
+      var name = document.createElement('span');
+      name.className = 'pick-name';
+      name.textContent = it.title;
+      body.appendChild(tag);
+      body.appendChild(name);
+
+      btn.appendChild(thumbWrap);
+      btn.appendChild(body);
+      btn.addEventListener('click', function () {
+        if (corner.kind === 'story') {
+          state.storyIdx = i;
+          goTo('story');
+        } else {
+          state.songCorner = corner.kind;
+          state.songIdx = i;
+          goTo('song');
+        }
+      });
+      listGrid.appendChild(btn);
+    });
+  }
+
+  /* =========================================================
+     5. 안전동화 (플립북 동화책)
+     ========================================================= */
+  var storyView = views.story;
   var audioStory = $('#audioStory');
   var storyImg = $('#storyImg');
   var storySubtitle = $('#storySubtitle');
@@ -271,11 +353,11 @@
   var storyPlayText = $('#storyPlayText');
   var storyDots = $('#storyDots');
   var storyCut = 0;
-  var dotsBuilt = false;
+  var story = D.stories[0];
+  var storyCuts = story.cuts;
+  var pendingStorySeek = null;
 
   function buildStoryDots() {
-    if (dotsBuilt) return;
-    dotsBuilt = true;
     storyDots.innerHTML = '';
     storyCuts.forEach(function (cut, i) {
       var b = document.createElement('button');
@@ -285,6 +367,15 @@
       b.setAttribute('aria-label', (i + 1) + '쪽');
       b.addEventListener('click', function () { jumpStoryToCut(i); });
       storyDots.appendChild(b);
+    });
+  }
+
+  function preloadStoryNeighbors(idx) {
+    [idx + 1, idx - 1].forEach(function (i) {
+      if (i >= 0 && i < storyCuts.length) {
+        var im = new Image();
+        im.src = storyCuts[i].img;
+      }
     });
   }
 
@@ -308,6 +399,7 @@
       void storySubtitle.offsetWidth;
       storySubtitle.classList.add('is-pop');
     }
+    preloadStoryNeighbors(idx);
   }
 
   function updateStoryPlayUI() {
@@ -326,24 +418,58 @@
     }
   }
 
+  function seekStory(sec) {
+    try {
+      if (audioStory.readyState >= 1) {
+        audioStory.currentTime = sec;
+        pendingStorySeek = null;
+      } else {
+        pendingStorySeek = sec;
+      }
+    } catch (e) { pendingStorySeek = sec; }
+  }
+
   function jumpStoryToCut(idx) {
     idx = Math.max(0, Math.min(storyCuts.length - 1, idx));
     renderStoryCut(idx, true);
-    try { audioStory.currentTime = story.starts[idx] + 0.01; } catch (e) {}
+    seekStory(story.starts[idx] + 0.01);
     playStory();
   }
 
   function enterStory() {
+    story = D.stories[state.storyIdx] || D.stories[0];
+    storyCuts = story.cuts;
+    storyCut = 0;
+    pendingStorySeek = null;
+
+    $('#storyTitleSmall').textContent = story.title;
+    $('#storyLesson').innerHTML = '🛡️ <b>안전 약속</b> · ' + story.lesson;
+    storyView.setAttribute('aria-label', '안전동화 ' + story.title);
+    $('#storyItemPos').textContent = (state.storyIdx + 1) + ' / ' + D.stories.length;
+    $('#storyPrevItem').disabled = state.storyIdx <= 0;
+    $('#storyNextItem').disabled = state.storyIdx >= D.stories.length - 1;
+
     buildStoryDots();
+    try { audioStory.pause(); } catch (e) {}
+    audioStory.src = story.audio;
+    try { audioStory.load(); } catch (e) {}
     try { audioStory.currentTime = 0; } catch (e) {}
+
     renderStoryCut(0, false);
     updateStoryPlayUI();
     playStory();
+    try { storyView.scrollTop = 0; } catch (e) {}
   }
 
   audioStory.addEventListener('play', updateStoryPlayUI);
   audioStory.addEventListener('pause', updateStoryPlayUI);
   audioStory.addEventListener('ended', updateStoryPlayUI);
+  audioStory.addEventListener('loadedmetadata', function () {
+    if (pendingStorySeek != null) {
+      try { audioStory.currentTime = pendingStorySeek; } catch (e) {}
+      pendingStorySeek = null;
+    }
+  });
   audioStory.addEventListener('timeupdate', function () {
     if (currentView !== 'story') return;
     var t = audioStory.currentTime;
@@ -358,7 +484,7 @@
   $('#btnStoryPlay').addEventListener('click', function () {
     if (audioStory.paused) {
       if (audioStory.ended) {
-        try { audioStory.currentTime = 0; } catch (e) {}
+        seekStory(0);
         renderStoryCut(0, true);
       }
       playStory();
@@ -369,15 +495,33 @@
   $('#btnStoryPrev').addEventListener('click', function () { jumpStoryToCut(storyCut - 1); });
   $('#btnStoryNext').addEventListener('click', function () { jumpStoryToCut(storyCut + 1); });
 
+  $('#storyPrevItem').addEventListener('click', function () {
+    if (state.storyIdx > 0) {
+      state.storyIdx -= 1;
+      enterStory();
+    }
+  });
+  $('#storyNextItem').addEventListener('click', function () {
+    if (state.storyIdx < D.stories.length - 1) {
+      state.storyIdx += 1;
+      enterStory();
+    }
+  });
+
   /* =========================================================
-     5. 동요 (안전동요 / 신나는 동요 공용)
+     6. 동요·자장가 (공용 플레이어)
      ========================================================= */
   var audioSong = $('#audioSong');
   var songView = views.song;
-  var songKey = 'handwash';
   var songLineEls = [];
   var lastHiEls = null;
   var lastHiIdx = -1;
+  var songRepeat = $('#songRepeat');
+  var songProgress = $('#songProgress');
+
+  try {
+    if (localStorage.getItem('kids.lullaby.repeat') === '0') songRepeat.checked = false;
+  } catch (e) {}
 
   function renderLyrics(container, sections) {
     container.innerHTML = '';
@@ -445,48 +589,66 @@
     }
   }
 
-  function enterSong(key) {
-    var s = D.songs[key] || D.songs.handwash;
-    if (!D.songs[key]) key = 'handwash';
-    songKey = key;
-    songView.classList.toggle('theme-sunny', key === 'funsong');
-    songView.classList.toggle('theme-mint', key !== 'funsong');
+  function isNightTheme() {
+    return songView.classList.contains('theme-night');
+  }
 
-    $('#songEmoji').textContent = s.emoji;
-    $('#songTitleText').textContent = s.title;
-    $('#songSubtitle').textContent = s.subtitle;
+  function enterSong() {
+    var corner = cornerMap[state.songCorner] || cornerMap.safetySong;
+    var list = D.lists[state.songCorner] || D.lists.safetySong;
+    var s = list[state.songIdx] || list[0];
+
+    songView.classList.remove('theme-mint', 'theme-sunny', 'theme-night');
+    songView.classList.add(corner.theme);
+    songView.setAttribute('aria-label', corner.title + ' ' + s.title);
+
+    $('#songEmoji').textContent = corner.emoji;
+    $('#songTitleText').textContent = corner.title;
+    $('#songSubtitle').textContent = s.title;
     $('#songCover').src = s.cover;
-    $('#songCover').alt = s.coverAlt || s.subtitle;
+    $('#songCover').alt = s.coverAlt || s.title;
     $('#songCoverNote').textContent = s.note || '🎵 같이 불러요!';
-    $('#songPlayerTitle').textContent = s.subtitle;
+    $('#songPlayerTitle').textContent = s.title;
 
     songLineEls = renderLyrics($('#songLyrics'), s.sections);
     lastHiEls = null;
     lastHiIdx = -1;
     $('#songLyrics').scrollTop = 0;
 
+    $('#songItemPos').textContent = (state.songIdx + 1) + ' / ' + list.length;
+    $('#songPrevItem').disabled = state.songIdx <= 0;
+    $('#songNextItem').disabled = state.songIdx >= list.length - 1;
+
+    try { audioSong.pause(); } catch (e) {}
     audioSong.src = s.audio;
     try { audioSong.load(); } catch (e) {}
-    $('#songProgress').value = 0;
-    $('#songProgress').style.setProperty('--p', '0%');
+    songProgress.value = 0;
+    songProgress.style.setProperty('--p', '0%');
     $('#songTimeCur').textContent = '0:00';
     $('#songTimeDur').textContent = '0:00';
+    try { audioSong.currentTime = 0; } catch (e) {}
     updateSongUI();
     playSong();
+    try { songView.scrollTop = 0; } catch (e) {}
   }
 
   audioSong.addEventListener('play', updateSongUI);
   audioSong.addEventListener('pause', updateSongUI);
   audioSong.addEventListener('ended', function () {
+    if (currentView === 'song' && isNightTheme() && songRepeat.checked) {
+      try { audioSong.currentTime = 0; } catch (e) {}
+      playSong();
+      return;
+    }
     updateSongUI();
-    updateRangeUI(audioSong, $('#songProgress'), $('#songTimeCur'), $('#songTimeDur'));
+    updateRangeUI(audioSong, songProgress, $('#songTimeCur'), $('#songTimeDur'));
   });
   audioSong.addEventListener('loadedmetadata', function () {
-    if (currentView === 'song') updateRangeUI(audioSong, $('#songProgress'), $('#songTimeCur'), $('#songTimeDur'));
+    if (currentView === 'song') updateRangeUI(audioSong, songProgress, $('#songTimeCur'), $('#songTimeDur'));
   });
   audioSong.addEventListener('timeupdate', function () {
     if (currentView !== 'song') return;
-    updateRangeUI(audioSong, $('#songProgress'), $('#songTimeCur'), $('#songTimeDur'));
+    updateRangeUI(audioSong, songProgress, $('#songTimeCur'), $('#songTimeDur'));
     highlightLyrics(songLineEls, $('#songLyrics'), audioSong.currentTime, audioSong.duration);
   });
 
@@ -505,7 +667,28 @@
     playSong();
   });
 
-  var songProgress = $('#songProgress');
+  songRepeat.addEventListener('change', function () {
+    try { localStorage.setItem('kids.lullaby.repeat', songRepeat.checked ? '1' : '0'); } catch (e) {}
+    if (songRepeat.checked && audioSong.ended && currentView === 'song' && isNightTheme()) {
+      try { audioSong.currentTime = 0; } catch (e) {}
+      playSong();
+    }
+  });
+
+  $('#songPrevItem').addEventListener('click', function () {
+    if (state.songIdx > 0) {
+      state.songIdx -= 1;
+      enterSong();
+    }
+  });
+  $('#songNextItem').addEventListener('click', function () {
+    var list = D.lists[state.songCorner] || D.lists.safetySong;
+    if (state.songIdx < list.length - 1) {
+      state.songIdx += 1;
+      enterSong();
+    }
+  });
+
   songProgress.addEventListener('pointerdown', function () { songProgress.dataset.dragging = '1'; });
   window.addEventListener('pointerup', function () { songProgress.dataset.dragging = '0'; });
   songProgress.addEventListener('input', function () {
@@ -518,124 +701,16 @@
     }
   });
 
-  /* =========================================================
-     6. 자장가 모음
-     ========================================================= */
-  var audioLullaby = $('#audioLullaby');
-  var lullaby = D.songs.lullaby;
-  var lullabyLineEls = [];
-  var lullabyBuilt = false;
-  var lullabyRepeat = $('#lullabyRepeat');
-  var lullabyProgress = $('#lullabyProgress');
-
-  try {
-    if (localStorage.getItem('kids.lullaby.repeat') === '0') lullabyRepeat.checked = false;
-  } catch (e) {}
-
-  lullabyRepeat.addEventListener('change', function () {
-    try { localStorage.setItem('kids.lullaby.repeat', lullabyRepeat.checked ? '1' : '0'); } catch (e) {}
-    if (lullabyRepeat.checked && audioLullaby.ended) {
-      try { audioLullaby.currentTime = 0; } catch (e) {}
-      playLullaby();
-    }
-  });
-
-  function updateLullabyUI() {
-    var playing = !audioLullaby.paused && !audioLullaby.ended;
-    $('#lullabyPlayIcon').textContent = playing ? '⏸' : '▶';
-    $('#lullabyPlayBtn').classList.toggle('is-playing', playing);
-  }
-
-  function playLullaby() {
-    var p = audioLullaby.play();
-    if (p && typeof p.catch === 'function') {
-      p.catch(function () {
-        updateLullabyUI();
-        showToast('🔊 소리를 켜 주세요! 재생 버튼을 눌러 주세요.');
-      });
-    }
-  }
-
-  function enterLullaby() {
-    if (!lullabyBuilt) {
-      lullabyBuilt = true;
-      lullabyLineEls = renderLyrics($('#lullabyLyrics'), lullaby.sections);
-      lastHiEls = null;
-      lastHiIdx = -1;
-      $('#lullabyLyrics').scrollTop = 0;
-    }
-    try { audioLullaby.currentTime = 0; } catch (e) {}
-    lullabyProgress.value = 0;
-    lullabyProgress.style.setProperty('--p', '0%');
-    $('#lullabyTimeCur').textContent = '0:00';
-    $('#lullabyTimeDur').textContent = '0:00';
-    updateLullabyUI();
-    playLullaby();
-  }
-
-  audioLullaby.addEventListener('play', updateLullabyUI);
-  audioLullaby.addEventListener('pause', updateLullabyUI);
-  audioLullaby.addEventListener('ended', function () {
-    if (currentView !== 'lullaby') return;
-    if (lullabyRepeat.checked) {
-      try { audioLullaby.currentTime = 0; } catch (e) {}
-      playLullaby();
-    } else {
-      updateLullabyUI();
-    }
-  });
-  audioLullaby.addEventListener('loadedmetadata', function () {
-    if (currentView === 'lullaby') {
-      updateRangeUI(audioLullaby, lullabyProgress, $('#lullabyTimeCur'), $('#lullabyTimeDur'));
-    }
-  });
-  audioLullaby.addEventListener('timeupdate', function () {
-    if (currentView !== 'lullaby') return;
-    updateRangeUI(audioLullaby, lullabyProgress, $('#lullabyTimeCur'), $('#lullabyTimeDur'));
-    highlightLyrics(lullabyLineEls, $('#lullabyLyrics'), audioLullaby.currentTime, audioLullaby.duration);
-  });
-
-  $('#lullabyPlayBtn').addEventListener('click', function () {
-    if (audioLullaby.paused) {
-      if (audioLullaby.ended) {
-        try { audioLullaby.currentTime = 0; } catch (e) {}
-      }
-      playLullaby();
-    } else {
-      audioLullaby.pause();
-    }
-  });
-  $('#lullabyRestartBtn').addEventListener('click', function () {
-    try { audioLullaby.currentTime = 0; } catch (e) {}
-    playLullaby();
-  });
-
-  lullabyProgress.addEventListener('pointerdown', function () { lullabyProgress.dataset.dragging = '1'; });
-  window.addEventListener('pointerup', function () { lullabyProgress.dataset.dragging = '0'; });
-  lullabyProgress.addEventListener('input', function () {
-    var dur = isFinite(audioLullaby.duration) ? audioLullaby.duration : 0;
-    if (dur > 0) {
-      var t = (parseFloat(lullabyProgress.value) / 100) * dur;
-      try { audioLullaby.currentTime = t; } catch (e) {}
-      lullabyProgress.style.setProperty('--p', lullabyProgress.value + '%');
-      $('#lullabyTimeCur').textContent = formatTime(t);
-    }
-  });
-
-  /* ---------------- 키보드: Esc로 놀이방으로 ---------------- */
+  /* ---------------- 키보드: Esc로 목록·놀이방으로 ---------------- */
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
-    if (currentView === 'story' || currentView === 'song' || currentView === 'lullaby') goTo('hub');
+    if (currentView === 'story' || currentView === 'song') goTo('list');
+    else if (currentView === 'list') goTo('hub');
   });
 
-  /* ---------------- 이미지 미리 불러오기 ---------------- */
-  (function preload() {
-    var urls = D.teacher.frames.slice();
-    D.story.cuts.forEach(function (c) { urls.push(c.img); });
-    urls.push(D.songs.handwash.cover, D.songs.funsong.cover, D.songs.lullaby.cover, 'assets/card_safety.webp');
-    urls.forEach(function (u) {
-      var im = new Image();
-      im.src = u;
-    });
-  })();
+  /* ---------------- 이미지 미리 불러오기 (선생님 컷) ---------------- */
+  D.teacher.frames.forEach(function (u) {
+    var im = new Image();
+    im.src = u;
+  });
 })();
