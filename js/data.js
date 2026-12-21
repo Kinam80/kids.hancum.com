@@ -1,5 +1,5 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v2.0.1)
- * 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v2.0.2)
+ * 20년 차 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터
  * 4대 코너 × 10개 = 40가지 콘텐츠.
  *
  * ▶ 새 콘텐츠 추가하는 법 (목록 카드·개수·이전/다음 이동이 자동으로 늘어납니다)
@@ -15,7 +15,7 @@
  * 오디오 교체: audio/ 폴더의 파일을 같은 이름으로 바꾸면 화면은 그대로 동작합니다.
  */
 window.KIDS_DATA = {
-  "version": "2.0.1",
+  "version": "2.0.2",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -35,6 +35,7 @@ window.KIDS_DATA = {
       "theme": "theme-story",
       "hubSub": "10가지 상황 안전동화",
       "listHint": "어떤 안전 이야기를 들어 볼까요?",
+      "teacherLine": "선생님 한마디 · 20년간 우리 반 아이들과 함께 읽어 온 안전 이야기를 아이들 눈높이에 꼭 맞게 담았어요.",
       "kind": "story"
     },
     {
@@ -44,6 +45,7 @@ window.KIDS_DATA = {
       "theme": "theme-mint",
       "hubSub": "10가지 안전동요",
       "listHint": "오늘은 어떤 안전 노래를 불러 볼까요?",
+      "teacherLine": "선생님 한마디 · 손 씻기부터 안전벨트까지, 매일 아침 아이들과 함께 부르던 생활 습관 노래예요.",
       "kind": "safetySong"
     },
     {
@@ -53,6 +55,7 @@ window.KIDS_DATA = {
       "theme": "theme-sunny",
       "hubSub": "10곡 신나는 동요",
       "listHint": "신나게 율동하며 불러요!",
+      "teacherLine": "선생님 한마디 · 어깨 들썩 엉덩이 들썩! 우리 반 아이들이 제일 좋아하는 율동 동요만 모았어요.",
       "kind": "funSong"
     },
     {
@@ -62,6 +65,7 @@ window.KIDS_DATA = {
       "theme": "theme-night",
       "hubSub": "10곡 포근한 자장가",
       "listHint": "포근한 밤, 어떤 노래로 잘까요?",
+      "teacherLine": "선생님 한마디 · 낮잠 시간 불러 주던 포근한 자장가로 별나라 꿈여행 떠나요.",
       "kind": "lullaby"
     }
   ],

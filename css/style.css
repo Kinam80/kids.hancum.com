@@ -1,7 +1,8 @@
 /* =========================================================
-   우리들의 어린이집 — v2.0.0
-   현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터
+   우리들의 어린이집 — v2.0.2
+   20년 차 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터
    따뜻한 파스텔 플립북 놀이터 (정적 HTML/CSS/JS)
+   + 콘텐츠 보호(복사·드래그·이미지 저장 방지) · 브랜드 워터마크 · 저작권 표기
    ========================================================= */
 
 :root{
@@ -40,6 +41,27 @@ body{
   text-rendering:optimizeLegibility;
 }
 
+/* ---------- 콘텐츠 보호: 텍스트 선택·길게 눌러 저장·드래그 방지 ---------- */
+body, body *{
+  -webkit-user-select:none;
+  -moz-user-select:none;
+  -ms-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+}
+/* 혹시 모를 입력창은 예외 (현재 화면에는 없지만 확장 대비) */
+input, textarea, select, [contenteditable="true"]{
+  -webkit-user-select:text;
+  -moz-user-select:text;
+  user-select:text;
+  -webkit-touch-callout:default;
+}
+input[type="range"], input[type="checkbox"]{
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+}
+
 button{
   font-family:inherit;
   color:inherit;
@@ -52,6 +74,80 @@ button{
 img{
   display:block;
   max-width:100%;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-user-drag:none;
+  -webkit-touch-callout:none;
+  pointer-events:none;
+}
+
+/* ---------- 브랜드 워터마크 (동화 컷·동요 표지·목록 썸네일) ---------- */
+.wm{
+  position:absolute;
+  right:10px;
+  bottom:10px;
+  z-index:4;
+  display:inline-block;
+  max-width:calc(100% - 20px);
+  padding:4px 9px;
+  border-radius:999px;
+  background:rgba(72,44,30,.34);
+  color:rgba(255,255,255,.9);
+  font-weight:800;
+  font-size:clamp(9px, 1.05vw, 12px);
+  line-height:1.2;
+  letter-spacing:-.01em;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  text-shadow:0 1px 2px rgba(0,0,0,.28);
+  pointer-events:none;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+  -webkit-backdrop-filter:blur(2px);
+  backdrop-filter:blur(2px);
+}
+.wm-thumb{
+  right:6px;
+  bottom:6px;
+  max-width:calc(100% - 12px);
+  padding:2px 6px;
+  font-size:7.5px;
+  background:rgba(72,44,30,.3);
+}
+.pick-thumb{ position:relative; }
+
+/* ---------- 하단 저작권·무단 사용 금지 표기 ---------- */
+.copyright-foot{
+  position:relative;
+  z-index:1;
+  width:100%;
+  flex:none;
+  margin-top:auto;
+  padding:8px 14px calc(8px + env(safe-area-inset-bottom));
+  text-align:center;
+  font-weight:700;
+  font-size:clamp(9.5px, 1vw, 11.5px);
+  line-height:1.45;
+  letter-spacing:-.01em;
+  color:#A08674;
+  word-break:keep-all;
+  pointer-events:none;
+}
+.copyright-foot p{
+  max-width:760px;
+  margin:0 auto;
+}
+.view-intro .copyright-foot,
+.view-hub .copyright-foot,
+.view-list .copyright-foot,
+.view-story .copyright-foot{ color:#9C816F; }
+.view-list.theme-night .copyright-foot,
+.view-song.theme-night .copyright-foot{ color:#BDB4E6; }
+.view-gate .copyright-foot{
+  color:#8E7565;
+  padding-bottom:calc(10px + env(safe-area-inset-bottom));
 }
 
 p{ margin:0; }
@@ -218,7 +314,7 @@ p{ margin:0; }
   width:100%;
   max-width:760px;
   margin:auto;
-  padding: clamp(14px, 3vh, 34px) 16px calc(22px + env(safe-area-inset-bottom));
+  padding: clamp(14px, 3vh, 34px) 16px 8px;
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -383,6 +479,17 @@ p{ margin:0; }
   font-size:clamp(14px, 1.7vw, 17px);
 }
 
+.gate-signature{
+  margin-top:6px;
+  max-width:440px;
+  text-align:center;
+  font-weight:800;
+  font-size:clamp(11.5px, 1.45vw, 14px);
+  line-height:1.4;
+  color:#9A6F57;
+  word-break:keep-all;
+}
+
 .gate-tagline{
   margin:10px 0 0;
   font-weight:800;
@@ -398,8 +505,8 @@ p{ margin:0; }
 
 .gate-ver{
   position:absolute;
-  bottom:6px;
-  right:14px;
+  top:8px;
+  right:12px;
   font-size:11px;
   font-weight:800;
   color:#B99A85;
@@ -420,7 +527,7 @@ p{ margin:0; }
   width:100%;
   max-width:1040px;
   margin:auto;
-  padding: clamp(16px, 3vh, 30px) clamp(14px, 3vw, 28px) calc(20px + env(safe-area-inset-bottom));
+  padding: clamp(16px, 3vh, 30px) clamp(14px, 3vw, 28px) 8px;
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -870,6 +977,26 @@ p{ margin:0; }
 }
 .view-list.theme-night .hub-foot{ color:#C7BFF0; }
 
+.list-teacher{
+  margin:2px 16px 4px;
+  text-align:center;
+  font-weight:800;
+  font-size:clamp(11.5px, 1.3vw, 14px);
+  line-height:1.4;
+  color:#9A6F57;
+  background:rgba(255,255,255,.72);
+  border:2px solid #FFE4CC;
+  border-radius:999px;
+  padding:6px 14px;
+  max-width:min(92%, 680px);
+  word-break:keep-all;
+}
+.view-list.theme-night .list-teacher{
+  background:rgba(255,255,255,.1);
+  border-color:rgba(255,255,255,.2);
+  color:#E2DAFF;
+}
+
 .list-stage{
   width:100%;
   max-width:1180px;
@@ -1060,7 +1187,7 @@ p{ margin:0; }
   width:100%;
   max-width:900px;
   margin:auto;
-  padding: 2px clamp(12px, 3vw, 26px) calc(12px + env(safe-area-inset-bottom));
+  padding: 2px clamp(12px, 3vw, 26px) 6px;
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -1077,6 +1204,7 @@ p{ margin:0; }
 }
 
 .story-art-wrap{
+  position:relative;
   width:100%;
   max-width:calc(44vh * 16 / 9);
   aspect-ratio:16 / 9;
@@ -1085,6 +1213,10 @@ p{ margin:0; }
   overflow:hidden;
   background:#FFE9D4;
   box-shadow:inset 0 0 0 1px rgba(122,83,64,.06);
+}
+.story-art-wrap .wm{
+  bottom:10px;
+  right:10px;
 }
 
 .story-img{
@@ -1249,6 +1381,7 @@ p{ margin:0; }
   position:absolute;
   left:12px;
   bottom:12px;
+  z-index:3;
   max-width:calc(100% - 24px);
   background:rgba(255,255,255,.92);
   color:#7A5340;
@@ -1336,7 +1469,7 @@ p{ margin:0; }
   flex:none;
   width:calc(100% - clamp(20px, 4vw, 48px));
   max-width:1120px;
-  margin:0 auto calc(12px + env(safe-area-inset-bottom));
+  margin:0 auto 6px;
   background:#fff;
   border:4px solid #FFE7D1;
   border-radius:26px;
@@ -1671,7 +1804,12 @@ p{ margin:0; }
   .intro-actions .btn{ flex:1; min-width:0; padding:13px 10px; font-size:16px; }
 
   .gate-tagline{ font-size:12.5px; margin-top:6px; }
+  .gate-signature{ font-size:11px; margin-top:4px; }
   .intro-credit{ font-size:11.5px; padding:6px 12px; }
+  .wm{ font-size:8.5px; padding:3px 7px; right:8px; bottom:8px; max-width:calc(100% - 16px); }
+  .wm-thumb{ font-size:7px; padding:2px 5px; right:5px; bottom:5px; max-width:calc(100% - 10px); }
+  .copyright-foot{ font-size:9.5px; padding:6px 12px calc(7px + env(safe-area-inset-bottom)); }
+  .list-teacher{ font-size:10.5px; margin:2px 12px 4px; padding:5px 10px; }
 
   /* hub */
   .hub-header{ padding-top:10px; }
@@ -1713,7 +1851,7 @@ p{ margin:0; }
   .card-label{ padding:22px 10px 8px; }
   .card-title{ font-size:16.5px; gap:4px; }
   .card-sub{ font-size:12px; line-height:1.25; }
-  .hub-foot{ padding-bottom:calc(8px + env(safe-area-inset-bottom)); font-size:12.5px; }
+  .hub-foot{ padding-bottom:4px; font-size:12.5px; }
 
   /* corner header */
   .corner-title{ font-size:17px; }
@@ -1721,7 +1859,7 @@ p{ margin:0; }
   .btn-home{ padding:10px 12px; }
 
   /* story */
-  .story-stage{ padding:2px 12px calc(10px + env(safe-area-inset-bottom)); gap:10px; }
+  .story-stage{ padding:2px 12px 6px; gap:10px; }
   .story-book{ border-radius:24px; border-width:4px; padding:8px; }
   .story-art-wrap{ max-width:none; width:100%; border-radius:16px; }
   .story-subtitle-wrap{

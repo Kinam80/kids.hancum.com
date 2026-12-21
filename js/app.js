@@ -1,4 +1,4 @@
-/* 우리들의 어린이집 — 앱 동작 v2.0.1 (4대 코너 × 10개 · 가사 줄별 실제 보컬 시작 시각 동기화) */
+/* 우리들의 어린이집 — 앱 동작 v2.0.2 (4대 코너 × 10개 · 가사 싱크 · 콘텐츠 보호) */
 (function () {
   'use strict';
 
@@ -291,6 +291,11 @@
     $('#listFoot').textContent = corner.kind === 'story'
       ? '이야기를 콕 누르면 선생님이 읽어 줘요!'
       : '노래를 콕 누르면 바로 재생돼요!';
+    var listTeacher = $('#listTeacher');
+    if (listTeacher) {
+      listTeacher.textContent = corner.teacherLine || '';
+      listTeacher.style.display = corner.teacherLine ? '' : 'none';
+    }
 
     listGrid.innerHTML = '';
     items.forEach(function (it, i) {
@@ -307,12 +312,18 @@
       img.src = corner.kind === 'story' ? it.thumb : it.cover;
       img.alt = '';
       img.draggable = false;
+      img.setAttribute('draggable', 'false');
       img.loading = 'lazy';
       var num = document.createElement('span');
       num.className = 'pick-num';
       num.textContent = String(i + 1);
+      var wm = document.createElement('span');
+      wm.className = 'wm wm-thumb';
+      wm.setAttribute('aria-hidden', 'true');
+      wm.textContent = '우리들의 어린이집 · kids.hancum.com';
       thumbWrap.appendChild(img);
       thumbWrap.appendChild(num);
+      thumbWrap.appendChild(wm);
 
       var body = document.createElement('span');
       body.className = 'pick-body';
@@ -748,6 +759,74 @@
     if (currentView === 'story' || currentView === 'song') goTo('list');
     else if (currentView === 'list') goTo('hub');
   });
+
+  /* =========================================================
+     콘텐츠 보호 — 복사·선택·드래그·우클릭/길게 눌러 저장 방지
+     (SEO를 위해 HTML 본문 구조와 텍스트는 그대로 유지)
+     ========================================================= */
+  var PROTECT_MSG = '🔒 우리들의 어린이집 콘텐츠는 무단 복제·저장을 금지합니다.';
+
+  function isEditableTarget(target) {
+    if (!target || !target.tagName) return false;
+    var tag = target.tagName.toLowerCase();
+    return tag === 'input' || tag === 'textarea' || tag === 'select' || target.isContentEditable === true;
+  }
+
+  function blockProtectEvent(e) {
+    if (isEditableTarget(e.target)) return;
+    e.preventDefault();
+    return false;
+  }
+
+  ['copy', 'cut'].forEach(function (evt) {
+    document.addEventListener(evt, function (e) {
+      if (isEditableTarget(e.target)) return;
+      e.preventDefault();
+      try {
+        if (e.clipboardData) {
+          e.clipboardData.setData('text/plain', '© 우리들의 어린이집 (kids.hancum.com) — 무단 복제를 금지합니다.');
+        }
+      } catch (err) {}
+      showToast(PROTECT_MSG);
+    }, true);
+  });
+
+  document.addEventListener('selectstart', blockProtectEvent, true);
+  document.addEventListener('dragstart', blockProtectEvent, true);
+
+  document.addEventListener('contextmenu', function (e) {
+    if (isEditableTarget(e.target)) return;
+    e.preventDefault();
+    var t = e.target;
+    var onMedia = t && (t.tagName === 'IMG' || t.tagName === 'AUDIO' ||
+      (t.closest && t.closest('.story-art-wrap, .song-cover, .pick-thumb, .teacher-book, .corner-card, .hub-teacher')));
+    if (onMedia) showToast(PROTECT_MSG);
+    return false;
+  }, true);
+
+  // 모든 이미지: 드래그 저장 금지 속성 보장
+  $$('img').forEach(function (img) {
+    img.setAttribute('draggable', 'false');
+    img.draggable = false;
+  });
+
+  // 모든 <audio>: 다운로드·재생속도 메뉴 숨김 + 우클릭 차단
+  $$('audio').forEach(function (a) {
+    a.setAttribute('controlsList', 'nodownload noplaybackrate');
+    a.setAttribute('disablePictureInPicture', '');
+    a.setAttribute('oncontextmenu', 'return false');
+    a.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  });
+
+  // 키보드 복사·저장 보조 차단 (Ctrl/Cmd + C, S, U)
+  document.addEventListener('keydown', function (e) {
+    if (isEditableTarget(e.target)) return;
+    var k = (e.key || '').toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && (k === 'c' || k === 's' || k === 'u')) {
+      e.preventDefault();
+      showToast(PROTECT_MSG);
+    }
+  }, true);
 
   /* ---------------- 이미지 미리 불러오기 (선생님 컷) ---------------- */
   D.teacher.frames.forEach(function (u) {
