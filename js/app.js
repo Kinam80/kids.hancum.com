@@ -1,4 +1,7 @@
-/* 우리들의 어린이집 — 앱 동작 v3.1.0
+/* 우리들의 어린이집 — 앱 동작 v3.2.0
+ *  · v3.2.0: 영어 모드 전용 음원(audio/en) — 선생님 인사·안전동화 10편·동요/자장가 30곡.
+ *    언어별 싱크(startsEn/timesEn)로 영어 낭독·영어 노래 가사 하이라이트·율동 큐가 정확히 맞으며
+ *    영어 음원이 있는 항목은 '원곡 오디오 · 영어 자막' 폴백 배지를 표시하지 않는다.
  *  · 전체 한/영 전환(KR|EN, localStorage 유지, 영어 모드 한글 뜻 보기)
  *  · 단일 전역 오디오 컨트롤러(KidsPlayer) 연동 — 연속/반복 듣기, 이전/다음, 가사 점프, 슬립 타이머, 키즈 락
  *  · 하단 미니 플레이어 바 · 놀이방(사운드보드·안전 OX 퀴즈·칭찬 스티커판·리듬/박수 놀이)
@@ -355,6 +358,7 @@
     if (typeof P.setLang === 'function') P.setLang(lang);
     applyStaticI18n();
     renderCurrentForLang();
+    if (currentView === 'intro') startIntro();   // v3.2.0: 인사 화면에서 언어를 바꾸면 그 언어 인사 음원으로 다시 재생
     showToast(lang === 'en' ? '🌍 English mode' : '🌍 한국어 모드', 1600);
   }
 
@@ -465,6 +469,13 @@
     introLine1.classList.remove('show');
     introLine2.classList.remove('show');
     playTeacherVideo();
+    // v3.2.0: 선택한 언어(KR|EN)에 맞는 선생님 인사 음원
+    var helloAudioMap = (D.teacher && D.teacher.helloAudio) || {};
+    var helloSrc = (state.lang === 'en' ? (helloAudioMap.en || helloAudioMap.ko) : helloAudioMap.ko) || 'audio/teacher_hello.mp3';
+    if (audioHello.getAttribute('src') !== helloSrc) {
+      audioHello.setAttribute('src', helloSrc);
+      try { audioHello.load(); } catch (e) {}
+    }
     try { audioHello.currentTime = 0; } catch (e) {}
     requestAnimationFrame(function () { introLine1.classList.add('show'); });
     line2Timer = setTimeout(function () { introLine2.classList.add('show'); }, 950);
@@ -1011,11 +1022,18 @@
     storyPlayText.textContent = playing ? t('story.pause') : (s.ended ? t('story.replay') : t('story.resume'));
   }
 
+  /* v3.2.0: 현재 언어에 맞는 컷 시작 시각 — 영어 모드는 영어 낭독 전용 startsEn을 쓴다 */
+  function storyStartsOf(st) {
+    if (state.lang === 'en' && st && st.startsEn && st.startsEn.length === st.cuts.length) return st.startsEn;
+    return (st && st.starts) || [];
+  }
+
   function syncStoryCutByTime(t) {
-    if (!isFinite(t) || t < 0.05 || !story || !story.starts) return;
+    var starts = storyStartsOf(story);
+    if (!isFinite(t) || t < 0.05 || !starts.length) return;
     var idx = 0;
-    for (var i = 0; i < story.starts.length; i++) {
-      if (t >= story.starts[i] - 0.04) idx = i;
+    for (var i = 0; i < starts.length; i++) {
+      if (t >= starts[i] - 0.04) idx = i;
     }
     if (idx !== storyCut && idx < storyCuts.length) renderStoryCut(idx, true);
   }
@@ -1023,7 +1041,8 @@
   function jumpStoryToCut(idx) {
     idx = Math.max(0, Math.min(storyCuts.length - 1, idx));
     renderStoryCut(idx, true);
-    P.seek(story.starts[idx] + 0.01);
+    var starts = storyStartsOf(story);
+    P.seek((starts[idx] != null ? starts[idx] : 0) + 0.01);
     if (P.audioEl.paused) P.play();
     updateStoryPlayUI();
   }
@@ -1049,7 +1068,8 @@
     if (!newTrack && isFinite(s.currentTime) && s.currentTime > 0.05) {
       // 언어 전환 등: 현재 시각에 맞는 컷 유지
       var idx = 0;
-      for (var i = 0; i < story.starts.length; i++) { if (s.currentTime >= story.starts[i] - 0.04) idx = i; }
+      var startsNow = storyStartsOf(story);
+      for (var i = 0; i < startsNow.length; i++) { if (s.currentTime >= startsNow[i] - 0.04) idx = i; }
       cutIdx = idx;
     }
     renderStoryCut(cutIdx, false);
@@ -1092,7 +1112,7 @@
    * (= 같은 JS 실행, 같은 프레임)에 율동 클립과 율동 포인트를 함께 바꾼다.
    * → 가사 하이라이트 ↔ 율동 전환 오차 0.00초.
    */
-  var DANCE_QV = '?v=3.1.0';
+  var DANCE_QV = '?v=3.2.0';
   var danceVideo = $('#danceVideo');
   var danceToggle = $('#danceToggle');
   var danceBubble = $('#danceBubble');
@@ -1221,12 +1241,20 @@
     if (!lyricRaf) lyricRaf = requestAnimationFrame(lyricTick);
   }
 
+  /* v3.2.0: 현재 언어에 맞는 가사 줄 시작 시각 — 영어 모드는 영어 보컬 전용 timesEn을 쓴다 */
+  function songTimesOf(item) {
+    var n = totalLinesOf(item);
+    if (state.lang === 'en' && item && item.timesEn && item.timesEn.length === n) return item.timesEn;
+    return (item && item.times && item.times.length === n) ? item.times : null;
+  }
+
   function renderLyrics(item) {
     var container = $('#songLyrics');
     container.innerHTML = '';
     songLineEls = [];
     lastHiEls = null;
     lastHiIdx = -1;
+    var timesSrc = songTimesOf(item);
     var flat = 0;
     item.sections.forEach(function (sec) {
       var secEl = document.createElement('div');
@@ -1239,7 +1267,7 @@
         var p = document.createElement('p');
         p.className = 'lyric-line';
         var idx = flat++;
-        var tm = (item.times && item.times.length === totalLinesOf(item)) ? item.times[idx] : (item.times ? item.times[idx] : null);
+        var tm = timesSrc ? timesSrc[idx] : null;
         var hasTime = tm != null && isFinite(tm);
         var main = document.createElement('span');
         main.className = 'line-main';
@@ -1284,7 +1312,7 @@
       });
       container.appendChild(secEl);
     });
-    songLineTimes = (item.times && item.times.length === songLineEls.length) ? item.times : null;
+    songLineTimes = timesSrc;
   }
   function totalLinesOf(item) {
     var n = 0;

@@ -1,14 +1,16 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.1.0)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.0)
  * 20년 차 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터
  * 4대 코너 × 10개 = 40가지 콘텐츠 + 한/영 전환(ko/en) + 놀이방 4종.
  *
  * ▶ v3.0.0 구조
  *   - 모든 문구는 { ko: '...', en: '...' } 형태입니다.
- *   - 오디오는 audio: { ko: 'audio/xxx.mp3', en: 'audio/xxx.mp3' }.
+ *   - 오디오는 audio: { ko: 'audio/xxx.mp3', en: 'audio/en/xxx.mp3' }.
  *     영어 전용 음원이 생기면 audio/en/폴더에 파일을 넣고 en 값만 그 경로로 바꾸면
  *     영어 모드에서 즉시 그 음원이 재생됩니다. (en === ko 이면 한국어 원곡 + 영어 자막 안내 표시)
- *   - stories: { id, emoji, situation, title, lesson, thumb, audio, starts:[컷 시작 초], total, cuts:[{img, alt:{ko,en}, text:{ko,en}}] }
- *   - lists.*: { id, emoji, title, situation, cover, coverAlt, note, audio, times:[줄 시작 초], sections:[{tag, lines:[{ko,en}]}] }
+ *   - stories: { id, emoji, situation, title, lesson, thumb, audio, starts:[컷 시작 초], total, startsEn:[영어 컷 시작 초], totalEn, cuts:[{img, alt:{ko,en}, text:{ko,en}}] }
+ *     (v3.2.0: 영어 음원 audio/en/... 와 영어 낭독에 맞춘 startsEn/totalEn이 함께 들어 있음)
+ *   - lists.*: { id, emoji, title, situation, cover, coverAlt, note, audio, times:[줄 시작 초], timesEn:[영어 줄 시작 초], sections:[{tag, lines:[{ko,en}]}] }
+ *     (v3.2.0: 영어 버전은 audio/en/... 와 영어 보컬에 맞춘 timesEn을 사용)
  *     (times는 sections의 모든 가사를 한 줄로 펼친 순서와 1:1 — 실제로 안 불린 줄은 null)
  *   - danceClips: 범용 율동 클립 8동작(무음 4초 루프 mp4 + 포스터 webp + ko/en 라벨)
  *   - lists.*.dance.cues: 가사 줄과 1:1인 율동 [{ action, point:{ko,en} }] (v3.1.0 — 활성 가사 줄 전환과 같은 프레임에 전환)
@@ -18,7 +20,7 @@
  * 모든 그림·노래·낭독은 이 사이트를 위해 새로 만든 자체 창작물입니다.
  */
 window.KIDS_DATA = {
-  "version": "3.1.0",
+  "version": "3.2.0",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -29,7 +31,7 @@ window.KIDS_DATA = {
     ],
     "helloAudio": {
       "ko": "audio/teacher_hello.mp3",
-      "en": "audio/teacher_hello.mp3"
+      "en": "audio/en/teacher_hello.mp3"
     },
     "helloText": {
       "ko": "안녕 친구들~ 우리들의 어린이집에 온 걸 환영해요! 오늘은 무엇을 하고 놀까요?",
@@ -145,7 +147,7 @@ window.KIDS_DATA = {
       "thumb": "assets/story_crosswalk_1.webp",
       "audio": {
         "ko": "audio/story_crosswalk.mp3",
-        "en": "audio/story_crosswalk.mp3"
+        "en": "audio/en/story_crosswalk.mp3"
       },
       "starts": [
         0.4,
@@ -223,7 +225,16 @@ window.KIDS_DATA = {
             "en": "Crossed over safely. Haneul, <em>well done!</em>"
           }
         }
-      ]
+      ],
+      "startsEn": [
+        0.4,
+        4.14,
+        7.75,
+        12.51,
+        17.23,
+        21.82
+      ],
+      "totalEn": 25.64
     },
     {
       "id": "water",
@@ -243,7 +254,7 @@ window.KIDS_DATA = {
       "thumb": "assets/story_water_1.webp",
       "audio": {
         "ko": "audio/story_water.mp3",
-        "en": "audio/story_water.mp3"
+        "en": "audio/en/story_water.mp3"
       },
       "starts": [
         0.4,
@@ -309,7 +320,15 @@ window.KIDS_DATA = {
             "en": "If water goes in or you feel tired, wave to a <em>grown-up</em> right away. Come out and dry off warmly."
           }
         }
-      ]
+      ],
+      "startsEn": [
+        0.4,
+        4.53,
+        9.54,
+        14.9,
+        19.54
+      ],
+      "totalEn": 27.41
     },
     {
       "id": "fire",
@@ -329,7 +348,7 @@ window.KIDS_DATA = {
       "thumb": "assets/story_fire_1.webp",
       "audio": {
         "ko": "audio/story_fire.mp3",
-        "en": "audio/story_fire.mp3"
+        "en": "audio/en/story_fire.mp3"
       },
       "starts": [
         0.4,
@@ -395,7 +414,15 @@ window.KIDS_DATA = {
             "en": "Gather on the playground, listen to the teacher, and a grown-up calls <em>119</em>. Never play with fire!"
           }
         }
-      ]
+      ],
+      "startsEn": [
+        0.4,
+        6.46,
+        9.97,
+        15.94,
+        21.82
+      ],
+      "totalEn": 29.66
     },
     {
       "id": "playground",
@@ -415,7 +442,7 @@ window.KIDS_DATA = {
       "thumb": "assets/story_playground_1.webp",
       "audio": {
         "ko": "audio/story_playground.mp3",
-        "en": "audio/story_playground.mp3"
+        "en": "audio/en/story_playground.mp3"
       },
       "starts": [
         0.4,
@@ -481,7 +508,15 @@ window.KIDS_DATA = {
             "en": "When we played nicely <em>without pushing</em> friends, my heart feels so happy!"
           }
         }
-      ]
+      ],
+      "startsEn": [
+        0.4,
+        4.23,
+        10.09,
+        15.37,
+        21.71
+      ],
+      "totalEn": 27.04
     },
     {
       "id": "stranger",
@@ -501,7 +536,7 @@ window.KIDS_DATA = {
       "thumb": "assets/story_stranger_1.webp",
       "audio": {
         "ko": "audio/story_stranger.mp3",
-        "en": "audio/story_stranger.mp3"
+        "en": "audio/en/story_stranger.mp3"
       },
       "starts": [
         0.4,
@@ -567,7 +602,15 @@ window.KIDS_DATA = {
             "en": "Always tell your <em>parents</em> what happened today. Haneul, you did so well!"
           }
         }
-      ]
+      ],
+      "startsEn": [
+        0.4,
+        6.11,
+        10.86,
+        15.16,
+        21.77
+      ],
+      "totalEn": 26.99
     },
     {
       "id": "seatbelt",
@@ -587,7 +630,7 @@ window.KIDS_DATA = {
       "thumb": "assets/story_seatbelt_1.webp",
       "audio": {
         "ko": "audio/story_seatbelt.mp3",
-        "en": "audio/story_seatbelt.mp3"
+        "en": "audio/en/story_seatbelt.mp3"
       },
       "starts": [
         0.4,
@@ -653,7 +696,15 @@ window.KIDS_DATA = {
             "en": "<em>Look left and right</em> around the bus, hold a grown-up's hand, and cross the street."
           }
         }
-      ]
+      ],
+      "startsEn": [
+        0.4,
+        3.48,
+        9.13,
+        14.14,
+        19.15
+      ],
+      "totalEn": 24.47
     },
     {
       "id": "home",
@@ -673,7 +724,7 @@ window.KIDS_DATA = {
       "thumb": "assets/story_home_1.webp",
       "audio": {
         "ko": "audio/story_home.mp3",
-        "en": "audio/story_home.mp3"
+        "en": "audio/en/story_home.mp3"
       },
       "starts": [
         0.4,
@@ -739,7 +790,15 @@ window.KIDS_DATA = {
             "en": "Playing safely, I <em>didn't get hurt</em> and had fun!"
           }
         }
-      ]
+      ],
+      "startsEn": [
+        0.4,
+        5.28,
+        10.54,
+        14.09,
+        17.7
+      ],
+      "totalEn": 21.74
     },
     {
       "id": "lost",
@@ -759,7 +818,7 @@ window.KIDS_DATA = {
       "thumb": "assets/story_lost_1.webp",
       "audio": {
         "ko": "audio/story_lost.mp3",
-        "en": "audio/story_lost.mp3"
+        "en": "audio/en/story_lost.mp3"
       },
       "starts": [
         0.4,
@@ -825,7 +884,15 @@ window.KIDS_DATA = {
             "en": "Mom came and <em>gave a big hug.</em> From now on, let's always hold hands in crowded places!"
           }
         }
-      ]
+      ],
+      "startsEn": [
+        0.4,
+        4.04,
+        10.64,
+        14.43,
+        19.43
+      ],
+      "totalEn": 25.57
     },
     {
       "id": "rainsnow",
@@ -845,7 +912,7 @@ window.KIDS_DATA = {
       "thumb": "assets/story_rainsnow_1.webp",
       "audio": {
         "ko": "audio/story_rainsnow.mp3",
-        "en": "audio/story_rainsnow.mp3"
+        "en": "audio/en/story_rainsnow.mp3"
       },
       "starts": [
         0.4,
@@ -911,7 +978,15 @@ window.KIDS_DATA = {
             "en": "When you arrive at daycare, <em>change</em> out of wet clothes and socks and stay warm."
           }
         }
-      ]
+      ],
+      "startsEn": [
+        0.4,
+        4.88,
+        9.71,
+        13.46,
+        20.4
+      ],
+      "totalEn": 25.52
     },
     {
       "id": "toyfood",
@@ -931,7 +1006,7 @@ window.KIDS_DATA = {
       "thumb": "assets/story_toyfood_1.webp",
       "audio": {
         "ko": "audio/story_toyfood.mp3",
-        "en": "audio/story_toyfood.mp3"
+        "en": "audio/en/story_toyfood.mp3"
       },
       "starts": [
         0.4,
@@ -997,7 +1072,15 @@ window.KIDS_DATA = {
             "en": "When play is done, put toys <em>neatly in their places</em> and wash hands with soap."
           }
         }
-      ]
+      ],
+      "startsEn": [
+        0.4,
+        6.7,
+        11.13,
+        18.56,
+        23.55
+      ],
+      "totalEn": 29.46
     }
   ],
   "lists": {
@@ -1024,7 +1107,7 @@ window.KIDS_DATA = {
         },
         "audio": {
           "ko": "audio/song_handwash.mp3",
-          "en": "audio/song_handwash.mp3"
+          "en": "audio/en/song_handwash.mp3"
         },
         "times": [
           6.73,
@@ -1245,7 +1328,25 @@ window.KIDS_DATA = {
               }
             }
           ]
-        }
+        },
+        "timesEn": [
+          4.72,
+          7.16,
+          9.64,
+          12.22,
+          14.44,
+          16.9,
+          19.26,
+          21.6,
+          24.02,
+          26.42,
+          28.74,
+          31.22,
+          33.68,
+          36.1,
+          38.46,
+          40.78
+        ]
       },
       {
         "id": "toothbrush",
@@ -1269,7 +1370,7 @@ window.KIDS_DATA = {
         },
         "audio": {
           "ko": "audio/safety_toothbrush.mp3",
-          "en": "audio/safety_toothbrush.mp3"
+          "en": "audio/en/safety_toothbrush.mp3"
         },
         "times": [
           6.99,
@@ -1490,7 +1591,25 @@ window.KIDS_DATA = {
               }
             }
           ]
-        }
+        },
+        "timesEn": [
+          8.14,
+          11.2,
+          13.68,
+          16.2,
+          18.58,
+          20.82,
+          23.22,
+          25.62,
+          27.6,
+          30.52,
+          32.86,
+          35.32,
+          37.78,
+          40.0,
+          42.52,
+          44.82
+        ]
       },
       {
         "id": "seatbelt",
@@ -1514,7 +1633,7 @@ window.KIDS_DATA = {
         },
         "audio": {
           "ko": "audio/safety_seatbelt.mp3",
-          "en": "audio/safety_seatbelt.mp3"
+          "en": "audio/en/safety_seatbelt.mp3"
         },
         "times": [
           8.23,
@@ -1619,6 +1738,24 @@ window.KIDS_DATA = {
               }
             ]
           }
+        ],
+        "timesEn": [
+          5.24,
+          7.98,
+          10.16,
+          12.64,
+          15.06,
+          17.52,
+          19.92,
+          22.18,
+          24.32,
+          27.04,
+          29.44,
+          32.08,
+          34.26,
+          36.98,
+          39.14,
+          41.48
         ]
       },
       {
@@ -1643,7 +1780,7 @@ window.KIDS_DATA = {
         },
         "audio": {
           "ko": "audio/safety_road.mp3",
-          "en": "audio/safety_road.mp3"
+          "en": "audio/en/safety_road.mp3"
         },
         "times": [
           6.69,
@@ -1864,7 +2001,25 @@ window.KIDS_DATA = {
               }
             }
           ]
-        }
+        },
+        "timesEn": [
+          8.2,
+          11.3,
+          13.56,
+          15.84,
+          18.74,
+          21.04,
+          22.8,
+          25.4,
+          27.0,
+          29.76,
+          31.72,
+          34.4,
+          37.0,
+          39.32,
+          41.14,
+          44.04
+        ]
       },
       {
         "id": "stairs",
@@ -1888,7 +2043,7 @@ window.KIDS_DATA = {
         },
         "audio": {
           "ko": "audio/safety_stairs.mp3",
-          "en": "audio/safety_stairs.mp3"
+          "en": "audio/en/safety_stairs.mp3"
         },
         "times": [
           6.95,
@@ -1993,6 +2148,24 @@ window.KIDS_DATA = {
               }
             ]
           }
+        ],
+        "timesEn": [
+          4.5,
+          8.2,
+          10.02,
+          12.64,
+          16.0,
+          18.88,
+          21.98,
+          25.6,
+          29.22,
+          32.08,
+          34.06,
+          36.86,
+          39.7,
+          43.57,
+          46.6,
+          49.62
         ]
       },
       {
@@ -2017,7 +2190,7 @@ window.KIDS_DATA = {
         },
         "audio": {
           "ko": "audio/safety_fire119.mp3",
-          "en": "audio/safety_fire119.mp3"
+          "en": "audio/en/safety_fire119.mp3"
         },
         "times": [
           9.66,
@@ -2122,6 +2295,24 @@ window.KIDS_DATA = {
               }
             ]
           }
+        ],
+        "timesEn": [
+          5.24,
+          8.26,
+          11.28,
+          13.94,
+          16.06,
+          19.3,
+          22.54,
+          24.2,
+          25.44,
+          28.52,
+          31.42,
+          34.58,
+          36.4,
+          39.7,
+          42.86,
+          44.36
         ]
       },
       {
@@ -2146,7 +2337,7 @@ window.KIDS_DATA = {
         },
         "audio": {
           "ko": "audio/safety_stranger.mp3",
-          "en": "audio/safety_stranger.mp3"
+          "en": "audio/en/safety_stranger.mp3"
         },
         "times": [
           5.3,
@@ -2251,6 +2442,24 @@ window.KIDS_DATA = {
               }
             ]
           }
+        ],
+        "timesEn": [
+          0.52,
+          8.48,
+          10.98,
+          13.18,
+          15.46,
+          18.22,
+          21.18,
+          23.44,
+          27.14,
+          29.5,
+          32.28,
+          34.66,
+          36.84,
+          39.42,
+          42.22,
+          44.8
         ]
       },
       {
@@ -2275,7 +2484,7 @@ window.KIDS_DATA = {
         },
         "audio": {
           "ko": "audio/safety_mealtime.mp3",
-          "en": "audio/safety_mealtime.mp3"
+          "en": "audio/en/safety_mealtime.mp3"
         },
         "times": [
           5.69,
@@ -2380,6 +2589,24 @@ window.KIDS_DATA = {
               }
             ]
           }
+        ],
+        "timesEn": [
+          6.2,
+          8.92,
+          11.62,
+          14.24,
+          16.78,
+          19.48,
+          22.18,
+          24.72,
+          27.06,
+          29.86,
+          32.04,
+          35.46,
+          37.64,
+          40.36,
+          43.06,
+          45.68
         ]
       },
       {
@@ -2404,7 +2631,7 @@ window.KIDS_DATA = {
         },
         "audio": {
           "ko": "audio/safety_tidy.mp3",
-          "en": "audio/safety_tidy.mp3"
+          "en": "audio/en/safety_tidy.mp3"
         },
         "times": [
           5.02,
@@ -2509,6 +2736,24 @@ window.KIDS_DATA = {
               }
             ]
           }
+        ],
+        "timesEn": [
+          5.1,
+          9.16,
+          12.0,
+          14.36,
+          17.97,
+          19.84,
+          22.88,
+          25.3,
+          27.54,
+          29.42,
+          32.22,
+          35.42,
+          38.54,
+          40.58,
+          43.6,
+          46.04
         ]
       },
       {
@@ -2533,7 +2778,7 @@ window.KIDS_DATA = {
         },
         "audio": {
           "ko": "audio/safety_rainy.mp3",
-          "en": "audio/safety_rainy.mp3"
+          "en": "audio/en/safety_rainy.mp3"
         },
         "times": [
           10.1,
@@ -2638,6 +2883,24 @@ window.KIDS_DATA = {
               }
             ]
           }
+        ],
+        "timesEn": [
+          8.78,
+          11.62,
+          13.7,
+          16.38,
+          18.64,
+          20.46,
+          22.62,
+          24.94,
+          27.0,
+          29.82,
+          31.36,
+          34.3,
+          36.06,
+          38.72,
+          40.46,
+          43.0
         ]
       }
     ],
@@ -2664,7 +2927,7 @@ window.KIDS_DATA = {
         },
         "audio": {
           "ko": "audio/song_fun.mp3",
-          "en": "audio/song_fun.mp3"
+          "en": "audio/en/song_fun.mp3"
         },
         "times": [
           9.75,
@@ -2885,7 +3148,25 @@ window.KIDS_DATA = {
               }
             }
           ]
-        }
+        },
+        "timesEn": [
+          8.98,
+          11.26,
+          14.3,
+          16.74,
+          18.9,
+          21.62,
+          23.4,
+          26.4,
+          29.0,
+          30.94,
+          33.4,
+          35.88,
+          38.54,
+          40.66,
+          43.34,
+          45.6
+        ]
       },
       {
         "id": "dino",
@@ -2909,7 +3190,7 @@ window.KIDS_DATA = {
         },
         "audio": {
           "ko": "audio/fun_dino.mp3",
-          "en": "audio/fun_dino.mp3"
+          "en": "audio/en/fun_dino.mp3"
         },
         "times": [
           6.98,
@@ -3130,7 +3411,25 @@ window.KIDS_DATA = {
               }
             }
           ]
-        }
+        },
+        "timesEn": [
+          9.9,
+          12.46,
+          14.52,
+          16.74,
+          18.98,
+          21.3,
+          22.84,
+          25.72,
+          27.32,
+          29.82,
+          32.18,
+          34.32,
+          37.06,
+          39.56,
+          41.38,
+          43.72
+        ]
       },
       {
         "id": "space",
@@ -3154,7 +3453,7 @@ window.KIDS_DATA = {
         },
         "audio": {
           "ko": "audio/fun_space.mp3",
-          "en": "audio/fun_space.mp3"
+          "en": "audio/en/fun_space.mp3"
         },
         "times": [
           5.46,
@@ -3259,6 +3558,24 @@ window.KIDS_DATA = {
               }
             ]
           }
+        ],
+        "timesEn": [
+          5.74,
+          7.4,
+          10.14,
+          12.04,
+          16.28,
+          18.22,
+          20.02,
+          22.18,
+          25.56,
+          27.66,
+          29.26,
+          31.74,
+          34.68,
+          36.68,
+          38.9,
+          40.9
         ]
       },
       {
@@ -3283,7 +3600,7 @@ window.KIDS_DATA = {
         },
         "audio": {
           "ko": "audio/fun_rainbow.mp3",
-          "en": "audio/fun_rainbow.mp3"
+          "en": "audio/en/fun_rainbow.mp3"
         },
         "times": [
           5.37,
@@ -3388,6 +3705,24 @@ window.KIDS_DATA = {
               }
             ]
           }
+        ],
+        "timesEn": [
+          5.6,
+          8.76,
+          11.28,
+          13.98,
+          16.92,
+          18.68,
+          22.14,
+          24.82,
+          26.62,
+          30.28,
+          32.24,
+          34.96,
+          37.7,
+          40.54,
+          43.04,
+          46.34
         ]
       },
       {
@@ -3412,7 +3747,7 @@ window.KIDS_DATA = {
         },
         "audio": {
           "ko": "audio/fun_sea.mp3",
-          "en": "audio/fun_sea.mp3"
+          "en": "audio/en/fun_sea.mp3"
         },
         "times": [
           5.63,
@@ -3517,6 +3852,24 @@ window.KIDS_DATA = {
               }
             ]
           }
+        ],
+        "timesEn": [
+          5.2,
+          7.84,
+          10.38,
+          12.88,
+          15.36,
+          18.0,
+          20.4,
+          23.28,
+          25.3,
+          28.3,
+          30.98,
+          33.54,
+          36.06,
+          38.62,
+          41.04,
+          43.44
         ]
       },
       {
@@ -3541,7 +3894,7 @@ window.KIDS_DATA = {
         },
         "audio": {
           "ko": "audio/fun_vehicles.mp3",
-          "en": "audio/fun_vehicles.mp3"
+          "en": "audio/en/fun_vehicles.mp3"
         },
         "times": [
           5.28,
@@ -3646,6 +3999,24 @@ window.KIDS_DATA = {
               }
             ]
           }
+        ],
+        "timesEn": [
+          7.96,
+          10.56,
+          13.08,
+          15.6,
+          18.0,
+          20.1,
+          21.84,
+          24.26,
+          26.06,
+          28.72,
+          30.64,
+          32.86,
+          35.54,
+          37.82,
+          39.9,
+          42.08
         ]
       },
       {
@@ -3670,7 +4041,7 @@ window.KIDS_DATA = {
         },
         "audio": {
           "ko": "audio/fun_seasons.mp3",
-          "en": "audio/fun_seasons.mp3"
+          "en": "audio/en/fun_seasons.mp3"
         },
         "times": [
           6.99,
@@ -3775,6 +4146,24 @@ window.KIDS_DATA = {
               }
             ]
           }
+        ],
+        "timesEn": [
+          5.64,
+          9.7,
+          13.0,
+          16.0,
+          18.68,
+          21.78,
+          25.06,
+          28.26,
+          32.06,
+          34.58,
+          38.06,
+          40.8,
+          43.62,
+          46.82,
+          50.14,
+          53.32
         ]
       },
       {
@@ -3799,7 +4188,7 @@ window.KIDS_DATA = {
         },
         "audio": {
           "ko": "audio/fun_numbers.mp3",
-          "en": "audio/fun_numbers.mp3"
+          "en": "audio/en/fun_numbers.mp3"
         },
         "times": [
           5.09,
@@ -3904,6 +4293,24 @@ window.KIDS_DATA = {
               }
             ]
           }
+        ],
+        "timesEn": [
+          7.02,
+          9.38,
+          11.2,
+          13.08,
+          15.1,
+          16.74,
+          18.08,
+          20.3,
+          25.98,
+          27.98,
+          29.8,
+          33.06,
+          36.64,
+          39.02,
+          40.24,
+          42.74
         ]
       },
       {
@@ -3928,7 +4335,7 @@ window.KIDS_DATA = {
         },
         "audio": {
           "ko": "audio/fun_frog.mp3",
-          "en": "audio/fun_frog.mp3"
+          "en": "audio/en/fun_frog.mp3"
         },
         "times": [
           5.42,
@@ -4033,6 +4440,24 @@ window.KIDS_DATA = {
               }
             ]
           }
+        ],
+        "timesEn": [
+          8.12,
+          11.8,
+          13.74,
+          16.32,
+          18.58,
+          20.94,
+          22.98,
+          25.42,
+          27.3,
+          29.98,
+          32.44,
+          34.56,
+          36.62,
+          39.18,
+          41.3,
+          43.7
         ]
       },
       {
@@ -4057,7 +4482,7 @@ window.KIDS_DATA = {
         },
         "audio": {
           "ko": "audio/fun_birthday.mp3",
-          "en": "audio/fun_birthday.mp3"
+          "en": "audio/en/fun_birthday.mp3"
         },
         "times": [
           5.78,
@@ -4162,6 +4587,24 @@ window.KIDS_DATA = {
               }
             ]
           }
+        ],
+        "timesEn": [
+          4.54,
+          8.2,
+          10.66,
+          13.14,
+          15.16,
+          18.5,
+          20.74,
+          24.0,
+          25.6,
+          29.06,
+          31.42,
+          34.1,
+          36.22,
+          38.98,
+          41.26,
+          44.34
         ]
       }
     ],
@@ -4188,7 +4631,7 @@ window.KIDS_DATA = {
         },
         "audio": {
           "ko": "audio/lullaby_stars.mp3",
-          "en": "audio/lullaby_stars.mp3"
+          "en": "audio/en/lullaby_stars.mp3"
         },
         "times": [
           7.88,
@@ -4268,6 +4711,20 @@ window.KIDS_DATA = {
               }
             ]
           }
+        ],
+        "timesEn": [
+          8.36,
+          11.42,
+          15.02,
+          18.24,
+          21.6,
+          25.16,
+          28.62,
+          32.46,
+          35.84,
+          39.12,
+          42.52,
+          46.0
         ]
       },
       {
@@ -4292,7 +4749,7 @@ window.KIDS_DATA = {
         },
         "audio": {
           "ko": "audio/lullaby_moon.mp3",
-          "en": "audio/lullaby_moon.mp3"
+          "en": "audio/en/lullaby_moon.mp3"
         },
         "times": [
           6.94,
@@ -4372,6 +4829,20 @@ window.KIDS_DATA = {
               }
             ]
           }
+        ],
+        "timesEn": [
+          3.28,
+          10.64,
+          13.54,
+          16.98,
+          20.4,
+          23.6,
+          26.86,
+          30.56,
+          33.52,
+          38.46,
+          40.88,
+          44.76
         ]
       },
       {
@@ -4396,7 +4867,7 @@ window.KIDS_DATA = {
         },
         "audio": {
           "ko": "audio/lullaby_cloudblanket.mp3",
-          "en": "audio/lullaby_cloudblanket.mp3"
+          "en": "audio/en/lullaby_cloudblanket.mp3"
         },
         "times": [
           8.04,
@@ -4476,6 +4947,20 @@ window.KIDS_DATA = {
               }
             ]
           }
+        ],
+        "timesEn": [
+          0.05,
+          10.58,
+          14.52,
+          17.2,
+          21.3,
+          24.96,
+          28.26,
+          31.28,
+          34.88,
+          38.36,
+          42.38,
+          46.14
         ]
       },
       {
@@ -4500,7 +4985,7 @@ window.KIDS_DATA = {
         },
         "audio": {
           "ko": "audio/lullaby_bear.mp3",
-          "en": "audio/lullaby_bear.mp3"
+          "en": "audio/en/lullaby_bear.mp3"
         },
         "times": [
           6.91,
@@ -4580,6 +5065,20 @@ window.KIDS_DATA = {
               }
             ]
           }
+        ],
+        "timesEn": [
+          6.46,
+          10.32,
+          13.58,
+          16.98,
+          20.72,
+          23.6,
+          26.86,
+          30.9,
+          34.02,
+          37.58,
+          41.24,
+          44.56
         ]
       },
       {
@@ -4604,7 +5103,7 @@ window.KIDS_DATA = {
         },
         "audio": {
           "ko": "audio/lullaby_forest.mp3",
-          "en": "audio/lullaby_forest.mp3"
+          "en": "audio/en/lullaby_forest.mp3"
         },
         "times": [
           7.38,
@@ -4684,6 +5183,20 @@ window.KIDS_DATA = {
               }
             ]
           }
+        ],
+        "timesEn": [
+          0.92,
+          10.06,
+          13.4,
+          16.46,
+          18.54,
+          23.02,
+          25.42,
+          28.78,
+          33.18,
+          37.12,
+          39.4,
+          43.62
         ]
       },
       {
@@ -4708,7 +5221,7 @@ window.KIDS_DATA = {
         },
         "audio": {
           "ko": "audio/lullaby_waves.mp3",
-          "en": "audio/lullaby_waves.mp3"
+          "en": "audio/en/lullaby_waves.mp3"
         },
         "times": [
           9.46,
@@ -4788,6 +5301,20 @@ window.KIDS_DATA = {
               }
             ]
           }
+        ],
+        "timesEn": [
+          6.26,
+          10.28,
+          13.52,
+          17.08,
+          20.84,
+          24.1,
+          27.22,
+          31.04,
+          34.1,
+          38.32,
+          41.12,
+          45.14
         ]
       },
       {
@@ -4812,7 +5339,7 @@ window.KIDS_DATA = {
         },
         "audio": {
           "ko": "audio/lullaby_momhug.mp3",
-          "en": "audio/lullaby_momhug.mp3"
+          "en": "audio/en/lullaby_momhug.mp3"
         },
         "times": [
           7.98,
@@ -4892,6 +5419,20 @@ window.KIDS_DATA = {
               }
             ]
           }
+        ],
+        "timesEn": [
+          6.32,
+          10.64,
+          13.36,
+          17.6,
+          21.36,
+          25.04,
+          28.54,
+          32.14,
+          35.32,
+          38.18,
+          39.88,
+          43.26
         ]
       },
       {
@@ -4916,7 +5457,7 @@ window.KIDS_DATA = {
         },
         "audio": {
           "ko": "audio/lullaby_firefly.mp3",
-          "en": "audio/lullaby_firefly.mp3"
+          "en": "audio/en/lullaby_firefly.mp3"
         },
         "times": [
           6.37,
@@ -4996,6 +5537,20 @@ window.KIDS_DATA = {
               }
             ]
           }
+        ],
+        "timesEn": [
+          6.4,
+          9.74,
+          13.34,
+          16.68,
+          20.4,
+          22.5,
+          24.98,
+          29.36,
+          33.72,
+          37.5,
+          40.26,
+          43.0
         ]
       },
       {
@@ -5020,7 +5575,7 @@ window.KIDS_DATA = {
         },
         "audio": {
           "ko": "audio/lullaby_train.mp3",
-          "en": "audio/lullaby_train.mp3"
+          "en": "audio/en/lullaby_train.mp3"
         },
         "times": [
           6.0,
@@ -5100,6 +5655,20 @@ window.KIDS_DATA = {
               }
             ]
           }
+        ],
+        "timesEn": [
+          5.66,
+          9.84,
+          13.04,
+          15.52,
+          19.5,
+          22.94,
+          26.2,
+          28.74,
+          32.0,
+          35.76,
+          39.06,
+          42.78
         ]
       },
       {
@@ -5124,7 +5693,7 @@ window.KIDS_DATA = {
         },
         "audio": {
           "ko": "audio/lullaby_sleeptight.mp3",
-          "en": "audio/lullaby_sleeptight.mp3"
+          "en": "audio/en/lullaby_sleeptight.mp3"
         },
         "times": [
           5.78,
@@ -5204,6 +5773,20 @@ window.KIDS_DATA = {
               }
             ]
           }
+        ],
+        "timesEn": [
+          7.6,
+          11.38,
+          14.02,
+          17.7,
+          21.04,
+          25.42,
+          27.98,
+          31.46,
+          35.94,
+          39.24,
+          42.48,
+          45.48
         ]
       }
     ]
