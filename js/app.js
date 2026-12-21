@@ -1,4 +1,4 @@
-/* 우리들의 어린이집 — 앱 동작 v2.0.0 (4대 코너 × 10개) */
+/* 우리들의 어린이집 — 앱 동작 v2.0.1 (4대 코너 × 10개 · 가사 줄별 실제 보컬 시작 시각 동기화) */
 (function () {
   'use strict';
 
@@ -518,6 +518,9 @@
   var lastHiIdx = -1;
   var songRepeat = $('#songRepeat');
   var songProgress = $('#songProgress');
+  var songLineTimes = null;   // 곡별 가사 줄 시작 초 배열 (data.js의 times, 안 불린 줄은 null)
+  var lyricRaf = 0;
+  var LYRIC_LEAD = 0.05;      // 보컬 시작 직전에 살짝 먼저 켜지도록 하는 선행 보정(초)
 
   try {
     if (localStorage.getItem('kids.lullaby.repeat') === '0') songRepeat.checked = false;
@@ -545,14 +548,33 @@
     return lines;
   }
 
-  function highlightLyrics(els, container, t, dur) {
-    if (!els || !els.length || !isFinite(dur) || dur <= 0) return;
-    var idx = Math.floor((t / dur) * els.length);
-    idx = Math.max(0, Math.min(els.length - 1, idx));
+  function lyricIndexAt(t, times) {
+    var idx = -1;
+    for (var i = 0; i < times.length; i++) {
+      var ti = times[i];
+      if (ti == null || !isFinite(ti)) continue;   // 오디오에 없는 줄은 건너뜀
+      if (t >= ti - LYRIC_LEAD) idx = i;
+      else break;
+    }
+    return idx;   // 전주(첫 줄 시작 전)에는 -1 → 아무 줄도 켜지 않음
+  }
+
+  function highlightLyrics(els, container, t, dur, times) {
+    if (!els || !els.length) return;
+    var useTimes = times && times.length === els.length;
+    if (!useTimes && (!isFinite(dur) || dur <= 0)) return;
+    var idx;
+    if (useTimes) {
+      idx = lyricIndexAt(t, times);
+    } else {
+      idx = Math.floor((t / dur) * els.length);
+      idx = Math.max(0, Math.min(els.length - 1, idx));
+    }
     if (els === lastHiEls && idx === lastHiIdx) return;
     lastHiEls = els;
     lastHiIdx = idx;
     els.forEach(function (el, i) { el.classList.toggle('is-current', i === idx); });
+    if (idx < 0) return;
     var target = els[idx];
     if (!target || !container) return;
     var contRect = container.getBoundingClientRect();
@@ -560,6 +582,20 @@
     var delta = tRect.top - contRect.top + container.scrollTop;
     var top = delta - container.clientHeight / 2 + target.clientHeight / 2;
     try { container.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); } catch (e) { container.scrollTop = Math.max(0, top); }
+  }
+
+  // 재생 중에는 화면 주사율(rAF)에 맞춰 가사 하이라이트를 정밀하게 옮김 (timeupdate는 0.25초 간격이라 뭉침)
+  function lyricTick() {
+    lyricRaf = 0;
+    if (currentView !== 'song' || audioSong.paused || audioSong.ended) return;
+    highlightLyrics(songLineEls, $('#songLyrics'), audioSong.currentTime, audioSong.duration, songLineTimes);
+    lyricRaf = requestAnimationFrame(lyricTick);
+  }
+  function startLyricLoop() {
+    if (!lyricRaf) lyricRaf = requestAnimationFrame(lyricTick);
+  }
+  function stopLyricLoop() {
+    if (lyricRaf) { cancelAnimationFrame(lyricRaf); lyricRaf = 0; }
   }
 
   function updateRangeUI(audio, range, curEl, durEl) {
@@ -611,8 +647,10 @@
     $('#songPlayerTitle').textContent = s.title;
 
     songLineEls = renderLyrics($('#songLyrics'), s.sections);
+    songLineTimes = (s.times && s.times.length === songLineEls.length) ? s.times : null;
     lastHiEls = null;
     lastHiIdx = -1;
+    stopLyricLoop();
     $('#songLyrics').scrollTop = 0;
 
     $('#songItemPos').textContent = (state.songIdx + 1) + ' / ' + list.length;
@@ -632,9 +670,10 @@
     try { songView.scrollTop = 0; } catch (e) {}
   }
 
-  audioSong.addEventListener('play', updateSongUI);
-  audioSong.addEventListener('pause', updateSongUI);
+  audioSong.addEventListener('play', function () { updateSongUI(); startLyricLoop(); });
+  audioSong.addEventListener('pause', function () { updateSongUI(); stopLyricLoop(); });
   audioSong.addEventListener('ended', function () {
+    stopLyricLoop();
     if (currentView === 'song' && isNightTheme() && songRepeat.checked) {
       try { audioSong.currentTime = 0; } catch (e) {}
       playSong();
@@ -642,6 +681,7 @@
     }
     updateSongUI();
     updateRangeUI(audioSong, songProgress, $('#songTimeCur'), $('#songTimeDur'));
+    highlightLyrics(songLineEls, $('#songLyrics'), audioSong.currentTime, audioSong.duration, songLineTimes);
   });
   audioSong.addEventListener('loadedmetadata', function () {
     if (currentView === 'song') updateRangeUI(audioSong, songProgress, $('#songTimeCur'), $('#songTimeDur'));
@@ -649,7 +689,7 @@
   audioSong.addEventListener('timeupdate', function () {
     if (currentView !== 'song') return;
     updateRangeUI(audioSong, songProgress, $('#songTimeCur'), $('#songTimeDur'));
-    highlightLyrics(songLineEls, $('#songLyrics'), audioSong.currentTime, audioSong.duration);
+    highlightLyrics(songLineEls, $('#songLyrics'), audioSong.currentTime, audioSong.duration, songLineTimes);
   });
 
   $('#songPlayBtn').addEventListener('click', function () {
@@ -698,6 +738,7 @@
       try { audioSong.currentTime = t; } catch (e) {}
       songProgress.style.setProperty('--p', songProgress.value + '%');
       $('#songTimeCur').textContent = formatTime(t);
+      highlightLyrics(songLineEls, $('#songLyrics'), t, dur, songLineTimes);
     }
   });
 
