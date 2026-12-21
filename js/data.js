@@ -1,4 +1,4 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.0.0)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.1.0)
  * 20년 차 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터
  * 4대 코너 × 10개 = 40가지 콘텐츠 + 한/영 전환(ko/en) + 놀이방 4종.
  *
@@ -10,13 +10,15 @@
  *   - stories: { id, emoji, situation, title, lesson, thumb, audio, starts:[컷 시작 초], total, cuts:[{img, alt:{ko,en}, text:{ko,en}}] }
  *   - lists.*: { id, emoji, title, situation, cover, coverAlt, note, audio, times:[줄 시작 초], sections:[{tag, lines:[{ko,en}]}] }
  *     (times는 sections의 모든 가사를 한 줄로 펼친 순서와 1:1 — 실제로 안 불린 줄은 null)
+ *   - danceClips: 범용 율동 클립 8동작(무음 4초 루프 mp4 + 포스터 webp + ko/en 라벨)
+ *   - lists.*.dance.cues: 가사 줄과 1:1인 율동 [{ action, point:{ko,en} }] (v3.1.0 — 활성 가사 줄 전환과 같은 프레임에 전환)
  *   - i18n: 화면 UI 문구 ko/en
  *   - playroom: 사운드보드(soundboard) · 안전 OX 퀴즈(quiz) · 리듬/박수(rhythm)
  *
  * 모든 그림·노래·낭독은 이 사이트를 위해 새로 만든 자체 창작물입니다.
  */
 window.KIDS_DATA = {
-  "version": "3.0.0",
+  "version": "3.1.0",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -1127,7 +1129,123 @@ window.KIDS_DATA = {
               }
             ]
           }
-        ]
+        ],
+        "dance": {
+          "cues": [
+            {
+              "action": "wash",
+              "point": {
+                "ko": "비누를 쏙! 손을 씻을 준비해요",
+                "en": "Soap in hand, ready to wash!"
+              }
+            },
+            {
+              "action": "wash",
+              "point": {
+                "ko": "손바닥을 보글보글 비벼요!",
+                "en": "Rub your palms together!"
+              }
+            },
+            {
+              "action": "wash",
+              "point": {
+                "ko": "손등도 손가락 사이도 쓱쓱!",
+                "en": "Back of hands and between fingers!"
+              }
+            },
+            {
+              "action": "wash",
+              "point": {
+                "ko": "손톱 밑까지 보글보글!",
+                "en": "Bubbles under every nail!"
+              }
+            },
+            {
+              "action": "clap",
+              "point": {
+                "ko": "짝짝짝! 같이 노래 불러요",
+                "en": "Clap along and sing!"
+              }
+            },
+            {
+              "action": "wash",
+              "point": {
+                "ko": "거품이 솔솔 피어나요",
+                "en": "Foamy bubbles float up high!"
+              }
+            },
+            {
+              "action": "wash",
+              "point": {
+                "ko": "흐르는 물에 쏙 헹궈요",
+                "en": "Rinse them under running water!"
+              }
+            },
+            {
+              "action": "wave",
+              "point": {
+                "ko": "반짝반짝! 손을 흔들어요",
+                "en": "Sparkling clean! Wave your hands!"
+              }
+            },
+            {
+              "action": "wash",
+              "point": {
+                "ko": "엄지도 손목도 돌려 돌려",
+                "en": "Thumbs and wrists, turn them round!"
+              }
+            },
+            {
+              "action": "wave",
+              "point": {
+                "ko": "물기를 탁탁 털어요",
+                "en": "Shake your hands dry!"
+              }
+            },
+            {
+              "action": "wave",
+              "point": {
+                "ko": "수건으로 싹싹 닦아요",
+                "en": "Wipe them with a towel!"
+              }
+            },
+            {
+              "action": "clap",
+              "point": {
+                "ko": "냠냠! 신나게 박수 쳐요",
+                "en": "Yum-yum! Happy claps!"
+              }
+            },
+            {
+              "action": "clap",
+              "point": {
+                "ko": "짝짝짝! 다시 한번 불러요",
+                "en": "Clap along one more time!"
+              }
+            },
+            {
+              "action": "wash",
+              "point": {
+                "ko": "거품이 솔솔 피어나요",
+                "en": "Foamy bubbles float up high!"
+              }
+            },
+            {
+              "action": "wash",
+              "point": {
+                "ko": "흐르는 물에 쏙 헹궈요",
+                "en": "Rinse them under running water!"
+              }
+            },
+            {
+              "action": "wave",
+              "point": {
+                "ko": "반짝반짝! 손을 흔들어요",
+                "en": "Sparkling clean! Wave your hands!"
+              }
+            }
+          ]
+        }
       },
       {
         "id": "toothbrush",
@@ -1256,7 +1374,123 @@ window.KIDS_DATA = {
               }
             ]
           }
-        ]
+        ],
+        "dance": {
+          "cues": [
+            {
+              "action": "brush",
+              "point": {
+                "ko": "치약을 쏙! 칫솔에 올려요",
+                "en": "Squeeze the toothpaste on!"
+              }
+            },
+            {
+              "action": "brush",
+              "point": {
+                "ko": "위아래로 쓱쓱 닦아요",
+                "en": "Brush up and down!"
+              }
+            },
+            {
+              "action": "brush",
+              "point": {
+                "ko": "어금니 구석구석 동그랗게",
+                "en": "Round and round on every molar!"
+              }
+            },
+            {
+              "action": "brush",
+              "point": {
+                "ko": "거품이 보글보글 피어나요",
+                "en": "Foamy bubbles rise and shine!"
+              }
+            },
+            {
+              "action": "brush",
+              "point": {
+                "ko": "치카치카 반짝반짝!",
+                "en": "Brush, brush, sparkle bright!"
+              }
+            },
+            {
+              "action": "wave",
+              "point": {
+                "ko": "하얀 이가 활짝 웃어요",
+                "en": "Your white teeth smile along!"
+              }
+            },
+            {
+              "action": "wash",
+              "point": {
+                "ko": "꼭꼭 헹구고 씻어요",
+                "en": "Rinse and wash it all away!"
+              }
+            },
+            {
+              "action": "clap",
+              "point": {
+                "ko": "냠냠! 맛있는 박수",
+                "en": "Yum-yum! Happy claps!"
+              }
+            },
+            {
+              "action": "brush",
+              "point": {
+                "ko": "앞니도 어금니도 쓱쓱",
+                "en": "Front teeth, back teeth, brush them all!"
+              }
+            },
+            {
+              "action": "brush",
+              "point": {
+                "ko": "혀도 살살 닦아요",
+                "en": "Gently brush your tongue too!"
+              }
+            },
+            {
+              "action": "wash",
+              "point": {
+                "ko": "칫솔을 씻어요",
+                "en": "Wash your brush!"
+              }
+            },
+            {
+              "action": "clap",
+              "point": {
+                "ko": "컵은 제자리에 쏙! 짝짝",
+                "en": "Cup back in place! Clap clap!"
+              }
+            },
+            {
+              "action": "brush",
+              "point": {
+                "ko": "치카치카 반짝반짝!",
+                "en": "Brush, brush, sparkle bright!"
+              }
+            },
+            {
+              "action": "wave",
+              "point": {
+                "ko": "하얀 이가 활짝 웃어요",
+                "en": "Your white teeth smile along!"
+              }
+            },
+            {
+              "action": "wash",
+              "point": {
+                "ko": "꼭꼭 헹구고 씻어요",
+                "en": "Rinse and wash it all away!"
+              }
+            },
+            {
+              "action": "clap",
+              "point": {
+                "ko": "냠냠! 맛있는 박수",
+                "en": "Yum-yum! Happy claps!"
+              }
+            }
+          ]
+        }
       },
       {
         "id": "seatbelt",
@@ -1514,7 +1748,123 @@ window.KIDS_DATA = {
               }
             ]
           }
-        ]
+        ],
+        "dance": {
+          "cues": [
+            {
+              "action": "sway",
+              "point": {
+                "ko": "안쪽으로 차분히 걸어요",
+                "en": "Walk on the inside!"
+              }
+            },
+            {
+              "action": "look",
+              "point": {
+                "ko": "차가 다니는 곳은 조심!",
+                "en": "Keep away from where cars go!"
+              }
+            },
+            {
+              "action": "sway",
+              "point": {
+                "ko": "손은 주머니에 넣지 않아요",
+                "en": "Hands out of your pockets!"
+              }
+            },
+            {
+              "action": "look",
+              "point": {
+                "ko": "앞을 보고 걸어요",
+                "en": "Look ahead and walk along!"
+              }
+            },
+            {
+              "action": "look",
+              "point": {
+                "ko": "차 조심, 길 조심!",
+                "en": "Watch for cars, watch the road!"
+              }
+            },
+            {
+              "action": "look",
+              "point": {
+                "ko": "왼쪽, 오른쪽 살펴요!",
+                "en": "Look left, look right!"
+              }
+            },
+            {
+              "action": "look",
+              "point": {
+                "ko": "멈추고, 듣고, 건너요!",
+                "en": "Stop, listen, then cross!"
+              }
+            },
+            {
+              "action": "sway",
+              "point": {
+                "ko": "안전하게 건너요",
+                "en": "Cross the street safely!"
+              }
+            },
+            {
+              "action": "sway",
+              "point": {
+                "ko": "골목길에서는 뛰지 않아요",
+                "en": "Don't run in the little alley!"
+              }
+            },
+            {
+              "action": "look",
+              "point": {
+                "ko": "차가 나올까 살펴요",
+                "en": "Watch out for cars coming out!"
+              }
+            },
+            {
+              "action": "look",
+              "point": {
+                "ko": "초록 불이 켜졌어요!",
+                "en": "The green light is on!"
+              }
+            },
+            {
+              "action": "wave",
+              "point": {
+                "ko": "손을 번쩍 들고 건너요!",
+                "en": "Raise your hand high and cross!"
+              }
+            },
+            {
+              "action": "look",
+              "point": {
+                "ko": "차 조심, 길 조심!",
+                "en": "Watch for cars, watch the road!"
+              }
+            },
+            {
+              "action": "look",
+              "point": {
+                "ko": "왼쪽, 오른쪽 살펴요!",
+                "en": "Look left, look right!"
+              }
+            },
+            {
+              "action": "look",
+              "point": {
+                "ko": "멈추고, 듣고, 건너요!",
+                "en": "Stop, listen, then cross!"
+              }
+            },
+            {
+              "action": "sway",
+              "point": {
+                "ko": "안전하게 건너요",
+                "en": "Cross the street safely!"
+              }
+            }
+          ]
+        }
       },
       {
         "id": "stairs",
@@ -2419,7 +2769,123 @@ window.KIDS_DATA = {
               }
             ]
           }
-        ]
+        ],
+        "dance": {
+          "cues": [
+            {
+              "action": "jump",
+              "point": {
+                "ko": "토끼처럼 깡충깡충!",
+                "en": "Hop, hop like a bunny!"
+              }
+            },
+            {
+              "action": "sway",
+              "point": {
+                "ko": "곰돌이처럼 엉금엉금",
+                "en": "Waddle, waddle like a bear!"
+              }
+            },
+            {
+              "action": "clap",
+              "point": {
+                "ko": "도토리를 차곡차곡 모아요",
+                "en": "Gather acorns up!"
+              }
+            },
+            {
+              "action": "sway",
+              "point": {
+                "ko": "부엉이처럼 깜빡깜빡",
+                "en": "Blink, blink like an owl!"
+              }
+            },
+            {
+              "action": "clap",
+              "point": {
+                "ko": "신나는 율동 시간! 짝짝",
+                "en": "Happy dance time! Clap!"
+              }
+            },
+            {
+              "action": "wave",
+              "point": {
+                "ko": "손을 높이 흔들어요!",
+                "en": "Wave your hands up high!"
+              }
+            },
+            {
+              "action": "sway",
+              "point": {
+                "ko": "어깨 씩씩, 무릎 굽혔다!",
+                "en": "Shoulders strong, knees bend down!"
+              }
+            },
+            {
+              "action": "jump",
+              "point": {
+                "ko": "다 같이 점프! 짜잔!",
+                "en": "Everybody jump! Ta-da!"
+              }
+            },
+            {
+              "action": "sway",
+              "point": {
+                "ko": "여우처럼 살금살금",
+                "en": "Tiptoe, sneak, sneak!"
+              }
+            },
+            {
+              "action": "jump",
+              "point": {
+                "ko": "사슴처럼 폴짝폴짝!",
+                "en": "Leap, leap like a deer!"
+              }
+            },
+            {
+              "action": "sway",
+              "point": {
+                "ko": "데굴데굴 굴러요",
+                "en": "Roll, roll round and round!"
+              }
+            },
+            {
+              "action": "clap",
+              "point": {
+                "ko": "모두 모여요! 짝짝",
+                "en": "All friends come gather round!"
+              }
+            },
+            {
+              "action": "clap",
+              "point": {
+                "ko": "신나는 율동 시간! 짝짝",
+                "en": "Happy dance time! Clap!"
+              }
+            },
+            {
+              "action": "wave",
+              "point": {
+                "ko": "손을 높이 흔들어요!",
+                "en": "Wave your hands up high!"
+              }
+            },
+            {
+              "action": "sway",
+              "point": {
+                "ko": "어깨 씩씩, 무릎 굽혔다!",
+                "en": "Shoulders strong, knees bend down!"
+              }
+            },
+            {
+              "action": "jump",
+              "point": {
+                "ko": "다 같이 점프! 짜잔!",
+                "en": "Everybody jump! Ta-da!"
+              }
+            }
+          ]
+        }
       },
       {
         "id": "dino",
@@ -2548,7 +3014,123 @@ window.KIDS_DATA = {
               }
             ]
           }
-        ]
+        ],
+        "dance": {
+          "cues": [
+            {
+              "action": "stomp",
+              "point": {
+                "ko": "쿵쿵쿵! 공룡처럼 걸어요",
+                "en": "Stomp, stomp like a dino!"
+              }
+            },
+            {
+              "action": "sway",
+              "point": {
+                "ko": "꼬리를 살랑살랑~",
+                "en": "Wiggle, wiggle your tail!"
+              }
+            },
+            {
+              "action": "clap",
+              "point": {
+                "ko": "큰 입 벌려 냠냠냠!",
+                "en": "Open wide, chomp, chomp, chomp!"
+              }
+            },
+            {
+              "action": "clap",
+              "point": {
+                "ko": "냠냠, 맛있는 풀!",
+                "en": "Munching tasty green grass!"
+              }
+            },
+            {
+              "action": "stomp",
+              "point": {
+                "ko": "쿵쿵쿵 아기 공룡!",
+                "en": "Stomp, stomp, baby dino!"
+              }
+            },
+            {
+              "action": "sway",
+              "point": {
+                "ko": "같이 신나게 춤을 춰요!",
+                "en": "Let's dance together!"
+              }
+            },
+            {
+              "action": "wave",
+              "point": {
+                "ko": "손을 높이 흔들어요!",
+                "en": "Wave your hands up high!"
+              }
+            },
+            {
+              "action": "jump",
+              "point": {
+                "ko": "발 구르고 폴짝!",
+                "en": "Stomp your feet and jump!"
+              }
+            },
+            {
+              "action": "wave",
+              "point": {
+                "ko": "날개 펴고 날아요!",
+                "en": "Spread your wings and fly!"
+              }
+            },
+            {
+              "action": "wave",
+              "point": {
+                "ko": "익룡 친구 반가워!",
+                "en": "Hello, pterodactyl friend!"
+              }
+            },
+            {
+              "action": "stomp",
+              "point": {
+                "ko": "첨벙첨벙! 물속에서 쿵쿵",
+                "en": "Splash, splash in the water!"
+              }
+            },
+            {
+              "action": "clap",
+              "point": {
+                "ko": "공룡 가족 모두 모여!",
+                "en": "All the dino family gather round!"
+              }
+            },
+            {
+              "action": "stomp",
+              "point": {
+                "ko": "쿵쿵쿵 아기 공룡!",
+                "en": "Stomp, stomp, baby dino!"
+              }
+            },
+            {
+              "action": "sway",
+              "point": {
+                "ko": "같이 신나게 춤을 춰요!",
+                "en": "Let's dance together!"
+              }
+            },
+            {
+              "action": "wave",
+              "point": {
+                "ko": "손을 높이 흔들어요!",
+                "en": "Wave your hands up high!"
+              }
+            },
+            {
+              "action": "jump",
+              "point": {
+                "ko": "발 구르고 폴짝!",
+                "en": "Stomp your feet and jump!"
+              }
+            }
+          ]
+        }
       },
       {
         "id": "space",
@@ -4796,7 +5378,15 @@ window.KIDS_DATA = {
       "rh.instrumentLabel": "악기 놀이",
       "rh.xyloLabel": "실로폰 음계",
       "rh.chantLabel": "손유희 챈트",
-      "rh.beat": "박자"
+      "rh.beat": "박자",
+      "dance.showPicture": "🖼️ 그림 보기",
+      "dance.showDance": "💃 율동 보기",
+      "dance.hideAria": "율동 영상 대신 그림 보기",
+      "dance.showAria": "가사에 맞춘 율동 영상 보기",
+      "dance.ready": "준비됐나요? 같이 율동해요!",
+      "dance.bubbleAria": "지금 율동 포인트",
+      "dance.onToast": "💃 가사에 맞춰 율동 영상을 보여 줘요!",
+      "dance.offToast": "🖼️ 그림으로 보기로 바꿨어요"
     },
     "en": {
       "doc.title": "Our Little Daycare — Free Safety Stories, Songs & Lullabies by a 20-Year Daycare Teacher",
@@ -4967,7 +5557,15 @@ window.KIDS_DATA = {
       "rh.instrumentLabel": "Instruments",
       "rh.xyloLabel": "Xylophone Notes",
       "rh.chantLabel": "Action Chants",
-      "rh.beat": "Beat"
+      "rh.beat": "Beat",
+      "dance.showPicture": "🖼️ Picture",
+      "dance.showDance": "💃 Dance",
+      "dance.hideAria": "Show the picture instead of the dance video",
+      "dance.showAria": "Show the dance video that follows the lyrics",
+      "dance.ready": "Ready? Let’s dance together!",
+      "dance.bubbleAria": "Dance cue right now",
+      "dance.onToast": "💃 Dancing along with the lyrics!",
+      "dance.offToast": "🖼️ Showing the picture now"
     }
   },
   "playroom": {
@@ -5576,6 +6174,72 @@ window.KIDS_DATA = {
           ]
         }
       ]
+    }
+  },
+  "danceClips": {
+    "wash": {
+      "src": "assets/dance_wash.mp4",
+      "poster": "assets/dance_wash.webp",
+      "label": {
+        "ko": "손 씻기 쓱싹",
+        "en": "Wash hands"
+      }
+    },
+    "brush": {
+      "src": "assets/dance_brush.mp4",
+      "poster": "assets/dance_brush.webp",
+      "label": {
+        "ko": "치카치카 양치",
+        "en": "Brush teeth"
+      }
+    },
+    "wave": {
+      "src": "assets/dance_wave.mp4",
+      "poster": "assets/dance_wave.webp",
+      "label": {
+        "ko": "손 흔들기 안녕",
+        "en": "Wave hello"
+      }
+    },
+    "clap": {
+      "src": "assets/dance_clap.mp4",
+      "poster": "assets/dance_clap.webp",
+      "label": {
+        "ko": "짝짝짝 박수",
+        "en": "Clap along"
+      }
+    },
+    "stomp": {
+      "src": "assets/dance_stomp.mp4",
+      "poster": "assets/dance_stomp.webp",
+      "label": {
+        "ko": "쿵쿵 발구르기",
+        "en": "Stomp your feet"
+      }
+    },
+    "jump": {
+      "src": "assets/dance_jump.mp4",
+      "poster": "assets/dance_jump.webp",
+      "label": {
+        "ko": "폴짝 점프",
+        "en": "Jump high"
+      }
+    },
+    "sway": {
+      "src": "assets/dance_sway.mp4",
+      "poster": "assets/dance_sway.webp",
+      "label": {
+        "ko": "좌우로 흔들흔들",
+        "en": "Sway side to side"
+      }
+    },
+    "look": {
+      "src": "assets/dance_look.mp4",
+      "poster": "assets/dance_look.webp",
+      "label": {
+        "ko": "좌우 살피기",
+        "en": "Look both ways"
+      }
     }
   }
 };

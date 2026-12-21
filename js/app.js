@@ -1,7 +1,8 @@
-/* 우리들의 어린이집 — 앱 동작 v3.0.1
+/* 우리들의 어린이집 — 앱 동작 v3.1.0
  *  · 전체 한/영 전환(KR|EN, localStorage 유지, 영어 모드 한글 뜻 보기)
  *  · 단일 전역 오디오 컨트롤러(KidsPlayer) 연동 — 연속/반복 듣기, 이전/다음, 가사 점프, 슬립 타이머, 키즈 락
  *  · 하단 미니 플레이어 바 · 놀이방(사운드보드·안전 OX 퀴즈·칭찬 스티커판·리듬/박수 놀이)
+ *  · v3.1.0 가사에 맞춘 율동 동요 — 활성 가사 줄(activeLineIdx) 전환과 같은 프레임에서 율동 클립·포인트 전환
  *  · v2.0.2 콘텐츠 보호(복사/드래그/우클릭 차단·워터마크·저작권 문구) 유지
  */
 (function () {
@@ -32,6 +33,7 @@
     storyCut: 0,
     storyForced: false,
     songForced: false,
+    danceOn: lsGet('kids.v3.dance', '1') !== '0',
     playroomPanel: null,   // null | 'soundboard' | 'quiz' | 'stickers' | 'rhythm'
     sbCat: 0,
     quiz: null,
@@ -275,6 +277,7 @@
   function showView(name) {
     if (currentView === 'intro') { clearIntroTimers(); pauseTeacherVideo(false); }
     if (currentView === 'playroom' && name !== 'playroom') stopChant();
+    if (currentView === 'song' && name !== 'song') pauseDanceVideo();
     pauseHello();
     if (views[currentView] && currentView !== name) views[currentView].classList.remove('is-active');
     views[name].classList.add('is-active');
@@ -755,6 +758,7 @@
     state.locked = true;
     closeSleepPanel(true);
     stopChant();
+    pauseDanceVideo();
     resetLockHoldUI();
     document.body.classList.add('kids-locked');
     document.body.dataset.kidsLock = 'on';
@@ -782,6 +786,7 @@
     ov.hidden = true;
     ov.setAttribute('aria-hidden', 'true');
     resetLockHoldUI();
+    syncDancePlayback();
     updateMiniPlayer();
     showToast(t('lock.offToast'), 1900);
     playChime();
@@ -880,25 +885,28 @@
     updateStoryPlayUI();
     updateSongUI();
     updateMiniPlayer();
-    if (currentView === 'song' && s.kind === 'song') startLyricLoop();
+    if (currentView === 'song' && s.kind === 'song') { startLyricLoop(); syncDancePlayback(); }
   });
   P.on('pause', function (s) {
     updateStoryPlayUI();
     updateSongUI();
     updateMiniPlayer();
     stopLyricLoop();
+    pauseDanceVideo();
   });
   P.on('stopped', function (s) {
     updateStoryPlayUI();
     updateSongUI();
     updateMiniPlayer();
     updateSongProgress(s);
+    pauseDanceVideo();
   });
   P.on('ended', function (s) {
     awardIfComplete(s);
     updateStoryPlayUI();
     updateSongUI();
     updateMiniPlayer();
+    pauseDanceVideo();
   });
   P.on('blocked', function () { showToast(t('toast.soundOn'), 2600); });
   P.on('meta', function (s) {
@@ -1079,6 +1087,126 @@
     return list[state.songIdx] || list[0];
   }
 
+  /* ---------- v3.1.0 율동 동요 — 가사 times 1:1 직결 ----------
+   * 별도 타이머 없이 highlightLyrics가 계산한 활성 가사 줄 idx가 바뀌는 바로 그 순간
+   * (= 같은 JS 실행, 같은 프레임)에 율동 클립과 율동 포인트를 함께 바꾼다.
+   * → 가사 하이라이트 ↔ 율동 전환 오차 0.00초.
+   */
+  var DANCE_QV = '?v=3.1.0';
+  var danceVideo = $('#danceVideo');
+  var danceToggle = $('#danceToggle');
+  var danceBubble = $('#danceBubble');
+  var danceBubbleText = $('#danceBubbleText');
+  var danceBadge = $('#danceBadge');
+  var danceCueIdx = -2;      // -2: 없음 · -1: 노래 시작 전(준비) · 0~: 활성 가사 줄
+  var danceAction = '';
+
+  function danceCuesFor(item) {
+    var c = item && item.dance && item.dance.cues;
+    if (!c || !c.length) return null;
+    if (c.length !== totalLinesOf(item)) return null;   // 1:1 구조가 어긋나면 율동을 켜지 않는다
+    return c;
+  }
+
+  function danceOnNow() {
+    return currentView === 'song' && state.danceOn && !!danceCuesFor(currentSongItem());
+  }
+
+  function pauseDanceVideo() {
+    if (!danceVideo) return;
+    try { danceVideo.pause(); } catch (e) {}
+  }
+
+  function syncDancePlayback() {
+    if (!danceVideo) return;
+    if (!danceOnNow() || state.locked) { pauseDanceVideo(); return; }
+    var s = P.getState();
+    var shouldPlay = s.kind === 'song' && s.playing && !s.ended;
+    if (shouldPlay) {
+      try { var vp = danceVideo.play(); if (vp && typeof vp.catch === 'function') vp.catch(function () {}); } catch (e) {}
+    } else {
+      pauseDanceVideo();
+    }
+  }
+
+  function setDanceBubble(cue, ready, item) {
+    if (!danceBubble) return;
+    danceBadge.textContent = ready ? '💃' : '🎵';
+    var txt = ready ? t('dance.ready') : L(cue.point);
+    if (danceBubbleText.textContent !== txt) {
+      danceBubbleText.textContent = txt;
+      danceBubbleText.classList.remove('is-pop');
+      void danceBubbleText.offsetWidth;
+      danceBubbleText.classList.add('is-pop');
+    }
+    danceBubble.dataset.action = cue.action;
+    danceBubble.dataset.line = String(danceCueIdx);
+    danceBubble.dataset.lang = state.lang;
+    danceBubble.dataset.song = item.id;
+    danceBubble.setAttribute('aria-label', t('dance.bubbleAria') + ': ' + txt);
+  }
+
+  function syncDanceCue(idx) {
+    var item = currentSongItem();
+    var cues = danceCuesFor(item);
+    var inSong = currentView === 'song';
+    var on = !!(cues && state.danceOn && inSong);
+    if (danceToggle) {
+      danceToggle.hidden = !cues || !inSong;
+      danceToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+      danceToggle.textContent = on ? t('dance.showPicture') : t('dance.showDance');
+      danceToggle.setAttribute('aria-label', on ? t('dance.hideAria') : t('dance.showAria'));
+    }
+    var coverBox = $('#songCoverBox');
+    if (coverBox) coverBox.classList.toggle('is-dance', on);
+    if (danceBubble) danceBubble.hidden = !on;
+    if (danceVideo) danceVideo.hidden = !on;
+    if (!on) {
+      pauseDanceVideo();
+      danceCueIdx = -2;
+      danceAction = '';
+      return;
+    }
+    var ready = idx < 0;
+    var ci = Math.max(0, Math.min(idx, cues.length - 1));
+    var cue = cues[ci];
+    var prev = danceCueIdx;
+    if (prev !== idx || danceBubble.dataset.song !== item.id || danceBubble.dataset.lang !== state.lang) {
+      danceCueIdx = idx;
+      setDanceBubble(cue, ready, item);
+    }
+    var clip = (D.danceClips || {})[cue.action];
+    if (!clip) { pauseDanceVideo(); return; }
+    if (danceAction !== cue.action || danceVideo.dataset.song !== item.id) {
+      danceAction = cue.action;
+      danceVideo.dataset.action = cue.action;
+      danceVideo.dataset.song = item.id;
+      danceVideo.poster = clip.poster + DANCE_QV;
+      danceVideo.src = clip.src + DANCE_QV;
+      try { danceVideo.load(); } catch (e) {}
+    } else if (ready && prev >= 0) {
+      try { danceVideo.currentTime = 0; } catch (e) {}
+    }
+    syncDancePlayback();
+  }
+
+  if (danceToggle) {
+    danceToggle.addEventListener('click', function () {
+      if (state.locked) return;
+      state.danceOn = !state.danceOn;
+      lsSet('kids.v3.dance', state.danceOn ? '1' : '0');
+      playPopTone(660);
+      var s = P.getState();
+      var idx = songLineTimes ? lyricIndexAt(s.currentTime, songLineTimes) : -1;
+      syncDanceCue(idx);
+      showToast(t(state.danceOn ? 'dance.onToast' : 'dance.offToast'), 1500);
+    });
+  }
+  if (danceVideo) {
+    danceVideo.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    danceVideo.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  }
+
   function stopLyricLoop() {
     if (lyricRaf) { cancelAnimationFrame(lyricRaf); lyricRaf = 0; }
   }
@@ -1184,6 +1312,10 @@
     lastHiEls = els;
     lastHiIdx = idx;
     els.forEach(function (el, i) { el.classList.toggle('is-current', i === idx); });
+    // v3.1.0: 가사 하이라이트가 바뀐 바로 이 시점에 율동 클립·포인트도 함께 전환 (오차 0)
+    if (els === songLineEls) {
+      try { syncDanceCue(idx); } catch (e) {}
+    }
     if (idx < 0) return;
     var target = els[idx];
     if (!target || !container) return;
@@ -1240,6 +1372,7 @@
     $('#songNextItem').textContent = t('song.nextItem');
     $('#songRestartBtn').innerHTML = '⏮ <span>' + t('song.restart') + '</span>';
     $('#songShowKoBtn').setAttribute('aria-pressed', state.showKo ? 'true' : 'false');
+    if (danceToggle) { danceToggle.textContent = state.danceOn ? t('dance.showPicture') : t('dance.showDance'); }
 
     renderLyrics(item);
     if (newTrack) { $('#songLyrics').scrollTop = 0; }
@@ -2205,6 +2338,7 @@
       return {
         lang: state.lang, showKo: state.showKo, view: currentView, locked: state.locked,
         storyIdx: state.storyIdx, songCorner: state.songCorner, songIdx: state.songIdx,
+        danceOn: state.danceOn,
         playroomPanel: state.playroomPanel, stickers: stickers.slice(),
         repeatMode: P.getState().repeatMode, sleepMinutes: P.getState().sleepMinutes,
         sleepRemaining: P.getState().sleepRemaining

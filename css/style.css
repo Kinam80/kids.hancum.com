@@ -3317,3 +3317,144 @@ body.kids-locked .lang-toggle{ pointer-events:none; }
   #playroomBadge{ display:none; }
   .corner-header .lang-toggle{ box-shadow:0 2px 0 #F0D2B8; }
 }
+
+/* =========================================================
+   v3.1.0 — 가사에 맞춘 율동 동요 화면
+   (표지 카드 ↔ 율동 영상 전환 · 율동 포인트 말풍선)
+   ========================================================= */
+.cover-col{
+  width:100%;
+  min-width:0;
+  justify-self:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+}
+.song-cover .dance-video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 42%;
+  display:block;
+  background:#FBF7EC;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+.song-cover .dance-video[hidden]{ display:none; }
+.song-cover.is-dance #songCover{ display:none; }
+.song-cover.is-dance .cover-note{ display:none; }
+/* 율동 모드에서는 워터마크를 오른쪽 아래로 내려 왼쪽 위 토글 버튼과 겹치지 않게 */
+.song-cover.is-dance .wm-cover{ top:auto; bottom:8px; right:8px; }
+
+.dance-toggle{
+  position:absolute;
+  left:10px;
+  top:10px;
+  z-index:5;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  border:none;
+  cursor:pointer;
+  background:rgba(255,255,255,.94);
+  color:#7A5340;
+  font-family:inherit;
+  font-weight:900;
+  font-size:12px;
+  line-height:1;
+  padding:7px 11px;
+  border-radius:999px;
+  box-shadow:0 4px 10px rgba(122,83,64,.22);
+  transition:transform .15s ease, background .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.dance-toggle[hidden]{ display:none; }
+.dance-toggle:hover{ background:#fff; }
+.dance-toggle:active{ transform:scale(.95); }
+.dance-toggle:focus-visible{ outline:3px solid #FFB450; outline-offset:2px; }
+
+.dance-bubble{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  max-width:100%;
+  min-height:40px;
+  padding:6px 16px 6px 7px;
+  background:#fff;
+  border:3px solid #FFE0A8;
+  border-radius:999px;
+  box-shadow:0 6px 14px rgba(122,83,64,.14);
+  color:#5E4130;
+  font-weight:900;
+  font-size:clamp(12.5px, 1.45vw, 15px);
+  line-height:1.3;
+  word-break:keep-all;
+}
+.dance-bubble[hidden]{ display:none; }
+.dance-bubble::before{
+  content:"";
+  position:absolute;
+  top:-9px;
+  left:50%;
+  transform:translateX(-50%);
+  width:0;
+  height:0;
+  border-left:8px solid transparent;
+  border-right:8px solid transparent;
+  border-bottom:9px solid #FFE0A8;
+}
+.dance-badge{
+  flex:0 0 auto;
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#FFE7A8,#FFD1DC);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:15px;
+}
+.dance-bubble-text{ display:inline-block; }
+.dance-bubble-text.is-pop{ animation:dancePop .32s ease; }
+@keyframes dancePop{
+  0%{ transform:scale(.86); opacity:.4; }
+  60%{ transform:scale(1.06); opacity:1; }
+  100%{ transform:scale(1); opacity:1; }
+}
+.view-song.theme-night .dance-bubble{
+  background:#FFFDF7;
+  border-color:#FFD98A;
+  color:#5E4130;
+}
+.view-song.theme-night .dance-bubble::before{ border-bottom-color:#FFD98A; }
+
+@media (max-width:760px){
+  .cover-col{ gap:8px; }
+  .view-song .song-cover.is-dance,
+  .view-song.theme-night .song-cover.is-dance{
+    aspect-ratio:16 / 9;
+    max-height:24vh;
+  }
+  .dance-toggle{
+    left:8px;
+    top:8px;
+    font-size:11px;
+    padding:6px 9px;
+  }
+  .dance-bubble{
+    min-height:34px;
+    padding:5px 12px 5px 6px;
+    gap:6px;
+    font-size:12.5px;
+    border-width:2.5px;
+  }
+  .dance-badge{ width:23px; height:23px; font-size:12.5px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .dance-bubble-text.is-pop{ animation:none; }
+}

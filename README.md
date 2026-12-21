@@ -5,18 +5,33 @@
 상황별 동화와 노래를 한글·영어로 골라 보는 **초경량 정적 웹 놀이터**입니다.
 정적 HTML/CSS/JS만 사용하며, 선생님 인사는 8초짜리 가벼운 수채화 인사 영상(`assets/teacher_hello.mp4`, 무음·720×960·약 0.7MB)으로 동작합니다.
 
-## 화면 흐름 (v3.0.1)
+## 화면 흐름 (v3.1.0)
 1. **대문** — 파스텔 어린이집 나무문 + `🚪 똑똑, 문 열기` 버튼 (문이 좌우로 열림)
 2. **선생님 인사** — 부드러운 수채화 인사 영상(손 흔들기·미소) + `audio/teacher_hello.mp3` 나레이션 + 말풍선 페이드인 후 자동으로 허브로 이동
 3. **허브** — 4대 놀이 코너 카드(각 `10개`/`10곡`) + 하단 **`🎪 놀이방`** 카드
 4. **상황별 목록** — 코너 카드를 누르면 10개 항목을 고르는 카드 목록
 5. **안전동화 (플립북)** — 컷 그림 + 자막 + 컷별 낭독 동기화 + 안전 약속 + `◀ 이전 동화 / 1/10 / 다음 동화 ▶` + 도구(재생 모드·슬립·키즈 락)
-6. **안전동요 · 신나는 동요 · 자장가 (공용 플레이어)** — 표지 + 가사 하이라이트/줄 탭 점프 + 재생 바 + 이전/다음 곡 + 도구
+6. **안전동요 · 신나는 동요 · 자장가 (공용 플레이어)** — 표지(또는 가사에 맞춘 **율동 영상**) + 가사 하이라이트/줄 탭 점프 + 재생 바 + 이전/다음 곡 + 도구
 7. **놀이방** — 내부 4가지 코너
    - 🔊 **사운드 보드**: 동물·탈것·과일·색깔 4개 카테고리 × 6단어. 카드를 누르면 현재 언어에 맞는 발음(Web Speech API `speechSynthesis`) + Web Audio 효과음 + 시각 피드백/토스트
    - ⭕ **안전 OX 퀴즈**: 기존 안전동화·안전동요 기반 12문제. O/X 선택 즉시 정답·해설 표시, 정답 시 칭찬 스티커 +1
    - ⭐ **칭찬 스티커판**: 동화·동요 완청, OX 퀴즈 정답 시 도장 적립(localStorage 영구 저장). 도장 그리드 + 받은 내역 + 초기화(2단계 확인)
    - 👏 **리듬·박수 놀이**: 짝짝짝 박수·북·탬버린 패드, 7음 실로폰 건반, 손유희 챈트 2종(`머리 어깨 무릎 발`, `곰 세 마리`) 자동 재생/박자 탭 + 바운스 피드백 (Web Audio 합성)
+
+## v3.1.0 변경 — 가사에 맞춘 율동 동요
+- **가사 시간표(`times`) 1:1 직결 율동**: 별도 타이머를 쓰지 않고, 60fps `requestAnimationFrame`으로 가사 하이라이트를 갱신하는 `highlightLyrics`가 활성 가사 줄(`activeLineIdx`)을 바꾸는 바로 그 순간(같은 JS 실행·같은 프레임)에 율동 클립과 율동 포인트를 함께 바꿉니다. 그래서 가사 하이라이트와 율동 전환 오차가 **0.00초**입니다.
+- **율동 클립 라이브러리 8동작** (`assets/dance_<동작>.mp4`, 무음·4초 루프·720×406·H.264 `yuv420p` `+faststart`, 각 260~374KB / 합계 약 2.4MB):
+  `wash` 손 씻기 쓱싹 · `brush` 치카치카 양치 · `wave` 손 흔들기 안녕 · `clap` 짝짝짝 박수 · `stomp` 쿵쿵 발구르기 · `jump` 폴짝 점프 · `sway` 좌우로 흔들흔들 · `look` 좌우 살피기
+  (수채화 어린이 캐릭터 **하늘이**가 같은 놀이방 배경에서 부드럽게 율동. 동작별 첫 프레임 포스터 `assets/dance_<동작>.webp`)
+- **1차 적용 5곡** (표지 카드 안 `💃 율동 보기` / `🖼️ 그림 보기` 버튼으로 전환, 율동 데이터가 있는 곡은 자동으로 율동 ON·기본 설정):
+  1. 🚦 보글보글 손 씻기송 (`handwash`) — wash·clap·wave
+  2. 🚦 치카치카 반짝반짝 (`toothbrush`) — brush·wash·clap·wave
+  3. 🚦 차 조심 길 조심 (`road`, "횡단보도 초록 불에 손을 번쩍" 구간) — look·sway·wave
+  4. 🎵 아기 공룡 쿵쿵쿵 (`dino`) — stomp·sway·clap·wave·jump
+  5. 🎵 숲속 동물 친구들 율동송 (`funsong`) — jump·sway·clap·wave
+- **율동 포인트 말풍선**: 영상 아래 말풍선이 현재 가사 줄에 맞는 율동 포인트를 보여 줍니다(한/영 지원, 예: `양손을 보글보글 비벼요!` / `Rub your palms together!`). 노래 시작 전에는 `준비됐나요? 같이 율동해요!`를 보여 줍니다.
+- **보호 유지**: 율동 `<video>`에도 `pointer-events:none`, `contextmenu`·`dragstart` 차단, `controlsList="nodownload noplaybackrate"`, `disablePictureInPicture`, 워터마크·저작권 표기를 그대로 적용했습니다.
+- 그 밖의 다른 곡(안전동요·신나는 동요·자장가)은 기존처럼 표지 그림으로 보이며, `js/data.js`에 `dance.cues`만 추가하면 바로 율동 모드가 켜집니다.
 
 ## v3.0.1 변경
 - **선생님 인사 영상 전환**: 360ms 간격으로 5장 그림을 갈아끼우던 플립북을 부드럽게 움직이는 수채화 인사 영상(`assets/teacher_hello.mp4`)으로 교체했습니다. 인사 영상은 무음으로 재생되고 기존 `audio/teacher_hello.mp3` 목소리가 함께 나옵니다.
@@ -76,11 +91,11 @@ css/style.css         디자인·반응형(데스크톱 1280×800 / 모바일 39
 js/data.js            콘텐츠 데이터 v3 ({ko,en} 텍스트, audio:{ko,en}, i18n, playroom)
 js/player.js          단일 전역 오디오 컨트롤러 (KidsPlayer)
 js/app.js             화면 전환·목록·플립북·언어 전환·가사 싱크·미니 플레이어·슬립·키즈 락·놀이방 4종
-assets/               그림·인사 영상 (door.png, teacher_*.webp, teacher_hello.mp4, card_*.webp, card_playroom.svg,
-                      story_{id}_{컷}.webp, cover_{safety|fun|lullaby}_{id}.webp)
+assets/               그림·영상 (door.png, teacher_*.webp, teacher_hello.mp4, dance_<동작>.mp4·webp(8동작),
+                      card_*.webp, card_playroom.svg, story_{id}_{컷}.webp, cover_{safety|fun|lullaby}_{id}.webp)
 audio/                음성·동요·자장가 41종 (영어 음원은 audio/en/에 추가 가능)
 CNAME                 kids.hancum.com
-version.json          버전 정보 (3.0.1)
+version.json          버전 정보 (3.1.0)
 ```
 
 ## ➕ 앞으로 편수 늘리기 (확장 방법)
@@ -114,6 +129,17 @@ version.json          버전 정보 (3.0.1)
   }
   ```
 - **영어 음원 교체** — `audio/en/` 폴더에 영어 MP3를 넣고 해당 항목 `audio.en` 경로를 바꾸면 영어 모드에서 즉시 교체됩니다.
+- **율동 동요 추가** — `D.danceClips`의 기존 8동작(`wash`·`brush`·`wave`·`clap`·`stomp`·`jump`·`sway`·`look`)을 재사용해 곡 데이터에 `dance.cues`만 붙이면 됩니다. `cues` 배열은 `sections`의 가사 줄을 한 줄로 펼친 순서와 **1:1(줄 수와 같은 길이)** 이어야 하며, 길이가 다르면 앱이 안전하게 율동을 끕니다. `times`가 `null`인(안 불린) 줄은 활성 줄이 되지 않아 바로 앞 줄의 율동이 유지됩니다.
+  ```js
+  dance: {
+    cues: [
+      { action: 'wash', point: { ko: '양손을 보글보글 비벼요!', en: 'Rub your palms together!' } }, // 0번 줄
+      { action: 'wash', point: { ko: '손등도 손가락 사이도 쓱쓱!', en: 'Back of hands and between fingers!' } }, // 1번 줄
+      // … 가사 줄 수와 같은 개수
+    ]
+  }
+  ```
+  새 동작 영상(무음·4초 루프)을 추가할 때는 `assets/dance_<동작>.mp4`와 포스터 `assets/dance_<동작>.webp`를 넣고 `D.danceClips['<동작>'] = { src, poster, label: { ko, en } }`을 추가합니다.
 - **놀이방 데이터** — `playroom.soundboard.categories`(단어 카드), `playroom.quiz`(OX 문제), `playroom.rhythm`(악기·실로폰·챈트)에서 관리합니다.
 - **UI 문구** — `i18n.ko` / `i18n.en`에 키를 추가합니다.
 
