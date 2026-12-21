@@ -1,4 +1,4 @@
-/* 우리들의 어린이집 — 앱 동작 v3.0.0
+/* 우리들의 어린이집 — 앱 동작 v3.0.1
  *  · 전체 한/영 전환(KR|EN, localStorage 유지, 영어 모드 한글 뜻 보기)
  *  · 단일 전역 오디오 컨트롤러(KidsPlayer) 연동 — 연속/반복 듣기, 이전/다음, 가사 점프, 슬립 타이머, 키즈 락
  *  · 하단 미니 플레이어 바 · 놀이방(사운드보드·안전 OX 퀴즈·칭찬 스티커판·리듬/박수 놀이)
@@ -273,7 +273,7 @@
   }
 
   function showView(name) {
-    if (currentView === 'intro') clearIntroTimers();
+    if (currentView === 'intro') { clearIntroTimers(); pauseTeacherVideo(false); }
     if (currentView === 'playroom' && name !== 'playroom') stopChant();
     pauseHello();
     if (views[currentView] && currentView !== name) views[currentView].classList.remove('is-active');
@@ -418,21 +418,33 @@
   doorStage.addEventListener('click', openDoor);
 
   /* =========================================================
-     2. 선생님 인사 (플립북)
+     2. 선생님 인사 (부드러운 인사 영상 + 나레이션)
      ========================================================= */
   var audioHello = $('#audioHello');
-  var teacherFrames = $$('.teacher-frame');
+  var teacherVideo = $('#teacherVideo');
   var introLine1 = $('#introLine1');
   var introLine2 = $('#introLine2');
-  var flipTimer = null, autoHubTimer = null, fallbackTimer = null, line2Timer = null;
-  var frameSeq = [0, 1, 2, 1, 2, 3, 2, 1, 2, 4, 2, 3, 1, 2, 4, 2, 3];
-  var seqIdx = 0;
+  var autoHubTimer = null, fallbackTimer = null, line2Timer = null;
 
-  function showTeacherFrame(i) {
-    teacherFrames.forEach(function (f, idx) { f.classList.toggle('is-on', idx === i); });
+  function playTeacherVideo() {
+    if (!teacherVideo) return;
+    try {
+      teacherVideo.muted = true;
+      teacherVideo.defaultMuted = true;
+      teacherVideo.playsInline = true;
+      teacherVideo.currentTime = 0;
+      var vp = teacherVideo.play();
+      if (vp && typeof vp.catch === 'function') vp.catch(function () {});
+    } catch (e) {}
+  }
+  function pauseTeacherVideo(reset) {
+    if (!teacherVideo) return;
+    try {
+      teacherVideo.pause();
+      if (reset) teacherVideo.currentTime = 0;
+    } catch (e) {}
   }
   function clearIntroTimers() {
-    clearInterval(flipTimer); flipTimer = null;
     clearTimeout(autoHubTimer); autoHubTimer = null;
     clearTimeout(fallbackTimer); fallbackTimer = null;
     clearTimeout(line2Timer); line2Timer = null;
@@ -449,12 +461,7 @@
     try { if (!P.audioEl.paused) P.pause(); } catch (e) {}
     introLine1.classList.remove('show');
     introLine2.classList.remove('show');
-    seqIdx = 0;
-    showTeacherFrame(0);
-    flipTimer = setInterval(function () {
-      seqIdx = (seqIdx + 1) % frameSeq.length;
-      showTeacherFrame(frameSeq[seqIdx]);
-    }, 360);
+    playTeacherVideo();
     try { audioHello.currentTime = 0; } catch (e) {}
     requestAnimationFrame(function () { introLine1.classList.add('show'); });
     line2Timer = setTimeout(function () { introLine2.classList.add('show'); }, 950);
@@ -468,12 +475,12 @@
   }
   function finishIntro() {
     if (currentView !== 'intro') return;
-    clearInterval(flipTimer); flipTimer = null;
     clearTimeout(fallbackTimer); fallbackTimer = null;
     clearTimeout(line2Timer); line2Timer = null;
     introLine1.classList.add('show');
     introLine2.classList.add('show');
-    showTeacherFrame(3);
+    // 인사 영상은 마지막 포근한 표정에서 자연스럽게 멈춘 뒤 허브로 넘어갑니다.
+    pauseTeacherVideo(false);
     if (autoHubTimer) clearTimeout(autoHubTimer);
     autoHubTimer = setTimeout(function () { if (currentView === 'intro') goTo('hub'); }, 1050);
   }
@@ -485,7 +492,7 @@
   $('#btnGoCorners').addEventListener('click', function () {
     if (state.locked) return;
     clearIntroTimers();
-    showTeacherFrame(3);
+    pauseTeacherVideo(false);
     goTo('hub');
   });
 
@@ -2119,7 +2126,7 @@
     if (isEditableTarget(e.target)) return;
     e.preventDefault();
     var tg = e.target;
-    var onMedia = tg && (tg.tagName === 'IMG' || tg.tagName === 'AUDIO' ||
+    var onMedia = tg && (tg.tagName === 'IMG' || tg.tagName === 'AUDIO' || tg.tagName === 'VIDEO' ||
       (tg.closest && tg.closest('.story-art-wrap, .song-cover, .pick-thumb, .teacher-book, .corner-card, .hub-teacher, .playroom-card, .sb-word, .mini-cover, .st-board')));
     if (onMedia) showToast(t('toast.protect'));
     return false;
@@ -2132,7 +2139,7 @@
     });
   }
   hardenImages();
-  var imgObserver = new MutationObserver(function () { hardenImages(); });
+  var imgObserver = new MutationObserver(function () { hardenImages(); hardenVideos(); });
   imgObserver.observe(document.getElementById('app'), { childList: true, subtree: true });
 
   function hardenAudios() {
@@ -2148,6 +2155,23 @@
   }
   hardenAudios();
 
+  function hardenVideos() {
+    $$('video').forEach(function (v) {
+      v.setAttribute('controlsList', 'nodownload noplaybackrate');
+      v.setAttribute('disablePictureInPicture', '');
+      v.setAttribute('draggable', 'false');
+      v.draggable = false;
+      v.setAttribute('oncontextmenu', 'return false');
+      v.style.pointerEvents = 'none';
+      if (!v.dataset.hardened) {
+        v.dataset.hardened = '1';
+        v.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+        v.addEventListener('dragstart', function (e) { e.preventDefault(); });
+      }
+    });
+  }
+  hardenVideos();
+
   document.addEventListener('keydown', function (e) {
     if (isEditableTarget(e.target)) return;
     var k = (e.key || '').toLowerCase();
@@ -2160,7 +2184,9 @@
   /* =========================================================
      초기화
      ========================================================= */
-  D.teacher.frames.forEach(function (u) { var im = new Image(); im.src = u; });
+  if (D.teacher && D.teacher.frames && D.teacher.frames[0]) {
+    var posterImg = new Image(); posterImg.src = D.teacher.frames[0];
+  }
 
   applyStaticI18n();
   placeLangToggle('gate');

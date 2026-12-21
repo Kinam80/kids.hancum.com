@@ -1,5 +1,5 @@
 /* =========================================================
-   우리들의 어린이집 — v3.0.0
+   우리들의 어린이집 — v3.0.1
    20년 차 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터
    따뜻한 파스텔 플립북 놀이터 (정적 HTML/CSS/JS)
    + 한/영 전환 · 듣기 고도화(연속/반복·가사점프·슬립·키즈락·미니플레이어) · 놀이방 4종
@@ -181,7 +181,9 @@ p{ margin:0; }
   opacity:0;
   visibility:hidden;
   pointer-events:none;
-  transition:opacity .38s ease, visibility .38s ease;
+  transform:translateY(10px) scale(.995);
+  transition:opacity .42s ease, transform .42s ease, visibility .42s ease;
+  will-change:opacity, transform;
   z-index:1;
 }
 
@@ -189,6 +191,7 @@ p{ margin:0; }
   opacity:1;
   visibility:visible;
   pointer-events:auto;
+  transform:none;
   z-index:2;
 }
 
@@ -517,7 +520,7 @@ p{ margin:0; }
 }
 
 /* =========================================================
-   2. 선생님 인사 (플립북)
+   2. 선생님 인사 (부드러운 인사 영상)
    ========================================================= */
 .view-intro{
   background:
@@ -555,28 +558,36 @@ p{ margin:0; }
   box-shadow:var(--shadow);
   overflow:hidden;
   background:#FFEBD8;
-  transform:rotate(-1.2deg);
+  opacity:0;
+  transform:rotate(-1.2deg) translateY(16px) scale(.96);
+  transition:opacity .55s ease, transform .68s cubic-bezier(.2,.8,.3,1);
+}
+.view-intro.is-active .teacher-book{
+  opacity:1;
+  transform:rotate(-1.2deg) translateY(0) scale(1);
 }
 
-.teacher-frame{
+.teacher-video{
   position:absolute;
   inset:0;
   width:100%;
   height:100%;
+  display:block;
   object-fit:cover;
-  opacity:0;
-  transition:opacity .15s linear;
+  background:#FFEBD8;
+  pointer-events:none;
   user-select:none;
+  -webkit-user-select:none;
   -webkit-user-drag:none;
+  -webkit-touch-callout:none;
 }
-.teacher-frame.is-on{
-  opacity:1;
-  animation:frameAlive .42s ease;
-}
+.teacher-video::-webkit-media-controls,
+.teacher-video::-webkit-media-controls-enclosure,
+.teacher-video::-webkit-media-controls-panel{ display:none !important; }
 
-@keyframes frameAlive{
-  0%{ transform:scale(1.035) translateY(-2px); }
-  100%{ transform:scale(1); }
+.wm-teacher{
+  bottom:12px;
+  right:12px;
 }
 
 .teacher-badge{
@@ -603,6 +614,14 @@ p{ margin:0; }
   box-shadow:var(--shadow);
   color:#6B4634;
   font-weight:800;
+  opacity:0;
+  transform:translateY(16px) scale(.97);
+  transition:opacity .5s ease, transform .58s cubic-bezier(.2,.8,.3,1);
+}
+.view-intro.is-active .intro-bubble{
+  opacity:1;
+  transform:none;
+  transition-delay:.16s;
 }
 .speech-bubble::before{
   content:"";
@@ -648,6 +667,9 @@ p{ margin:0; }
   padding:7px 16px;
   word-break:keep-all;
   line-height:1.35;
+  opacity:0;
+  transform:translateY(10px);
+  transition:opacity .5s ease, transform .5s ease;
 }
 
 .intro-actions{
@@ -655,6 +677,19 @@ p{ margin:0; }
   gap:14px;
   flex-wrap:wrap;
   justify-content:center;
+  opacity:0;
+  transform:translateY(10px);
+  transition:opacity .5s ease, transform .5s ease;
+}
+.view-intro.is-active .intro-credit{
+  opacity:1;
+  transform:none;
+  transition-delay:.24s;
+}
+.view-intro.is-active .intro-actions{
+  opacity:1;
+  transform:none;
+  transition-delay:.3s;
 }
 
 /* =========================================================
