@@ -1,8 +1,14 @@
-/* 우리들의 어린이집 — 앱 동작 v2.0.2 (4대 코너 × 10개 · 가사 싱크 · 콘텐츠 보호) */
+/* 우리들의 어린이집 — 앱 동작 v3.0.0
+ *  · 전체 한/영 전환(KR|EN, localStorage 유지, 영어 모드 한글 뜻 보기)
+ *  · 단일 전역 오디오 컨트롤러(KidsPlayer) 연동 — 연속/반복 듣기, 이전/다음, 가사 점프, 슬립 타이머, 키즈 락
+ *  · 하단 미니 플레이어 바 · 놀이방(사운드보드·안전 OX 퀴즈·칭찬 스티커판·리듬/박수 놀이)
+ *  · v2.0.2 콘텐츠 보호(복사/드래그/우클릭 차단·워터마크·저작권 문구) 유지
+ */
 (function () {
   'use strict';
 
   var D = window.KIDS_DATA;
+  var P = window.KidsPlayer;
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
@@ -13,42 +19,84 @@
   var cornerMap = {};
   D.corners.forEach(function (c) { cornerMap[c.key] = c; });
 
+  function lsGet(k, def) { try { var v = localStorage.getItem(k); return v === null ? def : v; } catch (e) { return def; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
   var state = {
-    corner: 'story',      // 현재 목록 코너 (story | safetySong | funSong | lullaby)
-    storyIdx: 0,          // 현재 안전동화 번호
+    lang: lsGet('kids.v3.lang', 'ko') === 'en' ? 'en' : 'ko',
+    showKo: lsGet('kids.v3.showKo', '0') === '1',
+    corner: 'story',
+    storyIdx: 0,
     songCorner: 'safetySong',
-    songIdx: 0
+    songIdx: 0,
+    storyCut: 0,
+    storyForced: false,
+    songForced: false,
+    playroomPanel: null,   // null | 'soundboard' | 'quiz' | 'stickers' | 'rhythm'
+    sbCat: 0,
+    quiz: null,
+    rhythmChant: 0,
+    rhythmPlaying: false,
+    rhythmTimer: null,
+    locked: false,
+    sleepOpen: false,
+    stickerAwardedForLoad: false
   };
 
-  function itemsFor(cornerKey) {
-    return cornerKey === 'story' ? D.stories : D.lists[cornerKey];
+  /* =========================================================
+     i18n 도우미
+     ========================================================= */
+  function t(key, vars) {
+    var table = (D.i18n && D.i18n[state.lang]) || {};
+    var str = table[key];
+    if (str == null && D.i18n && D.i18n.ko) str = D.i18n.ko[key];
+    if (str == null) str = key;
+    if (vars) {
+      Object.keys(vars).forEach(function (k) {
+        str = str.replace(new RegExp('\\{' + k + '\\}', 'g'), vars[k]);
+      });
+    }
+    return str;
+  }
+  function L(obj) {
+    if (obj == null) return '';
+    if (typeof obj === 'string') return obj;
+    if (state.lang === 'en' && obj.en != null) return obj.en;
+    return obj.ko != null ? obj.ko : (obj.en || '');
+  }
+  function otherL(obj) {
+    if (!obj || typeof obj === 'string') return '';
+    return state.lang === 'en' ? obj.ko : obj.en;
   }
 
-  /* ---------------- 공용 유틸 ---------------- */
+  /* =========================================================
+     공용 유틸
+     ========================================================= */
   var toastTimer = null;
-  function showToast(msg) {
-    var t = $('#toast');
-    if (!t) return;
-    t.textContent = msg;
-    t.classList.add('show');
+  function showToast(msg, ms) {
+    var el = $('#toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 3200);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, ms || 3000);
   }
 
   function formatTime(sec) {
     if (!isFinite(sec) || sec < 0) sec = 0;
+    sec = Math.floor(sec);
     var m = Math.floor(sec / 60);
-    var s = Math.floor(sec % 60);
+    var s = sec % 60;
     return m + ':' + (s < 10 ? '0' + s : '' + s);
   }
 
-  /* ---------------- Web Audio: 문 두드림 & 딩동 ---------------- */
+  /* =========================================================
+     Web Audio — 효과음 · 리듬 악기 · 실로폰 · 발음 피드백
+     ========================================================= */
   var audioCtx = null;
   function getAudioCtx() {
     if (audioCtx) {
-      if (audioCtx.state === 'suspended') {
-        try { audioCtx.resume(); } catch (e) {}
-      }
+      if (audioCtx.state === 'suspended') { try { audioCtx.resume(); } catch (e) {} }
       return audioCtx;
     }
     var AC = window.AudioContext || window.webkitAudioContext;
@@ -56,7 +104,32 @@
     try { audioCtx = new AC(); } catch (e) { audioCtx = null; }
     return audioCtx;
   }
-
+  function noiseBuffer(ctx, dur) {
+    var len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var d = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return buf;
+  }
+  function playTone(freq, dur, type, vol, delay, slideTo) {
+    var ctx = getAudioCtx();
+    if (!ctx) return;
+    try {
+      var now = ctx.currentTime + (delay || 0.01);
+      var o = ctx.createOscillator();
+      var g = ctx.createGain();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(freq, now);
+      if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.exponentialRampToValueAtTime(vol || 0.18, now + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      o.connect(g);
+      g.connect(ctx.destination);
+      o.start(now);
+      o.stop(now + dur + 0.03);
+    } catch (e) {}
+  }
   function playKnock() {
     var ctx = getAudioCtx();
     if (!ctx) return;
@@ -78,55 +151,234 @@
       });
     } catch (e) {}
   }
-
   function playChime() {
+    [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) {
+      playTone(f, 0.55, 'sine', 0.14, 0.05 + i * 0.11);
+    });
+  }
+  function playPopTone(freq) {
+    playTone(freq || 720, 0.16, 'sine', 0.16, 0.01, (freq || 720) * 1.35);
+  }
+  function playStickerSound() {
+    [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach(function (f, i) {
+      playTone(f, 0.35, 'triangle', 0.16, 0.02 + i * 0.08);
+    });
+  }
+  function playCorrect() {
+    [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) {
+      playTone(f, 0.4, 'triangle', 0.18, 0.02 + i * 0.09);
+    });
+  }
+  function playWrong() {
+    playTone(330, 0.18, 'sine', 0.14, 0.01);
+    playTone(262, 0.28, 'sine', 0.14, 0.17);
+  }
+  function playClap() {
     var ctx = getAudioCtx();
     if (!ctx) return;
     try {
-      var now = ctx.currentTime + 0.05;
-      [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) {
-        var o = ctx.createOscillator();
+      var now = ctx.currentTime + 0.01;
+      var src = ctx.createBufferSource();
+      src.buffer = noiseBuffer(ctx, 0.18);
+      var bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.value = 1400;
+      bp.Q.value = 0.8;
+      var g = ctx.createGain();
+      g.gain.setValueAtTime(0.55, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      src.connect(bp); bp.connect(g); g.connect(ctx.destination);
+      src.start(now);
+    } catch (e) {}
+    playTone(900, 0.05, 'square', 0.04, 0.01);
+  }
+  function playDrum() {
+    var ctx = getAudioCtx();
+    if (!ctx) return;
+    try {
+      var now = ctx.currentTime + 0.01;
+      var o = ctx.createOscillator();
+      var g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(150, now);
+      o.frequency.exponentialRampToValueAtTime(48, now + 0.2);
+      g.gain.setValueAtTime(0.6, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(now); o.stop(now + 0.3);
+      var src = ctx.createBufferSource();
+      src.buffer = noiseBuffer(ctx, 0.08);
+      var lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass'; lp.frequency.value = 400;
+      var ng = ctx.createGain();
+      ng.gain.setValueAtTime(0.25, now);
+      ng.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+      src.connect(lp); lp.connect(ng); ng.connect(ctx.destination);
+      src.start(now);
+    } catch (e) {}
+  }
+  function playTambourine() {
+    var ctx = getAudioCtx();
+    if (!ctx) return;
+    try {
+      var now = ctx.currentTime + 0.01;
+      [0, 0.09].forEach(function (off, i) {
+        var src = ctx.createBufferSource();
+        src.buffer = noiseBuffer(ctx, 0.14);
+        var hp = ctx.createBiquadFilter();
+        hp.type = 'highpass'; hp.frequency.value = 5200;
         var g = ctx.createGain();
-        o.type = 'sine';
-        o.frequency.value = f;
-        var t0 = now + i * 0.11;
-        g.gain.setValueAtTime(0.0001, t0);
-        g.gain.exponentialRampToValueAtTime(0.14, t0 + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.55);
-        o.connect(g);
-        g.connect(ctx.destination);
-        o.start(t0);
-        o.stop(t0 + 0.6);
+        g.gain.setValueAtTime(i === 0 ? 0.32 : 0.22, now + off);
+        g.gain.exponentialRampToValueAtTime(0.001, now + off + 0.12);
+        src.connect(hp); hp.connect(g); g.connect(ctx.destination);
+        src.start(now + off);
       });
     } catch (e) {}
   }
+  function playXylo(freq) {
+    playTone(freq, 0.75, 'triangle', 0.24, 0.005);
+    playTone(freq * 2, 0.35, 'sine', 0.07, 0.005);
+  }
 
-  /* ---------------- 화면 전환 ---------------- */
-  function pauseAllAudio() {
-    $$('audio').forEach(function (a) {
-      try { a.pause(); } catch (e) {}
-    });
+  /* 음성 발음 (Web Speech API) — 지원하지 않는 환경에서도 시각 피드백/토스트는 동작 */
+  function speak(text, langTag) {
+    var synth = window.speechSynthesis;
+    if (!synth || typeof window.SpeechSynthesisUtterance === 'undefined') return false;
+    try {
+      if (synth.cancel) synth.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = langTag;
+      u.rate = langTag.indexOf('ko') === 0 ? 0.95 : 0.82;
+      u.pitch = 1.15;
+      var voices = synth.getVoices ? synth.getVoices() : [];
+      for (var i = 0; i < voices.length; i++) {
+        if (voices[i].lang && voices[i].lang.toLowerCase().indexOf(langTag.slice(0, 2)) === 0) { u.voice = voices[i]; break; }
+      }
+      synth.speak(u);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* =========================================================
+     화면 전환 · 언어 토글 위치 이동
+     ========================================================= */
+  function pauseHello() {
+    try { audioHello.pause(); } catch (e) {}
+  }
+
+  function placeLangToggle(viewName) {
+    var slot = views[viewName] && views[viewName].querySelector('.lang-slot');
+    var toggle = $('#langToggle');
+    if (slot && toggle && toggle.parentNode !== slot) slot.appendChild(toggle);
   }
 
   function showView(name) {
-    pauseAllAudio();
     if (currentView === 'intro') clearIntroTimers();
-
+    if (currentView === 'playroom' && name !== 'playroom') stopChant();
+    pauseHello();
     if (views[currentView] && currentView !== name) views[currentView].classList.remove('is-active');
     views[name].classList.add('is-active');
-    try { views[name].scrollTop = 0; } catch (e) {}
     currentView = name;
     document.body.dataset.view = name;
+    document.body.dataset.currentView = name;
+    placeLangToggle(name);
+    try { views[name].scrollTop = 0; } catch (e) {}
+    updateMiniPlayer();
+    closeSleepPanel(true);
   }
 
   function goTo(name) {
-    if (!views[name]) return;
+    if (!views[name] || state.locked) return;
     showView(name);
     if (name === 'gate') resetGate();
     else if (name === 'intro') startIntro();
     else if (name === 'list') enterList();
     else if (name === 'story') enterStory();
     else if (name === 'song') enterSong();
+    else if (name === 'playroom') { if (state.playroomPanel == null) renderPlayroom(); else renderPlayroom(); }
+  }
+
+  /* =========================================================
+     언어 전환 · 한글 뜻 보기
+     ========================================================= */
+  function applyStaticI18n() {
+    document.title = t('doc.title');
+    document.documentElement.lang = state.lang;
+    document.body.dataset.lang = state.lang;
+    $$('[data-i18n]').forEach(function (el) { el.textContent = t(el.dataset.i18n); });
+    $$('[data-i18n-html]').forEach(function (el) { el.innerHTML = t(el.dataset.i18nHtml); });
+    $('#btnOpenDoor').setAttribute('aria-label', t('gate.openAria'));
+    $('#btnPlayroomBack').setAttribute('aria-label', state.playroomPanel ? t('playroom.backGridAria') : t('playroom.backHubAria'));
+    $('#btnHubHome').setAttribute('aria-label', t('hub.homeAria'));
+    $('#miniPlayer').setAttribute('aria-label', t('mini.aria'));
+    $('#miniPlay').setAttribute('aria-label', t('mini.playAria'));
+    $('#miniPrev').setAttribute('aria-label', t('mini.prevAria'));
+    $('#miniNext').setAttribute('aria-label', t('mini.nextAria'));
+    $('#miniInfo').title = t('mini.return');
+    $('#songPlayBtn').setAttribute('aria-label', t('song.playAria'));
+    $('#songProgress').setAttribute('aria-label', t('song.progressAria'));
+    $('#songLyrics').setAttribute('aria-label', t('song.lyricsAria'));
+    $('#btnStoryPrev').setAttribute('aria-label', t('story.prevCutAria'));
+    $('#btnStoryNext').setAttribute('aria-label', t('story.nextCutAria'));
+    $('#storyLockBtn').setAttribute('aria-label', t('tools.lockAria'));
+    $('#songLockBtn').setAttribute('aria-label', t('tools.lockAria'));
+    $('#storySleepBtn').setAttribute('aria-label', t('tools.sleepAria'));
+    $('#songSleepBtn').setAttribute('aria-label', t('tools.sleepAria'));
+    $('#kidsLockHold').setAttribute('aria-label', t('lock.holdAria'));
+    $('#sleepPanel').setAttribute('aria-label', t('sleep.title'));
+    // 코너 카드 aria
+    $$('.corner-card[data-corner]').forEach(function (c) {
+      var cm = cornerMap[c.dataset.corner];
+      if (cm) c.setAttribute('aria-label', L(cm.title) + ', ' + L(cm.hubSub));
+    });
+    if ($('#cardPlayroom')) $('#cardPlayroom').setAttribute('aria-label', t('hub.playroom.aria'));
+    // 언어 토글 상태
+    $$('.lang-btn', $('#langToggle')).forEach(function (b) {
+      var on = b.dataset.lang === state.lang;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    updateShowKoRows();
+    updatePlayTools();
+    updateMiniPlayer();
+  }
+
+  function setLang(lang) {
+    if (state.locked) return;
+    if (lang !== 'ko' && lang !== 'en') lang = 'ko';
+    if (state.lang === lang) return;
+    state.lang = lang;
+    lsSet('kids.v3.lang', lang);
+    if (typeof P.setLang === 'function') P.setLang(lang);
+    applyStaticI18n();
+    renderCurrentForLang();
+    showToast(lang === 'en' ? '🌍 English mode' : '🌍 한국어 모드', 1600);
+  }
+
+  function renderCurrentForLang() {
+    if (currentView === 'list') enterList();
+    else if (currentView === 'story') renderStory(false);
+    else if (currentView === 'song') renderSong(false);
+    else if (currentView === 'playroom') renderPlayroom();
+    refreshIntroTexts();
+  }
+
+  function setShowKo(v) {
+    state.showKo = !!v;
+    lsSet('kids.v3.showKo', state.showKo ? '1' : '0');
+    updateShowKoRows();
+    if (currentView === 'story') { updateStoryKoLine(); }
+    else if (currentView === 'song') { var s = P.getState(); renderLyrics(currentSongItem()); highlightLyrics(songLineEls, $('#songLyrics'), s.currentTime, s.duration, songLineTimes); }
+  }
+
+  function updateShowKoRows() {
+    var en = state.lang === 'en';
+    [$('#storyShowKoRow'), $('#songShowKoRow')].forEach(function (row) { if (row) row.hidden = !en; });
+    [$('#storyShowKoBtn'), $('#songShowKoBtn')].forEach(function (btn) {
+      if (!btn) return;
+      btn.classList.toggle('is-on', state.showKo);
+      btn.setAttribute('aria-pressed', state.showKo ? 'true' : 'false');
+    });
   }
 
   /* =========================================================
@@ -137,10 +389,7 @@
   var doorBusy = false;
   var doorTimers = [];
 
-  function clearDoorTimers() {
-    doorTimers.forEach(clearTimeout);
-    doorTimers = [];
-  }
+  function clearDoorTimers() { doorTimers.forEach(clearTimeout); doorTimers = []; }
 
   function resetGate() {
     clearDoorTimers();
@@ -151,7 +400,7 @@
   }
 
   function openDoor() {
-    if (doorBusy) return;
+    if (doorBusy || state.locked) return;
     doorBusy = true;
     btnOpenDoor.disabled = true;
     btnOpenDoor.classList.add('is-pressed');
@@ -165,7 +414,6 @@
       doorTimers.push(setTimeout(function () { goTo('intro'); }, 900));
     }, 430));
   }
-
   btnOpenDoor.addEventListener('click', openDoor);
   doorStage.addEventListener('click', openDoor);
 
@@ -181,49 +429,43 @@
   var seqIdx = 0;
 
   function showTeacherFrame(i) {
-    teacherFrames.forEach(function (f, idx) {
-      f.classList.toggle('is-on', idx === i);
-    });
+    teacherFrames.forEach(function (f, idx) { f.classList.toggle('is-on', idx === i); });
   }
-
   function clearIntroTimers() {
     clearInterval(flipTimer); flipTimer = null;
     clearTimeout(autoHubTimer); autoHubTimer = null;
     clearTimeout(fallbackTimer); fallbackTimer = null;
     clearTimeout(line2Timer); line2Timer = null;
   }
-
+  function refreshIntroTexts() {
+    // data-i18n으로 이미 반영되지만, 인사말이 다시 보일 수 있도록 클래스 보장
+    if (currentView === 'intro') {
+      introLine1.classList.add('show');
+      introLine2.classList.add('show');
+    }
+  }
   function startIntro() {
     clearIntroTimers();
+    try { if (!P.audioEl.paused) P.pause(); } catch (e) {}
     introLine1.classList.remove('show');
     introLine2.classList.remove('show');
     seqIdx = 0;
     showTeacherFrame(0);
-
     flipTimer = setInterval(function () {
       seqIdx = (seqIdx + 1) % frameSeq.length;
       showTeacherFrame(frameSeq[seqIdx]);
     }, 360);
-
     try { audioHello.currentTime = 0; } catch (e) {}
-
     requestAnimationFrame(function () { introLine1.classList.add('show'); });
     line2Timer = setTimeout(function () { introLine2.classList.add('show'); }, 950);
-
     var p = audioHello.play();
     if (p && typeof p.catch === 'function') {
       p.catch(function () {
-        if (currentView === 'intro') {
-          showToast('🔊 소리가 잠시 꺼져 있어요. "다시 듣기"를 눌러 주세요.');
-        }
+        if (currentView === 'intro') showToast(t('toast.introSound'));
       });
     }
-
-    fallbackTimer = setTimeout(function () {
-      if (currentView === 'intro') finishIntro();
-    }, 7600);
+    fallbackTimer = setTimeout(function () { if (currentView === 'intro') finishIntro(); }, 7600);
   }
-
   function finishIntro() {
     if (currentView !== 'intro') return;
     clearInterval(flipTimer); flipTimer = null;
@@ -231,39 +473,38 @@
     clearTimeout(line2Timer); line2Timer = null;
     introLine1.classList.add('show');
     introLine2.classList.add('show');
-    showTeacherFrame(3); // 양팔 벌려 환영하는 컷
+    showTeacherFrame(3);
     if (autoHubTimer) clearTimeout(autoHubTimer);
-    autoHubTimer = setTimeout(function () {
-      if (currentView === 'intro') goTo('hub');
-    }, 1050);
+    autoHubTimer = setTimeout(function () { if (currentView === 'intro') goTo('hub'); }, 1050);
   }
-
-  audioHello.addEventListener('ended', function () {
-    if (currentView === 'intro') finishIntro();
-  });
+  audioHello.addEventListener('ended', function () { if (currentView === 'intro') finishIntro(); });
   audioHello.addEventListener('timeupdate', function () {
-    if (currentView === 'intro' && audioHello.currentTime > 1.15) {
-      introLine2.classList.add('show');
-    }
+    if (currentView === 'intro' && audioHello.currentTime > 1.15) introLine2.classList.add('show');
   });
-
-  $('#btnReplayHello').addEventListener('click', function () { startIntro(); });
+  $('#btnReplayHello').addEventListener('click', function () { if (!state.locked) startIntro(); });
   $('#btnGoCorners').addEventListener('click', function () {
+    if (state.locked) return;
     clearIntroTimers();
     showTeacherFrame(3);
     goTo('hub');
   });
 
   /* =========================================================
-     3. 허브 (4대 놀이 코너) → 상황별 목록
+     3. 허브 (4대 놀이 코너 + 놀이방)
      ========================================================= */
   $('#btnHubHome').addEventListener('click', function () { goTo('gate'); });
 
-  $$('.corner-card').forEach(function (card) {
+  $$('.corner-card[data-corner]').forEach(function (card) {
     card.addEventListener('click', function () {
+      if (state.locked) return;
       state.corner = card.dataset.corner;
       goTo('list');
     });
+  });
+  $('#cardPlayroom').addEventListener('click', function () {
+    if (state.locked) return;
+    state.playroomPanel = null;
+    goTo('playroom');
   });
 
   $$('[data-go]').forEach(function (b) {
@@ -276,25 +517,32 @@
   var listView = views.list;
   var listGrid = $('#listGrid');
 
+  function itemsFor(cornerKey) {
+    return cornerKey === 'story' ? D.stories : D.lists[cornerKey];
+  }
+
+  function countLabel(kind, n) {
+    if (state.lang === 'en') return n + (kind === 'story' ? ' stories' : ' songs');
+    return n + (kind === 'story' ? '개' : '곡');
+  }
+
   function enterList() {
     var corner = cornerMap[state.corner] || cornerMap.story;
     var items = itemsFor(corner.key);
 
     listView.classList.remove('theme-story', 'theme-mint', 'theme-sunny', 'theme-night');
     listView.classList.add(corner.theme);
-    listView.setAttribute('aria-label', corner.title + ' 목록');
+    listView.setAttribute('aria-label', t('list.cornerAria', { title: L(corner.title) }));
 
     $('#listEmoji').textContent = corner.emoji;
-    $('#listTitle').textContent = corner.title;
-    $('#listHint').textContent = corner.listHint;
-    $('#listCount').textContent = items.length + '개';
-    $('#listFoot').textContent = corner.kind === 'story'
-      ? '이야기를 콕 누르면 선생님이 읽어 줘요!'
-      : '노래를 콕 누르면 바로 재생돼요!';
+    $('#listTitle').textContent = L(corner.title);
+    $('#listHint').textContent = L(corner.listHint);
+    $('#listCount').textContent = countLabel(corner.kind, items.length);
+    $('#listFoot').textContent = t(corner.kind === 'story' ? 'list.foot.story' : 'list.foot.song');
     var listTeacher = $('#listTeacher');
     if (listTeacher) {
-      listTeacher.textContent = corner.teacherLine || '';
-      listTeacher.style.display = corner.teacherLine ? '' : 'none';
+      listTeacher.textContent = L(corner.teacherLine) || '';
+      listTeacher.style.display = L(corner.teacherLine) ? '' : 'none';
     }
 
     listGrid.innerHTML = '';
@@ -303,7 +551,7 @@
       btn.type = 'button';
       btn.className = 'pick-card';
       btn.setAttribute('role', 'listitem');
-      btn.setAttribute('aria-label', (i + 1) + '번 ' + it.situation + ', ' + it.title);
+      btn.setAttribute('aria-label', t('list.cardAria', { n: i + 1, situation: L(it.situation), title: L(it.title) }));
       btn.style.animationDelay = (i * 38) + 'ms';
 
       var thumbWrap = document.createElement('span');
@@ -329,22 +577,27 @@
       body.className = 'pick-body';
       var tag = document.createElement('span');
       tag.className = 'pick-tag';
-      tag.textContent = it.situation;
+      tag.textContent = L(it.situation);
       var name = document.createElement('span');
       name.className = 'pick-name';
-      name.textContent = it.title;
+      name.textContent = L(it.title);
       body.appendChild(tag);
       body.appendChild(name);
 
       btn.appendChild(thumbWrap);
       btn.appendChild(body);
       btn.addEventListener('click', function () {
+        if (state.locked) return;
         if (corner.kind === 'story') {
+          state.corner = 'story';
           state.storyIdx = i;
+          state.storyForced = true;
           goTo('story');
         } else {
+          state.corner = corner.kind;
           state.songCorner = corner.kind;
           state.songIdx = i;
+          state.songForced = true;
           goTo('song');
         }
       });
@@ -353,10 +606,233 @@
   }
 
   /* =========================================================
-     5. 안전동화 (플립북 동화책)
+     공용: 재생 모드 · 슬립 · 잠금 · 플레이어 도구 버튼
+     ========================================================= */
+  var REPEAT_ICONS = { off: '➡️', one: '🔂', all: '🔁' };
+  function repeatLabel(mode) { return t('repeat.' + mode + '.label'); }
+  function repeatShort(mode) { return t('repeat.' + mode + '.short'); }
+
+  function updateRepeatButtons() {
+    var s = P.getState();
+    var mode = s.repeatMode;
+    document.body.dataset.repeatMode = mode;
+    var icon = REPEAT_ICONS[mode] || '➡️';
+    var aria = t('repeat.aria', { label: repeatLabel(mode) });
+    var storyBtn = $('#storyRepeatBtn');
+    if (storyBtn) {
+      storyBtn.querySelector('.tool-icon').textContent = icon;
+      storyBtn.querySelector('.tool-label').textContent = repeatShort(mode);
+      storyBtn.setAttribute('aria-label', aria);
+      storyBtn.dataset.mode = mode;
+    }
+    var songBtn = $('#songRepeatBtn');
+    if (songBtn) {
+      songBtn.querySelector('.rm-icon').textContent = icon;
+      songBtn.querySelector('.rm-label').textContent = repeatShort(mode);
+      songBtn.setAttribute('aria-label', aria);
+      songBtn.dataset.mode = mode;
+    }
+    updateItemNavButtons('#storyPrevItem', '#storyNextItem');
+    updateItemNavButtons('#songPrevItem', '#songNextItem');
+    updateMiniPlayer();
+  }
+
+  function onRepeatClick() {
+    if (state.locked) return;
+    var mode = P.cycleRepeatMode();
+    showToast(t('repeat.toast', { icon: REPEAT_ICONS[mode], label: repeatLabel(mode) }), 2200);
+    playPopTone(660);
+  }
+  $('#storyRepeatBtn').addEventListener('click', onRepeatClick);
+  $('#songRepeatBtn').addEventListener('click', onRepeatClick);
+
+  function updateItemNavButtons(prevSel, nextSel) {
+    var prev = $(prevSel), next = $(nextSel);
+    if (prev) prev.disabled = !P.canPrev();
+    if (next) next.disabled = !P.canNext();
+  }
+
+  /* ---------------- 슬립 타이머 ---------------- */
+  function updateSleepUI(s) {
+    s = s || P.getState();
+    var active = s.sleepMinutes > 0 && s.sleepRemaining > 0;
+    var remainTxt = active ? formatTime(Math.ceil(s.sleepRemaining)) : '';
+    var remainEl = $('#sleepRemain');
+    if (remainEl) {
+      remainEl.textContent = t('sleep.remaining') + ' ' + (active ? remainTxt : '—');
+      remainEl.classList.toggle('is-active', active);
+    }
+    ['#storySleepBadge', '#songSleepBadge'].forEach(function (sel) {
+      var el = $(sel);
+      if (!el) return;
+      el.hidden = !active;
+      el.textContent = active ? remainTxt : '';
+    });
+    $$('.sleep-chip').forEach(function (chip) {
+      var m = Number(chip.dataset.sleep) || 0;
+      chip.classList.toggle('is-active', active ? m === s.sleepMinutes : m === 0);
+    });
+    document.body.dataset.sleep = active ? String(s.sleepMinutes) : 'off';
+    document.body.dataset.sleepRemaining = active ? String(Math.ceil(s.sleepRemaining)) : '0';
+    document.body.classList.toggle('is-sleep-active', active);
+  }
+
+  function openSleepPanel() {
+    if (state.locked) return;
+    state.sleepOpen = true;
+    var p = $('#sleepPanel');
+    p.hidden = false;
+    requestAnimationFrame(function () { p.classList.add('show'); });
+    updateSleepUI();
+  }
+  function closeSleepPanel(silent) {
+    state.sleepOpen = false;
+    var p = $('#sleepPanel');
+    if (!p) return;
+    p.classList.remove('show');
+    p.hidden = true;
+  }
+  function toggleSleepPanel() {
+    if (state.locked) return;
+    if (state.sleepOpen) closeSleepPanel(); else openSleepPanel();
+  }
+  $('#storySleepBtn').addEventListener('click', function (e) { e.stopPropagation(); toggleSleepPanel(); });
+  $('#songSleepBtn').addEventListener('click', function (e) { e.stopPropagation(); toggleSleepPanel(); });
+  $$('.sleep-chip').forEach(function (chip) {
+    chip.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (state.locked) return;
+      var m = Number(chip.dataset.sleep) || 0;
+      P.setSleepTimer(m);
+      if (m > 0) showToast(t('sleep.setToast', { m: m }), 2200);
+      else showToast(t('sleep.offToast'), 1800);
+      closeSleepPanel();
+    });
+  });
+  document.addEventListener('pointerdown', function (e) {
+    if (!state.sleepOpen) return;
+    if (e.target.closest && (e.target.closest('#sleepPanel') || e.target.closest('.sleep-tool'))) return;
+    closeSleepPanel();
+  });
+
+  function updatePlayTools() {
+    updateRepeatButtons();
+    updateSleepUI();
+  }
+
+  /* =========================================================
+     키즈 락 (화면 잠금)
+     ========================================================= */
+  var HOLD_MS = 3000;
+  var RING_LEN = 2 * Math.PI * 52;
+  var holdRaf = 0, holdStart = 0, holdActive = false, holdDone = false;
+
+  function setLockHintDefault() {
+    var hint = $('#kidsLockHint');
+    if (hint) { hint.textContent = t('lock.hint'); hint.classList.remove('is-holding'); }
+  }
+  function resetLockHoldUI() {
+    if (holdRaf) { cancelAnimationFrame(holdRaf); holdRaf = 0; }
+    holdActive = false; holdDone = false; holdStart = 0;
+    var ring = $('#kidsLockRing');
+    if (ring) { ring.style.strokeDasharray = String(RING_LEN); ring.style.strokeDashoffset = String(RING_LEN); }
+    var btn = $('#kidsLockHold');
+    if (btn) btn.classList.remove('is-holding');
+    var icon = $('#kidsLockIcon');
+    if (icon) icon.textContent = '🔒';
+    setLockHintDefault();
+    document.body.dataset.lockHold = '0';
+  }
+  function activateKidsLock() {
+    if (state.locked) return;
+    state.locked = true;
+    closeSleepPanel(true);
+    stopChant();
+    resetLockHoldUI();
+    document.body.classList.add('kids-locked');
+    document.body.dataset.kidsLock = 'on';
+    var ov = $('#kidsLockOverlay');
+    ov.hidden = false;
+    ov.setAttribute('aria-hidden', 'false');
+    var s = P.getState();
+    var tr = $('#kidsLockTrack');
+    if (tr) {
+      tr.textContent = s.hasTrack
+        ? ((s.kind === 'story' ? '🛡️ ' : '🎵 ') + L(s.track.title) + ' · ' + (s.index + 1) + ' / ' + s.total)
+        : '';
+    }
+    updateMiniPlayer();
+    showToast(t('lock.onToast'), 2600);
+    try { history.pushState({ kidsLock: true }, '', location.href); } catch (e) {}
+    playPopTone(520);
+  }
+  function unlockKidsLock() {
+    if (!state.locked) return;
+    state.locked = false;
+    document.body.classList.remove('kids-locked');
+    document.body.dataset.kidsLock = 'off';
+    var ov = $('#kidsLockOverlay');
+    ov.hidden = true;
+    ov.setAttribute('aria-hidden', 'true');
+    resetLockHoldUI();
+    updateMiniPlayer();
+    showToast(t('lock.offToast'), 1900);
+    playChime();
+  }
+  function startLockHold(e) {
+    if (!state.locked) return;
+    if (e && e.cancelable) e.preventDefault();
+    if (holdActive || holdDone) return;
+    holdActive = true;
+    holdStart = (window.performance && performance.now) ? performance.now() : Date.now();
+    $('#kidsLockHold').classList.add('is-holding');
+    $('#kidsLockIcon').textContent = '🔓';
+    var hint = $('#kidsLockHint');
+    hint.textContent = t('lock.holding');
+    hint.classList.add('is-holding');
+    function step(now) {
+      if (!holdActive) return;
+      var k = Math.min(1, (now - holdStart) / HOLD_MS);
+      var ring = $('#kidsLockRing');
+      if (ring) ring.style.strokeDashoffset = String(RING_LEN * (1 - k));
+      document.body.dataset.lockHold = String(Math.round(k * 100));
+      if (k >= 1) {
+        holdActive = false; holdRaf = 0; holdDone = true;
+        unlockKidsLock();
+        return;
+      }
+      holdRaf = requestAnimationFrame(step);
+    }
+    holdRaf = requestAnimationFrame(step);
+  }
+  function endLockHold() {
+    if (!state.locked || holdDone || !holdActive) return;
+    holdActive = false;
+    if (holdRaf) { cancelAnimationFrame(holdRaf); holdRaf = 0; }
+    resetLockHoldUI();
+  }
+  var lockHoldBtn = $('#kidsLockHold');
+  lockHoldBtn.addEventListener('pointerdown', startLockHold);
+  lockHoldBtn.addEventListener('pointerleave', function () { if (holdActive) endLockHold(); });
+  window.addEventListener('pointerup', function () { if (state.locked && holdActive) endLockHold(); });
+  window.addEventListener('pointercancel', function () { if (state.locked && holdActive) endLockHold(); });
+  lockHoldBtn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  lockHoldBtn.addEventListener('click', function (e) { e.preventDefault(); });
+
+  $('#storyLockBtn').addEventListener('click', activateKidsLock);
+  $('#songLockBtn').addEventListener('click', activateKidsLock);
+
+  window.addEventListener('popstate', function () {
+    if (state.locked) {
+      try { history.pushState({ kidsLock: true }, '', location.href); } catch (e) {}
+    }
+  });
+
+  /* =========================================================
+     오디오 컨트롤러 이벤트 → UI 동기화
      ========================================================= */
   var storyView = views.story;
-  var audioStory = $('#audioStory');
+  var songView = views.song;
   var storyImg = $('#storyImg');
   var storySubtitle = $('#storySubtitle');
   var storyPageCount = $('#storyPageCount');
@@ -366,8 +842,101 @@
   var storyCut = 0;
   var story = D.stories[0];
   var storyCuts = story.cuts;
-  var pendingStorySeek = null;
 
+  var songLineEls = [];
+  var songLineTimes = null;
+  var lastHiEls = null;
+  var lastHiIdx = -1;
+  var lyricRaf = 0;
+  var LYRIC_LEAD = 0.05;
+
+  P.on('trackchange', function (s) {
+    var langOnly = s.reason === 'lang';
+    if (!langOnly) state.stickerAwardedForLoad = false;
+    if (s.kind === 'story') {
+      state.corner = 'story';
+      state.storyIdx = s.index;
+    } else if (s.kind === 'song') {
+      state.corner = s.corner;
+      state.songCorner = s.corner;
+      state.songIdx = s.index;
+    }
+    updateMiniPlayer();
+    updatePlayTools();
+    updateFallbackBadges(s);
+    if (currentView === 'story' && s.kind === 'story') renderStory(!langOnly);
+    if (currentView === 'song' && s.kind === 'song') renderSong(!langOnly);
+    if (state.sleepMinutes == null) updateSleepUI(s);
+  });
+
+  P.on('play', function (s) {
+    updateStoryPlayUI();
+    updateSongUI();
+    updateMiniPlayer();
+    if (currentView === 'song' && s.kind === 'song') startLyricLoop();
+  });
+  P.on('pause', function (s) {
+    updateStoryPlayUI();
+    updateSongUI();
+    updateMiniPlayer();
+    stopLyricLoop();
+  });
+  P.on('stopped', function (s) {
+    updateStoryPlayUI();
+    updateSongUI();
+    updateMiniPlayer();
+    updateSongProgress(s);
+  });
+  P.on('ended', function (s) {
+    awardIfComplete(s);
+    updateStoryPlayUI();
+    updateSongUI();
+    updateMiniPlayer();
+  });
+  P.on('blocked', function () { showToast(t('toast.soundOn'), 2600); });
+  P.on('meta', function (s) {
+    if (currentView === 'song' && s.kind === 'song') updateSongProgress(s);
+  });
+  P.on('timeupdate', function (s) {
+    if (currentView === 'story' && s.kind === 'story') {
+      syncStoryCutByTime(s.currentTime);
+      maybeAwardNearEnd(s);
+    }
+    if (currentView === 'song' && s.kind === 'song') {
+      updateSongProgress(s);
+      highlightLyrics(songLineEls, $('#songLyrics'), s.currentTime, s.duration, songLineTimes);
+      maybeAwardNearEnd(s);
+    }
+  });
+  P.on('repeatmode', function () { updateRepeatButtons(); });
+  P.on('sleep', function (s) { updateSleepUI(s); });
+  P.on('sleeptick', function (s) { updateSleepUI(s); });
+  P.on('fade', function () { document.body.classList.add('is-sleep-fading'); });
+  P.on('sleepdone', function (s) {
+    document.body.classList.remove('is-sleep-fading');
+    updateSleepUI(s);
+    updateStoryPlayUI();
+    updateSongUI();
+    updateMiniPlayer();
+    showToast(t('sleep.doneToast'), 2800);
+  });
+  P.on('boundary', function () { showToast(t('repeat.endToast'), 1800); });
+  P.on('audiofallback', function (s) { updateFallbackBadges(s); renderCurrentForLang(); });
+  P.on('audioerror', function () { showToast('⚠️ 오디오를 불러오지 못했어요.', 2200); });
+
+  function updateFallbackBadges(s) {
+    s = s || P.getState();
+    var on = state.lang === 'en' && s.hasTrack && s.fallback;
+    var storyRow = $('#storyFallbackRow');
+    var songFb = $('#songFallback');
+    if (storyRow) storyRow.hidden = !on;
+    if ($('#storyFallback')) { $('#storyFallback').textContent = t('fallback.badge'); $('#storyFallback').title = t('fallback.title'); }
+    if (songFb) { songFb.hidden = !on; songFb.textContent = t('fallback.badge'); songFb.title = t('fallback.title'); }
+  }
+
+  /* =========================================================
+     5. 안전동화 (플립북 동화책)
+     ========================================================= */
   function buildStoryDots() {
     storyDots.innerHTML = '';
     storyCuts.forEach(function (cut, i) {
@@ -375,19 +944,24 @@
       b.type = 'button';
       b.className = 'dot';
       b.setAttribute('role', 'tab');
-      b.setAttribute('aria-label', (i + 1) + '쪽');
-      b.addEventListener('click', function () { jumpStoryToCut(i); });
+      b.setAttribute('aria-label', t('story.cutAria', { n: i + 1 }));
+      b.addEventListener('click', function () { if (state.locked) return; jumpStoryToCut(i); });
       storyDots.appendChild(b);
     });
   }
 
   function preloadStoryNeighbors(idx) {
     [idx + 1, idx - 1].forEach(function (i) {
-      if (i >= 0 && i < storyCuts.length) {
-        var im = new Image();
-        im.src = storyCuts[i].img;
-      }
+      if (i >= 0 && i < storyCuts.length) { var im = new Image(); im.src = storyCuts[i].img; }
     });
+  }
+
+  function updateStoryKoLine() {
+    var el = $('#storyKo');
+    if (!el) return;
+    var show = state.lang === 'en' && state.showKo;
+    el.hidden = !show;
+    if (show && storyCuts[storyCut]) el.innerHTML = storyCuts[storyCut].text.ko;
   }
 
   function renderStoryCut(idx, animate) {
@@ -395,8 +969,8 @@
     storyCut = idx;
     var cut = storyCuts[idx];
     if (storyImg.getAttribute('src') !== cut.img) storyImg.src = cut.img;
-    storyImg.alt = cut.alt;
-    storySubtitle.innerHTML = cut.text;
+    storyImg.alt = L(cut.alt);
+    storySubtitle.innerHTML = L(cut.text);
     storyPageCount.textContent = (idx + 1) + ' / ' + storyCuts.length;
     $$('.dot', storyDots).forEach(function (d, i) {
       d.classList.toggle('is-active', i === idx);
@@ -410,177 +984,195 @@
       void storySubtitle.offsetWidth;
       storySubtitle.classList.add('is-pop');
     }
+    updateStoryKoLine();
     preloadStoryNeighbors(idx);
   }
 
   function updateStoryPlayUI() {
-    var playing = !audioStory.paused && !audioStory.ended;
-    storyPlayIcon.textContent = playing ? '⏸' : (audioStory.ended ? '🔁' : '▶');
-    storyPlayText.textContent = playing ? '잠깐 멈춤' : (audioStory.ended ? '다시 듣기' : '이어 듣기');
+    var s = P.getState();
+    if (!storyPlayIcon) return;
+    var playing = s.playing && !s.ended;
+    storyPlayIcon.textContent = playing ? '⏸' : (s.ended ? '🔁' : '▶');
+    storyPlayText.textContent = playing ? t('story.pause') : (s.ended ? t('story.replay') : t('story.resume'));
   }
 
-  function playStory() {
-    var p = audioStory.play();
-    if (p && typeof p.catch === 'function') {
-      p.catch(function () {
-        updateStoryPlayUI();
-        showToast('🔊 소리를 켜 주세요! 재생 버튼을 눌러 주세요.');
-      });
+  function syncStoryCutByTime(t) {
+    if (!isFinite(t) || t < 0.05 || !story || !story.starts) return;
+    var idx = 0;
+    for (var i = 0; i < story.starts.length; i++) {
+      if (t >= story.starts[i] - 0.04) idx = i;
     }
-  }
-
-  function seekStory(sec) {
-    try {
-      if (audioStory.readyState >= 1) {
-        audioStory.currentTime = sec;
-        pendingStorySeek = null;
-      } else {
-        pendingStorySeek = sec;
-      }
-    } catch (e) { pendingStorySeek = sec; }
+    if (idx !== storyCut && idx < storyCuts.length) renderStoryCut(idx, true);
   }
 
   function jumpStoryToCut(idx) {
     idx = Math.max(0, Math.min(storyCuts.length - 1, idx));
     renderStoryCut(idx, true);
-    seekStory(story.starts[idx] + 0.01);
-    playStory();
+    P.seek(story.starts[idx] + 0.01);
+    if (P.audioEl.paused) P.play();
+    updateStoryPlayUI();
+  }
+
+  function renderStory(newTrack) {
+    var s = P.getState();
+    story = D.stories[state.storyIdx] || D.stories[0];
+    storyCuts = story.cuts;
+    if (newTrack) storyCut = 0;
+
+    $('#storyTitleSmall').textContent = L(story.title);
+    storyView.setAttribute('aria-label', t('story.aria', { title: L(story.title) }));
+    $('#storyLesson').innerHTML = t('story.lessonHtml', { label: t('story.lessonLabel'), lesson: L(story.lesson) });
+    $('#storyItemPos').textContent = (state.storyIdx + 1) + ' / ' + D.stories.length;
+    $('#btnStoryPrev').textContent = t('story.prevCut');
+    $('#btnStoryNext').textContent = t('story.nextCut');
+    $('#storyPrevItem').textContent = t('story.prevItem');
+    $('#storyNextItem').textContent = t('story.nextItem');
+    updateItemNavButtons('#storyPrevItem', '#storyNextItem');
+
+    buildStoryDots();
+    var cutIdx = storyCut;
+    if (!newTrack && isFinite(s.currentTime) && s.currentTime > 0.05) {
+      // 언어 전환 등: 현재 시각에 맞는 컷 유지
+      var idx = 0;
+      for (var i = 0; i < story.starts.length; i++) { if (s.currentTime >= story.starts[i] - 0.04) idx = i; }
+      cutIdx = idx;
+    }
+    renderStoryCut(cutIdx, false);
+    updateStoryPlayUI();
+    updateFallbackBadges(s);
+    updateShowKoRows();
+    updatePlayTools();
   }
 
   function enterStory() {
-    story = D.stories[state.storyIdx] || D.stories[0];
-    storyCuts = story.cuts;
-    storyCut = 0;
-    pendingStorySeek = null;
-
-    $('#storyTitleSmall').textContent = story.title;
-    $('#storyLesson').innerHTML = '🛡️ <b>안전 약속</b> · ' + story.lesson;
-    storyView.setAttribute('aria-label', '안전동화 ' + story.title);
-    $('#storyItemPos').textContent = (state.storyIdx + 1) + ' / ' + D.stories.length;
-    $('#storyPrevItem').disabled = state.storyIdx <= 0;
-    $('#storyNextItem').disabled = state.storyIdx >= D.stories.length - 1;
-
-    buildStoryDots();
-    try { audioStory.pause(); } catch (e) {}
-    audioStory.src = story.audio;
-    try { audioStory.load(); } catch (e) {}
-    try { audioStory.currentTime = 0; } catch (e) {}
-
-    renderStoryCut(0, false);
-    updateStoryPlayUI();
-    playStory();
-    try { storyView.scrollTop = 0; } catch (e) {}
+    var s = P.getState();
+    var same = s.hasTrack && s.kind === 'story' && s.corner === 'story' && s.index === state.storyIdx;
+    if (state.storyForced || !same) {
+      state.storyForced = false;
+      P.loadQueue('story', state.storyIdx, { autoplay: true });
+    } else {
+      renderStory(false);
+    }
   }
 
-  audioStory.addEventListener('play', updateStoryPlayUI);
-  audioStory.addEventListener('pause', updateStoryPlayUI);
-  audioStory.addEventListener('ended', updateStoryPlayUI);
-  audioStory.addEventListener('loadedmetadata', function () {
-    if (pendingStorySeek != null) {
-      try { audioStory.currentTime = pendingStorySeek; } catch (e) {}
-      pendingStorySeek = null;
-    }
-  });
-  audioStory.addEventListener('timeupdate', function () {
-    if (currentView !== 'story') return;
-    var t = audioStory.currentTime;
-    if (!isFinite(t) || t < 0.05) return;
-    var idx = 0;
-    for (var i = 0; i < story.starts.length; i++) {
-      if (t >= story.starts[i] - 0.04) idx = i;
-    }
-    if (idx !== storyCut) renderStoryCut(idx, true);
-  });
-
-  $('#btnStoryPlay').addEventListener('click', function () {
-    if (audioStory.paused) {
-      if (audioStory.ended) {
-        seekStory(0);
-        renderStoryCut(0, true);
-      }
-      playStory();
-    } else {
-      audioStory.pause();
-    }
-  });
-  $('#btnStoryPrev').addEventListener('click', function () { jumpStoryToCut(storyCut - 1); });
-  $('#btnStoryNext').addEventListener('click', function () { jumpStoryToCut(storyCut + 1); });
-
-  $('#storyPrevItem').addEventListener('click', function () {
-    if (state.storyIdx > 0) {
-      state.storyIdx -= 1;
-      enterStory();
-    }
-  });
-  $('#storyNextItem').addEventListener('click', function () {
-    if (state.storyIdx < D.stories.length - 1) {
-      state.storyIdx += 1;
-      enterStory();
-    }
-  });
+  $('#btnStoryPlay').addEventListener('click', function () { if (!state.locked) { P.toggle(); } });
+  $('#btnStoryPrev').addEventListener('click', function () { if (!state.locked) jumpStoryToCut(storyCut - 1); });
+  $('#btnStoryNext').addEventListener('click', function () { if (!state.locked) jumpStoryToCut(storyCut + 1); });
+  $('#storyPrevItem').addEventListener('click', function () { if (!state.locked) P.prev(); });
+  $('#storyNextItem').addEventListener('click', function () { if (!state.locked) P.next(); });
+  $('#storyShowKoBtn').addEventListener('click', function () { if (!state.locked) setShowKo(!state.showKo); });
 
   /* =========================================================
      6. 동요·자장가 (공용 플레이어)
      ========================================================= */
-  var audioSong = $('#audioSong');
-  var songView = views.song;
-  var songLineEls = [];
-  var lastHiEls = null;
-  var lastHiIdx = -1;
-  var songRepeat = $('#songRepeat');
   var songProgress = $('#songProgress');
-  var songLineTimes = null;   // 곡별 가사 줄 시작 초 배열 (data.js의 times, 안 불린 줄은 null)
-  var lyricRaf = 0;
-  var LYRIC_LEAD = 0.05;      // 보컬 시작 직전에 살짝 먼저 켜지도록 하는 선행 보정(초)
 
-  try {
-    if (localStorage.getItem('kids.lullaby.repeat') === '0') songRepeat.checked = false;
-  } catch (e) {}
+  function currentSongItem() {
+    var list = D.lists[state.songCorner] || D.lists.safetySong;
+    return list[state.songIdx] || list[0];
+  }
 
-  function renderLyrics(container, sections) {
+  function stopLyricLoop() {
+    if (lyricRaf) { cancelAnimationFrame(lyricRaf); lyricRaf = 0; }
+  }
+  function lyricTick() {
+    lyricRaf = 0;
+    var s = P.getState();
+    if (currentView !== 'song' || s.kind !== 'song' || !s.playing) return;
+    highlightLyrics(songLineEls, $('#songLyrics'), s.currentTime, s.duration, songLineTimes);
+    lyricRaf = requestAnimationFrame(lyricTick);
+  }
+  function startLyricLoop() {
+    if (!lyricRaf) lyricRaf = requestAnimationFrame(lyricTick);
+  }
+
+  function renderLyrics(item) {
+    var container = $('#songLyrics');
     container.innerHTML = '';
-    var lines = [];
-    sections.forEach(function (sec) {
+    songLineEls = [];
+    lastHiEls = null;
+    lastHiIdx = -1;
+    var flat = 0;
+    item.sections.forEach(function (sec) {
       var secEl = document.createElement('div');
       secEl.className = 'lyric-section' + (sec.tag === 'Chorus' ? ' chorus' : '');
       var tag = document.createElement('span');
       tag.className = 'lyric-tag';
-      tag.textContent = sec.tag === 'Chorus' ? '🎵 후렴' : '🎶 노랫말';
+      tag.textContent = sec.tag === 'Chorus' ? t('section.chorus') : t('section.verse');
       secEl.appendChild(tag);
-      sec.lines.forEach(function (text) {
+      sec.lines.forEach(function (lineObj) {
         var p = document.createElement('p');
         p.className = 'lyric-line';
-        p.textContent = text;
+        var idx = flat++;
+        var tm = (item.times && item.times.length === totalLinesOf(item)) ? item.times[idx] : (item.times ? item.times[idx] : null);
+        var hasTime = tm != null && isFinite(tm);
+        var main = document.createElement('span');
+        main.className = 'line-main';
+        main.textContent = L(lineObj);
+        p.appendChild(main);
+        if (state.lang === 'en' && state.showKo) {
+          var ko = document.createElement('span');
+          ko.className = 'line-ko';
+          ko.textContent = lineObj.ko;
+          p.appendChild(ko);
+        }
+        if (hasTime) {
+          p.classList.add('is-jumpable');
+          p.setAttribute('role', 'button');
+          p.tabIndex = 0;
+          p.dataset.time = String(tm);
+          p.title = t('song.tapHint');
+          p.addEventListener('click', function () {
+            if (state.locked) return;
+            P.seek(tm + 0.01);
+            if (P.audioEl.paused) P.play();
+            p.classList.remove('is-jumped');
+            void p.offsetWidth;
+            p.classList.add('is-jumped');
+            setTimeout(function () { p.classList.remove('is-jumped'); }, 650);
+            playPopTone(660);
+          });
+          p.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              if (state.locked) return;
+              P.seek(tm + 0.01);
+              if (P.audioEl.paused) P.play();
+            }
+          });
+        } else {
+          p.classList.add('is-nojump');
+          p.setAttribute('aria-disabled', 'true');
+        }
         secEl.appendChild(p);
-        lines.push(p);
+        songLineEls.push(p);
       });
       container.appendChild(secEl);
     });
-    return lines;
+    songLineTimes = (item.times && item.times.length === songLineEls.length) ? item.times : null;
+  }
+  function totalLinesOf(item) {
+    var n = 0;
+    item.sections.forEach(function (sec) { n += sec.lines.length; });
+    return n;
   }
 
   function lyricIndexAt(t, times) {
     var idx = -1;
     for (var i = 0; i < times.length; i++) {
       var ti = times[i];
-      if (ti == null || !isFinite(ti)) continue;   // 오디오에 없는 줄은 건너뜀
+      if (ti == null || !isFinite(ti)) continue;
       if (t >= ti - LYRIC_LEAD) idx = i;
       else break;
     }
-    return idx;   // 전주(첫 줄 시작 전)에는 -1 → 아무 줄도 켜지 않음
+    return idx;
   }
 
-  function highlightLyrics(els, container, t, dur, times) {
+  function highlightLyrics(els, container, tNow, dur, times) {
     if (!els || !els.length) return;
     var useTimes = times && times.length === els.length;
     if (!useTimes && (!isFinite(dur) || dur <= 0)) return;
-    var idx;
-    if (useTimes) {
-      idx = lyricIndexAt(t, times);
-    } else {
-      idx = Math.floor((t / dur) * els.length);
-      idx = Math.max(0, Math.min(els.length - 1, idx));
-    }
+    var idx = useTimes ? lyricIndexAt(tNow, times) : Math.max(0, Math.min(els.length - 1, Math.floor((tNow / dur) * els.length)));
     if (els === lastHiEls && idx === lastHiIdx) return;
     lastHiEls = els;
     lastHiIdx = idx;
@@ -595,183 +1187,915 @@
     try { container.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); } catch (e) { container.scrollTop = Math.max(0, top); }
   }
 
-  // 재생 중에는 화면 주사율(rAF)에 맞춰 가사 하이라이트를 정밀하게 옮김 (timeupdate는 0.25초 간격이라 뭉침)
-  function lyricTick() {
-    lyricRaf = 0;
-    if (currentView !== 'song' || audioSong.paused || audioSong.ended) return;
-    highlightLyrics(songLineEls, $('#songLyrics'), audioSong.currentTime, audioSong.duration, songLineTimes);
-    lyricRaf = requestAnimationFrame(lyricTick);
-  }
-  function startLyricLoop() {
-    if (!lyricRaf) lyricRaf = requestAnimationFrame(lyricTick);
-  }
-  function stopLyricLoop() {
-    if (lyricRaf) { cancelAnimationFrame(lyricRaf); lyricRaf = 0; }
-  }
-
-  function updateRangeUI(audio, range, curEl, durEl) {
-    var dur = isFinite(audio.duration) ? audio.duration : 0;
-    var pct = dur > 0 ? Math.min(100, (audio.currentTime / dur) * 100) : 0;
-    if (range) {
-      if (range.dataset.dragging !== '1') range.value = pct;
-      range.style.setProperty('--p', pct + '%');
+  function updateRangeUI(s) {
+    var dur = s.duration || 0;
+    var pct = dur > 0 ? Math.min(100, (s.currentTime / dur) * 100) : 0;
+    if (songProgress) {
+      if (songProgress.dataset.dragging !== '1') songProgress.value = pct;
+      songProgress.style.setProperty('--p', pct + '%');
     }
-    if (curEl) curEl.textContent = formatTime(audio.currentTime);
-    if (durEl) durEl.textContent = formatTime(dur);
+    $('#songTimeCur').textContent = formatTime(s.currentTime);
+    $('#songTimeDur').textContent = formatTime(dur);
+  }
+  function updateSongProgress(s) {
+    if (currentView !== 'song') return;
+    updateRangeUI(s || P.getState());
   }
 
   function updateSongUI() {
-    var playing = !audioSong.paused && !audioSong.ended;
-    $('#songPlayIcon').textContent = playing ? '⏸' : '▶';
+    var s = P.getState();
+    var playing = s.playing && !s.ended;
+    var iconEl = $('#songPlayIcon');
+    if (!iconEl) return;
+    iconEl.textContent = playing ? '⏸' : '▶';
     $('#songPlayBtn').classList.toggle('is-playing', playing);
   }
 
-  function playSong() {
-    var p = audioSong.play();
-    if (p && typeof p.catch === 'function') {
-      p.catch(function () {
-        updateSongUI();
-        showToast('🔊 소리를 켜 주세요! 재생 버튼을 눌러 주세요.');
-      });
-    }
-  }
-
-  function isNightTheme() {
-    return songView.classList.contains('theme-night');
-  }
-
-  function enterSong() {
+  function renderSong(newTrack) {
+    var s = P.getState();
     var corner = cornerMap[state.songCorner] || cornerMap.safetySong;
     var list = D.lists[state.songCorner] || D.lists.safetySong;
-    var s = list[state.songIdx] || list[0];
+    var item = list[state.songIdx] || list[0];
 
     songView.classList.remove('theme-mint', 'theme-sunny', 'theme-night');
     songView.classList.add(corner.theme);
-    songView.setAttribute('aria-label', corner.title + ' ' + s.title);
+    songView.setAttribute('aria-label', t('song.aria', { corner: L(corner.title), title: L(item.title) }));
 
     $('#songEmoji').textContent = corner.emoji;
-    $('#songTitleText').textContent = corner.title;
-    $('#songSubtitle').textContent = s.title;
-    $('#songCover').src = s.cover;
-    $('#songCover').alt = s.coverAlt || s.title;
-    $('#songCoverNote').textContent = s.note || '🎵 같이 불러요!';
-    $('#songPlayerTitle').textContent = s.title;
-
-    songLineEls = renderLyrics($('#songLyrics'), s.sections);
-    songLineTimes = (s.times && s.times.length === songLineEls.length) ? s.times : null;
-    lastHiEls = null;
-    lastHiIdx = -1;
-    stopLyricLoop();
-    $('#songLyrics').scrollTop = 0;
-
+    $('#songTitleText').textContent = L(corner.title);
+    $('#songSubtitle').textContent = L(item.title);
+    $('#songCover').src = item.cover;
+    $('#songCover').alt = L(item.coverAlt) || L(item.title);
+    $('#songCoverNote').textContent = L(item.note) || t('song.defaultNote');
+    $('#songPlayerTitle').textContent = L(item.title);
     $('#songItemPos').textContent = (state.songIdx + 1) + ' / ' + list.length;
-    $('#songPrevItem').disabled = state.songIdx <= 0;
-    $('#songNextItem').disabled = state.songIdx >= list.length - 1;
+    $('#songPrevItem').textContent = t('song.prevItem');
+    $('#songNextItem').textContent = t('song.nextItem');
+    $('#songRestartBtn').innerHTML = '⏮ <span>' + t('song.restart') + '</span>';
+    $('#songShowKoBtn').setAttribute('aria-pressed', state.showKo ? 'true' : 'false');
 
-    try { audioSong.pause(); } catch (e) {}
-    audioSong.src = s.audio;
-    try { audioSong.load(); } catch (e) {}
-    songProgress.value = 0;
-    songProgress.style.setProperty('--p', '0%');
-    $('#songTimeCur').textContent = '0:00';
-    $('#songTimeDur').textContent = '0:00';
-    try { audioSong.currentTime = 0; } catch (e) {}
+    renderLyrics(item);
+    if (newTrack) { $('#songLyrics').scrollTop = 0; }
+    updateSongProgress(s);
     updateSongUI();
-    playSong();
-    try { songView.scrollTop = 0; } catch (e) {}
+    updateFallbackBadges(s);
+    updateShowKoRows();
+    updatePlayTools();
+    highlightLyrics(songLineEls, $('#songLyrics'), s.currentTime, s.duration, songLineTimes);
+    if (s.playing && !s.ended) startLyricLoop(); else stopLyricLoop();
   }
 
-  audioSong.addEventListener('play', function () { updateSongUI(); startLyricLoop(); });
-  audioSong.addEventListener('pause', function () { updateSongUI(); stopLyricLoop(); });
-  audioSong.addEventListener('ended', function () {
-    stopLyricLoop();
-    if (currentView === 'song' && isNightTheme() && songRepeat.checked) {
-      try { audioSong.currentTime = 0; } catch (e) {}
-      playSong();
-      return;
-    }
-    updateSongUI();
-    updateRangeUI(audioSong, songProgress, $('#songTimeCur'), $('#songTimeDur'));
-    highlightLyrics(songLineEls, $('#songLyrics'), audioSong.currentTime, audioSong.duration, songLineTimes);
-  });
-  audioSong.addEventListener('loadedmetadata', function () {
-    if (currentView === 'song') updateRangeUI(audioSong, songProgress, $('#songTimeCur'), $('#songTimeDur'));
-  });
-  audioSong.addEventListener('timeupdate', function () {
-    if (currentView !== 'song') return;
-    updateRangeUI(audioSong, songProgress, $('#songTimeCur'), $('#songTimeDur'));
-    highlightLyrics(songLineEls, $('#songLyrics'), audioSong.currentTime, audioSong.duration, songLineTimes);
-  });
-
-  $('#songPlayBtn').addEventListener('click', function () {
-    if (audioSong.paused) {
-      if (audioSong.ended) {
-        try { audioSong.currentTime = 0; } catch (e) {}
-      }
-      playSong();
+  function enterSong() {
+    var s = P.getState();
+    var same = s.hasTrack && s.kind === 'song' && s.corner === state.songCorner && s.index === state.songIdx;
+    if (state.songForced || !same) {
+      state.songForced = false;
+      P.loadQueue(state.songCorner, state.songIdx, { autoplay: true });
     } else {
-      audioSong.pause();
+      renderSong(false);
     }
-  });
+  }
+
+  $('#songPlayBtn').addEventListener('click', function () { if (!state.locked) P.toggle(); });
   $('#songRestartBtn').addEventListener('click', function () {
-    try { audioSong.currentTime = 0; } catch (e) {}
-    playSong();
+    if (state.locked) return;
+    P.seek(0);
+    P.play();
   });
-
-  songRepeat.addEventListener('change', function () {
-    try { localStorage.setItem('kids.lullaby.repeat', songRepeat.checked ? '1' : '0'); } catch (e) {}
-    if (songRepeat.checked && audioSong.ended && currentView === 'song' && isNightTheme()) {
-      try { audioSong.currentTime = 0; } catch (e) {}
-      playSong();
-    }
-  });
-
-  $('#songPrevItem').addEventListener('click', function () {
-    if (state.songIdx > 0) {
-      state.songIdx -= 1;
-      enterSong();
-    }
-  });
-  $('#songNextItem').addEventListener('click', function () {
-    var list = D.lists[state.songCorner] || D.lists.safetySong;
-    if (state.songIdx < list.length - 1) {
-      state.songIdx += 1;
-      enterSong();
-    }
-  });
+  $('#songPrevItem').addEventListener('click', function () { if (!state.locked) P.prev(); });
+  $('#songNextItem').addEventListener('click', function () { if (!state.locked) P.next(); });
+  $('#songShowKoBtn').addEventListener('click', function () { if (!state.locked) setShowKo(!state.showKo); });
 
   songProgress.addEventListener('pointerdown', function () { songProgress.dataset.dragging = '1'; });
   window.addEventListener('pointerup', function () { songProgress.dataset.dragging = '0'; });
   songProgress.addEventListener('input', function () {
-    var dur = isFinite(audioSong.duration) ? audioSong.duration : 0;
+    if (state.locked) return;
+    var s = P.getState();
+    var dur = s.duration || 0;
     if (dur > 0) {
-      var t = (parseFloat(songProgress.value) / 100) * dur;
-      try { audioSong.currentTime = t; } catch (e) {}
+      var tm = (parseFloat(songProgress.value) / 100) * dur;
+      P.seek(tm);
       songProgress.style.setProperty('--p', songProgress.value + '%');
-      $('#songTimeCur').textContent = formatTime(t);
-      highlightLyrics(songLineEls, $('#songLyrics'), t, dur, songLineTimes);
+      $('#songTimeCur').textContent = formatTime(tm);
+      highlightLyrics(songLineEls, $('#songLyrics'), tm, dur, songLineTimes);
     }
   });
 
-  /* ---------------- 키보드: Esc로 목록·놀이방으로 ---------------- */
+  /* =========================================================
+     하단 미니 플레이어 바
+     ========================================================= */
+  function updateMiniPlayer() {
+    var s = P.getState();
+    var bar = $('#miniPlayer');
+    if (!bar) return;
+    var show = s.hasTrack && currentView !== 'story' && currentView !== 'song' && !state.locked;
+    bar.hidden = !show;
+    document.body.classList.toggle('has-mini-player', show);
+    if (!show) return;
+    var item = s.track;
+    var cover = s.kind === 'story'
+      ? (item.thumb || (item.cuts && item.cuts[0] && item.cuts[0].img))
+      : item.cover;
+    if (cover) $('#miniCover').src = cover;
+    $('#miniCover').alt = '';
+    $('#miniTitle').textContent = L(item.title);
+    var cornerTitle = s.kind === 'story' ? L(cornerMap.story.title) : L((cornerMap[s.corner] || {}).title || '');
+    $('#miniSub').textContent = cornerTitle + ' · ' + (s.index + 1) + ' / ' + s.total;
+    $('#miniPlay').textContent = s.playing && !s.ended ? '⏸' : '▶';
+    $('#miniPlay').setAttribute('aria-label', s.playing && !s.ended ? t('mini.pauseAria') : t('mini.playAria'));
+    $('#miniPrev').disabled = !P.canPrev();
+    $('#miniNext').disabled = !P.canNext();
+    $('#miniInfo').title = t('mini.return');
+    $('#miniInfo').setAttribute('aria-label', t('mini.return') + ': ' + L(item.title));
+  }
+
+  function returnToPlayer() {
+    if (state.locked) return;
+    var s = P.getState();
+    if (!s.hasTrack) return;
+    if (s.kind === 'story') {
+      state.corner = 'story';
+      state.storyIdx = s.index;
+      state.storyForced = false;
+      goTo('story');
+    } else {
+      state.corner = s.corner;
+      state.songCorner = s.corner;
+      state.songIdx = s.index;
+      state.songForced = false;
+      goTo('song');
+    }
+  }
+  $('#miniInfo').addEventListener('click', returnToPlayer);
+  $('#miniPlay').addEventListener('click', function () { if (!state.locked) P.toggle(); });
+  $('#miniPrev').addEventListener('click', function () { if (!state.locked) P.prev(); });
+  $('#miniNext').addEventListener('click', function () { if (!state.locked) P.next(); });
+
+  /* =========================================================
+     칭찬 스티커 (localStorage 영구 저장)
+     ========================================================= */
+  var stickers = loadStickers();
+
+  function loadStickers() {
+    try {
+      var a = JSON.parse(lsGet('kids.v3.stickers', '[]'));
+      if (!Array.isArray(a)) return [];
+      return a.filter(function (x) { return x && (x.type === 'story' || x.type === 'song' || x.type === 'quiz') && x.id; });
+    } catch (e) { return []; }
+  }
+  function saveStickers() { lsSet('kids.v3.stickers', JSON.stringify(stickers)); }
+
+  function findSongById(id) {
+    var found = null;
+    ['safetySong', 'funSong', 'lullaby'].forEach(function (k) {
+      (D.lists[k] || []).forEach(function (x) { if (x.id === id) found = x; });
+    });
+    return found;
+  }
+  function stickerInfo(entry) {
+    if (entry.type === 'story') {
+      var st = null;
+      D.stories.forEach(function (x) { if (x.id === entry.id) st = x; });
+      return { emoji: '📖', badge: '⭐', color: '#FF8B73', typeLabel: t('st.type.story'), title: st ? L(st.title) : entry.id };
+    }
+    if (entry.type === 'song') {
+      var sg = findSongById(entry.id);
+      return { emoji: '🎵', badge: '🌟', color: '#FFB450', typeLabel: t('st.type.song'), title: sg ? L(sg.title) : entry.id };
+    }
+    var q = null;
+    D.playroom.quiz.forEach(function (x) { if (x.id === entry.id) q = x; });
+    return { emoji: '⭕', badge: '🏅', color: '#57B894', typeLabel: t('st.type.quiz'), title: q ? L(q.label) : entry.id };
+  }
+  function addSticker(type, id) {
+    var entry = { type: type, id: id, ts: Date.now() };
+    stickers.push(entry);
+    saveStickers();
+    var info = stickerInfo(entry);
+    showToast(t('st.earnedToast', { what: info.typeLabel + ' · ' + info.title }), 2600);
+    playStickerSound();
+    document.body.dataset.stickerCount = String(stickers.length);
+    if (currentView === 'playroom') {
+      if (state.playroomPanel === 'stickers') renderStickerPanel();
+      else if (state.playroomPanel === null) renderPlayroomGrid();
+      // quiz 패널은 답 선택 직후 renderQuizPanel이 이어서 그리므로 여기서 다시 그리지 않음
+    }
+    return entry;
+  }
+  function awardIfComplete(s) {
+    if (!s || !s.hasTrack || state.stickerAwardedForLoad) return;
+    state.stickerAwardedForLoad = true;
+    addSticker(s.kind === 'story' ? 'story' : 'song', s.track.id);
+  }
+  function maybeAwardNearEnd(s) {
+    if (!s || !s.hasTrack || state.stickerAwardedForLoad) return;
+    var dur = s.duration || 0;
+    if (dur > 0 && s.currentTime >= dur - 0.35) awardIfComplete(s);
+  }
+
+  /* =========================================================
+     7. 놀이방 (4가지 코너)
+     ========================================================= */
+  var PLAYROOM_META = {
+    soundboard: { emoji: '🔊', titleKey: 'pr.soundboard.title', subKey: 'pr.soundboard.sub' },
+    quiz: { emoji: '⭕', titleKey: 'pr.quiz.title', subKey: 'pr.quiz.sub' },
+    stickers: { emoji: '⭐', titleKey: 'pr.stickers.title', subKey: 'pr.stickers.sub' },
+    rhythm: { emoji: '👏', titleKey: 'pr.rhythm.title', subKey: 'pr.rhythm.sub' }
+  };
+
+  function enterPlayroom() {
+    // 허브에서 새로 들어올 때는 4가지 코너 목록부터
+    state.playroomPanel = null;
+    stopChant();
+    renderPlayroom();
+  }
+
+  function openPlayroomPanel(id) {
+    if (state.locked) return;
+    state.playroomPanel = id;
+    if (id === 'quiz' && !state.quiz) resetQuiz();
+    stopChant();
+    renderPlayroom();
+    try { views.playroom.scrollTop = 0; } catch (e) {}
+    playPopTone(700);
+  }
+  function closePlayroomPanel() {
+    if (state.locked) return;
+    state.playroomPanel = null;
+    stopChant();
+    renderPlayroom();
+    try { views.playroom.scrollTop = 0; } catch (e) {}
+  }
+
+  function renderPlayroom() {
+    var inPanel = !!state.playroomPanel;
+    var meta = inPanel ? PLAYROOM_META[state.playroomPanel] : null;
+
+    $('#btnPlayroomBack').setAttribute('aria-label', inPanel ? t('playroom.backGridAria') : t('playroom.backHubAria'));
+    $('#playroomBackLabel').textContent = inPanel ? t('playroom.backGrid') : t('playroom.backHub');
+    $('#playroomEmoji').textContent = inPanel && meta ? meta.emoji : '🎪';
+    $('#playroomTitle').textContent = inPanel && meta ? t(meta.titleKey) : t('playroom.title');
+    $('#playroomSub').textContent = inPanel && meta ? t(meta.subKey) : t('playroom.sub');
+    var badge = $('#playroomBadge');
+    badge.hidden = inPanel;
+    badge.textContent = t('playroom.badge');
+
+    var grid = $('#playroomGrid');
+    grid.hidden = inPanel;
+    if (!inPanel) renderPlayroomGrid();
+
+    var panels = ['soundboard', 'quiz', 'stickers', 'rhythm'];
+    panels.forEach(function (id) {
+      var el = $('#panel-' + id);
+      if (!el) return;
+      var active = inPanel && state.playroomPanel === id;
+      el.hidden = !active;
+      if (active) {
+        if (id === 'soundboard') renderSoundboardPanel();
+        else if (id === 'quiz') renderQuizPanel();
+        else if (id === 'stickers') renderStickerPanel();
+        else if (id === 'rhythm') renderRhythmPanel();
+      } else if (id !== 'rhythm') {
+        // 패널 비우기 (리듬 타이머 정리는 stopChant에서)
+        el.innerHTML = '';
+      }
+    });
+  }
+
+  function renderPlayroomGrid() {
+    var grid = $('#playroomGrid');
+    grid.innerHTML = '';
+    var cards = [
+      { id: 'soundboard', emoji: '🔊', titleKey: 'pr.soundboard.title', subKey: 'pr.soundboard.sub', cls: 'prc-soundboard' },
+      { id: 'quiz', emoji: '⭕', titleKey: 'pr.quiz.title', subKey: 'pr.quiz.sub', cls: 'prc-quiz' },
+      { id: 'stickers', emoji: '⭐', titleKey: 'pr.stickers.title', subKey: 'pr.stickers.sub', cls: 'prc-stickers' },
+      { id: 'rhythm', emoji: '👏', titleKey: 'pr.rhythm.title', subKey: 'pr.rhythm.sub', cls: 'prc-rhythm' }
+    ];
+    cards.forEach(function (c) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'playroom-card ' + c.cls;
+      btn.dataset.panel = c.id;
+      btn.setAttribute('aria-label', t('pr.cardAria', { title: t(c.titleKey), sub: t(c.subKey) }));
+      var em = document.createElement('span');
+      em.className = 'pc-emoji';
+      em.setAttribute('aria-hidden', 'true');
+      em.textContent = c.emoji;
+      var body = document.createElement('span');
+      body.className = 'pc-body';
+      var tt = document.createElement('span');
+      tt.className = 'pc-title';
+      tt.textContent = t(c.titleKey);
+      var ss = document.createElement('span');
+      ss.className = 'pc-sub';
+      ss.textContent = t(c.subKey);
+      body.appendChild(tt); body.appendChild(ss);
+      var go = document.createElement('span');
+      go.className = 'pc-go';
+      go.setAttribute('aria-hidden', 'true');
+      go.textContent = '▶';
+      btn.appendChild(em); btn.appendChild(body); btn.appendChild(go);
+      if (c.id === 'stickers' && stickers.length > 0) {
+        var b = document.createElement('span');
+        b.className = 'pc-badge';
+        b.textContent = String(stickers.length);
+        btn.appendChild(b);
+      }
+      btn.addEventListener('click', function () { openPlayroomPanel(c.id); });
+      grid.appendChild(btn);
+    });
+  }
+
+  /* ---------------- 놀이방 1: 사운드 보드 ---------------- */
+  function renderSoundboardPanel() {
+    var panel = $('#panel-soundboard');
+    panel.innerHTML = '';
+    var cats = D.playroom.soundboard.categories;
+    if (state.sbCat < 0 || state.sbCat >= cats.length) state.sbCat = 0;
+    var cat = cats[state.sbCat];
+
+    var tabs = document.createElement('div');
+    tabs.className = 'sb-tabs';
+    tabs.setAttribute('role', 'tablist');
+    cats.forEach(function (c, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sb-tab' + (i === state.sbCat ? ' is-active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', i === state.sbCat ? 'true' : 'false');
+      b.innerHTML = '<span aria-hidden="true">' + c.emoji + '</span> <span>' + L(c.title) + '</span>';
+      b.addEventListener('click', function () {
+        if (state.locked) return;
+        state.sbCat = i;
+        playPopTone(620 + i * 60);
+        renderSoundboardPanel();
+      });
+      tabs.appendChild(b);
+    });
+    panel.appendChild(tabs);
+
+    var hint = document.createElement('p');
+    hint.className = 'panel-hint';
+    hint.textContent = t('sb.tapHint');
+    panel.appendChild(hint);
+
+    var grid = document.createElement('div');
+    grid.className = 'sb-grid';
+    grid.style.setProperty('--sb-tint', cat.tint || '#FFE9D2');
+    cat.words.forEach(function (w) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sb-word';
+      var wordPrimary = state.lang === 'en' ? w.en : w.ko;
+      var wordOther = state.lang === 'en' ? w.ko : w.en;
+      btn.dataset.word = wordPrimary;
+      btn.dataset.lang = state.lang;
+      btn.setAttribute('aria-label', t('sb.aria', { word: wordPrimary }));
+      var dotStyle = w.color ? ' style="--dot-color:' + w.color + '"' : '';
+      btn.innerHTML =
+        '<span class="sb-emoji" aria-hidden="true">' + w.emoji + '</span>' +
+        '<span class="sb-word-main">' + escapeHtml(wordPrimary) + '</span>' +
+        '<span class="sb-word-other">' + escapeHtml(wordOther) + '</span>' +
+        '<span class="sb-speaker" aria-hidden="true"' + dotStyle + '>🔊</span>';
+      btn.addEventListener('click', function () {
+        if (state.locked) return;
+        speakWord(w, btn);
+      });
+      grid.appendChild(btn);
+    });
+    panel.appendChild(grid);
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function speakWord(w, btn) {
+    var word = state.lang === 'en' ? w.en : w.ko;
+    var langTag = state.lang === 'en' ? 'en-US' : 'ko-KR';
+    btn.classList.remove('is-speaking');
+    void btn.offsetWidth;
+    btn.classList.add('is-speaking');
+    setTimeout(function () { btn.classList.remove('is-speaking'); }, 800);
+    playPopTone(state.lang === 'en' ? 880 : 660);
+    var spoken = speak(word, langTag);
+    try { document.body.dataset.lastSpoken = word; document.body.dataset.lastSpokenEngine = spoken ? 'speechSynthesis' : 'tone'; } catch (e) {}
+    showToast(t('sb.toast', { ko: w.ko, en: w.en }), 1700);
+  }
+
+  /* ---------------- 놀이방 2: 안전 OX 퀴즈 ---------------- */
+  function resetQuiz() {
+    state.quiz = { idx: 0, score: 0, answered: false, chosen: null, done: false, earned: 0 };
+  }
+  function renderQuizPanel() {
+    var panel = $('#panel-quiz');
+    panel.innerHTML = '';
+    if (!state.quiz) resetQuiz();
+    var quiz = D.playroom.quiz;
+    var sq = state.quiz;
+
+    if (sq.done) { renderQuizResult(panel); return; }
+
+    var q = quiz[sq.idx];
+    var total = quiz.length;
+
+    var top = document.createElement('div');
+    top.className = 'quiz-top';
+    var prog = document.createElement('span');
+    prog.className = 'quiz-progress';
+    prog.id = 'quizProgress';
+    prog.textContent = t('quiz.progress', { i: sq.idx + 1, n: total });
+    var scoreEl = document.createElement('span');
+    scoreEl.className = 'quiz-score-mini';
+    scoreEl.textContent = '⭐ ' + sq.score;
+    top.appendChild(prog); top.appendChild(scoreEl);
+    panel.appendChild(top);
+
+    var barWrap = document.createElement('div');
+    barWrap.className = 'quiz-bar';
+    var barFill = document.createElement('div');
+    barFill.className = 'quiz-bar-fill';
+    barFill.style.width = Math.round((sq.idx / total) * 100) + '%';
+    barWrap.appendChild(barFill);
+    panel.appendChild(barWrap);
+
+    var card = document.createElement('div');
+    card.className = 'quiz-card';
+    var qEmoji = document.createElement('div');
+    qEmoji.className = 'quiz-emoji';
+    qEmoji.setAttribute('aria-hidden', 'true');
+    qEmoji.textContent = q.emoji;
+    var qText = document.createElement('p');
+    qText.className = 'quiz-question';
+    qText.id = 'quizQuestion';
+    qText.textContent = L(q.q);
+    card.appendChild(qEmoji); card.appendChild(qText);
+    panel.appendChild(card);
+
+    var opts = document.createElement('div');
+    opts.className = 'quiz-opts';
+    [true, false].forEach(function (val) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'quiz-opt ' + (val ? 'quiz-o' : 'quiz-x');
+      b.dataset.answer = val ? 'O' : 'X';
+      b.setAttribute('aria-label', val ? t('quiz.O') : t('quiz.X'));
+      b.disabled = sq.answered;
+      if (sq.answered) {
+        if (sq.chosen === val) b.classList.add(val === q.answer ? 'is-correct' : 'is-wrong');
+        if (q.answer === val) b.classList.add('is-answer');
+      }
+      b.innerHTML = '<span class="opt-mark" aria-hidden="true">' + (val ? '⭕' : '❌') + '</span><span class="opt-label">' + escapeHtml(val ? t('quiz.Oshort') : t('quiz.Xshort')) + '</span>';
+      b.addEventListener('click', function () { chooseQuizAnswer(val); });
+      opts.appendChild(b);
+    });
+    panel.appendChild(opts);
+
+    if (sq.answered) {
+      var correct = sq.chosen === q.answer;
+      var fb = document.createElement('div');
+      fb.className = 'quiz-feedback ' + (correct ? 'is-correct' : 'is-wrong');
+      fb.id = 'quizFeedback';
+      var fbTitle = document.createElement('p');
+      fbTitle.className = 'quiz-fb-title';
+      fbTitle.textContent = correct ? t('quiz.correct') : t('quiz.wrong');
+      fb.appendChild(fbTitle);
+      if (correct) {
+        var earned = document.createElement('p');
+        earned.className = 'quiz-fb-earned';
+        earned.textContent = t('quiz.stickerEarned');
+        fb.appendChild(earned);
+      }
+      var ex = document.createElement('p');
+      ex.className = 'quiz-explain';
+      ex.innerHTML = '<b>' + escapeHtml(t('quiz.explainLabel')) + '</b> ' + escapeHtml(L(q.explain));
+      fb.appendChild(ex);
+      panel.appendChild(fb);
+
+      var nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'btn btn-primary quiz-next';
+      nextBtn.id = 'quizNextBtn';
+      nextBtn.textContent = sq.idx < total - 1 ? t('quiz.next') : t('quiz.finish');
+      nextBtn.addEventListener('click', function () {
+        if (state.locked) return;
+        if (sq.idx < total - 1) {
+          sq.idx += 1; sq.answered = false; sq.chosen = null;
+          renderQuizPanel();
+          try { views.playroom.scrollTop = 0; } catch (e) {}
+        } else {
+          sq.done = true;
+          renderQuizPanel();
+          try { views.playroom.scrollTop = 0; } catch (e) {}
+        }
+      });
+      panel.appendChild(nextBtn);
+    }
+  }
+
+  function chooseQuizAnswer(val) {
+    if (state.locked) return;
+    var sq = state.quiz;
+    if (!sq || sq.answered || sq.done) return;
+    var q = D.playroom.quiz[sq.idx];
+    sq.answered = true;
+    sq.chosen = val;
+    var correct = val === q.answer;
+    if (correct) {
+      sq.score += 1;
+      sq.earned += 1;
+      playCorrect();
+      addSticker('quiz', q.id);
+    } else {
+      playWrong();
+    }
+    renderQuizPanel();
+  }
+
+  function renderQuizResult(panel) {
+    var sq = state.quiz;
+    var quiz = D.playroom.quiz;
+    var total = quiz.length;
+    var ratio = total ? sq.score / total : 0;
+    var emoji = ratio >= 0.9 ? '🏆' : (ratio >= 0.6 ? '🌟' : '💪');
+
+    var box = document.createElement('div');
+    box.className = 'quiz-result';
+    box.id = 'quizResult';
+    box.innerHTML =
+      '<div class="quiz-result-emoji" aria-hidden="true">' + emoji + '</div>' +
+      '<h3 class="quiz-result-title">' + escapeHtml(t('quiz.doneTitle')) + '</h3>' +
+      '<p class="quiz-result-score">' + escapeHtml(t('quiz.score', { score: sq.score, total: total })) + '</p>' +
+      '<p class="quiz-result-earned">' + escapeHtml(t('quiz.earned', { n: sq.earned })) + '</p>';
+    panel.appendChild(box);
+
+    var actions = document.createElement('div');
+    actions.className = 'quiz-result-actions';
+    var retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'btn btn-primary';
+    retry.id = 'quizRetryBtn';
+    retry.textContent = t('quiz.retry');
+    retry.addEventListener('click', function () { if (state.locked) return; resetQuiz(); renderQuizPanel(); });
+    var toBoard = document.createElement('button');
+    toBoard.type = 'button';
+    toBoard.className = 'btn btn-soft';
+    toBoard.id = 'quizToBoardBtn';
+    toBoard.textContent = t('quiz.toBoard');
+    toBoard.addEventListener('click', function () { openPlayroomPanel('stickers'); });
+    var toRoom = document.createElement('button');
+    toRoom.type = 'button';
+    toRoom.className = 'btn btn-soft';
+    toRoom.textContent = t('quiz.toPlayroom');
+    toRoom.addEventListener('click', function () { closePlayroomPanel(); });
+    actions.appendChild(retry);
+    actions.appendChild(toBoard);
+    actions.appendChild(toRoom);
+    panel.appendChild(actions);
+  }
+
+  /* ---------------- 놀이방 3: 칭찬 스티커판 ---------------- */
+  var resetArmed = false, resetTimer = null;
+
+  function fmtStampDate(ts) {
+    var d = new Date(ts || Date.now());
+    var mm = d.getMonth() + 1, dd = d.getDate(), hh = d.getHours(), mi = d.getMinutes();
+    return (mm < 10 ? '0' + mm : mm) + '/' + (dd < 10 ? '0' + dd : dd) + ' ' + (hh < 10 ? '0' + hh : hh) + ':' + (mi < 10 ? '0' + mi : mi);
+  }
+
+  function renderStickerPanel() {
+    var panel = $('#panel-stickers');
+    panel.innerHTML = '';
+    resetArmed = false;
+    clearTimeout(resetTimer);
+
+    var head = document.createElement('div');
+    head.className = 'st-head';
+    var count = document.createElement('div');
+    count.className = 'st-count';
+    count.id = 'stickerCount';
+    count.innerHTML = '<span class="st-count-emoji" aria-hidden="true">⭐</span> <span>' + escapeHtml(t('st.count', { n: stickers.length })) + '</span>';
+    var resetBtn = document.createElement('button');
+    resetBtn.type = 'button';
+    resetBtn.className = 'st-reset';
+    resetBtn.id = 'stickerResetBtn';
+    resetBtn.textContent = t('st.reset');
+    resetBtn.addEventListener('click', function () {
+      if (state.locked) return;
+      if (!resetArmed) {
+        resetArmed = true;
+        resetBtn.textContent = t('st.resetConfirm');
+        resetBtn.classList.add('is-arming');
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(function () { resetArmed = false; renderStickerPanel(); }, 3200);
+        return;
+      }
+      stickers = [];
+      saveStickers();
+      resetArmed = false;
+      clearTimeout(resetTimer);
+      showToast(t('st.resetDone'), 1800);
+      document.body.dataset.stickerCount = '0';
+      renderStickerPanel();
+      playPopTone(420);
+    });
+    head.appendChild(count);
+    head.appendChild(resetBtn);
+    panel.appendChild(head);
+
+    var board = document.createElement('div');
+    board.className = 'st-board';
+    board.id = 'stickerBoard';
+    var cells = Math.max(24, Math.ceil(stickers.length / 8) * 8);
+    cells = Math.min(cells, 120);
+    var shown = stickers.slice(-cells);
+    for (var i = 0; i < cells; i++) {
+      var cell = document.createElement('div');
+      cell.className = 'st-cell';
+      var entry = shown[i];
+      if (entry) {
+        var info = stickerInfo(entry);
+        cell.classList.add('is-filled');
+        cell.style.setProperty('--stamp-color', info.color);
+        cell.style.setProperty('--stamp-tilt', ((i % 5) - 2) * 2.4 + 'deg');
+        cell.dataset.type = entry.type;
+        cell.dataset.id = entry.id;
+        cell.title = info.typeLabel + ' · ' + info.title;
+        cell.innerHTML = '<span class="st-stamp" aria-hidden="true">' + info.emoji + '</span><span class="st-spark" aria-hidden="true">✨</span>';
+        if (Date.now() - (entry.ts || 0) < 4000) cell.classList.add('is-new');
+      } else {
+        cell.classList.add('is-empty');
+        cell.innerHTML = '<span class="st-empty-star" aria-hidden="true">☆</span>';
+      }
+      board.appendChild(cell);
+    }
+    panel.appendChild(board);
+
+    var histTitle = document.createElement('h3');
+    histTitle.className = 'st-hist-title';
+    histTitle.textContent = t('st.history');
+    panel.appendChild(histTitle);
+
+    var hist = document.createElement('ul');
+    hist.className = 'st-history';
+    hist.id = 'stickerHistory';
+    if (!stickers.length) {
+      var empty = document.createElement('li');
+      empty.className = 'st-empty-msg';
+      empty.textContent = t('st.empty');
+      hist.appendChild(empty);
+    } else {
+      stickers.slice().reverse().forEach(function (entry) {
+        var info = stickerInfo(entry);
+        var li = document.createElement('li');
+        li.className = 'st-history-item';
+        li.dataset.type = entry.type;
+        li.innerHTML =
+          '<span class="st-h-emoji" aria-hidden="true" style="background:' + info.color + '22;border-color:' + info.color + '">' + info.emoji + '</span>' +
+          '<span class="st-h-body"><b>' + escapeHtml(info.typeLabel) + '</b><span>' + escapeHtml(info.title) + '</span></span>' +
+          '<time class="st-h-time">' + escapeHtml(fmtStampDate(entry.ts)) + '</time>';
+        hist.appendChild(li);
+      });
+    }
+    panel.appendChild(hist);
+    document.body.dataset.stickerCount = String(stickers.length);
+  }
+
+  /* ---------------- 놀이방 4: 리듬·박수 놀이 ---------------- */
+  function stopChant() {
+    state.rhythmPlaying = false;
+    if (state.rhythmTimer) { clearTimeout(state.rhythmTimer); state.rhythmTimer = null; }
+    $$('.chant-step.is-beat').forEach(function (el) { el.classList.remove('is-beat'); });
+    updateChantPlayBtn();
+  }
+
+  function updateChantPlayBtn() {
+    var btn = $('#rhythmPlayBtn');
+    if (!btn) return;
+    btn.textContent = state.rhythmPlaying ? t('rh.stop') : t('rh.play');
+    btn.classList.toggle('is-playing', state.rhythmPlaying);
+  }
+
+  function bounceStage() {
+    var stage = $('#rhythmBounce');
+    if (!stage) return;
+    stage.classList.remove('is-bounce');
+    void stage.offsetWidth;
+    stage.classList.add('is-bounce');
+  }
+
+  function renderRhythmPanel() {
+    var panel = $('#panel-rhythm');
+    stopChant();
+    panel.innerHTML = '';
+    var R = D.playroom.rhythm;
+    if (state.rhythmChant < 0 || state.rhythmChant >= R.chants.length) state.rhythmChant = 0;
+    var chant = R.chants[state.rhythmChant];
+
+    var hint = document.createElement('p');
+    hint.className = 'panel-hint';
+    hint.textContent = t('rh.tapHint');
+    panel.appendChild(hint);
+
+    /* 챈트 선택 */
+    var chantLabel = document.createElement('p');
+    chantLabel.className = 'rh-section-label';
+    chantLabel.textContent = t('rh.chantLabel');
+    panel.appendChild(chantLabel);
+
+    var chantTabs = document.createElement('div');
+    chantTabs.className = 'rh-chant-tabs';
+    R.chants.forEach(function (c, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'rh-chant-tab' + (i === state.rhythmChant ? ' is-active' : '');
+      b.dataset.chant = c.id;
+      b.innerHTML = '<span aria-hidden="true">' + c.emoji + '</span> <span>' + escapeHtml(L(c.title)) + '</span>';
+      b.addEventListener('click', function () {
+        if (state.locked) return;
+        stopChant();
+        state.rhythmChant = i;
+        playPopTone(640 + i * 80);
+        renderRhythmPanel();
+      });
+      chantTabs.appendChild(b);
+    });
+    panel.appendChild(chantTabs);
+
+    var chantBox = document.createElement('div');
+    chantBox.className = 'rh-chant-box';
+    var bounce = document.createElement('div');
+    bounce.className = 'rhythm-bounce';
+    bounce.id = 'rhythmBounce';
+    bounce.setAttribute('aria-hidden', 'true');
+    bounce.textContent = chant.emoji;
+    chantBox.appendChild(bounce);
+
+    var steps = document.createElement('div');
+    steps.className = 'chant-steps';
+    steps.setAttribute('role', 'group');
+    steps.setAttribute('aria-label', L(chant.title));
+    chant.steps.forEach(function (step, idx) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chant-step';
+      b.dataset.step = String(idx);
+      var note = R.xylophone[step.note % R.xylophone.length];
+      b.style.setProperty('--step-color', note ? note.color : '#FFB450');
+      b.innerHTML = '<span class="step-num">' + (idx + 1) + '</span><span class="step-label">' + escapeHtml(L(step.label)) + '</span>';
+      b.addEventListener('click', function () {
+        if (state.locked) return;
+        triggerChantStep(idx, true);
+      });
+      steps.appendChild(b);
+    });
+    chantBox.appendChild(steps);
+    panel.appendChild(chantBox);
+
+    var playBtn = document.createElement('button');
+    playBtn.type = 'button';
+    playBtn.className = 'btn btn-primary rh-play-btn';
+    playBtn.id = 'rhythmPlayBtn';
+    playBtn.textContent = state.rhythmPlaying ? t('rh.stop') : t('rh.play');
+    playBtn.addEventListener('click', function () {
+      if (state.locked) return;
+      if (state.rhythmPlaying) stopChant(); else playChant();
+    });
+    panel.appendChild(playBtn);
+
+    /* 악기 패드 */
+    var instLabel = document.createElement('p');
+    instLabel.className = 'rh-section-label';
+    instLabel.textContent = t('rh.instrumentLabel');
+    panel.appendChild(instLabel);
+
+    var pads = document.createElement('div');
+    pads.className = 'rh-pads';
+    R.instruments.forEach(function (inst) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'rh-pad rh-pad-' + inst.sound;
+      b.dataset.sound = inst.sound;
+      b.style.setProperty('--pad-color', inst.color);
+      b.setAttribute('aria-label', L(inst.label));
+      b.innerHTML = '<span class="pad-emoji" aria-hidden="true">' + inst.emoji + '</span><span class="pad-label">' + escapeHtml(L(inst.label)) + '</span>';
+      b.addEventListener('click', function () {
+        if (state.locked) return;
+        playInstrument(inst.sound);
+        b.classList.remove('is-hit'); void b.offsetWidth; b.classList.add('is-hit');
+        bounceStage();
+      });
+      pads.appendChild(b);
+    });
+    panel.appendChild(pads);
+
+    /* 실로폰 음계 */
+    var xLabel = document.createElement('p');
+    xLabel.className = 'rh-section-label';
+    xLabel.textContent = t('rh.xyloLabel');
+    panel.appendChild(xLabel);
+
+    var xylo = document.createElement('div');
+    xylo.className = 'rh-xylo';
+    R.xylophone.forEach(function (note, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'xylo-key';
+      b.dataset.freq = String(note.freq);
+      b.style.setProperty('--key-color', note.color);
+      b.style.height = (108 - i * 6) + 'px';
+      b.setAttribute('aria-label', L(note.label));
+      b.textContent = L(note.label);
+      b.addEventListener('click', function () {
+        if (state.locked) return;
+        playXylo(note.freq);
+        b.classList.remove('is-hit'); void b.offsetWidth; b.classList.add('is-hit');
+        bounceStage();
+      });
+      xylo.appendChild(b);
+    });
+    panel.appendChild(xylo);
+  }
+
+  function playInstrument(sound) {
+    if (sound === 'clap') playClap();
+    else if (sound === 'drum') playDrum();
+    else if (sound === 'tambourine') playTambourine();
+    else playClap();
+  }
+
+  function triggerChantStep(idx, manual) {
+    var R = D.playroom.rhythm;
+    var chant = R.chants[state.rhythmChant];
+    if (!chant) return;
+    var step = chant.steps[idx];
+    var els = $$('.chant-step', $('#panel-rhythm'));
+    els.forEach(function (el, i) { el.classList.toggle('is-beat', i === idx); });
+    var el = els[idx];
+    if (el) { el.classList.remove('is-pop'); void el.offsetWidth; el.classList.add('is-pop'); }
+    bounceStage();
+    if (step && typeof step.note === 'number') {
+      var note = R.xylophone[step.note % R.xylophone.length];
+      if (note) playXylo(note.freq); else playClap();
+    } else {
+      playClap();
+    }
+    try { document.body.dataset.lastBeat = String(idx + 1); } catch (e) {}
+  }
+
+  function playChant() {
+    if (state.locked) return;
+    stopChant();
+    state.rhythmPlaying = true;
+    updateChantPlayBtn();
+    var i = 0;
+    var stepsLen = D.playroom.rhythm.chants[state.rhythmChant].steps.length;
+    function stepNext() {
+      if (!state.rhythmPlaying) return;
+      if (i >= stepsLen) { stopChant(); return; }
+      var idx = i++;
+      if (state.playroomPanel === 'rhythm') triggerChantStep(idx, false);
+      state.rhythmTimer = setTimeout(stepNext, 480);
+    }
+    stepNext();
+  }
+
+  $('#btnPlayroomBack').addEventListener('click', function () {
+    if (state.locked) return;
+    if (state.playroomPanel) closePlayroomPanel(); else goTo('hub');
+  });
+
+  /* =========================================================
+     키보드 · 전역 핸들러
+     ========================================================= */
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
+    if (state.locked) { e.preventDefault(); return; }
+    if (state.sleepOpen) { closeSleepPanel(); return; }
     if (currentView === 'story' || currentView === 'song') goTo('list');
     else if (currentView === 'list') goTo('hub');
+    else if (currentView === 'playroom') { if (state.playroomPanel) closePlayroomPanel(); else goTo('hub'); }
+  });
+
+  $$('.lang-btn', $('#langToggle')).forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (state.locked) return;
+      setLang(b.dataset.lang);
+      playPopTone(b.dataset.lang === 'en' ? 780 : 640);
+    });
   });
 
   /* =========================================================
      콘텐츠 보호 — 복사·선택·드래그·우클릭/길게 눌러 저장 방지
      (SEO를 위해 HTML 본문 구조와 텍스트는 그대로 유지)
      ========================================================= */
-  var PROTECT_MSG = '🔒 우리들의 어린이집 콘텐츠는 무단 복제·저장을 금지합니다.';
-
   function isEditableTarget(target) {
     if (!target || !target.tagName) return false;
     var tag = target.tagName.toLowerCase();
     return tag === 'input' || tag === 'textarea' || tag === 'select' || target.isContentEditable === true;
   }
-
   function blockProtectEvent(e) {
     if (isEditableTarget(e.target)) return;
     e.preventDefault();
@@ -783,54 +2107,83 @@
       if (isEditableTarget(e.target)) return;
       e.preventDefault();
       try {
-        if (e.clipboardData) {
-          e.clipboardData.setData('text/plain', '© 우리들의 어린이집 (kids.hancum.com) — 무단 복제를 금지합니다.');
-        }
+        if (e.clipboardData) e.clipboardData.setData('text/plain', t('toast.protectShort'));
       } catch (err) {}
-      showToast(PROTECT_MSG);
+      showToast(t('toast.protect'));
     }, true);
   });
-
   document.addEventListener('selectstart', blockProtectEvent, true);
   document.addEventListener('dragstart', blockProtectEvent, true);
 
   document.addEventListener('contextmenu', function (e) {
     if (isEditableTarget(e.target)) return;
     e.preventDefault();
-    var t = e.target;
-    var onMedia = t && (t.tagName === 'IMG' || t.tagName === 'AUDIO' ||
-      (t.closest && t.closest('.story-art-wrap, .song-cover, .pick-thumb, .teacher-book, .corner-card, .hub-teacher')));
-    if (onMedia) showToast(PROTECT_MSG);
+    var tg = e.target;
+    var onMedia = tg && (tg.tagName === 'IMG' || tg.tagName === 'AUDIO' ||
+      (tg.closest && tg.closest('.story-art-wrap, .song-cover, .pick-thumb, .teacher-book, .corner-card, .hub-teacher, .playroom-card, .sb-word, .mini-cover, .st-board')));
+    if (onMedia) showToast(t('toast.protect'));
     return false;
   }, true);
 
-  // 모든 이미지: 드래그 저장 금지 속성 보장
-  $$('img').forEach(function (img) {
-    img.setAttribute('draggable', 'false');
-    img.draggable = false;
-  });
+  function hardenImages(root) {
+    $$('img', root || document).forEach(function (img) {
+      img.setAttribute('draggable', 'false');
+      img.draggable = false;
+    });
+  }
+  hardenImages();
+  var imgObserver = new MutationObserver(function () { hardenImages(); });
+  imgObserver.observe(document.getElementById('app'), { childList: true, subtree: true });
 
-  // 모든 <audio>: 다운로드·재생속도 메뉴 숨김 + 우클릭 차단
-  $$('audio').forEach(function (a) {
-    a.setAttribute('controlsList', 'nodownload noplaybackrate');
-    a.setAttribute('disablePictureInPicture', '');
-    a.setAttribute('oncontextmenu', 'return false');
-    a.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-  });
+  function hardenAudios() {
+    $$('audio').forEach(function (a) {
+      a.setAttribute('controlsList', 'nodownload noplaybackrate');
+      a.setAttribute('disablePictureInPicture', '');
+      a.setAttribute('oncontextmenu', 'return false');
+      if (!a.dataset.hardened) {
+        a.dataset.hardened = '1';
+        a.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      }
+    });
+  }
+  hardenAudios();
 
-  // 키보드 복사·저장 보조 차단 (Ctrl/Cmd + C, S, U)
   document.addEventListener('keydown', function (e) {
     if (isEditableTarget(e.target)) return;
     var k = (e.key || '').toLowerCase();
     if ((e.ctrlKey || e.metaKey) && (k === 'c' || k === 's' || k === 'u')) {
       e.preventDefault();
-      showToast(PROTECT_MSG);
+      showToast(t('toast.protect'));
     }
   }, true);
 
-  /* ---------------- 이미지 미리 불러오기 (선생님 컷) ---------------- */
-  D.teacher.frames.forEach(function (u) {
-    var im = new Image();
-    im.src = u;
-  });
+  /* =========================================================
+     초기화
+     ========================================================= */
+  D.teacher.frames.forEach(function (u) { var im = new Image(); im.src = u; });
+
+  applyStaticI18n();
+  placeLangToggle('gate');
+  if (typeof P.setLang === 'function' && state.lang !== 'ko') P.setLang(state.lang);
+  document.body.dataset.repeatMode = P.getState().repeatMode;
+  document.body.dataset.kidsLock = 'off';
+  document.body.dataset.songCount = String(D.lists && D.lists.safetySong ? D.lists.safetySong.length : 0);
+  updateRepeatButtons();
+  updateSleepUI();
+  updateMiniPlayer();
+  document.body.dataset.stickerCount = String(stickers.length);
+
+  // QA/디버그용 읽기 전용 노출 (비밀 아님 — 현재 앱 상태)
+  window.KidsApp = {
+    getState: function () {
+      return {
+        lang: state.lang, showKo: state.showKo, view: currentView, locked: state.locked,
+        storyIdx: state.storyIdx, songCorner: state.songCorner, songIdx: state.songIdx,
+        playroomPanel: state.playroomPanel, stickers: stickers.slice(),
+        repeatMode: P.getState().repeatMode, sleepMinutes: P.getState().sleepMinutes,
+        sleepRemaining: P.getState().sleepRemaining
+      };
+    },
+    goTo: goTo, setLang: setLang, setShowKo: setShowKo
+  };
 })();

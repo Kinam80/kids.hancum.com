@@ -4,23 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>우리들의 어린이집 — 20년 차 현직 어린이집 교사가 만든 무료 안전동화·동요·자장가 놀이터</title>
-<meta name="description" content="20년 차 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터. 문을 똑똑 두드리면 선생님이 반겨 주는 플립북 놀이터에서 안전동화 10편, 안전동요 10곡, 신나는 동요 10곡, 포근한 자장가 10곡을 함께 즐겨요.">
-<meta name="keywords" content="우리들의 어린이집, 어린이집, 안전동화, 안전동요, 동요, 자장가, 유아 동화, 유아 동요, 플립북 동화, 무료 동화, 무료 동요">
+<meta name="description" content="20년 차 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터. 문을 똑똑 두드리면 선생님이 반겨 주는 플립북 놀이터에서 안전동화 10편, 안전동요 10곡, 신나는 동요 10곡, 포근한 자장가 10곡을 한글·영어로 함께 즐겨요.">
+<meta name="keywords" content="우리들의 어린이집, 어린이집, 안전동화, 안전동요, 동요, 자장가, 유아 동화, 유아 동요, 플립북 동화, 무료 동화, 무료 동요, 영어 동화, 영어 동요, 한영 전환">
 <meta name="naver-site-verification" content="357ff8df1ad020a7959be9629c7fed7878cb2b98" />
 <link rel="canonical" href="https://kids.hancum.com/">
 <meta name="theme-color" content="#FFE9D2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%AB%3C/text%3E%3C/svg%3E">
 <meta property="og:title" content="우리들의 어린이집 — 20년 차 현직 어린이집 교사가 만든 무료 안전동화·동요·자장가 놀이터">
-<meta property="og:description" content="20년 차 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터. 문을 똑똑 두드리고 안전동화·안전동요·신나는 동요·자장가를 코너마다 10가지씩, 모두 40가지를 즐겨요.">
+<meta property="og:description" content="20년 차 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터. 문을 똑똑 두드리고 안전동화·안전동요·신나는 동요·자장가를 코너마다 10가지씩, 모두 40가지를 한글·영어로 즐겨요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kids.hancum.com/">
 <meta property="og:site_name" content="우리들의 어린이집">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://kids.hancum.com/assets/card_safety.webp">
-<link rel="stylesheet" href="css/style.css?v=2.0.2">
+<link rel="stylesheet" href="css/style.css?v=3.0.0">
 </head>
-<body data-view="gate">
+<body data-view="gate" data-lang="ko">
 <div class="app" id="app">
+
+  <!-- ============ 전 화면 공용 언어 토글 (KR | EN) — 활성 화면 헤더로 이동 ============ -->
+  <div class="lang-toggle" id="langToggle" role="group" aria-label="Language / 언어">
+    <button type="button" class="lang-btn is-active" data-lang="ko" aria-pressed="true">KR</button>
+    <span class="lang-sep" aria-hidden="true">|</span>
+    <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+  </div>
 
   <!-- ============ 1. 대문 화면 ============ -->
   <section class="view view-gate is-active" id="view-gate" data-view="gate" aria-label="우리들의 어린이집 대문">
@@ -28,10 +35,11 @@
     <div class="cloud cloud-2" aria-hidden="true"></div>
     <div class="cloud cloud-3" aria-hidden="true"></div>
     <div class="gate-inner">
+      <div class="lang-slot" data-lang-slot></div>
       <header class="gate-heading">
-        <p class="gate-kicker">✨ 20년 차 선생님의 이야기 놀이터 ✨</p>
-        <h1 class="gate-title">우리들의 어린이집</h1>
-        <p class="gate-tagline">20년 차 현직 어린이집 교사가 직접 만든<br><b>무료 안전동화·동요·자장가 놀이터</b></p>
+        <p class="gate-kicker" data-i18n="gate.kicker">✨ 20년 차 선생님의 이야기 놀이터 ✨</p>
+        <h1 class="gate-title" data-i18n="gate.title">우리들의 어린이집</h1>
+        <p class="gate-tagline" data-i18n-html="gate.taglineHtml">20년 차 현직 어린이집 교사가 직접 만든<br><b>무료 안전동화·동요·자장가 놀이터</b></p>
       </header>
 
       <div class="door-stage" id="doorStage" aria-hidden="true">
@@ -43,20 +51,21 @@
 
       <button type="button" class="btn-open-door" id="btnOpenDoor" aria-label="똑똑, 문 열기">
         <span class="btn-open-emoji" aria-hidden="true">🚪</span>
-        <span>똑똑, 문 열기</span>
+        <span data-i18n="gate.opendoor">똑똑, 문 열기</span>
       </button>
-      <p class="gate-hint">문을 콕 눌러 보세요!</p>
-      <p class="gate-signature">“20년 동안 우리 반 아이들과 함께 만든 이야기와 노래만 담았어요.”</p>
-      <p class="gate-ver">v2.0.2</p>
+      <p class="gate-hint" data-i18n="gate.hint">문을 콕 눌러 주세요!</p>
+      <p class="gate-signature" data-i18n="gate.signature">“20년 동안 우리 반 아이들과 함께 만든 이야기와 노래만 담았어요.”</p>
+      <p class="gate-ver">v3.0.0</p>
     </div>
     <footer class="copyright-foot" aria-label="저작권 안내">
-      <p>© 우리들의 어린이집 (kids.hancum.com) | 현직 교사 노하우 기반 자체 창작 콘텐츠입니다. 무단 복제, 전재, AI 학습, 상업적 재배포를 금지합니다.</p>
+      <p data-i18n="copyright.text">© 우리들의 어린이집 (kids.hancum.com) | 현직 교사 노하우 기반 자체 창작 콘텐츠입니다. 무단 복제, 전재, AI 학습, 상업적 재배포를 금지합니다.</p>
     </footer>
   </section>
 
   <!-- ============ 2. 선생님 인사 (플립북) ============ -->
   <section class="view view-intro" id="view-intro" data-view="intro" aria-label="선생님 인사">
     <div class="intro-inner">
+      <div class="lang-slot lang-slot-abs" data-lang-slot></div>
       <div class="intro-stage">
         <div class="teacher-book" id="teacherBook" aria-label="손을 흔들며 인사하는 선생님">
           <img class="teacher-frame is-on" src="assets/teacher_1.webp" alt="웃고 있는 어린이집 선생님" draggable="false">
@@ -64,81 +73,91 @@
           <img class="teacher-frame" src="assets/teacher_3.webp" alt="높이 손을 흔드는 선생님" draggable="false">
           <img class="teacher-frame" src="assets/teacher_4.webp" alt="양팔을 벌려 환영하는 선생님" draggable="false">
           <img class="teacher-frame" src="assets/teacher_5.webp" alt="두 볼에 손을 대고 웃는 선생님" draggable="false">
-          <span class="teacher-badge">👩‍🏫 20년 차 선생님</span>
+          <span class="teacher-badge" data-i18n="intro.badge">👩‍🏫 20년 차 선생님</span>
         </div>
         <div class="speech-bubble" id="introBubble">
-          <p class="bubble-line bubble-line-1" id="introLine1">안녕 친구들~</p>
-          <p class="bubble-line bubble-line-2" id="introLine2">우리들의 어린이집에 온 걸 환영해요! 오늘은 무엇을 하고 놀까요?</p>
+          <p class="bubble-line bubble-line-1" id="introLine1" data-i18n="intro.line1">안녕 친구들~</p>
+          <p class="bubble-line bubble-line-2" id="introLine2" data-i18n="intro.line2">우리들의 어린이집에 온 걸 환영해요! 오늘은 무엇을 하고 놀까요?</p>
         </div>
       </div>
-      <p class="intro-credit">👩‍🏫 20년 차 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터</p>
+      <p class="intro-credit" data-i18n="intro.credit">👩‍🏫 20년 차 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터</p>
       <div class="intro-actions">
-        <button type="button" class="btn btn-soft" id="btnReplayHello"><span aria-hidden="true">🔊</span> 다시 듣기</button>
-        <button type="button" class="btn btn-primary" id="btnGoCorners"><span aria-hidden="true">🎠</span> 놀이하러 가기</button>
+        <button type="button" class="btn btn-soft" id="btnReplayHello"><span aria-hidden="true">🔊</span> <span data-i18n="intro.replay">다시 듣기</span></button>
+        <button type="button" class="btn btn-primary" id="btnGoCorners"><span aria-hidden="true">🎠</span> <span data-i18n="intro.go">놀이하러 가기</span></button>
       </div>
     </div>
     <audio id="audioHello" src="audio/teacher_hello.mp3" preload="auto" controlslist="nodownload noplaybackrate" oncontextmenu="return false"></audio>
     <footer class="copyright-foot" aria-label="저작권 안내">
-      <p>© 우리들의 어린이집 (kids.hancum.com) | 현직 교사 노하우 기반 자체 창작 콘텐츠입니다. 무단 복제, 전재, AI 학습, 상업적 재배포를 금지합니다.</p>
+      <p data-i18n="copyright.text">© 우리들의 어린이집 (kids.hancum.com) | 현직 교사 노하우 기반 자체 창작 콘텐츠입니다. 무단 복제, 전재, AI 학습, 상업적 재배포를 금지합니다.</p>
     </footer>
   </section>
 
-  <!-- ============ 3. 4대 놀이 코너 ============ -->
+  <!-- ============ 3. 4대 놀이 코너 + 놀이방 (허브) ============ -->
   <section class="view view-hub" id="view-hub" data-view="hub" aria-label="놀이 코너 고르기">
     <header class="hub-header">
-      <button type="button" class="btn-home" id="btnHubHome" aria-label="대문으로 돌아가기">🏠<span>대문</span></button>
-      <h2 class="hub-title">오늘은 무엇을 하고 놀까요?</h2>
-      <span class="ver-badge">v2.0.2</span>
+      <button type="button" class="btn-home" id="btnHubHome" aria-label="대문으로 돌아가기">🏠<span data-i18n="hub.home">대문</span></button>
+      <h2 class="hub-title" data-i18n="hub.title">오늘은 무엇을 하고 놀까요?</h2>
+      <div class="lang-slot" data-lang-slot></div>
+      <span class="ver-badge">v3.0.0</span>
     </header>
-    <p class="hub-credit">👩‍🏫 20년 차 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터</p>
+    <p class="hub-credit" data-i18n="hub.credit">👩‍🏫 20년 차 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터</p>
 
     <div class="hub-stage">
       <div class="hub-col hub-col-left">
         <button type="button" class="corner-card card-safety" data-corner="story" aria-label="안전동화, 10가지 상황">
           <span class="card-art"><img src="assets/card_safety.webp" alt="횡단보도에서 손을 번쩍 든 아이" draggable="false"></span>
-          <span class="card-count"><b>10</b>개</span>
+          <span class="card-count"><b>10</b><span data-i18n="unit.items">개</span></span>
           <span class="card-label">
-            <span class="card-title"><span aria-hidden="true">🛡️</span> 안전동화</span>
-            <span class="card-sub">10가지 상황 안전동화</span>
+            <span class="card-title"><span aria-hidden="true">🛡️</span> <span data-i18n="hub.story.title">안전동화</span></span>
+            <span class="card-sub" data-i18n="hub.story.sub">10가지 상황 안전동화</span>
           </span>
         </button>
         <button type="button" class="corner-card card-handwash" data-corner="safetySong" aria-label="안전동요, 10곡">
           <span class="card-art"><img src="assets/card_handwash.webp" alt="비누 거품으로 손을 씻는 그림" draggable="false"></span>
-          <span class="card-count"><b>10</b>곡</span>
+          <span class="card-count"><b>10</b><span data-i18n="unit.songs">곡</span></span>
           <span class="card-label">
-            <span class="card-title"><span aria-hidden="true">🚦</span> 안전동요</span>
-            <span class="card-sub">10가지 안전동요</span>
+            <span class="card-title"><span aria-hidden="true">🚦</span> <span data-i18n="hub.safetySong.title">안전동요</span></span>
+            <span class="card-sub" data-i18n="hub.safetySong.sub">10가지 안전동요</span>
           </span>
         </button>
       </div>
 
       <div class="hub-teacher" aria-hidden="true">
-        <div class="teacher-bubble">하나 골라 볼까요?</div>
+        <div class="teacher-bubble" data-i18n="hub.teacherBubble">하나 골라 볼까요?</div>
         <img src="assets/teacher_4.webp" alt="" draggable="false">
       </div>
 
       <div class="hub-col hub-col-right">
         <button type="button" class="corner-card card-funsong" data-corner="funSong" aria-label="신나는 동요, 10곡">
           <span class="card-art"><img src="assets/card_funsong.webp" alt="숲속에서 함께 춤추는 동물 친구들" draggable="false"></span>
-          <span class="card-count"><b>10</b>곡</span>
+          <span class="card-count"><b>10</b><span data-i18n="unit.songs">곡</span></span>
           <span class="card-label">
-            <span class="card-title"><span aria-hidden="true">🎵</span> 신나는 동요</span>
-            <span class="card-sub">10곡 신나는 동요</span>
+            <span class="card-title"><span aria-hidden="true">🎵</span> <span data-i18n="hub.funSong.title">신나는 동요</span></span>
+            <span class="card-sub" data-i18n="hub.funSong.sub">10곡 신나는 동요</span>
           </span>
         </button>
         <button type="button" class="corner-card card-lullaby" data-corner="lullaby" aria-label="자장가 모음, 10곡">
           <span class="card-art"><img src="assets/card_lullaby.webp" alt="웃는 달님과 별이 있는 밤하늘" draggable="false"></span>
-          <span class="card-count"><b>10</b>곡</span>
+          <span class="card-count"><b>10</b><span data-i18n="unit.songs">곡</span></span>
           <span class="card-label">
-            <span class="card-title"><span aria-hidden="true">🌙</span> 자장가 모음</span>
-            <span class="card-sub">10곡 포근한 자장가</span>
+            <span class="card-title"><span aria-hidden="true">🌙</span> <span data-i18n="hub.lullaby.title">자장가 모음</span></span>
+            <span class="card-sub" data-i18n="hub.lullaby.sub">10곡 포근한 자장가</span>
           </span>
         </button>
       </div>
+
+      <button type="button" class="corner-card card-playroom" id="cardPlayroom" aria-label="놀이방, 4가지 놀이">
+        <span class="card-art"><img src="assets/card_playroom.svg" alt="놀이방 친구들 — 소리 보드, 안전 퀴즈, 스티커, 리듬 놀이" draggable="false"></span>
+        <span class="card-count card-count-playroom"><b>4</b></span>
+        <span class="card-label">
+          <span class="card-title"><span aria-hidden="true">🎪</span> <span data-i18n="hub.playroom.title">놀이방</span></span>
+          <span class="card-sub" data-i18n="hub.playroom.sub">4가지 신나는 놀이</span>
+        </span>
+      </button>
     </div>
-    <p class="hub-foot">카드를 콕 누르면 10가지가 쏙쏙!</p>
+    <p class="hub-foot" data-i18n="hub.foot">카드를 콕 누르면 10가지가 쏙쏙!</p>
     <footer class="copyright-foot" aria-label="저작권 안내">
-      <p>© 우리들의 어린이집 (kids.hancum.com) | 현직 교사 노하우 기반 자체 창작 콘텐츠입니다. 무단 복제, 전재, AI 학습, 상업적 재배포를 금지합니다.</p>
+      <p data-i18n="copyright.text">© 우리들의 어린이집 (kids.hancum.com) | 현직 교사 노하우 기반 자체 창작 콘텐츠입니다. 무단 복제, 전재, AI 학습, 상업적 재배포를 금지합니다.</p>
     </footer>
   </section>
 
@@ -161,9 +180,10 @@
       <span style="left:88%;top:70%;font-size:11px;animation-delay:1.4s">✦</span>
     </div>
     <header class="corner-header">
-      <button type="button" class="btn-home" data-go="hub" aria-label="놀이방으로 돌아가기">⬅<span>놀이방</span></button>
+      <button type="button" class="btn-home" data-go="hub" aria-label="놀이 코너로 돌아가기">⬅<span data-i18n="nav.hub">코너</span></button>
       <h2 class="corner-title"><span id="listEmoji" aria-hidden="true">🛡️</span> <span id="listTitle">안전동화</span> <small id="listHint">어떤 안전 이야기를 들어 볼까요?</small></h2>
       <span class="page-count" id="listCount">10개</span>
+      <div class="lang-slot" data-lang-slot></div>
     </header>
     <p class="list-teacher" id="listTeacher"></p>
     <div class="list-stage">
@@ -171,16 +191,17 @@
     </div>
     <p class="hub-foot" id="listFoot">카드를 콕 누르면 시작돼요!</p>
     <footer class="copyright-foot" aria-label="저작권 안내">
-      <p>© 우리들의 어린이집 (kids.hancum.com) | 현직 교사 노하우 기반 자체 창작 콘텐츠입니다. 무단 복제, 전재, AI 학습, 상업적 재배포를 금지합니다.</p>
+      <p data-i18n="copyright.text">© 우리들의 어린이집 (kids.hancum.com) | 현직 교사 노하우 기반 자체 창작 콘텐츠입니다. 무단 복제, 전재, AI 학습, 상업적 재배포를 금지합니다.</p>
     </footer>
   </section>
 
   <!-- ============ 5. 안전동화 (플립북 동화책) ============ -->
   <section class="view view-story" id="view-story" data-view="story" aria-label="안전동화">
     <header class="corner-header">
-      <button type="button" class="btn-home" data-go="list" aria-label="안전동화 목록으로 돌아가기">⬅<span>목록</span></button>
-      <h2 class="corner-title"><span aria-hidden="true">🛡️</span> 안전동화 <small id="storyTitleSmall">횡단보도는 손을 번쩍!</small></h2>
+      <button type="button" class="btn-home" data-go="list" aria-label="안전동화 목록으로 돌아가기">⬅<span data-i18n="story.back">목록</span></button>
+      <h2 class="corner-title"><span aria-hidden="true">🛡️</span> <span data-i18n="story.cat">안전동화</span> <small id="storyTitleSmall">횡단보도는 손을 번쩍!</small></h2>
       <span class="page-count" id="storyPageCount">1 / 6</span>
+      <div class="lang-slot" data-lang-slot></div>
     </header>
 
     <div class="story-stage">
@@ -190,6 +211,15 @@
           <span class="wm wm-story" aria-hidden="true">우리들의 어린이집 · kids.hancum.com</span>
         </div>
         <div class="story-subtitle-wrap" aria-live="polite"><span class="story-subtitle" id="storySubtitle"></span></div>
+        <p class="story-ko" id="storyKo" hidden></p>
+        <div class="show-ko-row" id="storyShowKoRow" hidden>
+          <button type="button" class="show-ko-btn" id="storyShowKoBtn" aria-pressed="false">
+            <span class="show-ko-dot" aria-hidden="true"></span><span data-i18n="showKo.label">한글 뜻 보기</span>
+          </button>
+        </div>
+        <div class="fallback-row" id="storyFallbackRow" hidden>
+          <span class="fallback-badge" id="storyFallback">원곡 오디오 · 영어 자막</span>
+        </div>
         <div class="story-dots" id="storyDots" role="tablist" aria-label="동화 쪽"></div>
       </div>
 
@@ -204,10 +234,14 @@
         <span class="item-pos" id="storyItemPos">1 / 10</span>
         <button type="button" class="item-nav-btn" id="storyNextItem">다음 동화 ▶</button>
       </div>
+      <div class="play-tools" id="storyTools">
+        <button type="button" class="tool-btn repeat-tool" id="storyRepeatBtn" aria-label="재생 모드"><span class="tool-icon">➡️</span><span class="tool-label">1회</span></button>
+        <button type="button" class="tool-btn sleep-tool" id="storySleepBtn" aria-label="슬립 타이머"><span class="tool-icon">💤</span><span class="tool-label" data-i18n="tools.sleep">슬립</span><span class="tool-badge" id="storySleepBadge" hidden></span></button>
+        <button type="button" class="tool-btn lock-tool" id="storyLockBtn" aria-label="키즈 락 켜기"><span class="tool-icon">🔒</span><span class="tool-label" data-i18n="tools.lock">키즈 락</span></button>
+      </div>
     </div>
-    <audio id="audioStory" src="audio/story_crosswalk.mp3" preload="auto" controlslist="nodownload noplaybackrate" oncontextmenu="return false"></audio>
     <footer class="copyright-foot" aria-label="저작권 안내">
-      <p>© 우리들의 어린이집 (kids.hancum.com) | 현직 교사 노하우 기반 자체 창작 콘텐츠입니다. 무단 복제, 전재, AI 학습, 상업적 재배포를 금지합니다.</p>
+      <p data-i18n="copyright.text">© 우리들의 어린이집 (kids.hancum.com) | 현직 교사 노하우 기반 자체 창작 콘텐츠입니다. 무단 복제, 전재, AI 학습, 상업적 재배포를 금지합니다.</p>
     </footer>
   </section>
 
@@ -230,9 +264,10 @@
       <span style="left:88%;top:70%;font-size:11px;animation-delay:1.4s">✦</span>
     </div>
     <header class="corner-header">
-      <button type="button" class="btn-home" data-go="list" aria-label="목록으로 돌아가기">⬅<span>목록</span></button>
+      <button type="button" class="btn-home" data-go="list" aria-label="목록으로 돌아가기">⬅<span data-i18n="song.back">목록</span></button>
       <h2 class="corner-title"><span id="songEmoji" aria-hidden="true">🚦</span> <span id="songTitleText">안전동요</span> <small id="songSubtitle">보글보글 손 씻기송</small></h2>
-      <span class="ver-badge">v2.0.2</span>
+      <span class="ver-badge">v3.0.0</span>
+      <div class="lang-slot" data-lang-slot></div>
     </header>
 
     <div class="song-stage">
@@ -241,8 +276,19 @@
         <span class="wm wm-cover" aria-hidden="true">우리들의 어린이집 · kids.hancum.com</span>
         <div class="cover-note" id="songCoverNote">🎵 같이 불러요!</div>
       </div>
-      <div class="lyrics-panel">
-        <div class="lyrics" id="songLyrics" aria-label="노랫말"></div>
+      <div class="lyrics-col">
+        <div class="lyrics-panel">
+          <div class="lyrics" id="songLyrics" aria-label="노랫말"></div>
+        </div>
+        <div class="lyrics-foot">
+          <p class="lyric-hint" data-i18n="song.tapHint">가사를 콕 누르면 그 줄로 바로 점프해요!</p>
+          <div class="show-ko-row" id="songShowKoRow" hidden>
+            <button type="button" class="show-ko-btn" id="songShowKoBtn" aria-pressed="false">
+              <span class="show-ko-dot" aria-hidden="true"></span><span data-i18n="showKo.label">한글 뜻 보기</span>
+            </button>
+          </div>
+          <span class="fallback-badge" id="songFallback" hidden>원곡 오디오 · 영어 자막</span>
+        </div>
       </div>
     </div>
 
@@ -262,24 +308,96 @@
           <span class="time dur" id="songTimeDur">0:00</span>
         </div>
       </div>
-      <label class="repeat-toggle" for="songRepeat">
-        <input type="checkbox" id="songRepeat" checked>
-        <span class="toggle-track" aria-hidden="true"></span>
-        <span class="toggle-text">🔁 반복</span>
-      </label>
-      <button type="button" class="mini-btn" id="songRestartBtn">⏮ <span>처음</span></button>
+      <button type="button" class="repeat-mode-btn" id="songRepeatBtn" aria-label="재생 모드"><span class="rm-icon">➡️</span><span class="rm-label">1회</span></button>
+      <button type="button" class="mini-btn" id="songRestartBtn">⏮ <span data-i18n="song.restart">처음</span></button>
     </div>
-    <audio id="audioSong" src="audio/song_handwash.mp3" preload="metadata" controlslist="nodownload noplaybackrate" oncontextmenu="return false"></audio>
+    <div class="play-tools" id="songTools">
+      <button type="button" class="tool-btn sleep-tool" id="songSleepBtn" aria-label="슬립 타이머"><span class="tool-icon">💤</span><span class="tool-label" data-i18n="tools.sleep">슬립</span><span class="tool-badge" id="songSleepBadge" hidden></span></button>
+      <button type="button" class="tool-btn lock-tool" id="songLockBtn" aria-label="키즈 락 켜기"><span class="tool-icon">🔒</span><span class="tool-label" data-i18n="tools.lock">키즈 락</span></button>
+    </div>
     <footer class="copyright-foot" aria-label="저작권 안내">
-      <p>© 우리들의 어린이집 (kids.hancum.com) | 현직 교사 노하우 기반 자체 창작 콘텐츠입니다. 무단 복제, 전재, AI 학습, 상업적 재배포를 금지합니다.</p>
+      <p data-i18n="copyright.text">© 우리들의 어린이집 (kids.hancum.com) | 현직 교사 노하우 기반 자체 창작 콘텐츠입니다. 무단 복제, 전재, AI 학습, 상업적 재배포를 금지합니다.</p>
     </footer>
   </section>
+
+  <!-- ============ 7. 놀이방 (4가지 코너: 사운드 보드 · 안전 OX 퀴즈 · 칭찬 스티커판 · 리듬/박수) ============ -->
+  <section class="view view-playroom" id="view-playroom" data-view="playroom" aria-label="놀이방">
+    <header class="corner-header">
+      <button type="button" class="btn-home" id="btnPlayroomBack" aria-label="허브로 돌아가기">⬅<span id="playroomBackLabel" data-i18n="playroom.backHub">허브</span></button>
+      <h2 class="corner-title"><span id="playroomEmoji" aria-hidden="true">🎪</span> <span id="playroomTitle">놀이방</span> <small id="playroomSub">4가지 신나는 놀이</small></h2>
+      <span class="page-count" id="playroomBadge">4가지</span>
+      <div class="lang-slot" data-lang-slot></div>
+    </header>
+
+    <div class="playroom-grid" id="playroomGrid"></div>
+    <div class="playroom-panels" id="playroomPanels">
+      <div class="playroom-panel" id="panel-soundboard" hidden></div>
+      <div class="playroom-panel" id="panel-quiz" hidden></div>
+      <div class="playroom-panel" id="panel-stickers" hidden></div>
+      <div class="playroom-panel" id="panel-rhythm" hidden></div>
+    </div>
+
+    <footer class="copyright-foot" aria-label="저작권 안내">
+      <p data-i18n="copyright.text">© 우리들의 어린이집 (kids.hancum.com) | 현직 교사 노하우 기반 자체 창작 콘텐츠입니다. 무단 복제, 전재, AI 학습, 상업적 재배포를 금지합니다.</p>
+    </footer>
+  </section>
+
+  <!-- ============ 공용: 전역 오디오 (동화·동요 단일 컨트롤러) ============ -->
+  <audio id="globalAudio" preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture oncontextmenu="return false"></audio>
+
+  <!-- ============ 공용: 하단 미니 플레이어 바 ============ -->
+  <div class="mini-player" id="miniPlayer" role="region" aria-label="미니 플레이어" hidden>
+    <img class="mini-cover" id="miniCover" src="assets/card_lullaby.webp" alt="" draggable="false">
+    <button type="button" class="mini-info" id="miniInfo" title="재생 화면으로 돌아가기">
+      <span class="mini-title" id="miniTitle"></span>
+      <span class="mini-sub" id="miniSub"></span>
+    </button>
+    <div class="mini-controls">
+      <button type="button" class="mini-ctl" id="miniPrev" aria-label="이전 곡">⏮</button>
+      <button type="button" class="mini-ctl mini-play" id="miniPlay" aria-label="재생">▶</button>
+      <button type="button" class="mini-ctl" id="miniNext" aria-label="다음 곡">⏭</button>
+    </div>
+  </div>
+
+  <!-- ============ 공용: 슬립 타이머 패널 ============ -->
+  <div class="sleep-panel" id="sleepPanel" role="dialog" aria-label="슬립 타이머" hidden>
+    <div class="sleep-head">
+      <span class="sleep-title" data-i18n="sleep.title">슬립 타이머</span>
+      <span class="sleep-remain" id="sleepRemain">남은 시간 0:00</span>
+    </div>
+    <div class="sleep-options" id="sleepOptions">
+      <button type="button" class="sleep-chip" data-sleep="0" data-i18n="sleep.off">끄기</button>
+      <button type="button" class="sleep-chip" data-sleep="15" data-i18n="sleep.15">15분</button>
+      <button type="button" class="sleep-chip" data-sleep="30" data-i18n="sleep.30">30분</button>
+      <button type="button" class="sleep-chip" data-sleep="60" data-i18n="sleep.60">60분</button>
+    </div>
+  </div>
+
+  <!-- ============ 공용: 키즈 락(화면 잠금) 오버레이 ============ -->
+  <div class="kids-lock-overlay" id="kidsLockOverlay" hidden aria-hidden="true">
+    <div class="kids-lock-card">
+      <div class="kids-lock-top">
+        <span class="kids-lock-emoji" aria-hidden="true">🔒</span>
+        <span class="kids-lock-title" data-i18n="lock.title">화면 잠금 중</span>
+      </div>
+      <p class="kids-lock-track" id="kidsLockTrack"></p>
+      <button type="button" class="kids-lock-hold" id="kidsLockHold" aria-label="3초 길게 눌러 잠금 해제">
+        <svg class="lock-ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+          <circle class="ring-fg" id="kidsLockRing" cx="60" cy="60" r="52"></circle>
+        </svg>
+        <span class="kids-lock-icon" id="kidsLockIcon" aria-hidden="true">🔒</span>
+      </button>
+      <p class="kids-lock-hint" id="kidsLockHint" data-i18n="lock.hint">🔒 3초 동안 길게 눌러 잠금 해제</p>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
-<script src="js/data.js?v=2.0.2"></script>
-<script src="js/app.js?v=2.0.2"></script>
+<script src="js/data.js?v=3.0.0"></script>
+<script src="js/player.js?v=3.0.0"></script>
+<script src="js/app.js?v=3.0.0"></script>
 <script src="https://api.hancum.com/static/hancum-track.js" defer></script>
 </body>
 </html>

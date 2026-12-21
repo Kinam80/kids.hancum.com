@@ -1,21 +1,22 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v2.0.2)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.0.0)
  * 20년 차 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터
- * 4대 코너 × 10개 = 40가지 콘텐츠.
+ * 4대 코너 × 10개 = 40가지 콘텐츠 + 한/영 전환(ko/en) + 놀이방 4종.
  *
- * ▶ 새 콘텐츠 추가하는 법 (목록 카드·개수·이전/다음 이동이 자동으로 늘어납니다)
- *   - 안전동화(stories): 배열 끝에
- *       { id, emoji, situation, title, lesson, thumb, audio, starts:[컷 시작 초], total, cuts:[{img, alt, text}] } 추가
- *   - 안전동요(lists.safetySong), 신나는 동요(lists.funSong), 자장가(lists.lullaby): 배열 끝에
- *       { id, emoji, title, situation, cover, coverAlt, note, audio, times:[줄 시작 초], sections:[{tag, lines}] } 추가
- *       (times는 sections의 모든 가사를 한 줄로 펼친 순서와 1:1 — 실제로 안 불린 줄은 null)
- *   - 그림은 assets/, 음원은 audio/ 폴더에 넣고 위 경로만 맞추면 됩니다.
- *   - 코너 자체를 늘리려면 corners 배열에 항목을 추가하고 대문(view-hub)에 카드를 하나 더 붙입니다.
+ * ▶ v3.0.0 구조
+ *   - 모든 문구는 { ko: '...', en: '...' } 형태입니다.
+ *   - 오디오는 audio: { ko: 'audio/xxx.mp3', en: 'audio/xxx.mp3' }.
+ *     영어 전용 음원이 생기면 audio/en/폴더에 파일을 넣고 en 값만 그 경로로 바꾸면
+ *     영어 모드에서 즉시 그 음원이 재생됩니다. (en === ko 이면 한국어 원곡 + 영어 자막 안내 표시)
+ *   - stories: { id, emoji, situation, title, lesson, thumb, audio, starts:[컷 시작 초], total, cuts:[{img, alt:{ko,en}, text:{ko,en}}] }
+ *   - lists.*: { id, emoji, title, situation, cover, coverAlt, note, audio, times:[줄 시작 초], sections:[{tag, lines:[{ko,en}]}] }
+ *     (times는 sections의 모든 가사를 한 줄로 펼친 순서와 1:1 — 실제로 안 불린 줄은 null)
+ *   - i18n: 화면 UI 문구 ko/en
+ *   - playroom: 사운드보드(soundboard) · 안전 OX 퀴즈(quiz) · 리듬/박수(rhythm)
  *
  * 모든 그림·노래·낭독은 이 사이트를 위해 새로 만든 자체 창작물입니다.
- * 오디오 교체: audio/ 폴더의 파일을 같은 이름으로 바꾸면 화면은 그대로 동작합니다.
  */
 window.KIDS_DATA = {
-  "version": "2.0.2",
+  "version": "3.0.0",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -24,48 +25,102 @@ window.KIDS_DATA = {
       "assets/teacher_4.webp",
       "assets/teacher_5.webp"
     ],
-    "helloAudio": "audio/teacher_hello.mp3",
-    "helloText": "안녕 친구들~ 우리들의 어린이집에 온 걸 환영해요! 오늘은 무엇을 하고 놀까요?"
+    "helloAudio": {
+      "ko": "audio/teacher_hello.mp3",
+      "en": "audio/teacher_hello.mp3"
+    },
+    "helloText": {
+      "ko": "안녕 친구들~ 우리들의 어린이집에 온 걸 환영해요! 오늘은 무엇을 하고 놀까요?",
+      "en": "Hello, friends! Welcome to Our Little Daycare! What shall we play today?"
+    }
   },
   "corners": [
     {
       "key": "story",
       "emoji": "🛡️",
-      "title": "안전동화",
+      "title": {
+        "ko": "안전동화",
+        "en": "Safety Stories"
+      },
       "theme": "theme-story",
-      "hubSub": "10가지 상황 안전동화",
-      "listHint": "어떤 안전 이야기를 들어 볼까요?",
-      "teacherLine": "선생님 한마디 · 20년간 우리 반 아이들과 함께 읽어 온 안전 이야기를 아이들 눈높이에 꼭 맞게 담았어요.",
+      "hubSub": {
+        "ko": "10가지 상황 안전동화",
+        "en": "10 safety stories"
+      },
+      "listHint": {
+        "ko": "어떤 안전 이야기를 들어 볼까요?",
+        "en": "Which safety story shall we hear?"
+      },
+      "teacherLine": {
+        "ko": "선생님 한마디 · 20년간 우리 반 아이들과 함께 읽어 온 안전 이야기를 아이들 눈높이에 꼭 맞게 담았어요.",
+        "en": "Teacher's note · Safety stories I have read with my class for 20 years, told just right for little ears."
+      },
       "kind": "story"
     },
     {
       "key": "safetySong",
       "emoji": "🚦",
-      "title": "안전동요",
+      "title": {
+        "ko": "안전동요",
+        "en": "Safety Songs"
+      },
       "theme": "theme-mint",
-      "hubSub": "10가지 안전동요",
-      "listHint": "오늘은 어떤 안전 노래를 불러 볼까요?",
-      "teacherLine": "선생님 한마디 · 손 씻기부터 안전벨트까지, 매일 아침 아이들과 함께 부르던 생활 습관 노래예요.",
+      "hubSub": {
+        "ko": "10가지 안전동요",
+        "en": "10 safety songs"
+      },
+      "listHint": {
+        "ko": "오늘은 어떤 안전 노래를 불러 볼까요?",
+        "en": "Which safety song shall we sing today?"
+      },
+      "teacherLine": {
+        "ko": "선생님 한마디 · 손 씻기부터 안전벨트까지, 매일 아침 아이들과 함께 부르던 생활 습관 노래예요.",
+        "en": "Teacher's note · Everyday habit songs we sing together every morning, from hand-washing to seat belts."
+      },
       "kind": "safetySong"
     },
     {
       "key": "funSong",
       "emoji": "🎵",
-      "title": "신나는 동요",
+      "title": {
+        "ko": "신나는 동요",
+        "en": "Fun Songs"
+      },
       "theme": "theme-sunny",
-      "hubSub": "10곡 신나는 동요",
-      "listHint": "신나게 율동하며 불러요!",
-      "teacherLine": "선생님 한마디 · 어깨 들썩 엉덩이 들썩! 우리 반 아이들이 제일 좋아하는 율동 동요만 모았어요.",
+      "hubSub": {
+        "ko": "10곡 신나는 동요",
+        "en": "10 fun action songs"
+      },
+      "listHint": {
+        "ko": "신나게 율동하며 불러요!",
+        "en": "Let's sing and dance along!"
+      },
+      "teacherLine": {
+        "ko": "선생님 한마디 · 어깨 들썩 엉덩이 들썩! 우리 반 아이들이 제일 좋아하는 율동 동요만 모았어요.",
+        "en": "Teacher's note · Shoulders shaking, hips wiggling! All the action songs my class loves the most."
+      },
       "kind": "funSong"
     },
     {
       "key": "lullaby",
       "emoji": "🌙",
-      "title": "자장가 모음",
+      "title": {
+        "ko": "자장가 모음",
+        "en": "Lullabies"
+      },
       "theme": "theme-night",
-      "hubSub": "10곡 포근한 자장가",
-      "listHint": "포근한 밤, 어떤 노래로 잘까요?",
-      "teacherLine": "선생님 한마디 · 낮잠 시간 불러 주던 포근한 자장가로 별나라 꿈여행 떠나요.",
+      "hubSub": {
+        "ko": "10곡 포근한 자장가",
+        "en": "10 cozy lullabies"
+      },
+      "listHint": {
+        "ko": "포근한 밤, 어떤 노래로 잘까요?",
+        "en": "Which song will sing you to sleep tonight?"
+      },
+      "teacherLine": {
+        "ko": "선생님 한마디 · 낮잠 시간 불러 주던 포근한 자장가로 별나라 꿈여행 떠나요.",
+        "en": "Teacher's note · Cozy lullabies from nap time, off on a dream trip to the stars."
+      },
       "kind": "lullaby"
     }
   ],
@@ -73,11 +128,23 @@ window.KIDS_DATA = {
     {
       "id": "crosswalk",
       "emoji": "🚶",
-      "situation": "신호등·횡단보도",
-      "title": "횡단보도는 손을 번쩍!",
-      "lesson": "횡단보도에서는 멈추고, 좌우를 살피고, 손을 번쩍 들어요!",
+      "situation": {
+        "ko": "신호등·횡단보도",
+        "en": "Traffic Lights · Crosswalks"
+      },
+      "title": {
+        "ko": "횡단보도는 손을 번쩍!",
+        "en": "Hands Up at the Crosswalk!"
+      },
+      "lesson": {
+        "ko": "횡단보도에서는 멈추고, 좌우를 살피고, 손을 번쩍 들어요!",
+        "en": "At the crosswalk, stop, look both ways, and raise your hand high!"
+      },
       "thumb": "assets/story_crosswalk_1.webp",
-      "audio": "audio/story_crosswalk.mp3",
+      "audio": {
+        "ko": "audio/story_crosswalk.mp3",
+        "en": "audio/story_crosswalk.mp3"
+      },
       "starts": [
         0.4,
         4.0,
@@ -90,44 +157,92 @@ window.KIDS_DATA = {
       "cuts": [
         {
           "img": "assets/story_crosswalk_1.webp",
-          "alt": "햇살 좋은 골목길을 신나게 걷는 하늘이",
-          "text": "하늘이는 오늘도 신나게 어린이집에 가요."
+          "alt": {
+            "ko": "햇살 좋은 골목길을 신나게 걷는 하늘이",
+            "en": "Haneul happily walking down a sunny alley"
+          },
+          "text": {
+            "ko": "하늘이는 오늘도 신나게 어린이집에 가요.",
+            "en": "Haneul is walking happily to daycare again today."
+          }
         },
         {
           "img": "assets/story_crosswalk_2.webp",
-          "alt": "횡단보도 앞에서 빨간 불을 올려다보는 하늘이",
-          "text": "앗! 앞에 <em>횡단보도</em>가 보여요. <em>빨간 불</em>이 반짝반짝!"
+          "alt": {
+            "ko": "횡단보도 앞에서 빨간 불을 올려다보는 하늘이",
+            "en": "Haneul looking up at the red light by the crosswalk"
+          },
+          "text": {
+            "ko": "앗! 앞에 <em>횡단보도</em>가 보여요. <em>빨간 불</em>이 반짝반짝!",
+            "en": "Oh! There's a <em>crosswalk</em> ahead. The <em>red light</em> is blinking!"
+          }
         },
         {
           "img": "assets/story_crosswalk_3.webp",
-          "alt": "길가에 멈춰 서서 빨간 불을 기다리는 하늘이",
-          "text": "하늘이는 <em>멈춰 서서</em> 초록 불을 기다려요. 차들이 씽씽 지나가요."
+          "alt": {
+            "ko": "길가에 멈춰 서서 빨간 불을 기다리는 하늘이",
+            "en": "Haneul standing still by the road, waiting for the red light"
+          },
+          "text": {
+            "ko": "하늘이는 <em>멈춰 서서</em> 초록 불을 기다려요. 차들이 씽씽 지나가요.",
+            "en": "Haneul <em>stops and waits</em> for the green light. Cars zoom past."
+          }
         },
         {
           "img": "assets/story_crosswalk_4.webp",
-          "alt": "초록 불이 켜지자 좌우를 살피는 하늘이",
-          "text": "드디어 <em>초록 불!</em> 하늘이는 왼쪽, 오른쪽을 <em>살펴보아요.</em>"
+          "alt": {
+            "ko": "초록 불이 켜지자 좌우를 살피는 하늘이",
+            "en": "Haneul looking left and right as the green light comes on"
+          },
+          "text": {
+            "ko": "드디어 <em>초록 불!</em> 하늘이는 왼쪽, 오른쪽을 <em>살펴보아요.</em>",
+            "en": "Finally, the <em>green light!</em> Haneul looks left and <em>right.</em>"
+          }
         },
         {
           "img": "assets/story_crosswalk_5.webp",
-          "alt": "횡단보도를 건너며 손을 높이 든 하늘이",
-          "text": "<em>손을 번쩍!</em> 높이 들어요. 운전기사 아저씨도 잘 보이게요."
+          "alt": {
+            "ko": "횡단보도를 건너며 손을 높이 든 하늘이",
+            "en": "Haneul crossing the street with one hand held high"
+          },
+          "text": {
+            "ko": "<em>손을 번쩍!</em> 높이 들어요. 운전기사 아저씨도 잘 보이게요.",
+            "en": "<em>Hand up high!</em> Raise it high so drivers can see you."
+          }
         },
         {
           "img": "assets/story_crosswalk_6.webp",
-          "alt": "횡단보도를 안전하게 다 건너 웃는 하늘이",
-          "text": "안전하게 쏙 건넜어요. 하늘이 <em>정말 잘했어요!</em>"
+          "alt": {
+            "ko": "횡단보도를 안전하게 다 건너 웃는 하늘이",
+            "en": "Haneul smiling after crossing safely"
+          },
+          "text": {
+            "ko": "안전하게 쏙 건넜어요. 하늘이 <em>정말 잘했어요!</em>",
+            "en": "Crossed over safely. Haneul, <em>well done!</em>"
+          }
         }
       ]
     },
     {
       "id": "water",
       "emoji": "🏊",
-      "situation": "물놀이 안전",
-      "title": "물놀이는 안전하게!",
-      "lesson": "물놀이는 어른과 함께, 준비운동·구명조끼 챙기고, 물가에서는 뛰지 않아요!",
+      "situation": {
+        "ko": "물놀이 안전",
+        "en": "Water Play Safety"
+      },
+      "title": {
+        "ko": "물놀이는 안전하게!",
+        "en": "Safe Water Play!"
+      },
+      "lesson": {
+        "ko": "물놀이는 어른과 함께, 준비운동·구명조끼 챙기고, 물가에서는 뛰지 않아요!",
+        "en": "Play in the water with a grown-up, warm up and wear a life jacket, and never run by the water!"
+      },
       "thumb": "assets/story_water_1.webp",
-      "audio": "audio/story_water.mp3",
+      "audio": {
+        "ko": "audio/story_water.mp3",
+        "en": "audio/story_water.mp3"
+      },
       "starts": [
         0.4,
         5.31,
@@ -139,39 +254,81 @@ window.KIDS_DATA = {
       "cuts": [
         {
           "img": "assets/story_water_1.webp",
-          "alt": "수영장에 온 하늘이가 엄마와 함께 구명조끼를 들고 서 있다",
-          "text": "여름날 하늘이는 엄마와 함께 <em>물놀이</em>를 하러 왔어요."
+          "alt": {
+            "ko": "수영장에 온 하늘이가 엄마와 함께 구명조끼를 들고 서 있다",
+            "en": "Haneul at the pool holding a life jacket with mom"
+          },
+          "text": {
+            "ko": "여름날 하늘이는 엄마와 함께 <em>물놀이</em>를 하러 왔어요.",
+            "en": "On a summer day, Haneul came to <em>play in the water</em> with mom."
+          }
         },
         {
           "img": "assets/story_water_2.webp",
-          "alt": "풀 앞에서 준비운동을 하고 구명조끼를 입는 하늘이",
-          "text": "물에 들어가기 전에 <em>준비운동</em>을 하고, 구명조끼를 꼭 입어요."
+          "alt": {
+            "ko": "풀 앞에서 준비운동을 하고 구명조끼를 입는 하늘이",
+            "en": "Haneul warming up and putting on a life jacket by the pool"
+          },
+          "text": {
+            "ko": "물에 들어가기 전에 <em>준비운동</em>을 하고, 구명조끼를 꼭 입어요.",
+            "en": "Before getting in, <em>warm up</em> your body and always put on a life jacket."
+          }
         },
         {
           "img": "assets/story_water_3.webp",
-          "alt": "얕은 물에서 엄마 손을 잡고 노는 하늘이",
-          "text": "얕은 곳에서 <em>어른과 함께</em> 들어가고, 친구를 밀거나 장난치지 않아요."
+          "alt": {
+            "ko": "얕은 물에서 엄마 손을 잡고 노는 하늘이",
+            "en": "Haneul holding mom's hand in the shallow water"
+          },
+          "text": {
+            "ko": "얕은 곳에서 <em>어른과 함께</em> 들어가고, 친구를 밀거나 장난치지 않아요.",
+            "en": "Go into the shallow water <em>with a grown-up</em>, and don't push or tease friends."
+          }
         },
         {
           "img": "assets/story_water_4.webp",
-          "alt": "물가에서 천천히 걷는 하늘이와 미끄러운 바닥 표시",
-          "text": "물가 바닥은 <em>미끄러워요.</em> 뛰지 말고 천천히 걸어요."
+          "alt": {
+            "ko": "물가에서 천천히 걷는 하늘이와 미끄러운 바닥 표시",
+            "en": "Haneul walking slowly by the water's edge with a slippery floor sign"
+          },
+          "text": {
+            "ko": "물가 바닥은 <em>미끄러워요.</em> 뛰지 말고 천천히 걸어요.",
+            "en": "The ground by the water is <em>slippery.</em> Don't run — walk slowly."
+          }
         },
         {
           "img": "assets/story_water_5.webp",
-          "alt": "물놀이 후 수건으로 몸을 닦고 따뜻하게 쉬는 하늘이",
-          "text": "물이 들어가거나 힘들면 바로 <em>어른에게</em> 손을 흔들어요. 나와서 따뜻하게 몸을 말려요."
+          "alt": {
+            "ko": "물놀이 후 수건으로 몸을 닦고 따뜻하게 쉬는 하늘이",
+            "en": "Haneul drying off with a towel and resting warmly after water play"
+          },
+          "text": {
+            "ko": "물이 들어가거나 힘들면 바로 <em>어른에게</em> 손을 흔들어요. 나와서 따뜻하게 몸을 말려요.",
+            "en": "If water goes in or you feel tired, wave to a <em>grown-up</em> right away. Come out and dry off warmly."
+          }
         }
       ]
     },
     {
       "id": "fire",
       "emoji": "🚒",
-      "situation": "소방서·불조심 대피",
-      "title": "불이 나면 낮게 낮게!",
-      "lesson": "불이 나면 젖은 수건으로 입을 막고, 낮게 기어서 계단으로 대피하고 119에 신고해요!",
+      "situation": {
+        "ko": "소방서·불조심 대피",
+        "en": "Fire Station · Fire Safety"
+      },
+      "title": {
+        "ko": "불이 나면 낮게 낮게!",
+        "en": "When There's Fire, Stay Low, Low!"
+      },
+      "lesson": {
+        "ko": "불이 나면 젖은 수건으로 입을 막고, 낮게 기어서 계단으로 대피하고 119에 신고해요!",
+        "en": "If there's a fire, cover your mouth with a wet towel, crawl low to the stairs, and call 119!"
+      },
       "thumb": "assets/story_fire_1.webp",
-      "audio": "audio/story_fire.mp3",
+      "audio": {
+        "ko": "audio/story_fire.mp3",
+        "en": "audio/story_fire.mp3"
+      },
       "starts": [
         0.4,
         7.22,
@@ -183,39 +340,81 @@ window.KIDS_DATA = {
       "cuts": [
         {
           "img": "assets/story_fire_1.webp",
-          "alt": "소방서 앞에서 소방차를 신기하게 바라보는 하늘이와 친구들",
-          "text": "하늘이는 친구들과 함께 <em>소방서</em>에 견학을 갔어요. 멋진 소방차가 기다리고 있어요!"
+          "alt": {
+            "ko": "소방서 앞에서 소방차를 신기하게 바라보는 하늘이와 친구들",
+            "en": "Haneul and friends looking in awe at a fire truck in front of the fire station"
+          },
+          "text": {
+            "ko": "하늘이는 친구들과 함께 <em>소방서</em>에 견학을 갔어요. 멋진 소방차가 기다리고 있어요!",
+            "en": "Haneul went on a field trip to the <em>fire station</em> with friends. A cool fire truck is waiting!"
+          }
         },
         {
           "img": "assets/story_fire_2.webp",
-          "alt": "소방관 아저씨의 불조심 설명을 듣는 하늘이",
-          "text": "소방관 아저씨가 불이 났을 때 어떻게 해야 하는지 알려 주셨어요."
+          "alt": {
+            "ko": "소방관 아저씨의 불조심 설명을 듣는 하늘이",
+            "en": "Haneul listening to the firefighter explain fire safety"
+          },
+          "text": {
+            "ko": "소방관 아저씨가 불이 났을 때 어떻게 해야 하는지 알려 주셨어요.",
+            "en": "The firefighter told us what to do if a fire breaks out."
+          }
         },
         {
           "img": "assets/story_fire_3.webp",
-          "alt": "젖은 수건으로 코와 입을 막고 낮게 기어가는 하늘이",
-          "text": "연기는 위로 올라가요. <em>젖은 수건</em>으로 코와 입을 막고 <em>낮게 낮게</em> 기어요."
+          "alt": {
+            "ko": "젖은 수건으로 코와 입을 막고 낮게 기어가는 하늘이",
+            "en": "Haneul covering nose and mouth with a wet towel and crawling low"
+          },
+          "text": {
+            "ko": "연기는 위로 올라가요. <em>젖은 수건</em>으로 코와 입을 막고 <em>낮게 낮게</em> 기어요.",
+            "en": "Smoke rises up. Cover your nose and mouth with a <em>wet towel</em> and crawl <em>low, low</em>."
+          }
         },
         {
           "img": "assets/story_fire_4.webp",
-          "alt": "비상구 초록 불빛을 따라 계단으로 내려가는 하늘이",
-          "text": "불이 나면 <em>엘리베이터 말고 계단</em>으로, 초록색 비상구 불빛을 따라가요."
+          "alt": {
+            "ko": "비상구 초록 불빛을 따라 계단으로 내려가는 하늘이",
+            "en": "Haneul going down the stairs following the green exit light"
+          },
+          "text": {
+            "ko": "불이 나면 <em>엘리베이터 말고 계단</em>으로, 초록색 비상구 불빛을 따라가요.",
+            "en": "When there's a fire, take the <em>stairs, not the elevator</em>, and follow the green exit light."
+          }
         },
         {
           "img": "assets/story_fire_5.webp",
-          "alt": "운동장에 모여 선생님 말을 듣는 하늘이와 친구들",
-          "text": "운동장에 모여 선생님 말을 듣고, 어른이 <em>119</em>에 신고해요. 불장난은 절대 안 돼요!"
+          "alt": {
+            "ko": "운동장에 모여 선생님 말을 듣는 하늘이와 친구들",
+            "en": "Haneul and friends gathered on the playground listening to the teacher"
+          },
+          "text": {
+            "ko": "운동장에 모여 선생님 말을 듣고, 어른이 <em>119</em>에 신고해요. 불장난은 절대 안 돼요!",
+            "en": "Gather on the playground, listen to the teacher, and a grown-up calls <em>119</em>. Never play with fire!"
+          }
         }
       ]
     },
     {
       "id": "playground",
       "emoji": "🛝",
-      "situation": "놀이터 안전",
-      "title": "놀이터는 차례차례 쏙!",
-      "lesson": "놀이터에서는 차례를 지키고, 손잡이를 꼭 잡고, 밀치지 않아요!",
+      "situation": {
+        "ko": "놀이터 안전",
+        "en": "Playground Safety"
+      },
+      "title": {
+        "ko": "놀이터는 차례차례 쏙!",
+        "en": "Take Turns at the Playground!"
+      },
+      "lesson": {
+        "ko": "놀이터에서는 차례를 지키고, 손잡이를 꼭 잡고, 밀치지 않아요!",
+        "en": "At the playground, wait your turn, hold the handrail tight, and never push!"
+      },
       "thumb": "assets/story_playground_1.webp",
-      "audio": "audio/story_playground.mp3",
+      "audio": {
+        "ko": "audio/story_playground.mp3",
+        "en": "audio/story_playground.mp3"
+      },
       "starts": [
         0.4,
         4.15,
@@ -227,39 +426,81 @@ window.KIDS_DATA = {
       "cuts": [
         {
           "img": "assets/story_playground_1.webp",
-          "alt": "신나는 놀이터에 도착한 하늘이",
-          "text": "하늘이는 오늘도 신나게 <em>놀이터</em>에 왔어요."
+          "alt": {
+            "ko": "신나는 놀이터에 도착한 하늘이",
+            "en": "Haneul arriving at the fun playground"
+          },
+          "text": {
+            "ko": "하늘이는 오늘도 신나게 <em>놀이터</em>에 왔어요.",
+            "en": "Haneul came to the <em>playground</em> happily again today."
+          }
         },
         {
           "img": "assets/story_playground_2.webp",
-          "alt": "미끄럼틀 앞에서 차례차례 줄을 서는 하늘이와 친구들",
-          "text": "미끄럼틀 앞에는 친구들이 <em>차례차례</em> 줄을 서요. 하늘이도 뒤에 서서 기다려요."
+          "alt": {
+            "ko": "미끄럼틀 앞에서 차례차례 줄을 서는 하늘이와 친구들",
+            "en": "Haneul and friends lining up in front of the slide"
+          },
+          "text": {
+            "ko": "미끄럼틀 앞에는 친구들이 <em>차례차례</em> 줄을 서요. 하늘이도 뒤에 서서 기다려요.",
+            "en": "In front of the slide, friends line up <em>taking turns</em>. Haneul waits behind them too."
+          }
         },
         {
           "img": "assets/story_playground_3.webp",
-          "alt": "손잡이를 꼭 잡고 엉덩이부터 앉아 미끄러지는 하늘이",
-          "text": "손잡이를 <em>꼭 잡고</em>, 엉덩이부터 쏘옥 앉아 미끄러져요."
+          "alt": {
+            "ko": "손잡이를 꼭 잡고 엉덩이부터 앉아 미끄러지는 하늘이",
+            "en": "Haneul holding the handrail and sliding down feet first"
+          },
+          "text": {
+            "ko": "손잡이를 <em>꼭 잡고</em>, 엉덩이부터 쏘옥 앉아 미끄러져요.",
+            "en": "Hold the handrail <em>tight</em>, sit down on your bottom, and slide down."
+          }
         },
         {
           "img": "assets/story_playground_4.webp",
-          "alt": "그네에 앉아 두 손으로 줄을 잡고 타는 하늘이",
-          "text": "그네는 <em>앉아서</em> 두 손으로 줄을 잡아요. 서서 타면 위험해요!"
+          "alt": {
+            "ko": "그네에 앉아 두 손으로 줄을 잡고 타는 하늘이",
+            "en": "Haneul sitting on the swing holding the ropes with both hands"
+          },
+          "text": {
+            "ko": "그네는 <em>앉아서</em> 두 손으로 줄을 잡아요. 서서 타면 위험해요!",
+            "en": "On the swing, <em>sit down</em> and hold the ropes with both hands. Standing on it is dangerous!"
+          }
         },
         {
           "img": "assets/story_playground_5.webp",
-          "alt": "놀이 후 장난감을 정리하고 웃는 하늘이와 친구들",
-          "text": "친구를 <em>밀치지 않고</em> 사이좋게 놀았더니 마음이 참 좋아요!"
+          "alt": {
+            "ko": "놀이 후 장난감을 정리하고 웃는 하늘이와 친구들",
+            "en": "Haneul and friends smiling after tidying up the toys"
+          },
+          "text": {
+            "ko": "친구를 <em>밀치지 않고</em> 사이좋게 놀았더니 마음이 참 좋아요!",
+            "en": "When we played nicely <em>without pushing</em> friends, my heart feels so happy!"
+          }
         }
       ]
     },
     {
       "id": "stranger",
       "emoji": "🙅",
-      "situation": "낯선 사람 조심",
-      "title": "낯선 사람은 안 돼요!",
-      "lesson": "낯선 사람이 주는 것도, 함께 가자는 말도 '안 돼요!' 하고 바로 어른에게 알려요!",
+      "situation": {
+        "ko": "낯선 사람 조심",
+        "en": "Stranger Safety"
+      },
+      "title": {
+        "ko": "낯선 사람은 안 돼요!",
+        "en": "No to Strangers!"
+      },
+      "lesson": {
+        "ko": "낯선 사람이 주는 것도, 함께 가자는 말도 '안 돼요!' 하고 바로 어른에게 알려요!",
+        "en": "If a stranger offers you something or asks you to come along, say 'No!' and tell a grown-up right away!"
+      },
       "thumb": "assets/story_stranger_1.webp",
-      "audio": "audio/story_stranger.mp3",
+      "audio": {
+        "ko": "audio/story_stranger.mp3",
+        "en": "audio/story_stranger.mp3"
+      },
       "starts": [
         0.4,
         5.64,
@@ -271,39 +512,81 @@ window.KIDS_DATA = {
       "cuts": [
         {
           "img": "assets/story_stranger_1.webp",
-          "alt": "놀이터에서 모르는 어른이 사탕을 건네는 장면",
-          "text": "놀이터에서 놀고 있는데, 모르는 어른이 <em>사탕</em>을 주며 말을 걸었어요."
+          "alt": {
+            "ko": "놀이터에서 모르는 어른이 사탕을 건네는 장면",
+            "en": "A stranger offering candy at the playground"
+          },
+          "text": {
+            "ko": "놀이터에서 놀고 있는데, 모르는 어른이 <em>사탕</em>을 주며 말을 걸었어요.",
+            "en": "While playing at the playground, a grown-up I don't know offered me <em>candy</em> and said hello."
+          }
         },
         {
           "img": "assets/story_stranger_2.webp",
-          "alt": "두 걸음 뒤로 물러서서 손바닥을 내미는 하늘이",
-          "text": "하늘이는 두 걸음 <em>뒤로 물러서서</em> '안 돼요!' 하고 큰 소리로 말했어요."
+          "alt": {
+            "ko": "두 걸음 뒤로 물러서서 손바닥을 내미는 하늘이",
+            "en": "Haneul stepping back two steps and holding up a palm"
+          },
+          "text": {
+            "ko": "하늘이는 두 걸음 <em>뒤로 물러서서</em> '안 돼요!' 하고 큰 소리로 말했어요.",
+            "en": "Haneul stepped <em>back two steps</em> and said 'No!' in a loud voice."
+          }
         },
         {
           "img": "assets/story_stranger_3.webp",
-          "alt": "고개를 저으며 선물을 거절하고 선생님 쪽을 바라보는 하늘이",
-          "text": "선물이나 '같이 가자'는 말에도 <em>절대 따라가지 않아요.</em>"
+          "alt": {
+            "ko": "고개를 저으며 선물을 거절하고 선생님 쪽을 바라보는 하늘이",
+            "en": "Haneul shaking head to refuse the gift and looking toward the teacher"
+          },
+          "text": {
+            "ko": "선물이나 '같이 가자'는 말에도 <em>절대 따라가지 않아요.</em>",
+            "en": "Even for a gift or 'come with me,' <em>never go along.</em>"
+          }
         },
         {
           "img": "assets/story_stranger_4.webp",
-          "alt": "선생님에게 달려가 손을 잡는 하늘이",
-          "text": "무서우면 <em>가까운 어른</em>에게 바로 달려가요. 엄마나 선생님, 경찰관 아저씨!"
+          "alt": {
+            "ko": "선생님에게 달려가 손을 잡는 하늘이",
+            "en": "Haneul running to the teacher and holding her hand"
+          },
+          "text": {
+            "ko": "무서우면 <em>가까운 어른</em>에게 바로 달려가요. 엄마나 선생님, 경찰관 아저씨!",
+            "en": "If you feel scared, run right away to a <em>grown-up nearby</em>: mom, teacher, or a police officer!"
+          }
         },
         {
           "img": "assets/story_stranger_5.webp",
-          "alt": "엄마에게 오늘 일을 이야기하고 꼭 안아 주는 장면",
-          "text": "오늘 있었던 일을 <em>부모님께 꼭 말해요.</em> 하늘이 정말 잘했어요!"
+          "alt": {
+            "ko": "엄마에게 오늘 일을 이야기하고 꼭 안아 주는 장면",
+            "en": "Haneul telling mom about the day and getting a big hug"
+          },
+          "text": {
+            "ko": "오늘 있었던 일을 <em>부모님께 꼭 말해요.</em> 하늘이 정말 잘했어요!",
+            "en": "Always tell your <em>parents</em> what happened today. Haneul, you did so well!"
+          }
         }
       ]
     },
     {
       "id": "seatbelt",
       "emoji": "🚌",
-      "situation": "통학버스·안전벨트",
-      "title": "안전벨트 딸깍!",
-      "lesson": "차를 타면 안전벨트를 딸깍! 내릴 때는 멈춘 뒤 좌우를 살펴요!",
+      "situation": {
+        "ko": "통학버스·안전벨트",
+        "en": "School Bus · Seat Belt"
+      },
+      "title": {
+        "ko": "안전벨트 딸깍!",
+        "en": "Click! Buckle Up!"
+      },
+      "lesson": {
+        "ko": "차를 타면 안전벨트를 딸깍! 내릴 때는 멈춘 뒤 좌우를 살펴요!",
+        "en": "In a car, click your seat belt! Before getting off, wait until it stops and look both ways!"
+      },
       "thumb": "assets/story_seatbelt_1.webp",
-      "audio": "audio/story_seatbelt.mp3",
+      "audio": {
+        "ko": "audio/story_seatbelt.mp3",
+        "en": "audio/story_seatbelt.mp3"
+      },
       "starts": [
         0.4,
         4.03,
@@ -315,39 +598,81 @@ window.KIDS_DATA = {
       "cuts": [
         {
           "img": "assets/story_seatbelt_1.webp",
-          "alt": "노란 통학버스 앞에 줄을 서는 하늘이와 친구들",
-          "text": "하늘이는 노란 <em>통학버스</em>를 타러 왔어요."
+          "alt": {
+            "ko": "노란 통학버스 앞에 줄을 서는 하늘이와 친구들",
+            "en": "Haneul and friends lining up in front of the yellow school bus"
+          },
+          "text": {
+            "ko": "하늘이는 노란 <em>통학버스</em>를 타러 왔어요.",
+            "en": "Haneul came to ride the yellow <em>school bus</em>."
+          }
         },
         {
           "img": "assets/story_seatbelt_2.webp",
-          "alt": "버스 자리에 앉아 안전벨트를 딸깍 잠그는 하늘이",
-          "text": "자리에 앉아 <em>안전벨트</em>를 딸깍! 가슴과 무릎에 잘 맞는지 살펴요."
+          "alt": {
+            "ko": "버스 자리에 앉아 안전벨트를 딸깍 잠그는 하늘이",
+            "en": "Haneul sitting down and clicking the seat belt"
+          },
+          "text": {
+            "ko": "자리에 앉아 <em>안전벨트</em>를 딸깍! 가슴과 무릎에 잘 맞는지 살펴요.",
+            "en": "Sit in your seat and click! your <em>seat belt</em>. Check that it fits your chest and knees."
+          }
         },
         {
           "img": "assets/story_seatbelt_3.webp",
-          "alt": "버스 창가에 단정히 앉아 있는 하늘이와 친구들",
-          "text": "버스가 움직이면 <em>자리에 앉아</em> 가만히 있어요. 창문 밖으로 손을 내밀지 않아요."
+          "alt": {
+            "ko": "버스 창가에 단정히 앉아 있는 하늘이와 친구들",
+            "en": "Haneul and friends sitting neatly by the bus window"
+          },
+          "text": {
+            "ko": "버스가 움직이면 <em>자리에 앉아</em> 가만히 있어요. 창문 밖으로 손을 내밀지 않아요.",
+            "en": "Once the bus moves, <em>stay in your seat</em> and keep still. Don't put your hands out the window."
+          }
         },
         {
           "img": "assets/story_seatbelt_4.webp",
-          "alt": "버스가 완전히 멈춘 뒤 선생님과 함께 내리는 하늘이",
-          "text": "버스가 <em>완전히 멈춘 뒤에</em> 선생님 말씀에 따라 내려요."
+          "alt": {
+            "ko": "버스가 완전히 멈춘 뒤 선생님과 함께 내리는 하늘이",
+            "en": "Haneul getting off with the teacher after the bus stops completely"
+          },
+          "text": {
+            "ko": "버스가 <em>완전히 멈춘 뒤에</em> 선생님 말씀에 따라 내려요.",
+            "en": "Get off following the teacher's words <em>only after the bus stops completely</em>."
+          }
         },
         {
           "img": "assets/story_seatbelt_5.webp",
-          "alt": "버스 앞뒤를 살피며 어른 손을 잡고 길을 건너는 하늘이",
-          "text": "버스 앞뒤를 <em>좌우로 살피고</em> 어른 손을 잡고 길을 건너요."
+          "alt": {
+            "ko": "버스 앞뒤를 살피며 어른 손을 잡고 길을 건너는 하늘이",
+            "en": "Haneul looking both ways around the bus and crossing holding an adult's hand"
+          },
+          "text": {
+            "ko": "버스 앞뒤를 <em>좌우로 살피고</em> 어른 손을 잡고 길을 건너요.",
+            "en": "<em>Look left and right</em> around the bus, hold a grown-up's hand, and cross the street."
+          }
         }
       ]
     },
     {
       "id": "home",
       "emoji": "🏠",
-      "situation": "집안 전기·뜨거운 물 조심",
-      "title": "집에서는 조심조심!",
-      "lesson": "콘센트와 뜨거운 물건은 만지지 않고, 꼭 어른께 도와 달라고 해요!",
+      "situation": {
+        "ko": "집안 전기·뜨거운 물 조심",
+        "en": "Home Electricity · Hot Water"
+      },
+      "title": {
+        "ko": "집에서는 조심조심!",
+        "en": "Careful, Careful at Home!"
+      },
+      "lesson": {
+        "ko": "콘센트와 뜨거운 물건은 만지지 않고, 꼭 어른께 도와 달라고 해요!",
+        "en": "Don't touch outlets or hot things, and always ask a grown-up for help!"
+      },
       "thumb": "assets/story_home_1.webp",
-      "audio": "audio/story_home.mp3",
+      "audio": {
+        "ko": "audio/story_home.mp3",
+        "en": "audio/story_home.mp3"
+      },
       "starts": [
         0.4,
         5.73,
@@ -359,39 +684,81 @@ window.KIDS_DATA = {
       "cuts": [
         {
           "img": "assets/story_home_1.webp",
-          "alt": "집에서 콘센트와 김이 나는 주전자를 궁금해하는 하늘이",
-          "text": "집에서 심심하던 하늘이는 <em>콘센트</em>와 김이 나는 주전자를 보았어요."
+          "alt": {
+            "ko": "집에서 콘센트와 김이 나는 주전자를 궁금해하는 하늘이",
+            "en": "Haneul at home, curious about the outlet and the steaming kettle"
+          },
+          "text": {
+            "ko": "집에서 심심하던 하늘이는 <em>콘센트</em>와 김이 나는 주전자를 보았어요.",
+            "en": "Bored at home, Haneul saw an <em>outlet</em> and a steaming kettle."
+          }
         },
         {
           "img": "assets/story_home_2.webp",
-          "alt": "콘센트에서 손을 멀리하며 고개를 흔드는 하늘이",
-          "text": "젖은 손으로 콘센트를 <em>만지면 안 돼요!</em> 막대기나 핀을 넣지도 않아요."
+          "alt": {
+            "ko": "콘센트에서 손을 멀리하며 고개를 흔드는 하늘이",
+            "en": "Haneul pulling hand away from the outlet and shaking head"
+          },
+          "text": {
+            "ko": "젖은 손으로 콘센트를 <em>만지면 안 돼요!</em> 막대기나 핀을 넣지도 않아요.",
+            "en": "Don't touch an outlet with <em>wet hands!</em> Don't stick sticks or pins in it either."
+          }
         },
         {
           "img": "assets/story_home_3.webp",
-          "alt": "냄비에서 멀리 떨어져 어른을 부르는 하늘이",
-          "text": "김이 모락모락 나는 냄비와 뜨거운 물은 <em>가까이 가지 않아요.</em>"
+          "alt": {
+            "ko": "냄비에서 멀리 떨어져 어른을 부르는 하늘이",
+            "en": "Haneul keeping away from the pot and calling a grown-up"
+          },
+          "text": {
+            "ko": "김이 모락모락 나는 냄비와 뜨거운 물은 <em>가까이 가지 않아요.</em>",
+            "en": "Don't go <em>near</em> a steaming pot or hot water."
+          }
         },
         {
           "img": "assets/story_home_4.webp",
-          "alt": "뜨거운 컵과 다리미를 가리키며 엄마께 부탁하는 하늘이",
-          "text": "뜨거운 컵이나 다리미는 <em>어른께 부탁해요.</em>"
+          "alt": {
+            "ko": "뜨거운 컵과 다리미를 가리키며 엄마께 부탁하는 하늘이",
+            "en": "Haneul pointing at a hot cup and iron, asking mom"
+          },
+          "text": {
+            "ko": "뜨거운 컵이나 다리미는 <em>어른께 부탁해요.</em>",
+            "en": "Ask a <em>grown-up</em> for hot cups or irons."
+          }
         },
         {
           "img": "assets/story_home_5.webp",
-          "alt": "안전하게 그림을 그리며 웃는 하늘이",
-          "text": "안전하게 놀았더니 <em>다치지 않고</em> 즐거워요!"
+          "alt": {
+            "ko": "안전하게 그림을 그리며 웃는 하늘이",
+            "en": "Haneul smiling and drawing safely"
+          },
+          "text": {
+            "ko": "안전하게 놀았더니 <em>다치지 않고</em> 즐거워요!",
+            "en": "Playing safely, I <em>didn't get hurt</em> and had fun!"
+          }
         }
       ]
     },
     {
       "id": "lost",
       "emoji": "🧭",
-      "situation": "길 잃었을 때(미아 예방)",
-      "title": "길을 잃으면 이렇게!",
-      "lesson": "길을 잃으면 제자리에서 잠시 멈추고, 직원·경찰 같은 안전한 어른에게 도움을 청해요!",
+      "situation": {
+        "ko": "길 잃었을 때(미아 예방)",
+        "en": "Getting Lost (Prevention)"
+      },
+      "title": {
+        "ko": "길을 잃으면 이렇게!",
+        "en": "If You Get Lost!"
+      },
+      "lesson": {
+        "ko": "길을 잃으면 제자리에서 잠시 멈추고, 직원·경찰 같은 안전한 어른에게 도움을 청해요!",
+        "en": "If you get lost, stop where you are for a moment and ask a safe adult—like a staff member or police officer—for help!"
+      },
       "thumb": "assets/story_lost_1.webp",
-      "audio": "audio/story_lost.mp3",
+      "audio": {
+        "ko": "audio/story_lost.mp3",
+        "en": "audio/story_lost.mp3"
+      },
       "starts": [
         0.4,
         5.22,
@@ -403,39 +770,81 @@ window.KIDS_DATA = {
       "cuts": [
         {
           "img": "assets/story_lost_1.webp",
-          "alt": "많은 사람들 사이에서 엄마를 찾지 못한 하늘이",
-          "text": "많은 사람들 사이에서 하늘이는 엄마를 <em>못 찾았어요.</em>"
+          "alt": {
+            "ko": "많은 사람들 사이에서 엄마를 찾지 못한 하늘이",
+            "en": "Haneul in a crowd, unable to find mom"
+          },
+          "text": {
+            "ko": "많은 사람들 사이에서 하늘이는 엄마를 <em>못 찾았어요.</em>",
+            "en": "In the big crowd, Haneul <em>couldn't find mom.</em>"
+          }
         },
         {
           "img": "assets/story_lost_2.webp",
-          "alt": "제자리에 서서 숨을 고르는 하늘이",
-          "text": "울거나 아무 데나 <em>뛰어가지 않고</em>, 서 있는 곳에서 숨을 고르며 생각해요."
+          "alt": {
+            "ko": "제자리에 서서 숨을 고르는 하늘이",
+            "en": "Haneul standing in place and taking a breath"
+          },
+          "text": {
+            "ko": "울거나 아무 데나 <em>뛰어가지 않고</em>, 서 있는 곳에서 숨을 고르며 생각해요.",
+            "en": "Don't cry and don't <em>run off</em> anywhere. Stand where you are, take a breath, and think."
+          }
         },
         {
           "img": "assets/story_lost_3.webp",
-          "alt": "가게 안 카운터 직원 아저씨에게 말을 거는 하늘이",
-          "text": "하늘이는 <em>가게 직원 아저씨</em>나 경찰관 아저씨에게 갔어요."
+          "alt": {
+            "ko": "가게 안 카운터 직원 아저씨에게 말을 거는 하늘이",
+            "en": "Haneul talking to the shop counter staff"
+          },
+          "text": {
+            "ko": "하늘이는 <em>가게 직원 아저씨</em>나 경찰관 아저씨에게 갔어요.",
+            "en": "Haneul went to the <em>shop clerk</em> or a police officer."
+          }
         },
         {
           "img": "assets/story_lost_4.webp",
-          "alt": "카운터에서 이름과 전화번호를 말하는 하늘이",
-          "text": "가게 안 <em>카운터</em>에서 '어머니, 아버지'와 <em>전화번호</em>를 말했어요."
+          "alt": {
+            "ko": "카운터에서 이름과 전화번호를 말하는 하늘이",
+            "en": "Haneul telling name and phone number at the counter"
+          },
+          "text": {
+            "ko": "가게 안 <em>카운터</em>에서 '어머니, 아버지'와 <em>전화번호</em>를 말했어요.",
+            "en": "At the <em>counter</em> in the shop, Haneul said mom's and dad's names and the <em>phone number</em>."
+          }
         },
         {
           "img": "assets/story_lost_5.webp",
-          "alt": "달려온 엄마와 꼭 안아 주는 하늘이",
-          "text": "엄마가 와서 <em>꼭 안아 주셨어요.</em> 이제 사람 많은 곳에서는 꼭 손을 잡기로 했어요!"
+          "alt": {
+            "ko": "달려온 엄마와 꼭 안아 주는 하늘이",
+            "en": "Mom rushing over and giving a big hug"
+          },
+          "text": {
+            "ko": "엄마가 와서 <em>꼭 안아 주셨어요.</em> 이제 사람 많은 곳에서는 꼭 손을 잡기로 했어요!",
+            "en": "Mom came and <em>gave a big hug.</em> From now on, let's always hold hands in crowded places!"
+          }
         }
       ]
     },
     {
       "id": "rainsnow",
       "emoji": "☔",
-      "situation": "비·눈 오는 날 미끄럼 조심",
-      "title": "비 오는 날, 눈 오는 날 조심조심!",
-      "lesson": "비·눈 오는 날은 물웅덩이와 얼음길을 조심하고, 천천히 걸어요!",
+      "situation": {
+        "ko": "비·눈 오는 날 미끄럼 조심",
+        "en": "Rainy · Snowy Day Slips"
+      },
+      "title": {
+        "ko": "비 오는 날, 눈 오는 날 조심조심!",
+        "en": "Careful on Rainy and Snowy Days!"
+      },
+      "lesson": {
+        "ko": "비·눈 오는 날은 물웅덩이와 얼음길을 조심하고, 천천히 걸어요!",
+        "en": "On rainy or snowy days, watch out for puddles and icy roads, and walk slowly!"
+      },
       "thumb": "assets/story_rainsnow_1.webp",
-      "audio": "audio/story_rainsnow.mp3",
+      "audio": {
+        "ko": "audio/story_rainsnow.mp3",
+        "en": "audio/story_rainsnow.mp3"
+      },
       "starts": [
         0.4,
         7.44,
@@ -447,39 +856,81 @@ window.KIDS_DATA = {
       "cuts": [
         {
           "img": "assets/story_rainsnow_1.webp",
-          "alt": "노란 우산과 장화를 챙긴 하늘이가 현관에 서 있다",
-          "text": "비가 주룩주룩 내리는 날, 하늘이는 <em>우산</em>과 장화를 챙겼어요."
+          "alt": {
+            "ko": "노란 우산과 장화를 챙긴 하늘이가 현관에 서 있다",
+            "en": "Haneul at the doorway with a yellow umbrella and boots"
+          },
+          "text": {
+            "ko": "비가 주룩주룩 내리는 날, 하늘이는 <em>우산</em>과 장화를 챙겼어요.",
+            "en": "On a rainy day, Haneul got ready with an <em>umbrella</em> and boots."
+          }
         },
         {
           "img": "assets/story_rainsnow_2.webp",
-          "alt": "우산을 앞이 보이게 들고 물웅덩이를 피해서 걷는 하늘이",
-          "text": "우산은 <em>앞이 잘 보이게</em> 들고, 물웅덩이는 피해서 걸어요."
+          "alt": {
+            "ko": "우산을 앞이 보이게 들고 물웅덩이를 피해서 걷는 하늘이",
+            "en": "Haneul holding the umbrella so they can see ahead, avoiding puddles"
+          },
+          "text": {
+            "ko": "우산은 <em>앞이 잘 보이게</em> 들고, 물웅덩이는 피해서 걸어요.",
+            "en": "Hold the umbrella <em>so you can see ahead</em>, and walk around puddles."
+          }
         },
         {
           "img": "assets/story_rainsnow_3.webp",
-          "alt": "눈 오는 날 장갑과 따뜻한 옷을 입고 나서는 하늘이",
-          "text": "눈이 소복소복 오는 날, 장갑과 미끄럼 방지 신발을 신어요."
+          "alt": {
+            "ko": "눈 오는 날 장갑과 따뜻한 옷을 입고 나서는 하늘이",
+            "en": "Haneul heading out on a snowy day in gloves and warm clothes"
+          },
+          "text": {
+            "ko": "눈이 소복소복 오는 날, 장갑과 미끄럼 방지 신발을 신어요.",
+            "en": "On a snowy day, wear gloves and non-slip shoes."
+          }
         },
         {
           "img": "assets/story_rainsnow_4.webp",
-          "alt": "미끄러운 길에서 손잡이를 잡고 작은 걸음으로 걷는 하늘이",
-          "text": "길이 <em>미끄러우면</em> 작은 걸음으로 천천히, 계단에서는 손잡이를 꼭 잡아요."
+          "alt": {
+            "ko": "미끄러운 길에서 손잡이를 잡고 작은 걸음으로 걷는 하늘이",
+            "en": "Haneul walking with small steps holding the handrail on a slippery road"
+          },
+          "text": {
+            "ko": "길이 <em>미끄러우면</em> 작은 걸음으로 천천히, 계단에서는 손잡이를 꼭 잡아요.",
+            "en": "If the road is <em>slippery</em>, walk slowly with small steps, and hold the handrail on stairs."
+          }
         },
         {
           "img": "assets/story_rainsnow_5.webp",
-          "alt": "어린이집에 도착해 젖은 옷을 갈아입고 따뜻하게 웃는 하늘이",
-          "text": "어린이집에 도착하면 젖은 옷과 양말을 <em>갈아입고</em> 따뜻하게 지내요."
+          "alt": {
+            "ko": "어린이집에 도착해 젖은 옷을 갈아입고 따뜻하게 웃는 하늘이",
+            "en": "Haneul arriving at daycare, changing into dry clothes, smiling warmly"
+          },
+          "text": {
+            "ko": "어린이집에 도착하면 젖은 옷과 양말을 <em>갈아입고</em> 따뜻하게 지내요.",
+            "en": "When you arrive at daycare, <em>change</em> out of wet clothes and socks and stay warm."
+          }
         }
       ]
     },
     {
       "id": "toyfood",
       "emoji": "🧸",
-      "situation": "장난감·음식 삼킴·위생 안전",
-      "title": "입에 쏙? 안 돼요!",
-      "lesson": "작은 장난감은 입에 넣지 않고, 음식은 잘게 잘라 앉아서 꼭꼭 씹어 먹어요!",
+      "situation": {
+        "ko": "장난감·음식 삼킴·위생 안전",
+        "en": "Toys · Swallowing · Hygiene"
+      },
+      "title": {
+        "ko": "입에 쏙? 안 돼요!",
+        "en": "Into Your Mouth? No!"
+      },
+      "lesson": {
+        "ko": "작은 장난감은 입에 넣지 않고, 음식은 잘게 잘라 앉아서 꼭꼭 씹어 먹어요!",
+        "en": "Don't put small toys in your mouth, and cut food into small pieces, sit down, and chew well!"
+      },
       "thumb": "assets/story_toyfood_1.webp",
-      "audio": "audio/story_toyfood.mp3",
+      "audio": {
+        "ko": "audio/story_toyfood.mp3",
+        "en": "audio/story_toyfood.mp3"
+      },
       "starts": [
         0.4,
         7.64,
@@ -491,28 +942,58 @@ window.KIDS_DATA = {
       "cuts": [
         {
           "img": "assets/story_toyfood_1.webp",
-          "alt": "테이블 위에 작은 구슬·블록과 포도가 놓여 있는 장면",
-          "text": "장난감 상자에 <em>작은 구슬과 블록</em>, 간식 접시에 동그란 포도가 있어요."
+          "alt": {
+            "ko": "테이블 위에 작은 구슬·블록과 포도가 놓여 있는 장면",
+            "en": "Small marbles and blocks on the table with grapes on a snack plate"
+          },
+          "text": {
+            "ko": "장난감 상자에 <em>작은 구슬과 블록</em>, 간식 접시에 동그란 포도가 있어요.",
+            "en": "In the toy box there are <em>small marbles and blocks</em>, and on the snack plate, round grapes."
+          }
         },
         {
           "img": "assets/story_toyfood_2.webp",
-          "alt": "구슬을 입에 넣지 않고 바구니에 넣는 하늘이",
-          "text": "반짝이는 구슬은 사탕이 아니에요. <em>입에 넣으면 안 돼요!</em>"
+          "alt": {
+            "ko": "구슬을 입에 넣지 않고 바구니에 넣는 하늘이",
+            "en": "Haneul putting marbles into a basket instead of mouth"
+          },
+          "text": {
+            "ko": "반짝이는 구슬은 사탕이 아니에요. <em>입에 넣으면 안 돼요!</em>",
+            "en": "Shiny marbles are not candy. <em>Don't put them in your mouth!</em>"
+          }
         },
         {
           "img": "assets/story_toyfood_3.webp",
-          "alt": "손을 씻고 앉아서 포도를 잘게 잘라 먹는 하늘이",
-          "text": "간식 먹기 전 <em>손을 씻고</em>, 앉아서 잘 씹어 먹어요. 작은 음식은 잘게 잘라요."
+          "alt": {
+            "ko": "손을 씻고 앉아서 포도를 잘게 잘라 먹는 하늘이",
+            "en": "Haneul washing hands and sitting to eat cut-up grapes"
+          },
+          "text": {
+            "ko": "간식 먹기 전 <em>손을 씻고</em>, 앉아서 잘 씹어 먹어요. 작은 음식은 잘게 잘라요.",
+            "en": "Before snack, <em>wash your hands</em>, sit down, and chew well. Cut small foods into little pieces."
+          }
         },
         {
           "img": "assets/story_toyfood_4.webp",
-          "alt": "친구에게 작은 장난감을 입에 넣지 말라고 알려 주는 하늘이",
-          "text": "친구가 작은 장난감을 입에 넣으려 하면 <em>바로 선생님께</em> 알려요."
+          "alt": {
+            "ko": "친구에게 작은 장난감을 입에 넣지 말라고 알려 주는 하늘이",
+            "en": "Haneul telling a friend not to put a small toy in their mouth"
+          },
+          "text": {
+            "ko": "친구가 작은 장난감을 입에 넣으려 하면 <em>바로 선생님께</em> 알려요.",
+            "en": "If a friend tries to put a small toy in their mouth, <em>tell the teacher right away</em>."
+          }
         },
         {
           "img": "assets/story_toyfood_5.webp",
-          "alt": "장난감을 정리하고 비누로 손을 씻는 하늘이",
-          "text": "놀이가 끝나면 <em>종류별로 쏙쏙</em> 정리하고 비누로 손을 씻어요."
+          "alt": {
+            "ko": "장난감을 정리하고 비누로 손을 씻는 하늘이",
+            "en": "Haneul tidying toys and washing hands with soap"
+          },
+          "text": {
+            "ko": "놀이가 끝나면 <em>종류별로 쏙쏙</em> 정리하고 비누로 손을 씻어요.",
+            "en": "When play is done, put toys <em>neatly in their places</em> and wash hands with soap."
+          }
         }
       ]
     }
@@ -522,12 +1003,27 @@ window.KIDS_DATA = {
       {
         "id": "handwash",
         "emoji": "🧼",
-        "title": "보글보글 손 씻기송",
-        "situation": "손 씻기",
+        "title": {
+          "ko": "보글보글 손 씻기송",
+          "en": "Bubbly Hand-Washing Song"
+        },
+        "situation": {
+          "ko": "손 씻기",
+          "en": "Hand Washing"
+        },
         "cover": "assets/card_handwash.webp",
-        "coverAlt": "비누 거품으로 손을 씻는 그림",
-        "note": "🎵 같이 불러요!",
-        "audio": "audio/song_handwash.mp3",
+        "coverAlt": {
+          "ko": "비누 거품으로 손을 씻는 그림",
+          "en": "Picture of washing hands with soap bubbles"
+        },
+        "note": {
+          "ko": "🎵 같이 불러요!",
+          "en": "🎵 Let's sing along!"
+        },
+        "audio": {
+          "ko": "audio/song_handwash.mp3",
+          "en": "audio/song_handwash.mp3"
+        },
         "times": [
           6.73,
           9.8,
@@ -550,37 +1046,85 @@ window.KIDS_DATA = {
           {
             "tag": "Verse",
             "lines": [
-              "비누를 쏙, 물을 켜고",
-              "손바닥 쓱쓱 비벼요",
-              "손등도 쓱쓱, 손가락 사이",
-              "손톱 밑까지 보글보글"
+              {
+                "ko": "비누를 쏙, 물을 켜고",
+                "en": "Soap in hand, water on"
+              },
+              {
+                "ko": "손바닥 쓱쓱 비벼요",
+                "en": "Rub your palms rub-a-dub"
+              },
+              {
+                "ko": "손등도 쓱쓱, 손가락 사이",
+                "en": "Back of hands and between fingers"
+              },
+              {
+                "ko": "손톱 밑까지 보글보글",
+                "en": "Bubbles under every nail"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "보글보글 손 씻기송",
-              "거품이 솔솔 피어나요",
-              "흐르는 물에 씻어 내면",
-              "반짝반짝 깨끗해요"
+              {
+                "ko": "보글보글 손 씻기송",
+                "en": "Bubbly, bubbly hand-washing song"
+              },
+              {
+                "ko": "거품이 솔솔 피어나요",
+                "en": "Foamy bubbles float up high"
+              },
+              {
+                "ko": "흐르는 물에 씻어 내면",
+                "en": "Rinse them off with running water"
+              },
+              {
+                "ko": "반짝반짝 깨끗해요",
+                "en": "Sparkling clean, oh so bright"
+              }
             ]
           },
           {
             "tag": "Verse",
             "lines": [
-              "엄지 척척, 손목 돌려",
-              "깨끗이 씻고 물기를 탁",
-              "수건으로 싹싹 닦으면",
-              "냠냠 맛있는 간식 시간"
+              {
+                "ko": "엄지 척척, 손목 돌려",
+                "en": "Thumbs and wrists, turn them round"
+              },
+              {
+                "ko": "깨끗이 씻고 물기를 탁",
+                "en": "Wash them clean and shake them dry"
+              },
+              {
+                "ko": "수건으로 싹싹 닦으면",
+                "en": "Wipe them with a towel"
+              },
+              {
+                "ko": "냠냠 맛있는 간식 시간",
+                "en": "Yum-yum, snack time is here"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "보글보글 손 씻기송",
-              "거품이 솔솔 피어나요",
-              "흐르는 물에 씻어 내면",
-              "반짝반짝 깨끗해요"
+              {
+                "ko": "보글보글 손 씻기송",
+                "en": "Bubbly, bubbly hand-washing song"
+              },
+              {
+                "ko": "거품이 솔솔 피어나요",
+                "en": "Foamy bubbles float up high"
+              },
+              {
+                "ko": "흐르는 물에 씻어 내면",
+                "en": "Rinse them off with running water"
+              },
+              {
+                "ko": "반짝반짝 깨끗해요",
+                "en": "Sparkling clean, oh so bright"
+              }
             ]
           }
         ]
@@ -588,12 +1132,27 @@ window.KIDS_DATA = {
       {
         "id": "toothbrush",
         "emoji": "🪥",
-        "title": "치카치카 반짝반짝",
-        "situation": "치카치카 양치질",
+        "title": {
+          "ko": "치카치카 반짝반짝",
+          "en": "Brush, Brush, Sparkle!"
+        },
+        "situation": {
+          "ko": "치카치카 양치질",
+          "en": "Brushing Teeth"
+        },
         "cover": "assets/cover_safety_toothbrush.webp",
-        "coverAlt": "거품 가득 칫솔로 이를 닦는 그림",
-        "note": "🪥 치카치카 같이 해요!",
-        "audio": "audio/safety_toothbrush.mp3",
+        "coverAlt": {
+          "ko": "거품 가득 칫솔로 이를 닦는 그림",
+          "en": "Picture of brushing teeth with a foamy toothbrush"
+        },
+        "note": {
+          "ko": "🪥 치카치카 같이 해요!",
+          "en": "🪥 Let's brush together!"
+        },
+        "audio": {
+          "ko": "audio/safety_toothbrush.mp3",
+          "en": "audio/safety_toothbrush.mp3"
+        },
         "times": [
           6.99,
           9.76,
@@ -616,37 +1175,85 @@ window.KIDS_DATA = {
           {
             "tag": "Verse",
             "lines": [
-              "치약을 쏙 짜서 칫솔에 올리고",
-              "위아래로 쓱쓱 닦아요",
-              "어금니 구석구석 동그랗게",
-              "거품이 보글보글 피어나요"
+              {
+                "ko": "치약을 쏙 짜서 칫솔에 올리고",
+                "en": "Squeeze the toothpaste onto your brush"
+              },
+              {
+                "ko": "위아래로 쓱쓱 닦아요",
+                "en": "Brush up and down, up and down"
+              },
+              {
+                "ko": "어금니 구석구석 동그랗게",
+                "en": "Round and round on every molar"
+              },
+              {
+                "ko": "거품이 보글보글 피어나요",
+                "en": "Foamy bubbles rise and shine"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "치카치카 반짝반짝 양치질해요",
-              "하얀 이가 웃어요",
-              "꼭꼭 씻어 내고 헹구면",
-              "냠냠 맛있어요"
+              {
+                "ko": "치카치카 반짝반짝 양치질해요",
+                "en": "Brush, brush, sparkle bright"
+              },
+              {
+                "ko": "하얀 이가 웃어요",
+                "en": "Your white teeth smile along"
+              },
+              {
+                "ko": "꼭꼭 씻어 내고 헹구면",
+                "en": "Rinse and wash it all away"
+              },
+              {
+                "ko": "냠냠 맛있어요",
+                "en": "Yum-yum, you can eat!"
+              }
             ]
           },
           {
             "tag": "Verse",
             "lines": [
-              "앞니도 쓱쓱 어금니도 쓱쓱",
-              "혀도 살살 닦아 줘요",
-              "양치 후에는 칫솔을 씻고",
-              "컵은 제자리에 쏙"
+              {
+                "ko": "앞니도 쓱쓱 어금니도 쓱쓱",
+                "en": "Front teeth, back teeth, brush them all"
+              },
+              {
+                "ko": "혀도 살살 닦아 줘요",
+                "en": "Gently brush your tongue too"
+              },
+              {
+                "ko": "양치 후에는 칫솔을 씻고",
+                "en": "After brushing, wash your brush"
+              },
+              {
+                "ko": "컵은 제자리에 쏙",
+                "en": "Put your cup right back"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "치카치카 반짝반짝 양치질해요",
-              "하얀 이가 웃어요",
-              "꼭꼭 씻어 내고 헹구면",
-              "냠냠 맛있어요"
+              {
+                "ko": "치카치카 반짝반짝 양치질해요",
+                "en": "Brush, brush, sparkle bright"
+              },
+              {
+                "ko": "하얀 이가 웃어요",
+                "en": "Your white teeth smile along"
+              },
+              {
+                "ko": "꼭꼭 씻어 내고 헹구면",
+                "en": "Rinse and wash it all away"
+              },
+              {
+                "ko": "냠냠 맛있어요",
+                "en": "Yum-yum, you can eat!"
+              }
             ]
           }
         ]
@@ -654,12 +1261,27 @@ window.KIDS_DATA = {
       {
         "id": "seatbelt",
         "emoji": "🔗",
-        "title": "딸깍! 안전벨트송",
-        "situation": "안전벨트 매기",
+        "title": {
+          "ko": "딸깍! 안전벨트송",
+          "en": "Click! The Seat Belt Song"
+        },
+        "situation": {
+          "ko": "안전벨트 매기",
+          "en": "Buckle Up"
+        },
         "cover": "assets/cover_safety_seatbelt.webp",
-        "coverAlt": "차 안에서 안전벨트를 딸깍 잠그는 아이",
-        "note": "🔗 딸깍! 같이 매요",
-        "audio": "audio/safety_seatbelt.mp3",
+        "coverAlt": {
+          "ko": "차 안에서 안전벨트를 딸깍 잠그는 아이",
+          "en": "Child clicking a seat belt in the car"
+        },
+        "note": {
+          "ko": "🔗 딸깍! 같이 매요",
+          "en": "🔗 Click! Let's buckle up"
+        },
+        "audio": {
+          "ko": "audio/safety_seatbelt.mp3",
+          "en": "audio/safety_seatbelt.mp3"
+        },
         "times": [
           8.23,
           10.9,
@@ -682,37 +1304,85 @@ window.KIDS_DATA = {
           {
             "tag": "Verse",
             "lines": [
-              "차에 올라 자리에 쏙 앉아요",
-              "안전벨트 찾아서 딸깍!",
-              "목에 걸치지 않도록",
-              "어깨와 무릎에 잘 맞춰요"
+              {
+                "ko": "차에 올라 자리에 쏙 앉아요",
+                "en": "Hop in the car and sit right down"
+              },
+              {
+                "ko": "안전벨트 찾아서 딸깍!",
+                "en": "Find your seat belt, click!"
+              },
+              {
+                "ko": "목에 걸치지 않도록",
+                "en": "Make sure it's not across your neck"
+              },
+              {
+                "ko": "어깨와 무릎에 잘 맞춰요",
+                "en": "Fit it snug on shoulder and knee"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "딸깍 딸깍 안전벨트",
-              "지켜 줘요 내 몸을",
-              "차가 움직여도 안심해요",
-              "자리에 앉아 가만히"
+              {
+                "ko": "딸깍 딸깍 안전벨트",
+                "en": "Click, click, seat belt on"
+              },
+              {
+                "ko": "지켜 줘요 내 몸을",
+                "en": "Keeps my body safe and sound"
+              },
+              {
+                "ko": "차가 움직여도 안심해요",
+                "en": "Even when the car starts to move"
+              },
+              {
+                "ko": "자리에 앉아 가만히",
+                "en": "Sit still and stay right there"
+              }
             ]
           },
           {
             "tag": "Verse",
             "lines": [
-              "창문 밖으로 손 내밀지 않고",
-              "복도에서 뛰지 않아요",
-              "차가 멈추면 좌우 살피고",
-              "엄마 손잡고 내려요"
+              {
+                "ko": "창문 밖으로 손 내밀지 않고",
+                "en": "Keep your hands inside the window"
+              },
+              {
+                "ko": "복도에서 뛰지 않아요",
+                "en": "No running in the aisle"
+              },
+              {
+                "ko": "차가 멈추면 좌우 살피고",
+                "en": "When the car stops, look both ways"
+              },
+              {
+                "ko": "엄마 손잡고 내려요",
+                "en": "Hold mom's hand as you step down"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "딸깍 딸깍 안전벨트",
-              "지켜 줘요 내 몸을",
-              "차가 움직여도 안심해요",
-              "자리에 앉아 가만히"
+              {
+                "ko": "딸깍 딸깍 안전벨트",
+                "en": "Click, click, seat belt on"
+              },
+              {
+                "ko": "지켜 줘요 내 몸을",
+                "en": "Keeps my body safe and sound"
+              },
+              {
+                "ko": "차가 움직여도 안심해요",
+                "en": "Even when the car starts to move"
+              },
+              {
+                "ko": "자리에 앉아 가만히",
+                "en": "Sit still and stay right there"
+              }
             ]
           }
         ]
@@ -720,12 +1390,27 @@ window.KIDS_DATA = {
       {
         "id": "road",
         "emoji": "🚦",
-        "title": "차 조심 길 조심",
-        "situation": "차 조심 길 조심",
+        "title": {
+          "ko": "차 조심 길 조심",
+          "en": "Watch for Cars, Watch the Road"
+        },
+        "situation": {
+          "ko": "차 조심 길 조심",
+          "en": "Road Safety"
+        },
         "cover": "assets/cover_safety_road.webp",
-        "coverAlt": "초록 불 횡단보도에서 손을 든 아이와 노란 자동차",
-        "note": "🚦 좌우로 살피며 불러요",
-        "audio": "audio/safety_road.mp3",
+        "coverAlt": {
+          "ko": "초록 불 횡단보도에서 손을 든 아이와 노란 자동차",
+          "en": "A child raising a hand at a green crosswalk with a yellow car"
+        },
+        "note": {
+          "ko": "🚦 좌우로 살피며 불러요",
+          "en": "🚦 Sing and look both ways"
+        },
+        "audio": {
+          "ko": "audio/safety_road.mp3",
+          "en": "audio/safety_road.mp3"
+        },
         "times": [
           6.69,
           9.08,
@@ -748,37 +1433,85 @@ window.KIDS_DATA = {
           {
             "tag": "Verse",
             "lines": [
-              "길을 걸을 땐 안쪽으로",
-              "차도 가는 곳 피해요",
-              "주머니에 손 넣지 않고",
-              "앞을 보고 걸어요"
+              {
+                "ko": "길을 걸을 땐 안쪽으로",
+                "en": "When you walk, stay on the inside"
+              },
+              {
+                "ko": "차도 가는 곳 피해요",
+                "en": "Keep away from where cars go"
+              },
+              {
+                "ko": "주머니에 손 넣지 않고",
+                "en": "Don't hide your hands in pockets"
+              },
+              {
+                "ko": "앞을 보고 걸어요",
+                "en": "Look ahead and walk along"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "차 조심 길 조심",
-              "좌우로 살펴요",
-              "멈추고 듣고 건너요",
-              "안전하게 건너요"
+              {
+                "ko": "차 조심 길 조심",
+                "en": "Watch for cars, watch the road"
+              },
+              {
+                "ko": "좌우로 살펴요",
+                "en": "Look left and right"
+              },
+              {
+                "ko": "멈추고 듣고 건너요",
+                "en": "Stop, listen, then cross"
+              },
+              {
+                "ko": "안전하게 건너요",
+                "en": "Cross the street safely"
+              }
             ]
           },
           {
             "tag": "Verse",
             "lines": [
-              "골목길에서는 뛰지 않고",
-              "차가 나올까 살펴요",
-              "횡단보도 초록 불에",
-              "손을 번쩍 들고 건너요"
+              {
+                "ko": "골목길에서는 뛰지 않고",
+                "en": "Don't run in the little alley"
+              },
+              {
+                "ko": "차가 나올까 살펴요",
+                "en": "Watch out for cars coming out"
+              },
+              {
+                "ko": "횡단보도 초록 불에",
+                "en": "At the green light of the crosswalk"
+              },
+              {
+                "ko": "손을 번쩍 들고 건너요",
+                "en": "Raise your hand high and cross"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "차 조심 길 조심",
-              "좌우로 살펴요",
-              "멈추고 듣고 건너요",
-              "안전하게 건너요"
+              {
+                "ko": "차 조심 길 조심",
+                "en": "Watch for cars, watch the road"
+              },
+              {
+                "ko": "좌우로 살펴요",
+                "en": "Look left and right"
+              },
+              {
+                "ko": "멈추고 듣고 건너요",
+                "en": "Stop, listen, then cross"
+              },
+              {
+                "ko": "안전하게 건너요",
+                "en": "Cross the street safely"
+              }
             ]
           }
         ]
@@ -786,12 +1519,27 @@ window.KIDS_DATA = {
       {
         "id": "stairs",
         "emoji": "🪜",
-        "title": "한 걸음 천천히",
-        "situation": "계단·복도 천천히 걷기",
+        "title": {
+          "ko": "한 걸음 천천히",
+          "en": "One Step, Slowly"
+        },
+        "situation": {
+          "ko": "계단·복도 천천히 걷기",
+          "en": "Stairs · Hallways"
+        },
         "cover": "assets/cover_safety_stairs.webp",
-        "coverAlt": "손잡이를 잡고 계단을 천천히 내려가는 아이",
-        "note": "🪜 천천히 같이 걸어요",
-        "audio": "audio/safety_stairs.mp3",
+        "coverAlt": {
+          "ko": "손잡이를 잡고 계단을 천천히 내려가는 아이",
+          "en": "A child going down the stairs slowly holding the handrail"
+        },
+        "note": {
+          "ko": "🪜 천천히 같이 걸어요",
+          "en": "🪜 Let's walk slowly together"
+        },
+        "audio": {
+          "ko": "audio/safety_stairs.mp3",
+          "en": "audio/safety_stairs.mp3"
+        },
         "times": [
           6.95,
           9.16,
@@ -814,37 +1562,85 @@ window.KIDS_DATA = {
           {
             "tag": "Verse",
             "lines": [
-              "계단에서는 한 계단씩",
-              "손잡이를 잡고 올라요",
-              "두 계단씩 뛰지 않고",
-              "한 걸음 천천히"
+              {
+                "ko": "계단에서는 한 계단씩",
+                "en": "On the stairs, one step at a time"
+              },
+              {
+                "ko": "손잡이를 잡고 올라요",
+                "en": "Hold the handrail as you climb"
+              },
+              {
+                "ko": "두 계단씩 뛰지 않고",
+                "en": "Don't jump two steps at once"
+              },
+              {
+                "ko": "한 걸음 천천히",
+                "en": "One step, nice and slow"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "한 걸음 두 걸음 천천히",
-              "복도에서는 걸어요",
-              "뛰지 않고 다치지 않게",
-              "우측으로 걸어요"
+              {
+                "ko": "한 걸음 두 걸음 천천히",
+                "en": "One step, two steps, slowly"
+              },
+              {
+                "ko": "복도에서는 걸어요",
+                "en": "We walk in the hallway"
+              },
+              {
+                "ko": "뛰지 않고 다치지 않게",
+                "en": "No running, so nobody gets hurt"
+              },
+              {
+                "ko": "우측으로 걸어요",
+                "en": "Walk on the right side"
+              }
             ]
           },
           {
             "tag": "Verse",
             "lines": [
-              "급식실 가는 복도에서",
-              "친구와 손잡고 걸어요",
-              "미끄러운 곳은 조심조심",
-              "다 같이 안전하게"
+              {
+                "ko": "급식실 가는 복도에서",
+                "en": "In the hall on the way to lunch"
+              },
+              {
+                "ko": "친구와 손잡고 걸어요",
+                "en": "Hold a friend's hand and walk"
+              },
+              {
+                "ko": "미끄러운 곳은 조심조심",
+                "en": "Careful, careful where it's slippery"
+              },
+              {
+                "ko": "다 같이 안전하게",
+                "en": "All together, safe and sound"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "한 걸음 두 걸음 천천히",
-              "복도에서는 걸어요",
-              "뛰지 않고 다치지 않게",
-              "우측으로 걸어요"
+              {
+                "ko": "한 걸음 두 걸음 천천히",
+                "en": "One step, two steps, slowly"
+              },
+              {
+                "ko": "복도에서는 걸어요",
+                "en": "We walk in the hallway"
+              },
+              {
+                "ko": "뛰지 않고 다치지 않게",
+                "en": "No running, so nobody gets hurt"
+              },
+              {
+                "ko": "우측으로 걸어요",
+                "en": "Walk on the right side"
+              }
             ]
           }
         ]
@@ -852,12 +1648,27 @@ window.KIDS_DATA = {
       {
         "id": "fire119",
         "emoji": "🔥",
-        "title": "불조심 119",
-        "situation": "불조심·119",
+        "title": {
+          "ko": "불조심 119",
+          "en": "Fire Safety 119"
+        },
+        "situation": {
+          "ko": "불조심·119",
+          "en": "Fire Safety · 119"
+        },
         "cover": "assets/cover_safety_fire119.webp",
-        "coverAlt": "웃는 소방관과 빨간 소방차, 비상구 표시",
-        "note": "🔥 불조심! 같이 불러요",
-        "audio": "audio/safety_fire119.mp3",
+        "coverAlt": {
+          "ko": "웃는 소방관과 빨간 소방차, 비상구 표시",
+          "en": "A smiling firefighter, a red fire truck, and an exit sign"
+        },
+        "note": {
+          "ko": "🔥 불조심! 같이 불러요",
+          "en": "🔥 Fire safety! Let's sing"
+        },
+        "audio": {
+          "ko": "audio/safety_fire119.mp3",
+          "en": "audio/safety_fire119.mp3"
+        },
         "times": [
           9.66,
           12.04,
@@ -880,37 +1691,85 @@ window.KIDS_DATA = {
           {
             "tag": "Verse",
             "lines": [
-              "불장난은 절대 안 돼요",
-              "성냥 라이터 만지지 않아요",
-              "따뜻한 난로 옆에서도",
-              "가까이 가지 않아요"
+              {
+                "ko": "불장난은 절대 안 돼요",
+                "en": "Never, ever play with fire"
+              },
+              {
+                "ko": "성냥 라이터 만지지 않아요",
+                "en": "Don't touch matches or lighters"
+              },
+              {
+                "ko": "따뜻한 난로 옆에서도",
+                "en": "Even by a warm heater"
+              },
+              {
+                "ko": "가까이 가지 않아요",
+                "en": "Don't go too close"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "불이 나면 119",
-              "삐삐 소리가 울려요",
-              "낮게 낮게 계단으로",
-              "비상구로 대피해요"
+              {
+                "ko": "불이 나면 119",
+                "en": "When there's fire, call 119"
+              },
+              {
+                "ko": "삐삐 소리가 울려요",
+                "en": "Beep-beep, the alarm rings"
+              },
+              {
+                "ko": "낮게 낮게 계단으로",
+                "en": "Low, low, down the stairs"
+              },
+              {
+                "ko": "비상구로 대피해요",
+                "en": "Go out through the exit"
+              }
             ]
           },
           {
             "tag": "Verse",
             "lines": [
-              "연기가 보이면 수건으로",
-              "코와 입을 꼭 막고",
-              "엘리베이터 타지 않고",
-              "계단으로 내려가요"
+              {
+                "ko": "연기가 보이면 수건으로",
+                "en": "If you see smoke, use a towel"
+              },
+              {
+                "ko": "코와 입을 꼭 막고",
+                "en": "Cover your nose and mouth tight"
+              },
+              {
+                "ko": "엘리베이터 타지 않고",
+                "en": "Don't take the elevator"
+              },
+              {
+                "ko": "계단으로 내려가요",
+                "en": "Go down the stairs"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "불이 나면 119",
-              "삐삐 소리가 울려요",
-              "낮게 낮게 계단으로",
-              "비상구로 대피해요"
+              {
+                "ko": "불이 나면 119",
+                "en": "When there's fire, call 119"
+              },
+              {
+                "ko": "삐삐 소리가 울려요",
+                "en": "Beep-beep, the alarm rings"
+              },
+              {
+                "ko": "낮게 낮게 계단으로",
+                "en": "Low, low, down the stairs"
+              },
+              {
+                "ko": "비상구로 대피해요",
+                "en": "Go out through the exit"
+              }
             ]
           }
         ]
@@ -918,12 +1777,27 @@ window.KIDS_DATA = {
       {
         "id": "stranger",
         "emoji": "🙅",
-        "title": "몰라요, 안 돼요!",
-        "situation": "낯선 사람 안 돼요",
+        "title": {
+          "ko": "몰라요, 안 돼요!",
+          "en": "I Don't Know You — No!"
+        },
+        "situation": {
+          "ko": "낯선 사람 안 돼요",
+          "en": "Stranger Safety"
+        },
         "cover": "assets/cover_safety_stranger.webp",
-        "coverAlt": "손바닥을 내밀어 거절하는 아이와 멀리 서 있는 낯선 사람",
-        "note": "🙅 큰 소리로 같이 불러요",
-        "audio": "audio/safety_stranger.mp3",
+        "coverAlt": {
+          "ko": "손바닥을 내밀어 거절하는 아이와 멀리 서 있는 낯선 사람",
+          "en": "A child holding up a palm and a stranger standing far away"
+        },
+        "note": {
+          "ko": "🙅 큰 소리로 같이 불러요",
+          "en": "🙅 Sing it out loud together"
+        },
+        "audio": {
+          "ko": "audio/safety_stranger.mp3",
+          "en": "audio/safety_stranger.mp3"
+        },
         "times": [
           5.3,
           7.61,
@@ -946,37 +1820,85 @@ window.KIDS_DATA = {
           {
             "tag": "Verse",
             "lines": [
-              "모르는 사람이 다가와서",
-              "사탕을 주며 웃어도",
-              "한 걸음 뒤로 물러서서",
-              "큰 소리로 말해요"
+              {
+                "ko": "모르는 사람이 다가와서",
+                "en": "A person I don't know walks up"
+              },
+              {
+                "ko": "사탕을 주며 웃어도",
+                "en": "Smiles and offers me candy"
+              },
+              {
+                "ko": "한 걸음 뒤로 물러서서",
+                "en": "Step back one step"
+              },
+              {
+                "ko": "큰 소리로 말해요",
+                "en": "Say it in a loud voice"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "몰라요 몰라요",
-              "안 돼요 안 돼요",
-              "부모님께 꼭 말해요",
-              "따라가지 않아요"
+              {
+                "ko": "몰라요 몰라요",
+                "en": "I don't know you, no"
+              },
+              {
+                "ko": "안 돼요 안 돼요",
+                "en": "No, thank you — no!"
+              },
+              {
+                "ko": "부모님께 꼭 말해요",
+                "en": "Always tell my mom and dad"
+              },
+              {
+                "ko": "따라가지 않아요",
+                "en": "I won't go along"
+              }
             ]
           },
           {
             "tag": "Verse",
             "lines": [
-              "강아지 보러 가자 해도",
-              "엄마 친구라고 해도",
-              "아무리 귀여운 선물도",
-              "거절하고 도와요"
+              {
+                "ko": "강아지 보러 가자 해도",
+                "en": "Even 'come see my puppy'"
+              },
+              {
+                "ko": "엄마 친구라고 해도",
+                "en": "Even 'I'm mom's friend'"
+              },
+              {
+                "ko": "아무리 귀여운 선물도",
+                "en": "No matter how cute the gift"
+              },
+              {
+                "ko": "거절하고 도와요",
+                "en": "Say no and run for help"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "몰라요 몰라요",
-              "안 돼요 안 돼요",
-              "부모님께 꼭 말해요",
-              "따라가지 않아요"
+              {
+                "ko": "몰라요 몰라요",
+                "en": "I don't know you, no"
+              },
+              {
+                "ko": "안 돼요 안 돼요",
+                "en": "No, thank you — no!"
+              },
+              {
+                "ko": "부모님께 꼭 말해요",
+                "en": "Always tell my mom and dad"
+              },
+              {
+                "ko": "따라가지 않아요",
+                "en": "I won't go along"
+              }
             ]
           }
         ]
@@ -984,12 +1906,27 @@ window.KIDS_DATA = {
       {
         "id": "mealtime",
         "emoji": "🍚",
-        "title": "골고루 냠냠",
-        "situation": "골고루 냠냠 식사 예절",
+        "title": {
+          "ko": "골고루 냠냠",
+          "en": "Yum-Yum, Eat It All"
+        },
+        "situation": {
+          "ko": "골고루 냠냠 식사 예절",
+          "en": "Table Manners"
+        },
         "cover": "assets/cover_safety_mealtime.webp",
-        "coverAlt": "냠냠 맛있게 골고루 먹는 아이의 식탁",
-        "note": "🍚 냠냠 맛있게 불러요",
-        "audio": "audio/safety_mealtime.mp3",
+        "coverAlt": {
+          "ko": "냠냠 맛있게 골고루 먹는 아이의 식탁",
+          "en": "A child's table with a yummy balanced meal"
+        },
+        "note": {
+          "ko": "🍚 냠냠 맛있게 불러요",
+          "en": "🍚 Sing along, yum yum!"
+        },
+        "audio": {
+          "ko": "audio/safety_mealtime.mp3",
+          "en": "audio/safety_mealtime.mp3"
+        },
         "times": [
           5.69,
           8.24,
@@ -1012,37 +1949,85 @@ window.KIDS_DATA = {
           {
             "tag": "Verse",
             "lines": [
-              "손을 씻고 자리에 앉아",
-              "바른 자세로 냠냠",
-              "채소도 고기도 골고루",
-              "씹어 먹어요"
+              {
+                "ko": "손을 씻고 자리에 앉아",
+                "en": "Wash your hands and take your seat"
+              },
+              {
+                "ko": "바른 자세로 냠냠",
+                "en": "Sit up straight, yum-yum"
+              },
+              {
+                "ko": "채소도 고기도 골고루",
+                "en": "Veggies and meat, a little of each"
+              },
+              {
+                "ko": "씹어 먹어요",
+                "en": "Chew it well and eat"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "골고루 냠냠 잘 씹어요",
-              "감사하며 먹어요",
-              "뛰지 않고 남기지 않고",
-              "맛있게 냠냠"
+              {
+                "ko": "골고루 냠냠 잘 씹어요",
+                "en": "Eat it all and chew it well"
+              },
+              {
+                "ko": "감사하며 먹어요",
+                "en": "Say thank you for your meal"
+              },
+              {
+                "ko": "뛰지 않고 남기지 않고",
+                "en": "Don't run and don't leave food"
+              },
+              {
+                "ko": "맛있게 냠냠",
+                "en": "Yum-yum, so tasty"
+              }
             ]
           },
           {
             "tag": "Verse",
             "lines": [
-              "뜨거운 국은 후후 불어",
-              "천천히 먹어요",
-              "입에 음식 있으면",
-              "말하지 않아요"
+              {
+                "ko": "뜨거운 국은 후후 불어",
+                "en": "Blow, blow on hot soup"
+              },
+              {
+                "ko": "천천히 먹어요",
+                "en": "And eat it slowly"
+              },
+              {
+                "ko": "입에 음식 있으면",
+                "en": "When your mouth is full of food"
+              },
+              {
+                "ko": "말하지 않아요",
+                "en": "Don't talk at all"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "골고루 냠냠 잘 씹어요",
-              "감사하며 먹어요",
-              "뛰지 않고 남기지 않고",
-              "맛있게 냠냠"
+              {
+                "ko": "골고루 냠냠 잘 씹어요",
+                "en": "Eat it all and chew it well"
+              },
+              {
+                "ko": "감사하며 먹어요",
+                "en": "Say thank you for your meal"
+              },
+              {
+                "ko": "뛰지 않고 남기지 않고",
+                "en": "Don't run and don't leave food"
+              },
+              {
+                "ko": "맛있게 냠냠",
+                "en": "Yum-yum, so tasty"
+              }
             ]
           }
         ]
@@ -1050,12 +2035,27 @@ window.KIDS_DATA = {
       {
         "id": "tidy",
         "emoji": "🧺",
-        "title": "정리정돈 쓱싹쓱싹",
-        "situation": "정리정돈 쓱싹",
+        "title": {
+          "ko": "정리정돈 쓱싹쓱싹",
+          "en": "Tidy Up, Swish-Swash"
+        },
+        "situation": {
+          "ko": "정리정돈 쓱싹",
+          "en": "Tidying Up"
+        },
         "cover": "assets/cover_safety_tidy.webp",
-        "coverAlt": "블록을 바구니에 정리하는 아이와 가지런한 장난감 선반",
-        "note": "🧺 쓱싹쓱싹 같이 정리해요",
-        "audio": "audio/safety_tidy.mp3",
+        "coverAlt": {
+          "ko": "블록을 바구니에 정리하는 아이와 가지런한 장난감 선반",
+          "en": "A child putting blocks in a basket by a neat toy shelf"
+        },
+        "note": {
+          "ko": "🧺 쓱싹쓱싹 같이 정리해요",
+          "en": "🧺 Let's tidy up together"
+        },
+        "audio": {
+          "ko": "audio/safety_tidy.mp3",
+          "en": "audio/safety_tidy.mp3"
+        },
         "times": [
           5.02,
           7.47,
@@ -1078,37 +2078,85 @@ window.KIDS_DATA = {
           {
             "tag": "Verse",
             "lines": [
-              "놀이가 끝나면 삐리리",
-              "제자리에 쏙쏙 돌아가요",
-              "블록은 블록 바구니에",
-              "인형은 인형 집에"
+              {
+                "ko": "놀이가 끝나면 삐리리",
+                "en": "When play time's done, ring-ring!"
+              },
+              {
+                "ko": "제자리에 쏙쏙 돌아가요",
+                "en": "Everything goes back in place"
+              },
+              {
+                "ko": "블록은 블록 바구니에",
+                "en": "Blocks in the block basket"
+              },
+              {
+                "ko": "인형은 인형 집에",
+                "en": "Dolls in the doll house"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "쓱싹쓱싹 정리정돈",
-              "깨끗한 우리 놀이방",
-              "친구랑 같이 나누어서",
-              "금세 싹싹 끝나요"
+              {
+                "ko": "쓱싹쓱싹 정리정돈",
+                "en": "Swish-swash, tidy up"
+              },
+              {
+                "ko": "깨끗한 우리 놀이방",
+                "en": "Our playroom clean and bright"
+              },
+              {
+                "ko": "친구랑 같이 나누어서",
+                "en": "Share the jobs with friends"
+              },
+              {
+                "ko": "금세 싹싹 끝나요",
+                "en": "Done in a wink, all tidy"
+              }
             ]
           },
           {
             "tag": "Verse",
             "lines": [
-              "크레파스는 통에 쏙",
-              "책은 책꽂이에 차례로",
-              "잃어버린 장난감 없게",
-              "마지막 한 개까지"
+              {
+                "ko": "크레파스는 통에 쏙",
+                "en": "Crayons in the crayon cup"
+              },
+              {
+                "ko": "책은 책꽂이에 차례로",
+                "en": "Books in a row on the shelf"
+              },
+              {
+                "ko": "잃어버린 장난감 없게",
+                "en": "So no toy gets left behind"
+              },
+              {
+                "ko": "마지막 한 개까지",
+                "en": "Right down to the last one!"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "쓱싹쓱싹 정리정돈",
-              "깨끗한 우리 놀이방",
-              "친구랑 같이 나누어서",
-              "금세 싹싹 끝나요"
+              {
+                "ko": "쓱싹쓱싹 정리정돈",
+                "en": "Swish-swash, tidy up"
+              },
+              {
+                "ko": "깨끗한 우리 놀이방",
+                "en": "Our playroom clean and bright"
+              },
+              {
+                "ko": "친구랑 같이 나누어서",
+                "en": "Share the jobs with friends"
+              },
+              {
+                "ko": "금세 싹싹 끝나요",
+                "en": "Done in a wink, all tidy"
+              }
             ]
           }
         ]
@@ -1116,12 +2164,27 @@ window.KIDS_DATA = {
       {
         "id": "rainy",
         "emoji": "☔",
-        "title": "미끄럼 조심 조심",
-        "situation": "장마철·미끄럼 조심",
+        "title": {
+          "ko": "미끄럼 조심 조심",
+          "en": "Careful, It's Slippery"
+        },
+        "situation": {
+          "ko": "장마철·미끄럼 조심",
+          "en": "Rainy Season · Slippery"
+        },
         "cover": "assets/cover_safety_rainy.webp",
-        "coverAlt": "노란 장화와 우산을 들고 물웅덩이를 조심히 걷는 아이",
-        "note": "☔ 조심조심 같이 불러요",
-        "audio": "audio/safety_rainy.mp3",
+        "coverAlt": {
+          "ko": "노란 장화와 우산을 들고 물웅덩이를 조심히 걷는 아이",
+          "en": "A child in yellow boots with an umbrella carefully walking past a puddle"
+        },
+        "note": {
+          "ko": "☔ 조심조심 같이 불러요",
+          "en": "☔ Sing along, careful now"
+        },
+        "audio": {
+          "ko": "audio/safety_rainy.mp3",
+          "en": "audio/safety_rainy.mp3"
+        },
         "times": [
           10.1,
           11.98,
@@ -1144,37 +2207,85 @@ window.KIDS_DATA = {
           {
             "tag": "Verse",
             "lines": [
-              "비가 오는 장마철에는",
-              "우산을 꼭 챙겨요",
-              "물웅덩이 함부로 밟지 않고",
-              "조심조심 걸어요"
+              {
+                "ko": "비가 오는 장마철에는",
+                "en": "In the rainy season"
+              },
+              {
+                "ko": "우산을 꼭 챙겨요",
+                "en": "Always bring your umbrella"
+              },
+              {
+                "ko": "물웅덩이 함부로 밟지 않고",
+                "en": "Don't splash into puddles"
+              },
+              {
+                "ko": "조심조심 걸어요",
+                "en": "Walk carefully, step by step"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "미끄럼 조심 조심",
-              "바닥이 미끄러워요",
-              "뛰지 말고 천천히",
-              "안전하게 걸어요"
+              {
+                "ko": "미끄럼 조심 조심",
+                "en": "Careful, it's slippery"
+              },
+              {
+                "ko": "바닥이 미끄러워요",
+                "en": "The ground is very slick"
+              },
+              {
+                "ko": "뛰지 말고 천천히",
+                "en": "Don't run, go slowly"
+              },
+              {
+                "ko": "안전하게 걸어요",
+                "en": "Walk safely, nice and slow"
+              }
             ]
           },
           {
             "tag": "Verse",
             "lines": [
-              "젖은 신발 계단에서",
-              "손잡이를 꼭 잡고",
-              "우산은 앞이 보이게",
-              "살짝 들어요"
+              {
+                "ko": "젖은 신발 계단에서",
+                "en": "On the stairs with wet shoes"
+              },
+              {
+                "ko": "손잡이를 꼭 잡고",
+                "en": "Hold the handrail tight"
+              },
+              {
+                "ko": "우산은 앞이 보이게",
+                "en": "Hold your umbrella so you see ahead"
+              },
+              {
+                "ko": "살짝 들어요",
+                "en": "Lift it up a little"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "미끄럼 조심 조심",
-              "바닥이 미끄러워요",
-              "뛰지 말고 천천히",
-              "안전하게 걸어요"
+              {
+                "ko": "미끄럼 조심 조심",
+                "en": "Careful, it's slippery"
+              },
+              {
+                "ko": "바닥이 미끄러워요",
+                "en": "The ground is very slick"
+              },
+              {
+                "ko": "뛰지 말고 천천히",
+                "en": "Don't run, go slowly"
+              },
+              {
+                "ko": "안전하게 걸어요",
+                "en": "Walk safely, nice and slow"
+              }
             ]
           }
         ]
@@ -1184,12 +2295,27 @@ window.KIDS_DATA = {
       {
         "id": "funsong",
         "emoji": "🐰",
-        "title": "숲속 동물 친구들 율동송",
-        "situation": "숲속 동물 친구들",
+        "title": {
+          "ko": "숲속 동물 친구들 율동송",
+          "en": "Forest Animal Friends Action Song"
+        },
+        "situation": {
+          "ko": "숲속 동물 친구들",
+          "en": "Forest Animals"
+        },
         "cover": "assets/card_funsong.webp",
-        "coverAlt": "숲속에서 함께 춤추는 동물 친구들",
-        "note": "💃 같이 율동해요!",
-        "audio": "audio/song_fun.mp3",
+        "coverAlt": {
+          "ko": "숲속에서 함께 춤추는 동물 친구들",
+          "en": "Animal friends dancing together in the forest"
+        },
+        "note": {
+          "ko": "💃 같이 율동해요!",
+          "en": "💃 Let's dance together!"
+        },
+        "audio": {
+          "ko": "audio/song_fun.mp3",
+          "en": "audio/song_fun.mp3"
+        },
         "times": [
           9.75,
           12.13,
@@ -1212,37 +2338,85 @@ window.KIDS_DATA = {
           {
             "tag": "Verse",
             "lines": [
-              "토끼는 깡충깡충 뛰어요",
-              "곰돌이는 엉금엉금 걸어요",
-              "다람쥐는 도토리 모아요",
-              "부엉이는 눈을 깜빡깜빡"
+              {
+                "ko": "토끼는 깡충깡충 뛰어요",
+                "en": "Bunnies hop, hop, hop along"
+              },
+              {
+                "ko": "곰돌이는 엉금엉금 걸어요",
+                "en": "Little bears waddle, waddle by"
+              },
+              {
+                "ko": "다람쥐는 도토리 모아요",
+                "en": "Squirrels gather acorns"
+              },
+              {
+                "ko": "부엉이는 눈을 깜빡깜빡",
+                "en": "Owls blink, blink their eyes"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "신나는 숲속 율동 시간",
-              "손을 높이 흔들어요",
-              "어깨 씩씩 무릎 굽혔다",
-              "다 같이 점프! 짜잔!"
+              {
+                "ko": "신나는 숲속 율동 시간",
+                "en": "Happy forest dance time"
+              },
+              {
+                "ko": "손을 높이 흔들어요",
+                "en": "Wave your hands up high"
+              },
+              {
+                "ko": "어깨 씩씩 무릎 굽혔다",
+                "en": "Shoulders strong, knees bend down"
+              },
+              {
+                "ko": "다 같이 점프! 짜잔!",
+                "en": "Everybody jump! Ta-da!"
+              }
             ]
           },
           {
             "tag": "Verse",
             "lines": [
-              "여우는 살금살금 걸어요",
-              "사슴이는 폴짝폴짝 뛰어요",
-              "고슴도치는 데굴데굴 굴러",
-              "숲속 친구들 모두 모여요"
+              {
+                "ko": "여우는 살금살금 걸어요",
+                "en": "Foxes tiptoe, sneak, sneak"
+              },
+              {
+                "ko": "사슴이는 폴짝폴짝 뛰어요",
+                "en": "Deer leap, leap, high and free"
+              },
+              {
+                "ko": "고슴도치는 데굴데굴 굴러",
+                "en": "Hedgehogs roll, roll, round and round"
+              },
+              {
+                "ko": "숲속 친구들 모두 모여요",
+                "en": "All forest friends come gather round"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "신나는 숲속 율동 시간",
-              "손을 높이 흔들어요",
-              "어깨 씩씩 무릎 굽혔다",
-              "다 같이 점프! 짜잔!"
+              {
+                "ko": "신나는 숲속 율동 시간",
+                "en": "Happy forest dance time"
+              },
+              {
+                "ko": "손을 높이 흔들어요",
+                "en": "Wave your hands up high"
+              },
+              {
+                "ko": "어깨 씩씩 무릎 굽혔다",
+                "en": "Shoulders strong, knees bend down"
+              },
+              {
+                "ko": "다 같이 점프! 짜잔!",
+                "en": "Everybody jump! Ta-da!"
+              }
             ]
           }
         ]
@@ -1250,12 +2424,27 @@ window.KIDS_DATA = {
       {
         "id": "dino",
         "emoji": "🦖",
-        "title": "아기 공룡 쿵쿵쿵",
-        "situation": "아기 공룡 쿵쿵",
+        "title": {
+          "ko": "아기 공룡 쿵쿵쿵",
+          "en": "Baby Dinosaur Stomp"
+        },
+        "situation": {
+          "ko": "아기 공룡 쿵쿵",
+          "en": "Baby Dinosaur"
+        },
         "cover": "assets/cover_fun_dino.webp",
-        "coverAlt": "초원에서 함께 춤추는 귀여운 아기 공룡들",
-        "note": "🦖 쿵쿵! 같이 율동해요",
-        "audio": "audio/fun_dino.mp3",
+        "coverAlt": {
+          "ko": "초원에서 함께 춤추는 귀여운 아기 공룡들",
+          "en": "Cute baby dinosaurs dancing together on the meadow"
+        },
+        "note": {
+          "ko": "🦖 쿵쿵! 같이 율동해요",
+          "en": "🦖 Stomp stomp! Let's dance"
+        },
+        "audio": {
+          "ko": "audio/fun_dino.mp3",
+          "en": "audio/fun_dino.mp3"
+        },
         "times": [
           6.98,
           10.32,
@@ -1278,37 +2467,85 @@ window.KIDS_DATA = {
           {
             "tag": "Verse",
             "lines": [
-              "아기 공룡 쿵쿵쿵 걸어요",
-              "꼬리 살랑살랑 흔들어요",
-              "큰 입 벌려 냠냠냠",
-              "풀을 맛있게 먹어요"
+              {
+                "ko": "아기 공룡 쿵쿵쿵 걸어요",
+                "en": "Baby dino stomp, stomp, stomps"
+              },
+              {
+                "ko": "꼬리 살랑살랑 흔들어요",
+                "en": "Wiggle, wiggle goes the tail"
+              },
+              {
+                "ko": "큰 입 벌려 냠냠냠",
+                "en": "Open wide, chomp, chomp, chomp"
+              },
+              {
+                "ko": "풀을 맛있게 먹어요",
+                "en": "Munching tasty green grass"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "쿵쿵쿵 아기 공룡",
-              "같이 춤을 춰요",
-              "손을 높이 흔들고",
-              "발을 구르며 폴짝"
+              {
+                "ko": "쿵쿵쿵 아기 공룡",
+                "en": "Stomp, stomp, baby dino"
+              },
+              {
+                "ko": "같이 춤을 춰요",
+                "en": "Let's dance together"
+              },
+              {
+                "ko": "손을 높이 흔들고",
+                "en": "Wave your hands up high"
+              },
+              {
+                "ko": "발을 구르며 폴짝",
+                "en": "Stomp your feet and jump!"
+              }
             ]
           },
           {
             "tag": "Verse",
             "lines": [
-              "날개 펴고 날아요",
-              "익룡 친구 반가워",
-              "물속에서 첨벙첨벙",
-              "공룡 가족 모두 모여"
+              {
+                "ko": "날개 펴고 날아요",
+                "en": "Spread your wings and fly"
+              },
+              {
+                "ko": "익룡 친구 반가워",
+                "en": "Hello, pterodactyl friend!"
+              },
+              {
+                "ko": "물속에서 첨벙첨벙",
+                "en": "Splash, splash in the water"
+              },
+              {
+                "ko": "공룡 가족 모두 모여",
+                "en": "All the dino family gather round"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "쿵쿵쿵 아기 공룡",
-              "같이 춤을 춰요",
-              "손을 높이 흔들고",
-              "발을 구르며 폴짝"
+              {
+                "ko": "쿵쿵쿵 아기 공룡",
+                "en": "Stomp, stomp, baby dino"
+              },
+              {
+                "ko": "같이 춤을 춰요",
+                "en": "Let's dance together"
+              },
+              {
+                "ko": "손을 높이 흔들고",
+                "en": "Wave your hands up high"
+              },
+              {
+                "ko": "발을 구르며 폴짝",
+                "en": "Stomp your feet and jump!"
+              }
             ]
           }
         ]
@@ -1316,12 +2553,27 @@ window.KIDS_DATA = {
       {
         "id": "space",
         "emoji": "🚀",
-        "title": "반짝반짝 우주 로켓",
-        "situation": "반짝반짝 우주 로켓",
+        "title": {
+          "ko": "반짝반짝 우주 로켓",
+          "en": "Twinkle, Twinkle, Space Rocket"
+        },
+        "situation": {
+          "ko": "반짝반짝 우주 로켓",
+          "en": "Space Rocket"
+        },
         "cover": "assets/cover_fun_space.webp",
-        "coverAlt": "별과 행성 사이를 날아가는 우주 로켓과 어린 우주비행사",
-        "note": "🚀 반짝반짝! 같이 세어요",
-        "audio": "audio/fun_space.mp3",
+        "coverAlt": {
+          "ko": "별과 행성 사이를 날아가는 우주 로켓과 어린 우주비행사",
+          "en": "A space rocket flying between stars and planets with a little astronaut"
+        },
+        "note": {
+          "ko": "🚀 반짝반짝! 같이 세어요",
+          "en": "🚀 Twinkle! Let's count together"
+        },
+        "audio": {
+          "ko": "audio/fun_space.mp3",
+          "en": "audio/fun_space.mp3"
+        },
         "times": [
           5.46,
           7.74,
@@ -1344,37 +2596,85 @@ window.KIDS_DATA = {
           {
             "tag": "Verse",
             "lines": [
-              "우주 로켓 카운트다운",
-              "다섯 넷 셋 둘 하나 발사!",
-              "별들 사이 슝슝 날아",
-              "달나라로 출발해요"
+              {
+                "ko": "우주 로켓 카운트다운",
+                "en": "Space rocket, countdown"
+              },
+              {
+                "ko": "다섯 넷 셋 둘 하나 발사!",
+                "en": "Five, four, three, two, one — blast off!"
+              },
+              {
+                "ko": "별들 사이 슝슝 날아",
+                "en": "Zooming past the twinkling stars"
+              },
+              {
+                "ko": "달나라로 출발해요",
+                "en": "Heading off to the moon"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "반짝반짝 우주 여행",
-              "은하수 건너서",
-              "행성 친구 손 흔들어",
-              "지구로 돌아와요"
+              {
+                "ko": "반짝반짝 우주 여행",
+                "en": "Twinkle, twinkle, space trip"
+              },
+              {
+                "ko": "은하수 건너서",
+                "en": "Across the Milky Way"
+              },
+              {
+                "ko": "행성 친구 손 흔들어",
+                "en": "Wave to planet friends"
+              },
+              {
+                "ko": "지구로 돌아와요",
+                "en": "Then come back to Earth"
+              }
             ]
           },
           {
             "tag": "Verse",
             "lines": [
-              "토성 고리 빙글빙글",
-              "화성은 빨갛게",
-              "우주복 입고 깡충깡충",
-              "달에서 점프 점프"
+              {
+                "ko": "토성 고리 빙글빙글",
+                "en": "Saturn's rings spin round and round"
+              },
+              {
+                "ko": "화성은 빨갛게",
+                "en": "Mars is bright and red"
+              },
+              {
+                "ko": "우주복 입고 깡충깡충",
+                "en": "In a spacesuit, boing, boing"
+              },
+              {
+                "ko": "달에서 점프 점프",
+                "en": "Jump, jump on the moon"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "반짝반짝 우주 여행",
-              "은하수 건너서",
-              "행성 친구 손 흔들어",
-              "지구로 돌아와요"
+              {
+                "ko": "반짝반짝 우주 여행",
+                "en": "Twinkle, twinkle, space trip"
+              },
+              {
+                "ko": "은하수 건너서",
+                "en": "Across the Milky Way"
+              },
+              {
+                "ko": "행성 친구 손 흔들어",
+                "en": "Wave to planet friends"
+              },
+              {
+                "ko": "지구로 돌아와요",
+                "en": "Then come back to Earth"
+              }
             ]
           }
         ]
@@ -1382,12 +2682,27 @@ window.KIDS_DATA = {
       {
         "id": "rainbow",
         "emoji": "🌈",
-        "title": "알록달록 무지개",
-        "situation": "무지개 색깔 놀이",
+        "title": {
+          "ko": "알록달록 무지개",
+          "en": "Colorful Rainbow"
+        },
+        "situation": {
+          "ko": "무지개 색깔 놀이",
+          "en": "Rainbow Colors"
+        },
         "cover": "assets/cover_fun_rainbow.webp",
-        "coverAlt": "언덕 위 무지개 아래에서 손을 잡고 노는 아이들",
-        "note": "🌈 빨주노초파남보!",
-        "audio": "audio/fun_rainbow.mp3",
+        "coverAlt": {
+          "ko": "언덕 위 무지개 아래에서 손을 잡고 노는 아이들",
+          "en": "Kids holding hands under a rainbow on a hill"
+        },
+        "note": {
+          "ko": "🌈 빨주노초파남보!",
+          "en": "🌈 Red, orange, yellow, green, blue!"
+        },
+        "audio": {
+          "ko": "audio/fun_rainbow.mp3",
+          "en": "audio/fun_rainbow.mp3"
+        },
         "times": [
           5.37,
           7.6,
@@ -1410,37 +2725,85 @@ window.KIDS_DATA = {
           {
             "tag": "Verse",
             "lines": [
-              "빨간 딸기 주황 귤",
-              "노란 바나나 초록 잎",
-              "파란 하늘 남색 바다",
-              "보라 포도 알록달록"
+              {
+                "ko": "빨간 딸기 주황 귤",
+                "en": "Red strawberry, orange tangerine"
+              },
+              {
+                "ko": "노란 바나나 초록 잎",
+                "en": "Yellow banana, green leaf"
+              },
+              {
+                "ko": "파란 하늘 남색 바다",
+                "en": "Blue sky, indigo sea"
+              },
+              {
+                "ko": "보라 포도 알록달록",
+                "en": "Purple grapes, colorful!"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "무지개 색깔 놀이",
-              "손으로 그려 봐요",
-              "빨주노초파남보",
-              "예쁜 다리 건너요"
+              {
+                "ko": "무지개 색깔 놀이",
+                "en": "Rainbow color play"
+              },
+              {
+                "ko": "손으로 그려 봐요",
+                "en": "Let's draw it with our hands"
+              },
+              {
+                "ko": "빨주노초파남보",
+                "en": "Red, orange, yellow, green, blue, indigo, violet"
+              },
+              {
+                "ko": "예쁜 다리 건너요",
+                "en": "Cross the pretty bridge"
+              }
             ]
           },
           {
             "tag": "Verse",
             "lines": [
-              "크레파스로 칠하고",
-              "물감으로 찍어요",
-              "무지개가 떴어요",
-              "모두 함께 웃어요"
+              {
+                "ko": "크레파스로 칠하고",
+                "en": "Color with your crayons"
+              },
+              {
+                "ko": "물감으로 찍어요",
+                "en": "Dab, dab with paint"
+              },
+              {
+                "ko": "무지개가 떴어요",
+                "en": "A rainbow has appeared"
+              },
+              {
+                "ko": "모두 함께 웃어요",
+                "en": "Everyone smile together"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "무지개 색깔 놀이",
-              "손으로 그려 봐요",
-              "빨주노초파남보",
-              "예쁜 다리 건너요"
+              {
+                "ko": "무지개 색깔 놀이",
+                "en": "Rainbow color play"
+              },
+              {
+                "ko": "손으로 그려 봐요",
+                "en": "Let's draw it with our hands"
+              },
+              {
+                "ko": "빨주노초파남보",
+                "en": "Red, orange, yellow, green, blue, indigo, violet"
+              },
+              {
+                "ko": "예쁜 다리 건너요",
+                "en": "Cross the pretty bridge"
+              }
             ]
           }
         ]
@@ -1448,12 +2811,27 @@ window.KIDS_DATA = {
       {
         "id": "sea",
         "emoji": "🐠",
-        "title": "바다 속 물고기 춤",
-        "situation": "바다 속 물고기 춤",
+        "title": {
+          "ko": "바다 속 물고기 춤",
+          "en": "Under the Sea Fish Dance"
+        },
+        "situation": {
+          "ko": "바다 속 물고기 춤",
+          "en": "Under the Sea"
+        },
         "cover": "assets/cover_fun_sea.webp",
-        "coverAlt": "물고기·문어·거북이·해마가 함께 춤추는 바닷속",
-        "note": "🐠 살랑살랑 같이 춤춰요",
-        "audio": "audio/fun_sea.mp3",
+        "coverAlt": {
+          "ko": "물고기·문어·거북이·해마가 함께 춤추는 바닷속",
+          "en": "Fish, octopus, turtle, and seahorse dancing under the sea"
+        },
+        "note": {
+          "ko": "🐠 살랑살랑 같이 춤춰요",
+          "en": "🐠 Dance along, swish swish!"
+        },
+        "audio": {
+          "ko": "audio/fun_sea.mp3",
+          "en": "audio/fun_sea.mp3"
+        },
         "times": [
           5.63,
           9.58,
@@ -1476,37 +2854,85 @@ window.KIDS_DATA = {
           {
             "tag": "Verse",
             "lines": [
-              "바다 속 물고기 헤엄쳐요",
-              "좌우로 살랑살랑",
-              "거북이는 느릿느릿",
-              "문어는 춤을 춰요"
+              {
+                "ko": "바다 속 물고기 헤엄쳐요",
+                "en": "Fish swim in the deep blue sea"
+              },
+              {
+                "ko": "좌우로 살랑살랑",
+                "en": "Swish, swish, left and right"
+              },
+              {
+                "ko": "거북이는 느릿느릿",
+                "en": "Turtles paddle nice and slow"
+              },
+              {
+                "ko": "문어는 춤을 춰요",
+                "en": "Octopus starts to dance"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "바다 속 물고기 춤",
-              "손을 모아 헤엄쳐요",
-              "보글보글 방울방울",
-              "신나게 춤춰요"
+              {
+                "ko": "바다 속 물고기 춤",
+                "en": "Under the sea fish dance"
+              },
+              {
+                "ko": "손을 모아 헤엄쳐요",
+                "en": "Palms together, swim along"
+              },
+              {
+                "ko": "보글보글 방울방울",
+                "en": "Bubble, bubble, bub-bub-bubbles"
+              },
+              {
+                "ko": "신나게 춤춰요",
+                "en": "Dance with all your heart"
+              }
             ]
           },
           {
             "tag": "Verse",
             "lines": [
-              "게는 옆으로 삐스슥",
-              "해마는 꼬리 말고",
-              "돌고래 폴짝 점프",
-              "바다 친구 반가워"
+              {
+                "ko": "게는 옆으로 삐스슥",
+                "en": "Crabs scuttle side to side"
+              },
+              {
+                "ko": "해마는 꼬리 말고",
+                "en": "Seahorse curls its tail"
+              },
+              {
+                "ko": "돌고래 폴짝 점프",
+                "en": "Dolphin jumps up high"
+              },
+              {
+                "ko": "바다 친구 반가워",
+                "en": "Hello, ocean friends!"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "바다 속 물고기 춤",
-              "손을 모아 헤엄쳐요",
-              "보글보글 방울방울",
-              "신나게 춤춰요"
+              {
+                "ko": "바다 속 물고기 춤",
+                "en": "Under the sea fish dance"
+              },
+              {
+                "ko": "손을 모아 헤엄쳐요",
+                "en": "Palms together, swim along"
+              },
+              {
+                "ko": "보글보글 방울방울",
+                "en": "Bubble, bubble, bub-bub-bubbles"
+              },
+              {
+                "ko": "신나게 춤춰요",
+                "en": "Dance with all your heart"
+              }
             ]
           }
         ]
@@ -1514,12 +2940,27 @@ window.KIDS_DATA = {
       {
         "id": "vehicles",
         "emoji": "🚒",
-        "title": "부릉부릉 탈것 친구들",
-        "situation": "바퀴 달린 탈것",
+        "title": {
+          "ko": "부릉부릉 탈것 친구들",
+          "en": "Vroom-Vroom Vehicle Friends"
+        },
+        "situation": {
+          "ko": "바퀴 달린 탈것",
+          "en": "Vehicles"
+        },
         "cover": "assets/cover_fun_vehicles.webp",
-        "coverAlt": "웃는 소방차·버스·기차가 나란히 달리는 길",
-        "note": "🚒 부릉부릉! 같이 달려요",
-        "audio": "audio/fun_vehicles.mp3",
+        "coverAlt": {
+          "ko": "웃는 소방차·버스·기차가 나란히 달리는 길",
+          "en": "Smiling fire truck, bus, and train driving side by side"
+        },
+        "note": {
+          "ko": "🚒 부릉부릉! 같이 달려요",
+          "en": "🚒 Vroom-vroom! Let's drive"
+        },
+        "audio": {
+          "ko": "audio/fun_vehicles.mp3",
+          "en": "audio/fun_vehicles.mp3"
+        },
         "times": [
           5.28,
           9.86,
@@ -1542,37 +2983,85 @@ window.KIDS_DATA = {
           {
             "tag": "Verse",
             "lines": [
-              "기차는 칙칙폭폭 달려요",
-              "소방차는 삐뽀삐뽀",
-              "버스는 부릉부릉 사람 싣고",
-              "어디든 데려가요"
+              {
+                "ko": "기차는 칙칙폭폭 달려요",
+                "en": "Choo-choo, the train goes down the track"
+              },
+              {
+                "ko": "소방차는 삐뽀삐뽀",
+                "en": "Fire truck goes wee-oo, wee-oo"
+              },
+              {
+                "ko": "버스는 부릉부릉 사람 싣고",
+                "en": "Bus goes vroom-vroom, carrying people"
+              },
+              {
+                "ko": "어디든 데려가요",
+                "en": "Taking us here and there"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "부릉부릉 탈것 친구들",
-              "손으로 운전해요",
-              "빨간 불 멈춰 서고",
-              "초록 불 출발"
+              {
+                "ko": "부릉부릉 탈것 친구들",
+                "en": "Vroom-vroom vehicle friends"
+              },
+              {
+                "ko": "손으로 운전해요",
+                "en": "Steer with your hands"
+              },
+              {
+                "ko": "빨간 불 멈춰 서고",
+                "en": "Red light — stop and wait"
+              },
+              {
+                "ko": "초록 불 출발",
+                "en": "Green light — let's go!"
+              }
             ]
           },
           {
             "tag": "Verse",
             "lines": [
-              "비행기 슈우우 하늘 높이",
-              "배는 뱃고동 뿌우우",
-              "자전거 따르릉 종을 울려",
-              "신나게 달려요"
+              {
+                "ko": "비행기 슈우우 하늘 높이",
+                "en": "Airplane goes whoosh, high in the sky"
+              },
+              {
+                "ko": "배는 뱃고동 뿌우우",
+                "en": "Ship blows its horn, toot-toot!"
+              },
+              {
+                "ko": "자전거 따르릉 종을 울려",
+                "en": "Bicycle rings its bell, ding-ding"
+              },
+              {
+                "ko": "신나게 달려요",
+                "en": "Riding happily along"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "부릉부릉 탈것 친구들",
-              "손으로 운전해요",
-              "빨간 불 멈춰 서고",
-              "초록 불 출발"
+              {
+                "ko": "부릉부릉 탈것 친구들",
+                "en": "Vroom-vroom vehicle friends"
+              },
+              {
+                "ko": "손으로 운전해요",
+                "en": "Steer with your hands"
+              },
+              {
+                "ko": "빨간 불 멈춰 서고",
+                "en": "Red light — stop and wait"
+              },
+              {
+                "ko": "초록 불 출발",
+                "en": "Green light — let's go!"
+              }
             ]
           }
         ]
@@ -1580,12 +3069,27 @@ window.KIDS_DATA = {
       {
         "id": "seasons",
         "emoji": "🌸",
-        "title": "사계절 꽃바람",
-        "situation": "사계절 꽃바람",
+        "title": {
+          "ko": "사계절 꽃바람",
+          "en": "Four Seasons Flower Breeze"
+        },
+        "situation": {
+          "ko": "사계절 꽃바람",
+          "en": "Four Seasons"
+        },
         "cover": "assets/cover_fun_seasons.webp",
-        "coverAlt": "봄 벚꽃, 여름 해바라기, 가을 단풍, 겨울 눈이 어우러진 풍경",
-        "note": "🌸 사계절 같이 불러요",
-        "audio": "audio/fun_seasons.mp3",
+        "coverAlt": {
+          "ko": "봄 벚꽃, 여름 해바라기, 가을 단풍, 겨울 눈이 어우러진 풍경",
+          "en": "Spring cherry blossoms, summer sunflowers, autumn leaves, and winter snow together"
+        },
+        "note": {
+          "ko": "🌸 사계절 같이 불러요",
+          "en": "🌸 Sing through the seasons"
+        },
+        "audio": {
+          "ko": "audio/fun_seasons.mp3",
+          "en": "audio/fun_seasons.mp3"
+        },
         "times": [
           6.99,
           10.67,
@@ -1608,37 +3112,85 @@ window.KIDS_DATA = {
           {
             "tag": "Verse",
             "lines": [
-              "봄에는 벚꽃이 흩날리고",
-              "여름에는 해바라기 활짝",
-              "가을에는 단풍잎 빨갛게",
-              "겨울에는 눈송이 사뿐"
+              {
+                "ko": "봄에는 벚꽃이 흩날리고",
+                "en": "In spring, cherry blossoms flutter down"
+              },
+              {
+                "ko": "여름에는 해바라기 활짝",
+                "en": "In summer, sunflowers bloom"
+              },
+              {
+                "ko": "가을에는 단풍잎 빨갛게",
+                "en": "In autumn, maple leaves turn red"
+              },
+              {
+                "ko": "겨울에는 눈송이 사뿐",
+                "en": "In winter, snowflakes gently fall"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "사계절이 돌고 돌아",
-              "꽃바람 불어와요",
-              "손에 꽃을 들고",
-              "빙글빙글 춤춰요"
+              {
+                "ko": "사계절이 돌고 돌아",
+                "en": "Four seasons come and go"
+              },
+              {
+                "ko": "꽃바람 불어와요",
+                "en": "A flower breeze blows in"
+              },
+              {
+                "ko": "손에 꽃을 들고",
+                "en": "Holding flowers in our hands"
+              },
+              {
+                "ko": "빙글빙글 춤춰요",
+                "en": "Spinning round and round we dance"
+              }
             ]
           },
           {
             "tag": "Verse",
             "lines": [
-              "봄 여름 가을 겨울",
-              "계절 친구 반가워",
-              "나비 따라 폴짝폴짝",
-              "눈사람과 놀아요"
+              {
+                "ko": "봄 여름 가을 겨울",
+                "en": "Spring, summer, autumn, winter"
+              },
+              {
+                "ko": "계절 친구 반가워",
+                "en": "Hello, season friends!"
+              },
+              {
+                "ko": "나비 따라 폴짝폴짝",
+                "en": "Hop, hop after butterflies"
+              },
+              {
+                "ko": "눈사람과 놀아요",
+                "en": "Play with the snowman"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "사계절이 돌고 돌아",
-              "꽃바람 불어와요",
-              "손에 꽃을 들고",
-              "빙글빙글 춤춰요"
+              {
+                "ko": "사계절이 돌고 돌아",
+                "en": "Four seasons come and go"
+              },
+              {
+                "ko": "꽃바람 불어와요",
+                "en": "A flower breeze blows in"
+              },
+              {
+                "ko": "손에 꽃을 들고",
+                "en": "Holding flowers in our hands"
+              },
+              {
+                "ko": "빙글빙글 춤춰요",
+                "en": "Spinning round and round we dance"
+              }
             ]
           }
         ]
@@ -1646,12 +3198,27 @@ window.KIDS_DATA = {
       {
         "id": "numbers",
         "emoji": "🔢",
-        "title": "하나 둘 셋! 숫자 율동",
-        "situation": "숫자 1~10 율동",
+        "title": {
+          "ko": "하나 둘 셋! 숫자 율동",
+          "en": "One, Two, Three! Number Dance"
+        },
+        "situation": {
+          "ko": "숫자 1~10 율동",
+          "en": "Numbers 1–10"
+        },
         "cover": "assets/cover_fun_numbers.webp",
-        "coverAlt": "1부터 10까지 색색의 숫자 깃발 아래에서 춤추는 아이와 동물들",
-        "note": "🔢 하나 둘 셋! 같이 세요",
-        "audio": "audio/fun_numbers.mp3",
+        "coverAlt": {
+          "ko": "1부터 10까지 색색의 숫자 깃발 아래에서 춤추는 아이와 동물들",
+          "en": "Kids and animals dancing under colorful number flags from 1 to 10"
+        },
+        "note": {
+          "ko": "🔢 하나 둘 셋! 같이 세요",
+          "en": "🔢 One, two, three! Count along"
+        },
+        "audio": {
+          "ko": "audio/fun_numbers.mp3",
+          "en": "audio/fun_numbers.mp3"
+        },
         "times": [
           5.09,
           7.46,
@@ -1674,37 +3241,85 @@ window.KIDS_DATA = {
           {
             "tag": "Verse",
             "lines": [
-              "하나는 손가락 하나 올리고",
-              "둘은 토끼 귀 두 개",
-              "셋은 세 번 발 구르기",
-              "넷은 네 번 박수"
+              {
+                "ko": "하나는 손가락 하나 올리고",
+                "en": "One: hold up one finger"
+              },
+              {
+                "ko": "둘은 토끼 귀 두 개",
+                "en": "Two: two bunny ears"
+              },
+              {
+                "ko": "셋은 세 번 발 구르기",
+                "en": "Three: stomp your feet three times"
+              },
+              {
+                "ko": "넷은 네 번 박수",
+                "en": "Four: clap your hands four times"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "하나 둘 셋 넷 다섯",
-              "손뼉 치며 세어요",
-              "여섯 일곱 여덟 아홉",
-              "열까지 신나게"
+              {
+                "ko": "하나 둘 셋 넷 다섯",
+                "en": "One, two, three, four, five"
+              },
+              {
+                "ko": "손뼉 치며 세어요",
+                "en": "Clap along and count"
+              },
+              {
+                "ko": "여섯 일곱 여덟 아홉",
+                "en": "Six, seven, eight, nine"
+              },
+              {
+                "ko": "열까지 신나게",
+                "en": "Up to ten, happy and loud"
+              }
             ]
           },
           {
             "tag": "Verse",
             "lines": [
-              "다섯은 다섯 손가락 펴고",
-              "여섯은 여섯 번 점프",
-              "일곱 여덟 노래하고",
-              "아홉 열 크게 안아요"
+              {
+                "ko": "다섯은 다섯 손가락 펴고",
+                "en": "Five: spread five fingers"
+              },
+              {
+                "ko": "여섯은 여섯 번 점프",
+                "en": "Six: jump six times"
+              },
+              {
+                "ko": "일곱 여덟 노래하고",
+                "en": "Seven, eight: sing a song"
+              },
+              {
+                "ko": "아홉 열 크게 안아요",
+                "en": "Nine, ten: big, big hugs"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "하나 둘 셋 넷 다섯",
-              "손뼉 치며 세어요",
-              "여섯 일곱 여덟 아홉",
-              "열까지 신나게"
+              {
+                "ko": "하나 둘 셋 넷 다섯",
+                "en": "One, two, three, four, five"
+              },
+              {
+                "ko": "손뼉 치며 세어요",
+                "en": "Clap along and count"
+              },
+              {
+                "ko": "여섯 일곱 여덟 아홉",
+                "en": "Six, seven, eight, nine"
+              },
+              {
+                "ko": "열까지 신나게",
+                "en": "Up to ten, happy and loud"
+              }
             ]
           }
         ]
@@ -1712,12 +3327,27 @@ window.KIDS_DATA = {
       {
         "id": "frog",
         "emoji": "🐸",
-        "title": "개굴개굴 폴짝",
-        "situation": "개구리 폴짝 비 오는 날",
+        "title": {
+          "ko": "개굴개굴 폴짝",
+          "en": "Ribbit Ribbit Hop"
+        },
+        "situation": {
+          "ko": "개구리 폴짝 비 오는 날",
+          "en": "Frogs · Rainy Day"
+        },
         "cover": "assets/cover_fun_frog.webp",
-        "coverAlt": "연잎 위를 폴짝폴짝 뛰는 귀여운 개구리들",
-        "note": "🐸 폴짝폴짝! 같이 뛰어요",
-        "audio": "audio/fun_frog.mp3",
+        "coverAlt": {
+          "ko": "연잎 위를 폴짝폴짝 뛰는 귀여운 개구리들",
+          "en": "Cute frogs hopping on lotus leaves"
+        },
+        "note": {
+          "ko": "🐸 폴짝폴짝! 같이 뛰어요",
+          "en": "🐸 Hop hop! Let's jump"
+        },
+        "audio": {
+          "ko": "audio/fun_frog.mp3",
+          "en": "audio/fun_frog.mp3"
+        },
         "times": [
           5.42,
           7.78,
@@ -1740,37 +3370,85 @@ window.KIDS_DATA = {
           {
             "tag": "Verse",
             "lines": [
-              "비 오는 날 연못가에",
-              "개구리가 개굴개굴",
-              "연잎 위로 폴짝폴짝",
-              "춤을 추고 놀아요"
+              {
+                "ko": "비 오는 날 연못가에",
+                "en": "On a rainy day by the pond"
+              },
+              {
+                "ko": "개구리가 개굴개굴",
+                "en": "Frogs go ribbit, ribbit"
+              },
+              {
+                "ko": "연잎 위로 폴짝폴짝",
+                "en": "Hop, hop onto lotus leaves"
+              },
+              {
+                "ko": "춤을 추고 놀아요",
+                "en": "Dancing and playing away"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "개굴개굴 폴짝폴짝",
-              "물가에서 신나게",
-              "손을 모아 헤엄치고",
-              "높이 높이 점프"
+              {
+                "ko": "개굴개굴 폴짝폴짝",
+                "en": "Ribbit, ribbit, hop, hop"
+              },
+              {
+                "ko": "물가에서 신나게",
+                "en": "Happy by the water"
+              },
+              {
+                "ko": "손을 모아 헤엄치고",
+                "en": "Palms together, swim along"
+              },
+              {
+                "ko": "높이 높이 점프",
+                "en": "Jump up, up high"
+              }
             ]
           },
           {
             "tag": "Verse",
             "lines": [
-              "빗방울이 톡톡톡",
-              "우산 위에 촉촉",
-              "개구리도 올챙이도",
-              "다 같이 노래해요"
+              {
+                "ko": "빗방울이 톡톡톡",
+                "en": "Raindrops go tap, tap, tap"
+              },
+              {
+                "ko": "우산 위에 촉촉",
+                "en": "Drip, drop on the umbrella"
+              },
+              {
+                "ko": "개구리도 올챙이도",
+                "en": "Frogs and tadpoles too"
+              },
+              {
+                "ko": "다 같이 노래해요",
+                "en": "All sing a song together"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "개굴개굴 폴짝폴짝",
-              "물가에서 신나게",
-              "손을 모아 헤엄치고",
-              "높이 높이 점프"
+              {
+                "ko": "개굴개굴 폴짝폴짝",
+                "en": "Ribbit, ribbit, hop, hop"
+              },
+              {
+                "ko": "물가에서 신나게",
+                "en": "Happy by the water"
+              },
+              {
+                "ko": "손을 모아 헤엄치고",
+                "en": "Palms together, swim along"
+              },
+              {
+                "ko": "높이 높이 점프",
+                "en": "Jump up, up high"
+              }
             ]
           }
         ]
@@ -1778,12 +3456,27 @@ window.KIDS_DATA = {
       {
         "id": "birthday",
         "emoji": "🎂",
-        "title": "생일 축하해!",
-        "situation": "생일 축하 팡파르",
+        "title": {
+          "ko": "생일 축하해!",
+          "en": "Happy Birthday!"
+        },
+        "situation": {
+          "ko": "생일 축하 팡파르",
+          "en": "Birthday Party"
+        },
         "cover": "assets/cover_fun_birthday.webp",
-        "coverAlt": "촛불 케이크와 풍선으로 가득한 생일 파티",
-        "note": "🎂 생일 축하해! 같이 불러요",
-        "audio": "audio/fun_birthday.mp3",
+        "coverAlt": {
+          "ko": "촛불 케이크와 풍선으로 가득한 생일 파티",
+          "en": "A birthday party full of candle cake and balloons"
+        },
+        "note": {
+          "ko": "🎂 생일 축하해! 같이 불러요",
+          "en": "🎂 Happy birthday! Let's sing"
+        },
+        "audio": {
+          "ko": "audio/fun_birthday.mp3",
+          "en": "audio/fun_birthday.mp3"
+        },
         "times": [
           5.78,
           7.7,
@@ -1806,37 +3499,85 @@ window.KIDS_DATA = {
           {
             "tag": "Verse",
             "lines": [
-              "촛불이 반짝반짝 켜졌어요",
-              "생일 축하 노래 불러요",
-              "하나 둘 셋 후후 불고",
-              "소원을 빌어요"
+              {
+                "ko": "촛불이 반짝반짝 켜졌어요",
+                "en": "The candles are shining bright"
+              },
+              {
+                "ko": "생일 축하 노래 불러요",
+                "en": "Let's sing the birthday song"
+              },
+              {
+                "ko": "하나 둘 셋 후후 불고",
+                "en": "One, two, three — blow, blow"
+              },
+              {
+                "ko": "소원을 빌어요",
+                "en": "Make a special wish"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "생일 축하해 축하해",
-              "오늘의 주인공",
-              "박수 치고 팡파르",
-              "다 같이 웃어요"
+              {
+                "ko": "생일 축하해 축하해",
+                "en": "Happy birthday to you!"
+              },
+              {
+                "ko": "오늘의 주인공",
+                "en": "You're the star today"
+              },
+              {
+                "ko": "박수 치고 팡파르",
+                "en": "Clap your hands, fanfare!"
+              },
+              {
+                "ko": "다 같이 웃어요",
+                "en": "Everybody smile"
+              }
             ]
           },
           {
             "tag": "Verse",
             "lines": [
-              "선물 상자 활짝 열고",
-              "케이크 한 입 냠냠",
-              "친구들아 고마워",
-              "최고의 생일이야"
+              {
+                "ko": "선물 상자 활짝 열고",
+                "en": "Open the gift box wide"
+              },
+              {
+                "ko": "케이크 한 입 냠냠",
+                "en": "One bite of cake, yum-yum"
+              },
+              {
+                "ko": "친구들아 고마워",
+                "en": "Thank you, dear friends"
+              },
+              {
+                "ko": "최고의 생일이야",
+                "en": "Best birthday ever!"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "생일 축하해 축하해",
-              "오늘의 주인공",
-              "박수 치고 팡파르",
-              "다 같이 웃어요"
+              {
+                "ko": "생일 축하해 축하해",
+                "en": "Happy birthday to you!"
+              },
+              {
+                "ko": "오늘의 주인공",
+                "en": "You're the star today"
+              },
+              {
+                "ko": "박수 치고 팡파르",
+                "en": "Clap your hands, fanfare!"
+              },
+              {
+                "ko": "다 같이 웃어요",
+                "en": "Everybody smile"
+              }
             ]
           }
         ]
@@ -1846,12 +3587,27 @@ window.KIDS_DATA = {
       {
         "id": "stars",
         "emoji": "🌙",
-        "title": "포근한 별빛 자장가",
-        "situation": "별빛 자장가",
+        "title": {
+          "ko": "포근한 별빛 자장가",
+          "en": "Cozy Starlight Lullaby"
+        },
+        "situation": {
+          "ko": "별빛 자장가",
+          "en": "Starlight Lullaby"
+        },
         "cover": "assets/card_lullaby.webp",
-        "coverAlt": "웃는 달님과 별이 있는 포근한 밤하늘",
-        "note": "🌙 잘 자요, 꿈나라에서 만나요",
-        "audio": "audio/lullaby_stars.mp3",
+        "coverAlt": {
+          "ko": "웃는 달님과 별이 있는 포근한 밤하늘",
+          "en": "A cozy night sky with a smiling moon and stars"
+        },
+        "note": {
+          "ko": "🌙 잘 자요, 꿈나라에서 만나요",
+          "en": "🌙 Good night, see you in dreamland"
+        },
+        "audio": {
+          "ko": "audio/lullaby_stars.mp3",
+          "en": "audio/lullaby_stars.mp3"
+        },
         "times": [
           7.88,
           12.08,
@@ -1870,28 +3626,64 @@ window.KIDS_DATA = {
           {
             "tag": "Verse",
             "lines": [
-              "포근한 밤하늘 별빛이 내려와",
-              "구름 위 달님이 살며시 웃어요",
-              "바람은 자장가를 불러 주고",
-              "꿈나라 배가 살랑살랑 떠나요"
+              {
+                "ko": "포근한 밤하늘 별빛이 내려와",
+                "en": "Starlight falls from the cozy night sky"
+              },
+              {
+                "ko": "구름 위 달님이 살며시 웃어요",
+                "en": "The moon smiles softly above the clouds"
+              },
+              {
+                "ko": "바람은 자장가를 불러 주고",
+                "en": "The breeze sings a lullaby"
+              },
+              {
+                "ko": "꿈나라 배가 살랑살랑 떠나요",
+                "en": "A dreamland boat drifts gently away"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "자장자장 내 사랑 잠이 들어요",
-              "별님도 달님도 너를 지켜봐요",
-              "포근한 별빛 속에 꿈을 꾸렴",
-              "내일 아침 또 만나요"
+              {
+                "ko": "자장자장 내 사랑 잠이 들어요",
+                "en": "Hush-a-bye, my love, fall asleep"
+              },
+              {
+                "ko": "별님도 달님도 너를 지켜봐요",
+                "en": "Stars and moon watch over you"
+              },
+              {
+                "ko": "포근한 별빛 속에 꿈을 꾸렴",
+                "en": "Dream inside the cozy starlight"
+              },
+              {
+                "ko": "내일 아침 또 만나요",
+                "en": "See you again tomorrow morning"
+              }
             ]
           },
           {
             "tag": "Verse",
             "lines": [
-              "작은 별 하나 둘 반짝반짝",
-              "고운 꿈 속으로 데려가요",
-              "자장자장 포근한 밤이 와요",
-              "내 사랑 잘 자요"
+              {
+                "ko": "작은 별 하나 둘 반짝반짝",
+                "en": "Little stars twinkle one by one"
+              },
+              {
+                "ko": "고운 꿈 속으로 데려가요",
+                "en": "They lead you into sweet dreams"
+              },
+              {
+                "ko": "자장자장 포근한 밤이 와요",
+                "en": "Hush-a-bye, the cozy night is here"
+              },
+              {
+                "ko": "내 사랑 잘 자요",
+                "en": "My love, sleep tight"
+              }
             ]
           }
         ]
@@ -1899,12 +3691,27 @@ window.KIDS_DATA = {
       {
         "id": "moon",
         "emoji": "🌛",
-        "title": "달님 코코",
-        "situation": "달님 코코 재우기",
+        "title": {
+          "ko": "달님 코코",
+          "en": "Moon's Cozy Sleep"
+        },
+        "situation": {
+          "ko": "달님 코코 재우기",
+          "en": "Moon Lullaby"
+        },
         "cover": "assets/cover_lullaby_moon.webp",
-        "coverAlt": "구름 베개에 누워 잠든 웃는 달님",
-        "note": "🌛 달님도 코코 잠들어요",
-        "audio": "audio/lullaby_moon.mp3",
+        "coverAlt": {
+          "ko": "구름 베개에 누워 잠든 웃는 달님",
+          "en": "A smiling moon asleep on a cloud pillow"
+        },
+        "note": {
+          "ko": "🌛 달님도 코코 잠들어요",
+          "en": "🌛 The moon is sleeping too"
+        },
+        "audio": {
+          "ko": "audio/lullaby_moon.mp3",
+          "en": "audio/lullaby_moon.mp3"
+        },
         "times": [
           6.94,
           10.66,
@@ -1923,28 +3730,64 @@ window.KIDS_DATA = {
           {
             "tag": "Verse",
             "lines": [
-              "달님은 밤마다 코코 잠들어",
-              "구름을 베개로 삼고서",
-              "별 친구 노래에 잠이 들어요",
-              "새근새근 꿈을 꿔요"
+              {
+                "ko": "달님은 밤마다 코코 잠들어",
+                "en": "Every night the moon falls fast asleep"
+              },
+              {
+                "ko": "구름을 베개로 삼고서",
+                "en": "Using a cloud as a pillow"
+              },
+              {
+                "ko": "별 친구 노래에 잠이 들어요",
+                "en": "Lulled by the star friends' song"
+              },
+              {
+                "ko": "새근새근 꿈을 꿔요",
+                "en": "Breathing softly, dreaming away"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "자장자장 달님 코코",
-              "편안히 잠이 들어요",
-              "내일 밤 또 만나요",
-              "잘 자요 달님"
+              {
+                "ko": "자장자장 달님 코코",
+                "en": "Hush-a-bye, cozy moon"
+              },
+              {
+                "ko": "편안히 잠이 들어요",
+                "en": "Sleep peacefully tonight"
+              },
+              {
+                "ko": "내일 밤 또 만나요",
+                "en": "See you again tomorrow night"
+              },
+              {
+                "ko": "잘 자요 달님",
+                "en": "Good night, dear moon"
+              }
             ]
           },
           {
             "tag": "Verse",
             "lines": [
-              "별님이 살며시 담요를 덮고",
-              "바람은 자장가 불러요",
-              "달님의 꿈에는 웃음꽃 피어",
-              "반짝반짝 빛나요"
+              {
+                "ko": "별님이 살며시 담요를 덮고",
+                "en": "The stars tuck in a blanket"
+              },
+              {
+                "ko": "바람은 자장가 불러요",
+                "en": "The breeze sings a lullaby"
+              },
+              {
+                "ko": "달님의 꿈에는 웃음꽃 피어",
+                "en": "In the moon's dream, smiling flowers bloom"
+              },
+              {
+                "ko": "반짝반짝 빛나요",
+                "en": "Twinkling, twinkling bright"
+              }
             ]
           }
         ]
@@ -1952,12 +3795,27 @@ window.KIDS_DATA = {
       {
         "id": "cloudblanket",
         "emoji": "☁️",
-        "title": "구름 이불 덮어 줄게",
-        "situation": "구름 이불",
+        "title": {
+          "ko": "구름 이불 덮어 줄게",
+          "en": "I'll Tuck You In with a Cloud Blanket"
+        },
+        "situation": {
+          "ko": "구름 이불",
+          "en": "Cloud Blanket"
+        },
         "cover": "assets/cover_lullaby_cloudblanket.webp",
-        "coverAlt": "솜사탕 구름 이불을 덮고 잠든 별과 아이",
-        "note": "☁️ 구름처럼 포근하게",
-        "audio": "audio/lullaby_cloudblanket.mp3",
+        "coverAlt": {
+          "ko": "솜사탕 구름 이불을 덮고 잠든 별과 아이",
+          "en": "Stars and a child asleep under a cotton-candy cloud blanket"
+        },
+        "note": {
+          "ko": "☁️ 구름처럼 포근하게",
+          "en": "☁️ Cozy as a cloud"
+        },
+        "audio": {
+          "ko": "audio/lullaby_cloudblanket.mp3",
+          "en": "audio/lullaby_cloudblanket.mp3"
+        },
         "times": [
           8.04,
           11.42,
@@ -1976,28 +3834,64 @@ window.KIDS_DATA = {
           {
             "tag": "Verse",
             "lines": [
-              "솜사탕 같은 구름 이불",
-              "하늘에서 소곤소곤 내려와",
-              "내 어깨를 포근하게 덮어 주고",
-              "살랑살랑 잠이 와요"
+              {
+                "ko": "솜사탕 같은 구름 이불",
+                "en": "A cloud blanket like cotton candy"
+              },
+              {
+                "ko": "하늘에서 소곤소곤 내려와",
+                "en": "Comes whispering down from the sky"
+              },
+              {
+                "ko": "내 어깨를 포근하게 덮어 주고",
+                "en": "Tucks my shoulders in warmly"
+              },
+              {
+                "ko": "살랑살랑 잠이 와요",
+                "en": "Gently, sleep comes drifting in"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "구름 이불 덮어 줄게",
-              "걱정 없이 잘 자렴",
-              "달빛이 노래하고",
-              "별이 지켜 봐요"
+              {
+                "ko": "구름 이불 덮어 줄게",
+                "en": "I'll tuck you in with a cloud blanket"
+              },
+              {
+                "ko": "걱정 없이 잘 자렴",
+                "en": "Sleep tight, no worries now"
+              },
+              {
+                "ko": "달빛이 노래하고",
+                "en": "Moonlight sings a song"
+              },
+              {
+                "ko": "별이 지켜 봐요",
+                "en": "And the stars watch over you"
+              }
             ]
           },
           {
             "tag": "Verse",
             "lines": [
-              "바람이 커튼을 살짝 걷고",
-              "꿈나라 문을 열어요",
-              "엄마의 자장가 따라가면",
-              "어느새 새근새근"
+              {
+                "ko": "바람이 커튼을 살짝 걷고",
+                "en": "The breeze lifts the curtain a little"
+              },
+              {
+                "ko": "꿈나라 문을 열어요",
+                "en": "And opens the door to dreamland"
+              },
+              {
+                "ko": "엄마의 자장가 따라가면",
+                "en": "Follow mom's lullaby"
+              },
+              {
+                "ko": "어느새 새근새근",
+                "en": "And before you know it, fast asleep"
+              }
             ]
           }
         ]
@@ -2005,12 +3899,27 @@ window.KIDS_DATA = {
       {
         "id": "bear",
         "emoji": "🐻",
-        "title": "아기 곰의 겨울잠",
-        "situation": "아기 곰의 겨울잠",
+        "title": {
+          "ko": "아기 곰의 겨울잠",
+          "en": "Baby Bear's Winter Sleep"
+        },
+        "situation": {
+          "ko": "아기 곰의 겨울잠",
+          "en": "Winter Sleep"
+        },
         "cover": "assets/cover_lullaby_bear.webp",
-        "coverAlt": "눈 덮인 굴에서 꿀 꿈을 꾸며 잠든 아기 곰",
-        "note": "🐻 봄이 오면 만나요",
-        "audio": "audio/lullaby_bear.mp3",
+        "coverAlt": {
+          "ko": "눈 덮인 굴에서 꿀 꿈을 꾸며 잠든 아기 곰",
+          "en": "A baby bear asleep in a snow-covered den, dreaming of honey"
+        },
+        "note": {
+          "ko": "🐻 봄이 오면 만나요",
+          "en": "🐻 See you in spring"
+        },
+        "audio": {
+          "ko": "audio/lullaby_bear.mp3",
+          "en": "audio/lullaby_bear.mp3"
+        },
         "times": [
           6.91,
           10.7,
@@ -2029,28 +3938,64 @@ window.KIDS_DATA = {
           {
             "tag": "Verse",
             "lines": [
-              "하얀 눈이 소복소복 내려와",
-              "숲속 굴을 따뜻하게 덮어요",
-              "아기 곰은 꿀 냄새 꿈을 꾸며",
-              "겨울잠을 자요"
+              {
+                "ko": "하얀 눈이 소복소복 내려와",
+                "en": "Soft white snow falls and falls"
+              },
+              {
+                "ko": "숲속 굴을 따뜻하게 덮어요",
+                "en": "Warmly covering the forest den"
+              },
+              {
+                "ko": "아기 곰은 꿀 냄새 꿈을 꾸며",
+                "en": "Baby bear dreams of honey's sweet smell"
+              },
+              {
+                "ko": "겨울잠을 자요",
+                "en": "Sleeping through the winter"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "자장자장 아기 곰",
-              "봄이 오면 만나요",
-              "꿀단지도 꿈속에서",
-              "냠냠 먹고 자요"
+              {
+                "ko": "자장자장 아기 곰",
+                "en": "Hush-a-bye, baby bear"
+              },
+              {
+                "ko": "봄이 오면 만나요",
+                "en": "See you when spring arrives"
+              },
+              {
+                "ko": "꿀단지도 꿈속에서",
+                "en": "Even honey pots in your dreams"
+              },
+              {
+                "ko": "냠냠 먹고 자요",
+                "en": "Yum-yum, eating and sleeping"
+              }
             ]
           },
           {
             "tag": "Verse",
             "lines": [
-              "다람쥐도 잠이 들고",
-              "고슴도치도 쿨쿨",
-              "눈 덮인 숲이 조용해요",
-              "모두 잘 자요"
+              {
+                "ko": "다람쥐도 잠이 들고",
+                "en": "The squirrels are fast asleep"
+              },
+              {
+                "ko": "고슴도치도 쿨쿨",
+                "en": "Hedgehogs snore, coo-coo"
+              },
+              {
+                "ko": "눈 덮인 숲이 조용해요",
+                "en": "The snowy forest is quiet"
+              },
+              {
+                "ko": "모두 잘 자요",
+                "en": "Everyone, good night"
+              }
             ]
           }
         ]
@@ -2058,12 +4003,27 @@ window.KIDS_DATA = {
       {
         "id": "forest",
         "emoji": "🌲",
-        "title": "숲속 밤바람 자장가",
-        "situation": "숲속 밤바람",
+        "title": {
+          "ko": "숲속 밤바람 자장가",
+          "en": "Forest Night Breeze Lullaby"
+        },
+        "situation": {
+          "ko": "숲속 밤바람",
+          "en": "Forest Breeze"
+        },
         "cover": "assets/cover_lullaby_forest.webp",
-        "coverAlt": "반딧불과 달빛이 비치는 조용한 밤 숲",
-        "note": "🌲 바람이 자장가를 불러요",
-        "audio": "audio/lullaby_forest.mp3",
+        "coverAlt": {
+          "ko": "반딧불과 달빛이 비치는 조용한 밤 숲",
+          "en": "A quiet night forest glowing with fireflies and moonlight"
+        },
+        "note": {
+          "ko": "🌲 바람이 자장가를 불러요",
+          "en": "🌲 The breeze sings a lullaby"
+        },
+        "audio": {
+          "ko": "audio/lullaby_forest.mp3",
+          "en": "audio/lullaby_forest.mp3"
+        },
         "times": [
           7.38,
           11.13,
@@ -2082,28 +4042,64 @@ window.KIDS_DATA = {
           {
             "tag": "Verse",
             "lines": [
-              "숲속을 지나는 밤바람이",
-              "나뭇잎에 속삭여요",
-              "사르르르 스르르르",
-              "자장가를 불러요"
+              {
+                "ko": "숲속을 지나는 밤바람이",
+                "en": "The night breeze passing through the forest"
+              },
+              {
+                "ko": "나뭇잎에 속삭여요",
+                "en": "Whispers softly to the leaves"
+              },
+              {
+                "ko": "사르르르 스르르르",
+                "en": "Shhhh, rustle, hush now"
+              },
+              {
+                "ko": "자장가를 불러요",
+                "en": "Singing a lullaby"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "숲속 밤바람 자장가",
-              "포근하게 불어와",
-              "나뭇잎도 풀벌레도",
-              "모두 잠이 들어요"
+              {
+                "ko": "숲속 밤바람 자장가",
+                "en": "Forest night breeze lullaby"
+              },
+              {
+                "ko": "포근하게 불어와",
+                "en": "Blowing soft and warm"
+              },
+              {
+                "ko": "나뭇잎도 풀벌레도",
+                "en": "Leaves and little bugs"
+              },
+              {
+                "ko": "모두 잠이 들어요",
+                "en": "All fall fast asleep"
+              }
             ]
           },
           {
             "tag": "Verse",
             "lines": [
-              "부엉이 눈을 감고",
-              "여우도 웅크려 자요",
-              "초록 숲이 숨을 쉬어요",
-              "고요한 밤이에요"
+              {
+                "ko": "부엉이 눈을 감고",
+                "en": "The owl closes its eyes"
+              },
+              {
+                "ko": "여우도 웅크려 자요",
+                "en": "The fox curls up to sleep"
+              },
+              {
+                "ko": "초록 숲이 숨을 쉬어요",
+                "en": "The green forest takes a breath"
+              },
+              {
+                "ko": "고요한 밤이에요",
+                "en": "It's a quiet, peaceful night"
+              }
             ]
           }
         ]
@@ -2111,12 +4107,27 @@ window.KIDS_DATA = {
       {
         "id": "waves",
         "emoji": "🌊",
-        "title": "파도 소리 꿈나라",
-        "situation": "파도 소리 꿈나라",
+        "title": {
+          "ko": "파도 소리 꿈나라",
+          "en": "Wave Sounds, Dreamland"
+        },
+        "situation": {
+          "ko": "파도 소리 꿈나라",
+          "en": "Ocean Waves"
+        },
         "cover": "assets/cover_lullaby_waves.webp",
-        "coverAlt": "달빛 아래 잔잔한 파도와 꿈나라 배",
-        "note": "🌊 사알랑 사알랑 파도 소리",
-        "audio": "audio/lullaby_waves.mp3",
+        "coverAlt": {
+          "ko": "달빛 아래 잔잔한 파도와 꿈나라 배",
+          "en": "Calm waves under moonlight and a dreamland boat"
+        },
+        "note": {
+          "ko": "🌊 사알랑 사알랑 파도 소리",
+          "en": "🌊 Swish, swish, ocean waves"
+        },
+        "audio": {
+          "ko": "audio/lullaby_waves.mp3",
+          "en": "audio/lullaby_waves.mp3"
+        },
         "times": [
           9.46,
           13.0,
@@ -2135,28 +4146,64 @@ window.KIDS_DATA = {
           {
             "tag": "Verse",
             "lines": [
-              "사알랑 사알랑 파도 소리",
-              "모래사장 쓸어 주고",
-              "달빛이 반짝이는 바다 위로",
-              "꿈나라 배가 떠요"
+              {
+                "ko": "사알랑 사알랑 파도 소리",
+                "en": "Swish, swish, go the gentle waves"
+              },
+              {
+                "ko": "모래사장 쓸어 주고",
+                "en": "Sweeping across the sandy shore"
+              },
+              {
+                "ko": "달빛이 반짝이는 바다 위로",
+                "en": "Over the moonlit, sparkling sea"
+              },
+              {
+                "ko": "꿈나라 배가 떠요",
+                "en": "A dreamland boat sets sail"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "파도 소리 자장가",
-              "살랑살랑 불어와",
-              "고래 등에 기대어서",
-              "깊은 꿈을 꿔요"
+              {
+                "ko": "파도 소리 자장가",
+                "en": "The waves sing a lullaby"
+              },
+              {
+                "ko": "살랑살랑 불어와",
+                "en": "Blowing gently in"
+              },
+              {
+                "ko": "고래 등에 기대어서",
+                "en": "Leaning on a whale's back"
+              },
+              {
+                "ko": "깊은 꿈을 꿔요",
+                "en": "Into deep, deep dreams"
+              }
             ]
           },
           {
             "tag": "Verse",
             "lines": [
-              "별똥별 하나 둘 떨어지고",
-              "조개가 노래해요",
-              "내일 아침 해가 뜨면",
-              "또 만나요 바다"
+              {
+                "ko": "별똥별 하나 둘 떨어지고",
+                "en": "Shooting stars fall one by one"
+              },
+              {
+                "ko": "조개가 노래해요",
+                "en": "The seashells sing a song"
+              },
+              {
+                "ko": "내일 아침 해가 뜨면",
+                "en": "When the morning sun rises tomorrow"
+              },
+              {
+                "ko": "또 만나요 바다",
+                "en": "See you again, dear sea"
+              }
             ]
           }
         ]
@@ -2164,12 +4211,27 @@ window.KIDS_DATA = {
       {
         "id": "momhug",
         "emoji": "🤱",
-        "title": "엄마 품 토닥토닥",
-        "situation": "엄마 품 토닥토닥",
+        "title": {
+          "ko": "엄마 품 토닥토닥",
+          "en": "Mom's Hug, Pat-Pat"
+        },
+        "situation": {
+          "ko": "엄마 품 토닥토닥",
+          "en": "Mom's Hug"
+        },
         "cover": "assets/cover_lullaby_momhug.webp",
-        "coverAlt": "달빛 드는 방에서 엄마 품에 안겨 잠든 아이",
-        "note": "🤱 토닥토닥, 내 사랑",
-        "audio": "audio/lullaby_momhug.mp3",
+        "coverAlt": {
+          "ko": "달빛 드는 방에서 엄마 품에 안겨 잠든 아이",
+          "en": "A child asleep in mom's arms in a moonlit room"
+        },
+        "note": {
+          "ko": "🤱 토닥토닥, 내 사랑",
+          "en": "🤱 Pat-pat, my love"
+        },
+        "audio": {
+          "ko": "audio/lullaby_momhug.mp3",
+          "en": "audio/lullaby_momhug.mp3"
+        },
         "times": [
           7.98,
           12.22,
@@ -2188,28 +4250,64 @@ window.KIDS_DATA = {
           {
             "tag": "Verse",
             "lines": [
-              "엄마 품에 포근히 안겨",
-              "토닥토닥 등을 맞아요",
-              "하루 동안 즐거웠던 일",
-              "살며시 이야기해요"
+              {
+                "ko": "엄마 품에 포근히 안겨",
+                "en": "Snuggled warmly in mom's arms"
+              },
+              {
+                "ko": "토닥토닥 등을 맞아요",
+                "en": "Pat, pat goes my back"
+              },
+              {
+                "ko": "하루 동안 즐거웠던 일",
+                "en": "All the happy things from today"
+              },
+              {
+                "ko": "살며시 이야기해요",
+                "en": "We whisper to each other"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "엄마 품 토닥토닥",
-              "사랑해 우리 아가",
-              "눈 감고 새근새근",
-              "좋은 꿈 꾸렴"
+              {
+                "ko": "엄마 품 토닥토닥",
+                "en": "Mom's arms, pat-pat"
+              },
+              {
+                "ko": "사랑해 우리 아가",
+                "en": "I love you, my baby"
+              },
+              {
+                "ko": "눈 감고 새근새근",
+                "en": "Close your eyes, breathe softly"
+              },
+              {
+                "ko": "좋은 꿈 꾸렴",
+                "en": "Sweet dreams now"
+              }
             ]
           },
           {
             "tag": "Verse",
             "lines": [
-              "엄마 노래 자장자장",
-              "방 안 가득 따뜻해요",
-              "내일 아침 또 안아 줘요",
-              "꼭 약속해요"
+              {
+                "ko": "엄마 노래 자장자장",
+                "en": "Mom sings hush-a-bye"
+              },
+              {
+                "ko": "방 안 가득 따뜻해요",
+                "en": "The room is full of warmth"
+              },
+              {
+                "ko": "내일 아침 또 안아 줘요",
+                "en": "Hug me again tomorrow morning"
+              },
+              {
+                "ko": "꼭 약속해요",
+                "en": "Promise me, okay?"
+              }
             ]
           }
         ]
@@ -2217,12 +4315,27 @@ window.KIDS_DATA = {
       {
         "id": "firefly",
         "emoji": "✨",
-        "title": "반딧불이 작은 불빛",
-        "situation": "반딧불이 작은 불빛",
+        "title": {
+          "ko": "반딧불이 작은 불빛",
+          "en": "Firefly's Little Light"
+        },
+        "situation": {
+          "ko": "반딧불이 작은 불빛",
+          "en": "Firefly"
+        },
         "cover": "assets/cover_lullaby_firefly.webp",
-        "coverAlt": "개울가 풀잎 사이를 반짝이며 날아가는 반딧불이",
-        "note": "✨ 반딧불이 꿈길을 비춰요",
-        "audio": "audio/lullaby_firefly.mp3",
+        "coverAlt": {
+          "ko": "개울가 풀잎 사이를 반짝이며 날아가는 반딧불이",
+          "en": "Fireflies glowing and flying between brook-side grass leaves"
+        },
+        "note": {
+          "ko": "✨ 반딧불이 꿈길을 비춰요",
+          "en": "✨ Fireflies light the dream path"
+        },
+        "audio": {
+          "ko": "audio/lullaby_firefly.mp3",
+          "en": "audio/lullaby_firefly.mp3"
+        },
         "times": [
           6.37,
           9.72,
@@ -2241,28 +4354,64 @@ window.KIDS_DATA = {
           {
             "tag": "Verse",
             "lines": [
-              "개울가에 반딧불이",
-              "작은 불빛 반짝반짝",
-              "깜빡 깜빡 날아가며",
-              "길을 알려 줘요"
+              {
+                "ko": "개울가에 반딧불이",
+                "en": "By the brook, a firefly"
+              },
+              {
+                "ko": "작은 불빛 반짝반짝",
+                "en": "Twinkles with a little light"
+              },
+              {
+                "ko": "깜빡 깜빡 날아가며",
+                "en": "Blinking, blinking as it flies"
+              },
+              {
+                "ko": "길을 알려 줘요",
+                "en": "Showing us the way"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "반딧불이 작은 불빛",
-              "꿈길을 비춰 줘요",
-              "살랑살랑 날아가면",
-              "꿈나라가 보여요"
+              {
+                "ko": "반딧불이 작은 불빛",
+                "en": "Firefly's little light"
+              },
+              {
+                "ko": "꿈길을 비춰 줘요",
+                "en": "Lights up the dream path"
+              },
+              {
+                "ko": "살랑살랑 날아가면",
+                "en": "As it flutters softly away"
+              },
+              {
+                "ko": "꿈나라가 보여요",
+                "en": "Dreamland comes into view"
+              }
             ]
           },
           {
             "tag": "Verse",
             "lines": [
-              "풀잎 위에 내려앉아",
-              "조그맣게 속삭여요",
-              "잘 자렴 내 친구야",
-              "별빛처럼 빛나요"
+              {
+                "ko": "풀잎 위에 내려앉아",
+                "en": "Landing on a blade of grass"
+              },
+              {
+                "ko": "조그맣게 속삭여요",
+                "en": "Whispering very softly"
+              },
+              {
+                "ko": "잘 자렴 내 친구야",
+                "en": "Sleep tight, my dear friend"
+              },
+              {
+                "ko": "별빛처럼 빛나요",
+                "en": "Shining like a star"
+              }
             ]
           }
         ]
@@ -2270,12 +4419,27 @@ window.KIDS_DATA = {
       {
         "id": "train",
         "emoji": "🚂",
-        "title": "기차 타고 꿈나라",
-        "situation": "기차 타고 꿈나라",
+        "title": {
+          "ko": "기차 타고 꿈나라",
+          "en": "Dreamland Train"
+        },
+        "situation": {
+          "ko": "기차 타고 꿈나라",
+          "en": "Dream Train"
+        },
         "cover": "assets/cover_lullaby_train.webp",
-        "coverAlt": "별빛 선로를 달려 달님 마을로 가는 꿈나라 기차",
-        "note": "🚂 칙칙폭폭, 꿈나라로",
-        "audio": "audio/lullaby_train.mp3",
+        "coverAlt": {
+          "ko": "별빛 선로를 달려 달님 마을로 가는 꿈나라 기차",
+          "en": "A dreamland train riding starlight tracks to Moon Village"
+        },
+        "note": {
+          "ko": "🚂 칙칙폭폭, 꿈나라로",
+          "en": "🚂 Choo-choo, off to dreamland"
+        },
+        "audio": {
+          "ko": "audio/lullaby_train.mp3",
+          "en": "audio/lullaby_train.mp3"
+        },
         "times": [
           6.0,
           8.68,
@@ -2294,28 +4458,64 @@ window.KIDS_DATA = {
           {
             "tag": "Verse",
             "lines": [
-              "칙칙폭폭 꿈나라 기차",
-              "별빛 선로를 달려요",
-              "구름 역을 지나서",
-              "달님 마을 도착해요"
+              {
+                "ko": "칙칙폭폭 꿈나라 기차",
+                "en": "Choo-choo, the dreamland train"
+              },
+              {
+                "ko": "별빛 선로를 달려요",
+                "en": "Riding on the starlight track"
+              },
+              {
+                "ko": "구름 역을 지나서",
+                "en": "Past the Cloud Station"
+              },
+              {
+                "ko": "달님 마을 도착해요",
+                "en": "Arriving at Moon Village"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "기차 타고 꿈나라로",
-              "흔들흔들 잘도 가요",
-              "사탕 나무 지나가고",
-              "꿈꾸러기 출발"
+              {
+                "ko": "기차 타고 꿈나라로",
+                "en": "Ride the train to dreamland"
+              },
+              {
+                "ko": "흔들흔들 잘도 가요",
+                "en": "Swaying, swaying, off we go"
+              },
+              {
+                "ko": "사탕 나무 지나가고",
+                "en": "Passing candy trees"
+              },
+              {
+                "ko": "꿈꾸러기 출발",
+                "en": "All little dreamers, depart!"
+              }
             ]
           },
           {
             "tag": "Verse",
             "lines": [
-              "창밖에는 반짝이는",
-              "꿈들이 줄을 서요",
-              "폭신폭신 베개 역에서",
-              "내려서 쿨쿨"
+              {
+                "ko": "창밖에는 반짝이는",
+                "en": "Out the window, twinkling"
+              },
+              {
+                "ko": "꿈들이 줄을 서요",
+                "en": "Dreams are lining up"
+              },
+              {
+                "ko": "폭신폭신 베개 역에서",
+                "en": "At the fluffy Pillow Station"
+              },
+              {
+                "ko": "내려서 쿨쿨",
+                "en": "We hop off and snooze"
+              }
             ]
           }
         ]
@@ -2323,12 +4523,27 @@ window.KIDS_DATA = {
       {
         "id": "sleeptight",
         "emoji": "🛏️",
-        "title": "아침까지 쿨쿨",
-        "situation": "아침까지 쿨쿨",
+        "title": {
+          "ko": "아침까지 쿨쿨",
+          "en": "Sleep Tight Till Morning"
+        },
+        "situation": {
+          "ko": "아침까지 쿨쿨",
+          "en": "Sleep Tight"
+        },
         "cover": "assets/cover_lullaby_sleeptight.webp",
-        "coverAlt": "달빛 드는 창가 옆 침대에서 곰 인형과 잠든 아이",
-        "note": "🛏️ 아침까지 쿨쿨쿨",
-        "audio": "audio/lullaby_sleeptight.mp3",
+        "coverAlt": {
+          "ko": "달빛 드는 창가 옆 침대에서 곰 인형과 잠든 아이",
+          "en": "A child asleep in bed by a moonlit window with a teddy bear"
+        },
+        "note": {
+          "ko": "🛏️ 아침까지 쿨쿨쿨",
+          "en": "🛏️ Cozy sleep till morning"
+        },
+        "audio": {
+          "ko": "audio/lullaby_sleeptight.mp3",
+          "en": "audio/lullaby_sleeptight.mp3"
+        },
         "times": [
           5.78,
           9.46,
@@ -2347,32 +4562,1020 @@ window.KIDS_DATA = {
           {
             "tag": "Verse",
             "lines": [
-              "오늘 하루 참 즐거웠지",
-              "이제는 잠잘 시간",
-              "방 안 불을 꺼 주면",
-              "달빛이 들어와요"
+              {
+                "ko": "오늘 하루 참 즐거웠지",
+                "en": "What a lovely day we had"
+              },
+              {
+                "ko": "이제는 잠잘 시간",
+                "en": "Now it's time to sleep"
+              },
+              {
+                "ko": "방 안 불을 꺼 주면",
+                "en": "When the light goes out"
+              },
+              {
+                "ko": "달빛이 들어와요",
+                "en": "Moonlight comes in to play"
+              }
             ]
           },
           {
             "tag": "Chorus",
             "lines": [
-              "아침까지 쿨쿨쿨",
-              "좋은 꿈 꿔요",
-              "새근새근 숨 쉬는 소리",
-              "평화로운 밤이에요"
+              {
+                "ko": "아침까지 쿨쿨쿨",
+                "en": "Sleep tight till the morning"
+              },
+              {
+                "ko": "좋은 꿈 꿔요",
+                "en": "Sweet dreams to you"
+              },
+              {
+                "ko": "새근새근 숨 쉬는 소리",
+                "en": "The soft sound of breathing"
+              },
+              {
+                "ko": "평화로운 밤이에요",
+                "en": "It's a peaceful night"
+              }
             ]
           },
           {
             "tag": "Verse",
             "lines": [
-              "내일 일어나면 또",
-              "신나는 하루가 기다려요",
-              "지금은 눈을 감고",
-              "꿈나라로 가요"
+              {
+                "ko": "내일 일어나면 또",
+                "en": "When you wake up tomorrow"
+              },
+              {
+                "ko": "신나는 하루가 기다려요",
+                "en": "A fun day is waiting for you"
+              },
+              {
+                "ko": "지금은 눈을 감고",
+                "en": "Now close your eyes"
+              },
+              {
+                "ko": "꿈나라로 가요",
+                "en": "And off to dreamland"
+              }
             ]
           }
         ]
       }
     ]
+  },
+  "i18n": {
+    "ko": {
+      "doc.title": "우리들의 어린이집 — 20년 차 현직 어린이집 교사가 만든 무료 안전동화·동요·자장가 놀이터",
+      "brand.name": "우리들의 어린이집",
+      "copyright.text": "© 우리들의 어린이집 (kids.hancum.com) | 현직 교사 노하우 기반 자체 창작 콘텐츠입니다. 무단 복제, 전재, AI 학습, 상업적 재배포를 금지합니다.",
+      "gate.kicker": "✨ 20년 차 선생님의 이야기 놀이터 ✨",
+      "gate.title": "우리들의 어린이집",
+      "gate.taglineHtml": "20년 차 현직 어린이집 교사가 직접 만든<br><b>무료 안전동화·동요·자장가 놀이터</b>",
+      "gate.opendoor": "똑똑, 문 열기",
+      "gate.openAria": "똑똑, 문 열기",
+      "gate.hint": "문을 콕 눌러 주세요!",
+      "gate.signature": "“20년 동안 우리 반 아이들과 함께 만든 이야기와 노래만 담았어요.”",
+      "intro.badge": "👩‍🏫 20년 차 선생님",
+      "intro.line1": "안녕 친구들~",
+      "intro.line2": "우리들의 어린이집에 온 걸 환영해요! 오늘은 무엇을 하고 놀까요?",
+      "intro.credit": "👩‍🏫 20년 차 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터",
+      "intro.replay": "다시 듣기",
+      "intro.go": "놀이하러 가기",
+      "hub.home": "대문",
+      "hub.homeAria": "대문으로 돌아가기",
+      "hub.title": "오늘은 무엇을 하고 놀까요?",
+      "hub.credit": "👩‍🏫 20년 차 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터",
+      "hub.teacherBubble": "하나 골라 볼까요?",
+      "hub.foot": "카드를 콕 누르면 10가지가 쏙쏙!",
+      "unit.items": "개",
+      "unit.songs": "곡",
+      "hub.story.title": "안전동화",
+      "hub.story.sub": "10가지 상황 안전동화",
+      "hub.safetySong.title": "안전동요",
+      "hub.safetySong.sub": "10가지 안전동요",
+      "hub.funSong.title": "신나는 동요",
+      "hub.funSong.sub": "10곡 신나는 동요",
+      "hub.lullaby.title": "자장가 모음",
+      "hub.lullaby.sub": "10곡 포근한 자장가",
+      "hub.playroom.title": "놀이방",
+      "hub.playroom.sub": "4가지 신나는 놀이",
+      "hub.playroom.badge": "4",
+      "hub.playroom.aria": "놀이방, 4가지 놀이",
+      "nav.hub": "코너",
+      "nav.hubAria": "놀이 코너로 돌아가기",
+      "list.foot.story": "이야기를 콕 누르면 선생님이 읽어 줘요!",
+      "list.foot.song": "노래를 콕 누르면 바로 재생돼요!",
+      "list.cornerAria": "{title} 목록",
+      "list.cardAria": "{n}번 {situation}, {title}",
+      "story.back": "목록",
+      "story.backAria": "안전동화 목록으로 돌아가기",
+      "story.cat": "안전동화",
+      "story.lessonLabel": "안전 약속",
+      "story.lessonHtml": "🛡️ <b>{label}</b> · {lesson}",
+      "story.prevCut": "◀ 이전",
+      "story.prevCutAria": "이전 쪽",
+      "story.nextCut": "다음 ▶",
+      "story.nextCutAria": "다음 쪽",
+      "story.pause": "잠깐 멈춤",
+      "story.resume": "이어 듣기",
+      "story.replay": "다시 듣기",
+      "story.prevItem": "◀ 이전 동화",
+      "story.nextItem": "다음 동화 ▶",
+      "story.cutAria": "{n}쪽",
+      "story.aria": "안전동화 {title}",
+      "song.back": "목록",
+      "song.backAria": "목록으로 돌아가기",
+      "song.prevItem": "◀ 이전 곡",
+      "song.nextItem": "다음 곡 ▶",
+      "song.restart": "처음",
+      "song.playAria": "노래 재생 또는 일시정지",
+      "song.progressAria": "노래 진행",
+      "song.lyricsAria": "노랫말",
+      "song.tapHint": "가사를 콕 누르면 그 줄로 바로 점프해요!",
+      "song.defaultNote": "🎵 같이 불러요!",
+      "song.aria": "{corner} {title}",
+      "section.chorus": "🎵 후렴",
+      "section.verse": "🎶 노랫말",
+      "repeat.off.short": "1회",
+      "repeat.one.short": "한 곡",
+      "repeat.all.short": "연속",
+      "repeat.off.label": "1회 재생",
+      "repeat.one.label": "한 곡 반복",
+      "repeat.all.label": "연속 듣기",
+      "repeat.aria": "재생 모드: {label}",
+      "repeat.toast": "{icon} 재생 모드 · {label}",
+      "repeat.nextToast": "다음 곡으로 넘어갈 수 있어요",
+      "repeat.endToast": "재생 목록의 끝이에요",
+      "tools.sleep": "슬립",
+      "tools.sleepAria": "슬립 타이머",
+      "tools.lock": "키즈 락",
+      "tools.lockAria": "키즈 락 켜기",
+      "sleep.title": "슬립 타이머",
+      "sleep.off": "끄기",
+      "sleep.15": "15분",
+      "sleep.30": "30분",
+      "sleep.60": "60분",
+      "sleep.remaining": "남은 시간",
+      "sleep.setToast": "💤 {m}분 뒤에 음악이 꺼져요",
+      "sleep.offToast": "슬립 타이머를 껐어요",
+      "sleep.doneToast": "💤 슬립 타이머 종료 — 음악을 멈췄어요",
+      "lock.title": "화면 잠금 중",
+      "lock.hint": "🔒 3초 동안 길게 눌러 잠금 해제",
+      "lock.holding": "계속 누르고 있어요…",
+      "lock.holdAria": "3초 길게 눌러 잠금 해제",
+      "lock.onToast": "🔒 키즈 락이 켜졌어요. 3초 길게 눌러야 풀려요.",
+      "lock.offToast": "🔓 키즈 락을 풀었어요.",
+      "lock.sub": "3초 길게 누르면 풀려요",
+      "showKo.label": "한글 뜻 보기",
+      "fallback.badge": "원곡 오디오 · 영어 자막",
+      "fallback.title": "영어 음원이 아직 없어 한국어 원곡이 나와요. 가사와 자막은 영어로 표시돼요.",
+      "mini.aria": "미니 플레이어",
+      "mini.return": "재생 화면으로 돌아가기",
+      "mini.playAria": "재생",
+      "mini.pauseAria": "일시정지",
+      "mini.prevAria": "이전 곡",
+      "mini.nextAria": "다음 곡",
+      "toast.soundOn": "🔊 소리를 켜 주세요! 재생 버튼을 눌러 주세요.",
+      "toast.introSound": "🔊 소리가 잠시 꺼져 있어요. \"다시 듣기\"를 눌러 주세요.",
+      "toast.protect": "🔒 우리들의 어린이집 콘텐츠는 무단 복제·저장을 금지합니다.",
+      "toast.protectShort": "© 우리들의 어린이집 (kids.hancum.com) — 무단 복제를 금지합니다.",
+      "playroom.title": "놀이방",
+      "playroom.sub": "4가지 신나는 놀이",
+      "playroom.badge": "4가지",
+      "playroom.backHub": "허브",
+      "playroom.backHubAria": "놀이 코너 허브로 돌아가기",
+      "playroom.backGrid": "놀이방",
+      "playroom.backGridAria": "놀이방 4가지 코너로 돌아가기",
+      "pr.soundboard.title": "사운드 보드",
+      "pr.soundboard.sub": "동물·탈것·과일·색깔 발음 놀이",
+      "pr.quiz.title": "안전 OX 퀴즈",
+      "pr.quiz.sub": "12문제 · 맞히면 스티커!",
+      "pr.stickers.title": "칭찬 스티커판",
+      "pr.stickers.sub": "모은 스티커를 확인해요",
+      "pr.rhythm.title": "리듬·박수 놀이",
+      "pr.rhythm.sub": "박수·북·실로폰으로 신나게!",
+      "pr.cardAria": "{title}, {sub}",
+      "sb.tapHint": "카드를 콕 누르면 발음이 들려요!",
+      "sb.toast": "🔊 {ko} · {en}",
+      "sb.aria": "{word} 발음 듣기",
+      "sb.speaking": "발음 재생 중",
+      "quiz.progress": "문제 {i} / {n}",
+      "quiz.O": "맞아요 (O)",
+      "quiz.X": "아니에요 (X)",
+      "quiz.Oshort": "맞아요",
+      "quiz.Xshort": "아니에요",
+      "quiz.correct": "정답이에요! 🎉",
+      "quiz.wrong": "아쉬워요, 틀렸어요!",
+      "quiz.explainLabel": "해설",
+      "quiz.stickerEarned": "⭐ 칭찬 스티커 +1!",
+      "quiz.next": "다음 문제 ▶",
+      "quiz.finish": "결과 보기 🎉",
+      "quiz.doneTitle": "참 잘했어요!",
+      "quiz.score": "{score} / {total} 문제를 맞혔어요",
+      "quiz.earned": "이번 놀이에서 받은 스티커 {n}개",
+      "quiz.retry": "다시 풀기",
+      "quiz.toBoard": "스티커판 보기",
+      "quiz.toPlayroom": "놀이방으로",
+      "st.count": "모은 스티커 {n}개",
+      "st.empty": "아직 스티커가 없어요. 동화·동요를 끝까지 듣거나 OX 퀴즈를 맞혀 보세요!",
+      "st.history": "받은 내역",
+      "st.reset": "스티커판 초기화",
+      "st.resetConfirm": "한 번 더 누르면 모두 지워져요!",
+      "st.resetDone": "스티커판을 비웠어요.",
+      "st.earnedToast": "⭐ 칭찬 스티커 +1! ({what})",
+      "st.type.story": "동화 완청",
+      "st.type.song": "동요 완청",
+      "st.type.quiz": "OX 퀴즈 정답",
+      "st.new": "새 스티커!",
+      "rh.tapHint": "박자를 톡톡 눌러 보세요!",
+      "rh.play": "따라 해요 ▶",
+      "rh.stop": "멈춤 ■",
+      "rh.instrumentLabel": "악기 놀이",
+      "rh.xyloLabel": "실로폰 음계",
+      "rh.chantLabel": "손유희 챈트",
+      "rh.beat": "박자"
+    },
+    "en": {
+      "doc.title": "Our Little Daycare — Free Safety Stories, Songs & Lullabies by a 20-Year Daycare Teacher",
+      "brand.name": "Our Little Daycare",
+      "copyright.text": "© Our Little Daycare (kids.hancum.com) | Original content created from a current teacher's 20 years of know-how. Unauthorized copying, reposting, AI training, or commercial redistribution is prohibited.",
+      "gate.kicker": "✨ Story Playground of a 20-Year Teacher ✨",
+      "gate.title": "Our Little Daycare",
+      "gate.taglineHtml": "Free safety stories, songs, and lullabies<br><b>made by a daycare teacher of 20 years</b>",
+      "gate.opendoor": "Knock, Knock — Open the Door",
+      "gate.openAria": "Knock, knock, open the door",
+      "gate.hint": "Tap the door gently!",
+      "gate.signature": "“Only stories and songs made with my class children over 20 years.”",
+      "intro.badge": "👩‍🏫 20-Year Teacher",
+      "intro.line1": "Hello, friends!",
+      "intro.line2": "Welcome to Our Little Daycare! What shall we play today?",
+      "intro.credit": "👩‍🏫 Free safety stories, songs, and lullabies made by a current daycare teacher of 20 years",
+      "intro.replay": "Listen Again",
+      "intro.go": "Let's Play",
+      "hub.home": "Home",
+      "hub.homeAria": "Back to the front door",
+      "hub.title": "What shall we play today?",
+      "hub.credit": "👩‍🏫 Free safety stories, songs, and lullabies made by a current daycare teacher of 20 years",
+      "hub.teacherBubble": "Pick one!",
+      "hub.foot": "Tap a card for 10 fun picks!",
+      "unit.items": " items",
+      "unit.songs": " songs",
+      "hub.story.title": "Safety Stories",
+      "hub.story.sub": "10 safety stories",
+      "hub.safetySong.title": "Safety Songs",
+      "hub.safetySong.sub": "10 safety songs",
+      "hub.funSong.title": "Fun Songs",
+      "hub.funSong.sub": "10 fun action songs",
+      "hub.lullaby.title": "Lullabies",
+      "hub.lullaby.sub": "10 cozy lullabies",
+      "hub.playroom.title": "Playroom",
+      "hub.playroom.sub": "4 fun play corners",
+      "hub.playroom.badge": "4",
+      "hub.playroom.aria": "Playroom, 4 fun corners",
+      "nav.hub": "Hub",
+      "nav.hubAria": "Back to the play hub",
+      "list.foot.story": "Tap a story and the teacher reads it to you!",
+      "list.foot.song": "Tap a song to play it right away!",
+      "list.cornerAria": "{title} list",
+      "list.cardAria": "{n}. {situation}, {title}",
+      "story.back": "List",
+      "story.backAria": "Back to the safety story list",
+      "story.cat": "Safety Stories",
+      "story.lessonLabel": "Safety Promise",
+      "story.lessonHtml": "🛡️ <b>{label}</b> · {lesson}",
+      "story.prevCut": "◀ Back",
+      "story.prevCutAria": "Previous page",
+      "story.nextCut": "Next ▶",
+      "story.nextCutAria": "Next page",
+      "story.pause": "Pause",
+      "story.resume": "Resume",
+      "story.replay": "Replay",
+      "story.prevItem": "◀ Prev Story",
+      "story.nextItem": "Next Story ▶",
+      "story.cutAria": "Page {n}",
+      "story.aria": "Safety Story: {title}",
+      "song.back": "List",
+      "song.backAria": "Back to the list",
+      "song.prevItem": "◀ Prev Song",
+      "song.nextItem": "Next Song ▶",
+      "song.restart": "Restart",
+      "song.playAria": "Play or pause song",
+      "song.progressAria": "Song progress",
+      "song.lyricsAria": "Lyrics",
+      "song.tapHint": "Tap a lyric line to jump right there!",
+      "song.defaultNote": "🎵 Sing along!",
+      "song.aria": "{corner}: {title}",
+      "section.chorus": "🎵 Chorus",
+      "section.verse": "🎶 Lyrics",
+      "repeat.off.short": "Once",
+      "repeat.one.short": "One",
+      "repeat.all.short": "All",
+      "repeat.off.label": "Play once",
+      "repeat.one.label": "Repeat one",
+      "repeat.all.label": "Play all",
+      "repeat.aria": "Play mode: {label}",
+      "repeat.toast": "{icon} Play mode · {label}",
+      "repeat.nextToast": "Moving to the next track",
+      "repeat.endToast": "End of the playlist",
+      "tools.sleep": "Sleep",
+      "tools.sleepAria": "Sleep timer",
+      "tools.lock": "Kids Lock",
+      "tools.lockAria": "Turn on Kids Lock",
+      "sleep.title": "Sleep Timer",
+      "sleep.off": "Off",
+      "sleep.15": "15 min",
+      "sleep.30": "30 min",
+      "sleep.60": "60 min",
+      "sleep.remaining": "Time left",
+      "sleep.setToast": "💤 Music will stop in {m} min",
+      "sleep.offToast": "Sleep timer off",
+      "sleep.doneToast": "💤 Sleep timer ended — music stopped",
+      "lock.title": "Screen Locked",
+      "lock.hint": "🔒 Press and hold for 3 seconds to unlock",
+      "lock.holding": "Keep holding…",
+      "lock.holdAria": "Press and hold 3 seconds to unlock",
+      "lock.onToast": "🔒 Kids Lock is on. Hold for 3 seconds to unlock.",
+      "lock.offToast": "🔓 Kids Lock unlocked.",
+      "lock.sub": "Hold 3 seconds to unlock",
+      "showKo.label": "Show Korean",
+      "fallback.badge": "원곡 오디오 · 영어 자막",
+      "fallback.title": "English audio isn't ready yet, so the original Korean track plays with English lyrics and subtitles.",
+      "mini.aria": "Mini player",
+      "mini.return": "Back to player",
+      "mini.playAria": "Play",
+      "mini.pauseAria": "Pause",
+      "mini.prevAria": "Previous track",
+      "mini.nextAria": "Next track",
+      "toast.soundOn": "🔊 Please turn on the sound! Tap the play button.",
+      "toast.introSound": "🔊 Sound is off for a moment. Tap \"Listen Again\".",
+      "toast.protect": "🔒 Copying or saving content from Our Little Daycare is not allowed.",
+      "toast.protectShort": "© Our Little Daycare (kids.hancum.com) — Copying is not allowed.",
+      "playroom.title": "Playroom",
+      "playroom.sub": "4 fun play corners",
+      "playroom.badge": "4",
+      "playroom.backHub": "Hub",
+      "playroom.backHubAria": "Back to the play hub",
+      "playroom.backGrid": "Playroom",
+      "playroom.backGridAria": "Back to the 4 playroom corners",
+      "pr.soundboard.title": "Sound Board",
+      "pr.soundboard.sub": "Animals, vehicles, fruits & colors",
+      "pr.quiz.title": "Safety OX Quiz",
+      "pr.quiz.sub": "12 questions · earn stickers!",
+      "pr.stickers.title": "Praise Sticker Board",
+      "pr.stickers.sub": "See your collected stickers",
+      "pr.rhythm.title": "Rhythm & Clap",
+      "pr.rhythm.sub": "Clap, drum & xylophone fun!",
+      "pr.cardAria": "{title}, {sub}",
+      "sb.tapHint": "Tap a card to hear the word!",
+      "sb.toast": "🔊 {ko} · {en}",
+      "sb.aria": "Hear the word {word}",
+      "sb.speaking": "Speaking",
+      "quiz.progress": "Question {i} / {n}",
+      "quiz.O": "True (O)",
+      "quiz.X": "False (X)",
+      "quiz.Oshort": "Yes!",
+      "quiz.Xshort": "No!",
+      "quiz.correct": "Correct! 🎉",
+      "quiz.wrong": "Oops, not quite!",
+      "quiz.explainLabel": "Why?",
+      "quiz.stickerEarned": "⭐ Praise sticker +1!",
+      "quiz.next": "Next Question ▶",
+      "quiz.finish": "See Results 🎉",
+      "quiz.doneTitle": "Great Job!",
+      "quiz.score": "You got {score} of {total} right!",
+      "quiz.earned": "Stickers earned this round: {n}",
+      "quiz.retry": "Play Again",
+      "quiz.toBoard": "View Sticker Board",
+      "quiz.toPlayroom": "Back to Playroom",
+      "st.count": "{n} stickers collected",
+      "st.empty": "No stickers yet. Finish a story or song, or get an OX quiz right!",
+      "st.history": "Sticker History",
+      "st.reset": "Reset Stickers",
+      "st.resetConfirm": "Tap again to clear them all!",
+      "st.resetDone": "Sticker board cleared.",
+      "st.earnedToast": "⭐ Praise sticker +1! ({what})",
+      "st.type.story": "Story finished",
+      "st.type.song": "Song finished",
+      "st.type.quiz": "OX quiz correct",
+      "st.new": "New sticker!",
+      "rh.tapHint": "Tap the beats!",
+      "rh.play": "Play Rhythm ▶",
+      "rh.stop": "Stop ■",
+      "rh.instrumentLabel": "Instruments",
+      "rh.xyloLabel": "Xylophone Notes",
+      "rh.chantLabel": "Action Chants",
+      "rh.beat": "Beat"
+    }
+  },
+  "playroom": {
+    "soundboard": {
+      "categories": [
+        {
+          "id": "animals",
+          "emoji": "🐶",
+          "tint": "#FFE9D2",
+          "title": {
+            "ko": "동물",
+            "en": "Animals"
+          },
+          "words": [
+            {
+              "emoji": "🐶",
+              "ko": "강아지",
+              "en": "dog"
+            },
+            {
+              "emoji": "🐱",
+              "ko": "고양이",
+              "en": "cat"
+            },
+            {
+              "emoji": "🐰",
+              "ko": "토끼",
+              "en": "rabbit"
+            },
+            {
+              "emoji": "🐷",
+              "ko": "돼지",
+              "en": "pig"
+            },
+            {
+              "emoji": "🦆",
+              "ko": "오리",
+              "en": "duck"
+            },
+            {
+              "emoji": "🐮",
+              "ko": "소",
+              "en": "cow"
+            }
+          ]
+        },
+        {
+          "id": "vehicles",
+          "emoji": "🚗",
+          "tint": "#DCEFFF",
+          "title": {
+            "ko": "탈것",
+            "en": "Vehicles"
+          },
+          "words": [
+            {
+              "emoji": "🚗",
+              "ko": "자동차",
+              "en": "car"
+            },
+            {
+              "emoji": "🚌",
+              "ko": "버스",
+              "en": "bus"
+            },
+            {
+              "emoji": "🚂",
+              "ko": "기차",
+              "en": "train"
+            },
+            {
+              "emoji": "✈️",
+              "ko": "비행기",
+              "en": "airplane"
+            },
+            {
+              "emoji": "⛵",
+              "ko": "배",
+              "en": "boat"
+            },
+            {
+              "emoji": "🚲",
+              "ko": "자전거",
+              "en": "bicycle"
+            }
+          ]
+        },
+        {
+          "id": "fruits",
+          "emoji": "🍎",
+          "tint": "#DFF5E6",
+          "title": {
+            "ko": "과일",
+            "en": "Fruits"
+          },
+          "words": [
+            {
+              "emoji": "🍎",
+              "ko": "사과",
+              "en": "apple"
+            },
+            {
+              "emoji": "🍌",
+              "ko": "바나나",
+              "en": "banana"
+            },
+            {
+              "emoji": "🍓",
+              "ko": "딸기",
+              "en": "strawberry"
+            },
+            {
+              "emoji": "🍉",
+              "ko": "수박",
+              "en": "watermelon"
+            },
+            {
+              "emoji": "🍇",
+              "ko": "포도",
+              "en": "grape"
+            },
+            {
+              "emoji": "🍊",
+              "ko": "귤",
+              "en": "tangerine"
+            }
+          ]
+        },
+        {
+          "id": "colors",
+          "emoji": "🎨",
+          "tint": "#F4E4FF",
+          "title": {
+            "ko": "색깔",
+            "en": "Colors"
+          },
+          "words": [
+            {
+              "emoji": "🔴",
+              "ko": "빨간색",
+              "en": "red",
+              "color": "#FF6B5E"
+            },
+            {
+              "emoji": "🔵",
+              "ko": "파란색",
+              "en": "blue",
+              "color": "#4D9DE0"
+            },
+            {
+              "emoji": "🟡",
+              "ko": "노란색",
+              "en": "yellow",
+              "color": "#F7C531"
+            },
+            {
+              "emoji": "🟢",
+              "ko": "초록색",
+              "en": "green",
+              "color": "#57C785"
+            },
+            {
+              "emoji": "🟣",
+              "ko": "보라색",
+              "en": "purple",
+              "color": "#9B7EDE"
+            },
+            {
+              "emoji": "🌸",
+              "ko": "분홍색",
+              "en": "pink",
+              "color": "#FF8FB8"
+            }
+          ]
+        }
+      ]
+    },
+    "quiz": [
+      {
+        "id": "q1",
+        "emoji": "🚦",
+        "answer": true,
+        "label": {
+          "ko": "횡단보도 안전",
+          "en": "Crosswalk safety"
+        },
+        "q": {
+          "ko": "초록 불이 켜지면 좌우를 살피고 손을 번쩍 들어 건너요.",
+          "en": "When the green light comes on, look both ways and raise your hand high to cross."
+        },
+        "explain": {
+          "ko": "초록 불이어도 멈추고 좌우를 살핀 뒤 손을 번쩍 들어요!",
+          "en": "Even on green, stop, look both ways, and raise your hand high!"
+        }
+      },
+      {
+        "id": "q2",
+        "emoji": "🛑",
+        "answer": false,
+        "label": {
+          "ko": "횡단보도 안전",
+          "en": "Crosswalk safety"
+        },
+        "q": {
+          "ko": "빨간 불일 때는 빨리 뛰어서 건너요.",
+          "en": "When the light is red, run quickly across the street."
+        },
+        "explain": {
+          "ko": "빨간 불에는 반드시 멈춰 서서 기다려요.",
+          "en": "On red, always stop and wait."
+        }
+      },
+      {
+        "id": "q3",
+        "emoji": "🏊",
+        "answer": true,
+        "label": {
+          "ko": "물놀이 안전",
+          "en": "Water play safety"
+        },
+        "q": {
+          "ko": "물놀이할 때는 어른과 함께하고 구명조끼를 꼭 입어요.",
+          "en": "When playing in the water, stay with a grown-up and always wear a life jacket."
+        },
+        "explain": {
+          "ko": "준비운동을 하고 구명조끼를 입으면 물놀이가 더 안전해요!",
+          "en": "Warming up and wearing a life jacket makes water play safer!"
+        }
+      },
+      {
+        "id": "q4",
+        "emoji": "🚒",
+        "answer": false,
+        "label": {
+          "ko": "불조심 대피",
+          "en": "Fire safety"
+        },
+        "q": {
+          "ko": "불이 나면 엘리베이터를 타고 내려가요.",
+          "en": "When there's a fire, take the elevator down."
+        },
+        "explain": {
+          "ko": "불이 나면 엘리베이터 말고 계단으로, 낮게 낮게 대피해요!",
+          "en": "When there's a fire, take the stairs, not the elevator — crawl low, low!"
+        }
+      },
+      {
+        "id": "q5",
+        "emoji": "🧻",
+        "answer": true,
+        "label": {
+          "ko": "불조심 대피",
+          "en": "Fire safety"
+        },
+        "q": {
+          "ko": "연기가 보이면 젖은 수건으로 코와 입을 막고 낮게 기어요.",
+          "en": "If you see smoke, cover your nose and mouth with a wet towel and crawl low."
+        },
+        "explain": {
+          "ko": "연기는 위로 올라가요. 젖은 수건으로 막고 낮게 기어요!",
+          "en": "Smoke rises up. Cover up with a wet towel and crawl low!"
+        }
+      },
+      {
+        "id": "q6",
+        "emoji": "🛝",
+        "answer": false,
+        "label": {
+          "ko": "놀이터 안전",
+          "en": "Playground safety"
+        },
+        "q": {
+          "ko": "미끄럼틀은 친구를 밀치고 먼저 타도 돼요.",
+          "en": "At the slide, you can push friends to go first."
+        },
+        "explain": {
+          "ko": "놀이터에서는 차례차례 줄을 서고, 손잡이를 꼭 잡아요!",
+          "en": "At the playground, wait your turn in line and hold the handrail tight!"
+        }
+      },
+      {
+        "id": "q7",
+        "emoji": "🙅",
+        "answer": true,
+        "label": {
+          "ko": "낯선 사람 조심",
+          "en": "Stranger safety"
+        },
+        "q": {
+          "ko": "모르는 사람이 사탕을 주면 '안 돼요!' 하고 큰 소리로 말해요.",
+          "en": "If someone you don't know offers candy, say 'No!' in a loud voice."
+        },
+        "explain": {
+          "ko": "한 걸음 뒤로 물러서서 '안 돼요!' 하고 어른에게 바로 알려요!",
+          "en": "Step back, say 'No!', and tell a grown-up right away!"
+        }
+      },
+      {
+        "id": "q8",
+        "emoji": "🔗",
+        "answer": true,
+        "label": {
+          "ko": "안전벨트",
+          "en": "Seat belt"
+        },
+        "q": {
+          "ko": "차를 탈 때는 안전벨트를 딸깍! 꼭 매요.",
+          "en": "When riding in a car, click! Always buckle your seat belt."
+        },
+        "explain": {
+          "ko": "안전벨트는 어깨와 무릎에 잘 맞춰 딸깍! 매요.",
+          "en": "Fit the seat belt snug on your shoulder and knees — click!"
+        }
+      },
+      {
+        "id": "q9",
+        "emoji": "♨️",
+        "answer": false,
+        "label": {
+          "ko": "집안 안전",
+          "en": "Home safety"
+        },
+        "q": {
+          "ko": "뜨거운 냄비는 혼자서 만져도 괜찮아요.",
+          "en": "It's okay to touch a hot pot by yourself."
+        },
+        "explain": {
+          "ko": "뜨거운 냄비와 주전자는 가까이 가지 말고 어른께 도와 달라고 해요!",
+          "en": "Stay away from hot pots and kettles, and ask a grown-up for help!"
+        }
+      },
+      {
+        "id": "q10",
+        "emoji": "🧭",
+        "answer": false,
+        "label": {
+          "ko": "길 잃었을 때",
+          "en": "If you get lost"
+        },
+        "q": {
+          "ko": "길을 잃으면 아무 데나 뛰어다니며 엄마를 찾아요.",
+          "en": "If you get lost, run around anywhere looking for mom."
+        },
+        "explain": {
+          "ko": "제자리에 잠시 멈추고 가게 직원·경찰관 같은 안전한 어른에게 도움을 청해요!",
+          "en": "Stop where you are and ask a safe adult, like a shop clerk or police officer, for help!"
+        }
+      },
+      {
+        "id": "q11",
+        "emoji": "☔",
+        "answer": true,
+        "label": {
+          "ko": "미끄럼 조심",
+          "en": "Slippery day"
+        },
+        "q": {
+          "ko": "비 오는 날에는 물웅덩이를 피해서 천천히 걸어요.",
+          "en": "On rainy days, walk slowly and go around puddles."
+        },
+        "explain": {
+          "ko": "물웅덩이는 미끄러워요. 조심조심 천천히 걸어요!",
+          "en": "Puddles are slippery. Walk slowly and carefully!"
+        }
+      },
+      {
+        "id": "q12",
+        "emoji": "🧸",
+        "answer": true,
+        "label": {
+          "ko": "삼킴·위생 안전",
+          "en": "Swallowing & hygiene"
+        },
+        "q": {
+          "ko": "작은 구슬과 블록은 사탕이 아니에요. 입에 넣으면 안 돼요.",
+          "en": "Small marbles and blocks are not candy. Never put them in your mouth."
+        },
+        "explain": {
+          "ko": "작은 장난감은 입에 넣지 말고, 음식은 잘게 잘라 앉아서 꼭꼭 씹어요!",
+          "en": "Don't put small toys in your mouth, and cut food small and chew well!"
+        }
+      }
+    ],
+    "rhythm": {
+      "instruments": [
+        {
+          "id": "clap",
+          "emoji": "👏",
+          "sound": "clap",
+          "color": "#FFB450",
+          "label": {
+            "ko": "짝짝짝 박수",
+            "en": "Clap Clap"
+          }
+        },
+        {
+          "id": "drum",
+          "emoji": "🥁",
+          "sound": "drum",
+          "color": "#FF8B73",
+          "label": {
+            "ko": "쿵쿵 북",
+            "en": "Drum"
+          }
+        },
+        {
+          "id": "tambourine",
+          "emoji": "🔔",
+          "sound": "tambourine",
+          "color": "#7BC9A8",
+          "label": {
+            "ko": "짤랑 탬버린",
+            "en": "Tambourine"
+          }
+        }
+      ],
+      "xylophone": [
+        {
+          "freq": 523.25,
+          "color": "#FF7B73",
+          "label": {
+            "ko": "도",
+            "en": "Do"
+          }
+        },
+        {
+          "freq": 587.33,
+          "color": "#FFA34D",
+          "label": {
+            "ko": "레",
+            "en": "Re"
+          }
+        },
+        {
+          "freq": 659.25,
+          "color": "#FFD166",
+          "label": {
+            "ko": "미",
+            "en": "Mi"
+          }
+        },
+        {
+          "freq": 698.46,
+          "color": "#7BC9A8",
+          "label": {
+            "ko": "파",
+            "en": "Fa"
+          }
+        },
+        {
+          "freq": 783.99,
+          "color": "#5BB8E8",
+          "label": {
+            "ko": "솔",
+            "en": "Sol"
+          }
+        },
+        {
+          "freq": 880.0,
+          "color": "#8B7CE0",
+          "label": {
+            "ko": "라",
+            "en": "La"
+          }
+        },
+        {
+          "freq": 1046.5,
+          "color": "#E47BC0",
+          "label": {
+            "ko": "도",
+            "en": "Do"
+          }
+        }
+      ],
+      "chants": [
+        {
+          "id": "heads",
+          "emoji": "🙆",
+          "title": {
+            "ko": "머리 어깨 무릎 발",
+            "en": "Head, Shoulders, Knees & Toes"
+          },
+          "steps": [
+            {
+              "label": {
+                "ko": "머리",
+                "en": "Head"
+              },
+              "note": 0
+            },
+            {
+              "label": {
+                "ko": "어깨",
+                "en": "Shoulders"
+              },
+              "note": 2
+            },
+            {
+              "label": {
+                "ko": "무릎",
+                "en": "Knees"
+              },
+              "note": 4
+            },
+            {
+              "label": {
+                "ko": "발",
+                "en": "Toes"
+              },
+              "note": 5
+            },
+            {
+              "label": {
+                "ko": "머리",
+                "en": "Head"
+              },
+              "note": 0
+            },
+            {
+              "label": {
+                "ko": "어깨",
+                "en": "Shoulders"
+              },
+              "note": 2
+            },
+            {
+              "label": {
+                "ko": "무릎",
+                "en": "Knees"
+              },
+              "note": 4
+            },
+            {
+              "label": {
+                "ko": "발",
+                "en": "Toes"
+              },
+              "note": 5
+            }
+          ]
+        },
+        {
+          "id": "bears",
+          "emoji": "🐻",
+          "title": {
+            "ko": "곰 세 마리",
+            "en": "Three Bears"
+          },
+          "steps": [
+            {
+              "label": {
+                "ko": "곰",
+                "en": "Three"
+              },
+              "note": 0
+            },
+            {
+              "label": {
+                "ko": "세",
+                "en": "bears"
+              },
+              "note": 1
+            },
+            {
+              "label": {
+                "ko": "마리",
+                "en": "live"
+              },
+              "note": 2
+            },
+            {
+              "label": {
+                "ko": "한",
+                "en": "in"
+              },
+              "note": 3
+            },
+            {
+              "label": {
+                "ko": "집에",
+                "en": "one"
+              },
+              "note": 4
+            },
+            {
+              "label": {
+                "ko": "있어",
+                "en": "house"
+              },
+              "note": 5
+            },
+            {
+              "label": {
+                "ko": "아빠 곰",
+                "en": "Daddy Bear"
+              },
+              "note": 3
+            },
+            {
+              "label": {
+                "ko": "애기 곰",
+                "en": "Baby Bear"
+              },
+              "note": 0
+            }
+          ]
+        }
+      ]
+    }
   }
 };

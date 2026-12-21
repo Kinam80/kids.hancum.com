@@ -1,17 +1,43 @@
 # 🏫 우리들의 어린이집 (kids.hancum.com)
 
 **20년 차 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터**입니다.
-아이들이 문을 똑똑 두드리면 선생님이 플립북으로 반겨 주고, 네 가지 놀이 코너에서
-상황별 동화와 노래를 골라 보는 **초경량 정적 웹 놀이터**입니다.
+아이들이 문을 똑똑 두드리면 선생님이 플립북으로 반겨 주고, 네 가지 놀이 코너와 **놀이방**에서
+상황별 동화와 노래를 한글·영어로 골라 보는 **초경량 정적 웹 놀이터**입니다.
 정적 HTML/CSS/JS만 사용하며, 무거운 동영상 없이 그림 플립북과 오디오만으로 동작합니다.
 
-## 화면 흐름
+## 화면 흐름 (v3.0.0)
 1. **대문** — 파스텔 어린이집 나무문 + `🚪 똑똑, 문 열기` 버튼 (문이 좌우로 열림)
-2. **선생님 인사** — 5컷 플립북 인사 + `audio/teacher_hello.mp3` 재생 후 자동으로 놀이방으로 이동
-3. **4대 놀이 코너 (허브)** — 코너 카드마다 `10개`/`10곡` 배지
-4. **상황별 목록** — 코너 카드를 누르면 10개 항목을 한눈에 고르는 카드 목록이 열리고, 카드를 누르면 바로 재생/낭독 화면으로 이동
-5. **안전동화 (플립북)** — 여러 컷 그림 + 큰 글씨 자막 + 컷별 낭독 음성 동기화 + 안전 약속 + `◀ 이전 동화 / 다음 동화 ▶`
-6. **안전동요 · 신나는 동요 · 자장가 (공용 플레이어)** — 표지 그림 + 가사 하이라이트 + 음악 재생/일시정지/처음/진행 바 + `◀ 이전 곡 / 다음 곡 ▶` (자장가는 밤하늘 테마 + 반복 재생 토글)
+2. **선생님 인사** — 5컷 플립북 인사 + `audio/teacher_hello.mp3` 재생 후 자동으로 허브로 이동
+3. **허브** — 4대 놀이 코너 카드(각 `10개`/`10곡`) + 하단 **`🎪 놀이방`** 카드
+4. **상황별 목록** — 코너 카드를 누르면 10개 항목을 고르는 카드 목록
+5. **안전동화 (플립북)** — 컷 그림 + 자막 + 컷별 낭독 동기화 + 안전 약속 + `◀ 이전 동화 / 1/10 / 다음 동화 ▶` + 도구(재생 모드·슬립·키즈 락)
+6. **안전동요 · 신나는 동요 · 자장가 (공용 플레이어)** — 표지 + 가사 하이라이트/줄 탭 점프 + 재생 바 + 이전/다음 곡 + 도구
+7. **놀이방** — 내부 4가지 코너
+   - 🔊 **사운드 보드**: 동물·탈것·과일·색깔 4개 카테고리 × 6단어. 카드를 누르면 현재 언어에 맞는 발음(Web Speech API `speechSynthesis`) + Web Audio 효과음 + 시각 피드백/토스트
+   - ⭕ **안전 OX 퀴즈**: 기존 안전동화·안전동요 기반 12문제. O/X 선택 즉시 정답·해설 표시, 정답 시 칭찬 스티커 +1
+   - ⭐ **칭찬 스티커판**: 동화·동요 완청, OX 퀴즈 정답 시 도장 적립(localStorage 영구 저장). 도장 그리드 + 받은 내역 + 초기화(2단계 확인)
+   - 👏 **리듬·박수 놀이**: 짝짝짝 박수·북·탬버린 패드, 7음 실로폰 건반, 손유희 챈트 2종(`머리 어깨 무릎 발`, `곰 세 마리`) 자동 재생/박자 탭 + 바운스 피드백 (Web Audio 합성)
+
+## v3.0.0 새 기능
+
+### 전체 한/영 전환 (`KR | EN`)
+- 상단 헤더의 원터치 토글 하나가 모든 화면을 따라다닙니다. 선택 언어는 `localStorage`(`kids.v3.lang`)에 저장되어 새로고침·화면 이동 후에도 유지됩니다.
+- UI 라벨, 카테고리명, 40편 제목·대본·가사, 퀴즈·스티커·사운드보드·리듬놀이 문구가 모두 `{ ko, en }` 키로 분리되어 있습니다.
+- 영어(`en`) 모드에서만 **`한글 뜻 보기` (`Show Korean`)** 토글이 가사 카드/동화 대본 아래에 나타납니다(기본 OFF, `kids.v3.showKo`에 저장). 켜면 한국어 원문이 함께 표시됩니다.
+
+### 듣기 구조 고도화
+- **단일 전역 오디오 컨트롤러** `js/player.js` (`window.KidsPlayer`)가 `<audio id="globalAudio">` 하나로 동화·동요·자장가 재생을 관리합니다.
+- **하단 미니 플레이어 바**: 목록·허브·놀이방 등 다른 화면에서도 현재 곡 제목/카테고리/순번, 재생·일시정지, 이전·다음 곡을 제어하고, 정보를 누르면 재생 화면으로 돌아갑니다. 재생은 화면 이동 중에도 이어집니다.
+- **재생 모드 상태 머신 `repeatMode`**: `off`(1회 재생 후 정지) → `one`(한 곡 반복) → `all`(카테고리 전체 순차 재생 후 처음부터 반복). 버튼을 누를 때마다 순환하며 `kids.v3.repeatMode`에 저장됩니다.
+- **이전 / 다음 곡** 버튼과 `1 / 10` 트랙 번호가 컨트롤러 상태와 동기화됩니다.
+- **가사 싱크 점프**: 현재 줄 하이라이트(rAF)를 유지하고, 가사 줄을 탭하면 그 줄의 `times[i]`로 즉시 이동합니다. `times[i]`가 `null`인 미수록 줄은 비활성 표시(`is-nojump`, `aria-disabled`)됩니다.
+- **슬립 타이머**: `끄기 / 15분 / 30분 / 60분`. 남은 시간이 배지와 패널에 카운트다운되며, 시간이 다 되면 1.8초 볼륨 페이드아웃 후 일시정지합니다.
+- **키즈 락(화면 잠금)**: 동화·노래 재생 화면의 `🔒 키즈 락` 버튼으로 켜며, 켜진 동안에는 오버레이가 모든 터치와 뒤로가기(Esc·브라우저 back)·언어 전환·곡 변경·슬립 타이머를 차단합니다. 중앙 잠금 아이콘을 **3초간 길게 누르기(`pointerdown` 3000ms)** — 진행 링 게이지 표시 — 로만 해제됩니다.
+
+### 오디오 트랙 매핑 (`audio: { ko, en }`)
+- 모든 콘텐츠의 `audio`는 `{ ko: 'audio/xxx.mp3', en: 'audio/xxx.mp3' }` 스키마입니다. 현재는 영어 전용 음원이 없어 `en`이 `ko`와 같은 경로를 가리키며, 영어 모드에서 한국어 원곡을 재생하면서 화면에 작은 안내 **`원곡 오디오 · 영어 자막`** 배지를 표시합니다.
+- **영어 음원 추가 방법**: `audio/en/` 폴더에 영어 MP3를 넣고 `js/data.js`에서 해당 항목의 `audio.en` 값만 그 경로(예: `audio/en/story_crosswalk.mp3`)로 바꾸면 영어 모드에서 즉시 영어 음원으로 재생되고 안내 배지가 사라집니다. (경로가 달라진 English 음원이 로드에 실패하면 컨트롤러가 자동으로 `ko` 원곡으로 폴백합니다.)
+- 파일 구조: `js/player.js`(전역 오디오 컨트롤러), `js/app.js`(화면·i18n·놀이방), `js/data.js`(콘텐츠·i18n·놀이방 데이터), `css/style.css`
 
 ## 4대 코너 × 10개 = 40가지 콘텐츠
 
@@ -40,54 +66,59 @@
 
 ## 파일 구조
 ```
-index.html            화면 전체 (대문·인사·허브·목록·동화·플레이어)
+index.html            화면 전체 (대문·인사·허브·목록·동화·플레이어·놀이방 + 미니 플레이어·슬립 패널·키즈 락)
 css/style.css         디자인·반응형(데스크톱 1280×800 / 모바일 390×844 최적화)
-js/data.js            동화 컷·가사·오디오 타이밍 데이터 (코너별 배열)
-js/app.js             화면 전환·목록·플립북·오디오 재생·가사 하이라이트
-assets/               그림 (door.png, teacher_*.webp, card_*.webp,
+js/data.js            콘텐츠 데이터 v3 ({ko,en} 텍스트, audio:{ko,en}, i18n, playroom)
+js/player.js          단일 전역 오디오 컨트롤러 (KidsPlayer)
+js/app.js             화면 전환·목록·플립북·언어 전환·가사 싱크·미니 플레이어·슬립·키즈 락·놀이방 4종
+assets/               그림 (door.png, teacher_*.webp, card_*.webp, card_playroom.svg,
                       story_{id}_{컷}.webp, cover_{safety|fun|lullaby}_{id}.webp)
-audio/                음성·동요·자장가 41종
+audio/                음성·동요·자장가 41종 (영어 음원은 audio/en/에 추가 가능)
 CNAME                 kids.hancum.com
-version.json          버전 정보
+version.json          버전 정보 (3.0.0)
 ```
 
 ## ➕ 앞으로 편수 늘리기 (확장 방법)
-`js/data.js`만 고치면 목록 카드, `10개` 개수 표시, `이전/다음` 이동이 자동으로 함께 늘어납니다.
+`js/data.js`만 고치면 목록 카드, 개수 표시, 이전/다음 이동, 미니 플레이어가 자동으로 함께 늘어납니다.
 
-- **안전동화 추가** — `assets/`에 `story_{새id}_1.webp`… 컷 그림과 `audio/story_{새id}.mp3`를 넣고,
-  `stories` 배열 끝에 아래 형식의 객체 하나를 추가합니다.
+- **안전동화 추가** — `assets/`에 컷 그림과 `audio/story_{새id}.mp3`를 넣고 `stories` 배열 끝에 추가합니다.
   ```js
   {
-    id: '새id', emoji: '🌟', situation: '상황 이름', title: '동화 제목',
-    lesson: '안전 약속 한 줄', thumb: 'assets/story_새id_1.webp',
-    audio: 'audio/story_새id.mp3',
+    id: '새id', emoji: '🌟',
+    situation: { ko: '상황 이름', en: 'Situation' },
+    title: { ko: '동화 제목', en: 'Story Title' },
+    lesson: { ko: '안전 약속 한 줄', en: 'Safety promise' },
+    thumb: 'assets/story_새id_1.webp',
+    audio: { ko: 'audio/story_새id.mp3', en: 'audio/story_새id.mp3' },
     starts: [0.4, 5.1, 10.2, 15.3, 20.4], total: 26.5,
-    cuts: [{ img: 'assets/story_새id_1.webp', alt: '그림 설명', text: '자막 <em>강조</em>' }]
+    cuts: [{ img: 'assets/story_새id_1.webp', alt: { ko: '그림 설명', en: 'Picture description' }, text: { ko: '자막 <em>강조</em>', en: 'Caption <em>highlight</em>' } }]
   }
   ```
-  `starts`는 각 컷 낭독이 시작하는 초(秒)이고 `total`은 오디오 길이입니다.
-- **동요·자장가 추가** — `assets/cover_{safety|fun|lullaby}_{새id}.webp` 표지와
-  `audio/{safety|fun|lullaby}_{새id}.mp3`를 넣고, `lists.safetySong` / `lists.funSong` / `lists.lullaby`
-  배열 끝에 아래 형식의 객체 하나를 추가합니다.
+- **동요·자장가 추가** — 표지와 `audio/{safety|fun|lullaby}_{새id}.mp3`를 넣고 `lists.safetySong` / `lists.funSong` / `lists.lullaby` 배열 끝에 추가합니다.
   ```js
   {
-    id: '새id', emoji: '🎵', title: '노래 제목', situation: '주제',
-    cover: 'assets/cover_safety_새id.webp', coverAlt: '표지 그림 설명',
-    note: '🎵 같이 불러요!', audio: 'audio/safety_새id.mp3',
-    times: [6.2, 9.8, 13.4, 16.9],   // 각 가사 줄이 실제로 불리기 시작하는 초(초) — sections의 줄을 순서대로 1:1
-    sections: [{ tag: 'Verse', lines: ['가사 1', '가사 2'] }, { tag: 'Chorus', lines: ['후렴 1', '후렴 2'] }]
+    id: '새id', emoji: '🎵',
+    title: { ko: '노래 제목', en: 'Song Title' },
+    situation: { ko: '주제', en: 'Topic' },
+    cover: 'assets/cover_safety_새id.webp',
+    coverAlt: { ko: '표지 그림 설명', en: 'Cover description' },
+    note: { ko: '🎵 같이 불러요!', en: '🎵 Sing along!' },
+    audio: { ko: 'audio/safety_새id.mp3', en: 'audio/safety_새id.mp3' },
+    times: [6.2, 9.8, 13.4, 16.9],   // sections의 줄 순서와 1:1, 안 불린 줄은 null
+    sections: [{ tag: 'Verse', lines: [{ ko: '가사 1', en: 'Line 1' }, { ko: '가사 2', en: 'Line 2' }] }, { tag: 'Chorus', lines: [{ ko: '후렴 1', en: 'Chorus 1' }, { ko: '후렴 2', en: 'Chorus 2' }] }]
   }
   ```
-  `times`는 `sections`의 모든 가사를 한 줄로 펼친 순서와 1:1이며, 실제 오디오에 없는 줄은 `null`로 둡니다(그 줄은 켜지지 않음).
-- **코너 추가** — `corners` 배열에 코너 항목을 추가하고 `index.html`의 허브(`view-hub`)에 카드를 하나 더 붙입니다.
+- **영어 음원 교체** — `audio/en/` 폴더에 영어 MP3를 넣고 해당 항목 `audio.en` 경로를 바꾸면 영어 모드에서 즉시 교체됩니다.
+- **놀이방 데이터** — `playroom.soundboard.categories`(단어 카드), `playroom.quiz`(OX 문제), `playroom.rhythm`(악기·실로폰·챈트)에서 관리합니다.
+- **UI 문구** — `i18n.ko` / `i18n.en`에 키를 추가합니다.
 
 ## 🎤 오디오 교체하기
 그림·노래·낭독은 모두 이 사이트를 위해 새로 만든 자체 창작물(새 오디오는 사이트용으로 새로 생성)입니다.
-나중에 원하는 목소리로 바꾸려면 `audio/` 폴더의 파일을 **같은 파일명**으로 바꿔 넣으면 화면은 그대로 동작합니다.
 - 동화 낭독을 새로 녹음할 때는 `js/data.js`의 해당 동화 `starts`(초)를 새 오디오의 컷 시작 시각에 맞춰 조정하세요.
-- 가사는 `js/data.js`의 각 노래 `sections`에 있고, 줄별 시작 시각은 같은 노래의 `times`에 있습니다. 오디오를 바꾸면 `times`를 새 오디오의 실제 보컬 시작 시각에 맞춰 다시 적어 주세요.
+- 가사 줄별 시작 시각은 같은 노래의 `times`에 있습니다. 오디오를 바꾸면 `times`를 새 오디오의 실제 보컬 시작 시각에 맞춰 다시 적어 주세요.
+- 영어 음원은 `audio/en/`에 넣고 `audio.en`만 바꾸면 됩니다(영어 자막·가사는 이미 준비되어 있음).
 
-## 저작권 및 콘텐츠 보호 (v2.0.2)
+## 저작권 및 콘텐츠 보호 (v2.0.2 유지)
 그림·동요·자장가·낭독·가사·코드 모두 이 프로젝트를 위해 100% 새로 창작한 자체 콘텐츠입니다.
 © 우리들의 어린이집 (kids.hancum.com) | 현직 교사 노하우 기반 자체 창작 콘텐츠입니다. 무단 복제, 전재, AI 학습, 상업적 재배포를 금지합니다.
 
@@ -95,4 +126,5 @@ version.json          버전 정보
 - 모든 일러스트 `draggable="false"` + `pointer-events:none` + `-webkit-touch-callout:none`
 - 동화 컷·동요 표지·목록 썸네일에 은은한 워터마크 `우리들의 어린이집 · kids.hancum.com`
 - 모든 화면 하단에 저작권·무단 사용 금지 문구 고정 표기
-- [audio]에는 `controlsList="nodownload noplaybackrate"` 적용
+- `<audio>`에는 `controlsList="nodownload noplaybackrate"` 적용
+- 방문·유입 기록: `https://api.hancum.com/static/hancum-track.js`
