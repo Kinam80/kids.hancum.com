@@ -5,7 +5,7 @@
 상황별 동화와 노래를 한글·영어로 골라 보는 **초경량 정적 웹 놀이터**입니다.
 정적 HTML/CSS/JS만 사용하며, 선생님 인사는 8초짜리 가벼운 수채화 인사 영상(`assets/teacher_hello.mp4`, 무음·720×960·약 0.7MB)으로 동작합니다.
 
-## 화면 흐름 (v3.2.0)
+## 화면 흐름 (v3.2.1)
 1. **대문** — 파스텔 어린이집 나무문 + `🚪 똑똑, 문 열기` 버튼 (문이 좌우로 열림)
 2. **선생님 인사** — 부드러운 수채화 인사 영상(손 흔들기·미소) + `audio/teacher_hello.mp3` 나레이션 + 말풍선 페이드인 후 자동으로 허브로 이동
 3. **허브** — 4대 놀이 코너 카드(각 `10개`/`10곡`) + 하단 **`🎪 놀이방`** 카드
@@ -17,6 +17,14 @@
    - ⭕ **안전 OX 퀴즈**: 기존 안전동화·안전동요 기반 12문제. O/X 선택 즉시 정답·해설 표시, 정답 시 칭찬 스티커 +1
    - ⭐ **칭찬 스티커판**: 동화·동요 완청, OX 퀴즈 정답 시 도장 적립(localStorage 영구 저장). 도장 그리드 + 받은 내역 + 초기화(2단계 확인)
    - 👏 **리듬·박수 놀이**: 짝짝짝 박수·북·탬버린 패드, 7음 실로폰 건반, 손유희 챈트 2종(`머리 어깨 무릎 발`, `곰 세 마리`) 자동 재생/박자 탭 + 바운스 피드백 (Web Audio 합성)
+
+## v3.2.1 변경 — 🦷 치카치카 반짝반짝 양치 전용 율동 6동작
+- 공용 클립(`brush`·`wash`·`clap`·`wave`)을 돌려 쓰던 `🦷 치카치카 반짝반짝`(`toothbrush`) 1곡을 **양치 전용 수채화 클립 6종**으로 완전히 교체했습니다.
+  `tb_squeeze` 치약 쏙 짜기 · `tb_updown` 앞니 위아래 쓱쓱 · `tb_molar` 어금니 동그랗게(거품 보글보글) · `tb_tongue` 혀 살살 닦기 · `tb_rinse` 컵으로 헹구고 씻기 · `tb_sparkle` 반짝반짝 웃기
+- 같은 수채화 어린이 캐릭터가 **욕실 세면대** 배경에서 양치하는 모습으로, 놀이방 배경의 공용 클립과 한눈에 다릅니다. 기준 키 비주얼 1장을 만든 뒤 같은 이미지를 편집해 6동작의 그림체·캐릭터·배경을 일관되게 맞췄습니다.
+- 클립 규격은 기존과 동일: `assets/dance_tb_*.mp4`(무음·4초 루프·720×406·H.264 Main `yuv420p` `+faststart`, 각 204~274KB) + 포스터 `assets/dance_tb_*.webp`(720×406, 약 19KB).
+- `js/data.js`의 `danceClips`에 `tb_*` 6종을 추가하고, `toothbrush` 곡의 `dance.cues` 16줄을 전용 동작으로 다시 매핑했습니다(0번 치약 짜기 `tb_squeeze`, 9번 혀 닦기 `tb_tongue`, 11번 컵 정리 `tb_rinse` 등). `times`/`timesEn` 시간표와 `sections` 가사는 **그대로** 유지해 60fps 1:1 싱크를 건드리지 않았습니다. 다른 4곡의 율동은 그대로입니다.
+- 검증: Playwright 390×844 모바일에서 라이브 `https://kids.hancum.com/`의 `toothbrush`를 한국어·영어 모드로 재생해 6동작 클립이 실제 HTTP 200으로 전환·재생되고 콘솔 에러 0건임을 확인했습니다.
 
 ## v3.2.0 변경 — 영어 모드 전용 음성 (선생님 인사 · 안전동화 10편 · 동요/자장가 30곡)
 - **영어 모드에서 정말 영어로 들려요**: 예전에는 `audio.en`이 한국어 원곡을 그대로 가리켜 영어(`EN`)를 눌러도 한국어 음성이 나왔습니다. 이제 `audio/en/` 폴더에 영어 전용 MP3 **41개**를 새로 만들어 넣고 모든 항목의 `audio.en`을 `audio/en/...`로 연결했습니다.
@@ -39,7 +47,7 @@
   (수채화 어린이 캐릭터 **하늘이**가 같은 놀이방 배경에서 부드럽게 율동. 동작별 첫 프레임 포스터 `assets/dance_<동작>.webp`)
 - **1차 적용 5곡** (표지 카드 안 `💃 율동 보기` / `🖼️ 그림 보기` 버튼으로 전환, 율동 데이터가 있는 곡은 자동으로 율동 ON·기본 설정):
   1. 🚦 보글보글 손 씻기송 (`handwash`) — wash·clap·wave
-  2. 🚦 치카치카 반짝반짝 (`toothbrush`) — brush·wash·clap·wave
+  2. 🚦 치카치카 반짝반짝 (`toothbrush`) — v3.2.1에서 양치 전용 6동작(tb_*)으로 교체
   3. 🚦 차 조심 길 조심 (`road`, "횡단보도 초록 불에 손을 번쩍" 구간) — look·sway·wave
   4. 🎵 아기 공룡 쿵쿵쿵 (`dino`) — stomp·sway·clap·wave·jump
   5. 🎵 숲속 동물 친구들 율동송 (`funsong`) — jump·sway·clap·wave
@@ -106,12 +114,12 @@ css/style.css         디자인·반응형(데스크톱 1280×800 / 모바일 39
 js/data.js            콘텐츠 데이터 v3 ({ko,en} 텍스트, audio:{ko,en}, i18n, playroom)
 js/player.js          단일 전역 오디오 컨트롤러 (KidsPlayer)
 js/app.js             화면 전환·목록·플립북·언어 전환·가사 싱크·미니 플레이어·슬립·키즈 락·놀이방 4종
-assets/               그림·영상 (door.png, teacher_*.webp, teacher_hello.mp4, dance_<동작>.mp4·webp(8동작),
+assets/               그림·영상 (door.png, teacher_*.webp, teacher_hello.mp4, dance_<동작>.mp4·webp(공용 8동작 + 치카치카 전용 tb_* 6동작),
                       card_*.webp, card_playroom.svg, story_{id}_{컷}.webp, cover_{safety|fun|lullaby}_{id}.webp)
 audio/                음성·동요·자장가 41종 (한국어 원본)
 audio/en/             영어 전용 음성 41종 (teacher_hello 1 + story_* 10 + safety/fun/lullaby_* 30)
 CNAME                 kids.hancum.com
-version.json          버전 정보 (3.2.0)
+version.json          버전 정보 (3.2.1)
 ```
 
 ## ➕ 앞으로 편수 늘리기 (확장 방법)
@@ -147,7 +155,7 @@ version.json          버전 정보 (3.2.0)
   }
   ```
 - **영어 음원 교체** — `audio/en/` 폴더에 영어 MP3를 넣고 해당 항목 `audio.en` 경로와 `startsEn`/`timesEn`을 새 음원에 맞춰 바꾸면 영어 모드에서 바로 교체됩니다.
-- **율동 동요 추가** — `D.danceClips`의 기존 8동작(`wash`·`brush`·`wave`·`clap`·`stomp`·`jump`·`sway`·`look`)을 재사용해 곡 데이터에 `dance.cues`만 붙이면 됩니다. `cues` 배열은 `sections`의 가사 줄을 한 줄로 펼친 순서와 **1:1(줄 수와 같은 길이)** 이어야 하며, 길이가 다르면 앱이 안전하게 율동을 끕니다. `times`가 `null`인(안 불린) 줄은 활성 줄이 되지 않아 바로 앞 줄의 율동이 유지됩니다.
+- **율동 동요 추가** — `D.danceClips`의 기존 8동작(`wash`·`brush`·`wave`·`clap`·`stomp`·`jump`·`sway`·`look`)을 재사용해 곡 데이터에 `dance.cues`만 붙이면 됩니다. 치카치카 곡처럼 곡 전용 동작(`tb_*` 6동작)을 새로 만들어 연결할 수도 있습니다. `cues` 배열은 `sections`의 가사 줄을 한 줄로 펼친 순서와 **1:1(줄 수와 같은 길이)** 이어야 하며, 길이가 다르면 앱이 안전하게 율동을 끕니다. `times`가 `null`인(안 불린) 줄은 활성 줄이 되지 않아 바로 앞 줄의 율동이 유지됩니다.
   ```js
   dance: {
     cues: [

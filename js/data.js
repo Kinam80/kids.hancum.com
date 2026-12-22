@@ -1,4 +1,4 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.0)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.1)
  * 20년 차 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터
  * 4대 코너 × 10개 = 40가지 콘텐츠 + 한/영 전환(ko/en) + 놀이방 4종.
  *
@@ -12,7 +12,8 @@
  *   - lists.*: { id, emoji, title, situation, cover, coverAlt, note, audio, times:[줄 시작 초], timesEn:[영어 줄 시작 초], sections:[{tag, lines:[{ko,en}]}] }
  *     (v3.2.0: 영어 버전은 audio/en/... 와 영어 보컬에 맞춘 timesEn을 사용)
  *     (times는 sections의 모든 가사를 한 줄로 펼친 순서와 1:1 — 실제로 안 불린 줄은 null)
- *   - danceClips: 범용 율동 클립 8동작(무음 4초 루프 mp4 + 포스터 webp + ko/en 라벨)
+ *   - danceClips: 범용 율동 클립 8동작 + 치카치카 전용 6동작(tb_*, 무음 4초 루프 mp4 + 포스터 webp + ko/en 라벨)
+ *     (v3.2.1: toothbrush 곡은 양치 전용 6동작 tb_squeeze/updown/molar/tongue/rinse/sparkle로 완전 교체)
  *   - lists.*.dance.cues: 가사 줄과 1:1인 율동 [{ action, point:{ko,en} }] (v3.1.0 — 활성 가사 줄 전환과 같은 프레임에 전환)
  *   - i18n: 화면 UI 문구 ko/en
  *   - playroom: 사운드보드(soundboard) · 안전 OX 퀴즈(quiz) · 리듬/박수(rhythm)
@@ -20,7 +21,7 @@
  * 모든 그림·노래·낭독은 이 사이트를 위해 새로 만든 자체 창작물입니다.
  */
 window.KIDS_DATA = {
-  "version": "3.2.0",
+  "version": "3.2.1",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -1479,115 +1480,115 @@ window.KIDS_DATA = {
         "dance": {
           "cues": [
             {
-              "action": "brush",
+              "action": "tb_squeeze",
               "point": {
                 "ko": "치약을 쏙! 칫솔에 올려요",
                 "en": "Squeeze the toothpaste on!"
               }
             },
             {
-              "action": "brush",
+              "action": "tb_updown",
               "point": {
-                "ko": "위아래로 쓱쓱 닦아요",
+                "ko": "위아래로 쓱쓱 닦아요!",
                 "en": "Brush up and down!"
               }
             },
             {
-              "action": "brush",
+              "action": "tb_molar",
               "point": {
-                "ko": "어금니 구석구석 동그랗게",
+                "ko": "어금니 구석구석 동그랗게!",
                 "en": "Round and round on every molar!"
               }
             },
             {
-              "action": "brush",
+              "action": "tb_molar",
               "point": {
-                "ko": "거품이 보글보글 피어나요",
+                "ko": "거품이 보글보글 피어나요!",
                 "en": "Foamy bubbles rise and shine!"
               }
             },
             {
-              "action": "brush",
+              "action": "tb_updown",
               "point": {
                 "ko": "치카치카 반짝반짝!",
                 "en": "Brush, brush, sparkle bright!"
               }
             },
             {
-              "action": "wave",
+              "action": "tb_sparkle",
               "point": {
-                "ko": "하얀 이가 활짝 웃어요",
+                "ko": "하얀 이가 활짝 웃어요!",
                 "en": "Your white teeth smile along!"
               }
             },
             {
-              "action": "wash",
+              "action": "tb_rinse",
               "point": {
-                "ko": "꼭꼭 헹구고 씻어요",
+                "ko": "꼭꼭 헹구고 씻어요!",
                 "en": "Rinse and wash it all away!"
               }
             },
             {
-              "action": "clap",
+              "action": "tb_sparkle",
               "point": {
-                "ko": "냠냠! 맛있는 박수",
-                "en": "Yum-yum! Happy claps!"
+                "ko": "냠냠! 맛있게 먹을 준비 완료",
+                "en": "Yum-yum, you can eat!"
               }
             },
             {
-              "action": "brush",
+              "action": "tb_updown",
               "point": {
-                "ko": "앞니도 어금니도 쓱쓱",
+                "ko": "앞니도 어금니도 쓱쓱!",
                 "en": "Front teeth, back teeth, brush them all!"
               }
             },
             {
-              "action": "brush",
+              "action": "tb_tongue",
               "point": {
-                "ko": "혀도 살살 닦아요",
+                "ko": "혀도 살살 닦아요!",
                 "en": "Gently brush your tongue too!"
               }
             },
             {
-              "action": "wash",
+              "action": "tb_rinse",
               "point": {
-                "ko": "칫솔을 씻어요",
+                "ko": "칫솔을 싹싹 씻어요!",
                 "en": "Wash your brush!"
               }
             },
             {
-              "action": "clap",
+              "action": "tb_rinse",
               "point": {
-                "ko": "컵은 제자리에 쏙! 짝짝",
-                "en": "Cup back in place! Clap clap!"
+                "ko": "컵은 제자리에 쏙!",
+                "en": "Put your cup right back!"
               }
             },
             {
-              "action": "brush",
+              "action": "tb_molar",
               "point": {
                 "ko": "치카치카 반짝반짝!",
                 "en": "Brush, brush, sparkle bright!"
               }
             },
             {
-              "action": "wave",
+              "action": "tb_sparkle",
               "point": {
-                "ko": "하얀 이가 활짝 웃어요",
+                "ko": "하얀 이가 활짝 웃어요!",
                 "en": "Your white teeth smile along!"
               }
             },
             {
-              "action": "wash",
+              "action": "tb_rinse",
               "point": {
-                "ko": "꼭꼭 헹구고 씻어요",
+                "ko": "꼭꼭 헹구고 씻어요!",
                 "en": "Rinse and wash it all away!"
               }
             },
             {
-              "action": "clap",
+              "action": "tb_sparkle",
               "point": {
-                "ko": "냠냠! 맛있는 박수",
-                "en": "Yum-yum! Happy claps!"
+                "ko": "냠냠! 맛있게 먹을 준비 완료",
+                "en": "Yum-yum, you can eat!"
               }
             }
           ]
@@ -6822,6 +6823,54 @@ window.KIDS_DATA = {
       "label": {
         "ko": "좌우 살피기",
         "en": "Look both ways"
+      }
+    },
+    "tb_squeeze": {
+      "src": "assets/dance_tb_squeeze.mp4",
+      "poster": "assets/dance_tb_squeeze.webp",
+      "label": {
+        "ko": "치약 쏙 짜기",
+        "en": "Squeeze toothpaste"
+      }
+    },
+    "tb_updown": {
+      "src": "assets/dance_tb_updown.mp4",
+      "poster": "assets/dance_tb_updown.webp",
+      "label": {
+        "ko": "앞니 위아래 쓱쓱",
+        "en": "Brush up and down"
+      }
+    },
+    "tb_molar": {
+      "src": "assets/dance_tb_molar.mp4",
+      "poster": "assets/dance_tb_molar.webp",
+      "label": {
+        "ko": "어금니 동그랗게",
+        "en": "Round and round molars"
+      }
+    },
+    "tb_tongue": {
+      "src": "assets/dance_tb_tongue.mp4",
+      "poster": "assets/dance_tb_tongue.webp",
+      "label": {
+        "ko": "혀 살살 닦기",
+        "en": "Brush your tongue"
+      }
+    },
+    "tb_rinse": {
+      "src": "assets/dance_tb_rinse.mp4",
+      "poster": "assets/dance_tb_rinse.webp",
+      "label": {
+        "ko": "컵으로 헹구기",
+        "en": "Rinse and wash"
+      }
+    },
+    "tb_sparkle": {
+      "src": "assets/dance_tb_sparkle.mp4",
+      "poster": "assets/dance_tb_sparkle.webp",
+      "label": {
+        "ko": "반짝반짝 웃기",
+        "en": "Sparkle smile"
       }
     }
   }
