@@ -1,4 +1,4 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.1)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.2)
  * 20년 차 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터
  * 4대 코너 × 10개 = 40가지 콘텐츠 + 한/영 전환(ko/en) + 놀이방 4종.
  *
@@ -14,6 +14,7 @@
  *     (times는 sections의 모든 가사를 한 줄로 펼친 순서와 1:1 — 실제로 안 불린 줄은 null)
  *   - danceClips: 범용 율동 클립 8동작 + 치카치카 전용 6동작(tb_*, 무음 4초 루프 mp4 + 포스터 webp + ko/en 라벨)
  *     (v3.2.1: toothbrush 곡은 양치 전용 6동작 tb_squeeze/updown/molar/tongue/rinse/sparkle로 완전 교체)
+ *     (v3.2.2: 사용자(사모님) 직접 수정 가사 5곡 반영 — toothbrush·seatbelt·stranger·momhug·fire119, 두 AI 목소리로 음원 재생성)
  *   - lists.*.dance.cues: 가사 줄과 1:1인 율동 [{ action, point:{ko,en} }] (v3.1.0 — 활성 가사 줄 전환과 같은 프레임에 전환)
  *   - i18n: 화면 UI 문구 ko/en
  *   - playroom: 사운드보드(soundboard) · 안전 OX 퀴즈(quiz) · 리듬/박수(rhythm)
@@ -21,7 +22,7 @@
  * 모든 그림·노래·낭독은 이 사이트를 위해 새로 만든 자체 창작물입니다.
  */
 window.KIDS_DATA = {
-  "version": "3.2.1",
+  "version": "3.2.2",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -1370,26 +1371,26 @@ window.KIDS_DATA = {
           "en": "🪥 Let's brush together!"
         },
         "audio": {
-          "ko": "audio/safety_toothbrush.mp3",
-          "en": "audio/en/safety_toothbrush.mp3"
+          "ko": "audio/safety_toothbrush.mp3?v=3.2.2",
+          "en": "audio/en/safety_toothbrush.mp3?v=3.2.2"
         },
         "times": [
-          6.99,
-          9.76,
-          12.93,
-          15.96,
-          18.18,
-          22.03,
-          24.26,
-          27.54,
-          30.22,
-          33.92,
-          36.83,
-          39.9,
-          42.74,
-          46.03,
-          48.22,
-          51.64
+          7.08,
+          10.74,
+          14.26,
+          17.46,
+          20.1,
+          23.72,
+          26.12,
+          28.84,
+          31.66,
+          36.06,
+          39.82,
+          42.42,
+          44.08,
+          47.72,
+          50.14,
+          52.96
         ],
         "sections": [
           {
@@ -1429,8 +1430,8 @@ window.KIDS_DATA = {
                 "en": "Rinse and wash it all away"
               },
               {
-                "ko": "냠냠 맛있어요",
-                "en": "Yum-yum, you can eat!"
+                "ko": "상쾌하고 개운해요",
+                "en": "So fresh and squeaky clean!"
               }
             ]
           },
@@ -1471,8 +1472,8 @@ window.KIDS_DATA = {
                 "en": "Rinse and wash it all away"
               },
               {
-                "ko": "냠냠 맛있어요",
-                "en": "Yum-yum, you can eat!"
+                "ko": "상쾌하고 개운해요",
+                "en": "So fresh and squeaky clean!"
               }
             ]
           }
@@ -1531,8 +1532,8 @@ window.KIDS_DATA = {
             {
               "action": "tb_sparkle",
               "point": {
-                "ko": "냠냠! 맛있게 먹을 준비 완료",
-                "en": "Yum-yum, you can eat!"
+                "ko": "우와! 상쾌하고 개운해요!",
+                "en": "So fresh and squeaky clean!"
               }
             },
             {
@@ -1587,29 +1588,29 @@ window.KIDS_DATA = {
             {
               "action": "tb_sparkle",
               "point": {
-                "ko": "냠냠! 맛있게 먹을 준비 완료",
-                "en": "Yum-yum, you can eat!"
+                "ko": "우와! 상쾌하고 개운해요!",
+                "en": "So fresh and squeaky clean!"
               }
             }
           ]
         },
         "timesEn": [
-          8.14,
-          11.2,
-          13.68,
-          16.2,
-          18.58,
-          20.82,
-          23.22,
-          25.62,
-          27.6,
-          30.52,
-          32.86,
-          35.32,
-          37.78,
-          40.0,
-          42.52,
-          44.82
+          9.42,
+          12.52,
+          15.0,
+          17.5,
+          19.84,
+          22.2,
+          24.6,
+          27.02,
+          33.94,
+          36.62,
+          38.9,
+          41.42,
+          43.42,
+          46.18,
+          48.54,
+          51.16
         ]
       },
       {
@@ -1633,26 +1634,26 @@ window.KIDS_DATA = {
           "en": "🔗 Click! Let's buckle up"
         },
         "audio": {
-          "ko": "audio/safety_seatbelt.mp3",
-          "en": "audio/en/safety_seatbelt.mp3"
+          "ko": "audio/safety_seatbelt.mp3?v=3.2.2",
+          "en": "audio/en/safety_seatbelt.mp3?v=3.2.2"
         },
         "times": [
-          8.23,
-          10.9,
-          12.64,
-          14.92,
-          17.02,
-          19.2,
-          21.06,
-          23.34,
-          27.72,
-          29.58,
-          31.42,
-          33.96,
-          35.91,
-          38.16,
-          40.0,
-          42.28
+          4.44,
+          7.62,
+          10.68,
+          13.35,
+          15.8,
+          18.78,
+          21.12,
+          23.88,
+          26.77,
+          29.06,
+          31.76,
+          34.58,
+          37.16,
+          40.02,
+          42.44,
+          45.22
         ],
         "sections": [
           {
@@ -1705,8 +1706,8 @@ window.KIDS_DATA = {
                 "en": "Keep your hands inside the window"
               },
               {
-                "ko": "복도에서 뛰지 않아요",
-                "en": "No running in the aisle"
+                "ko": "버스 안에서 뛰지 않아요",
+                "en": "Don't run inside the bus"
               },
               {
                 "ko": "차가 멈추면 좌우 살피고",
@@ -1741,22 +1742,22 @@ window.KIDS_DATA = {
           }
         ],
         "timesEn": [
-          5.24,
-          7.98,
-          10.16,
-          12.64,
-          15.06,
-          17.52,
-          19.92,
-          22.18,
-          24.32,
-          27.04,
-          29.44,
-          32.08,
-          34.26,
-          36.98,
-          39.14,
-          41.48
+          6.44,
+          9.38,
+          11.92,
+          14.12,
+          16.7,
+          19.02,
+          21.42,
+          23.84,
+          30.72,
+          33.34,
+          35.6,
+          38.14,
+          40.62,
+          43.02,
+          45.38,
+          48.06
         ]
       },
       {
@@ -2190,26 +2191,26 @@ window.KIDS_DATA = {
           "en": "🔥 Fire safety! Let's sing"
         },
         "audio": {
-          "ko": "audio/safety_fire119.mp3",
-          "en": "audio/en/safety_fire119.mp3"
+          "ko": "audio/safety_fire119.mp3?v=3.2.2",
+          "en": "audio/en/safety_fire119.mp3?v=3.2.2"
         },
         "times": [
-          9.66,
-          12.04,
-          14.46,
-          16.48,
-          19.26,
-          21.64,
-          24.0,
-          26.16,
-          28.81,
-          30.96,
-          33.43,
-          35.66,
-          38.46,
-          40.84,
-          43.21,
-          45.38
+          8.76,
+          11.26,
+          14.14,
+          17.18,
+          21.0,
+          23.62,
+          26.7,
+          29.38,
+          32.44,
+          35.44,
+          38.64,
+          41.22,
+          44.24,
+          47.56,
+          50.68,
+          53.42
         ],
         "sections": [
           {
@@ -2241,8 +2242,8 @@ window.KIDS_DATA = {
                 "en": "When there's fire, call 119"
               },
               {
-                "ko": "삐삐 소리가 울려요",
-                "en": "Beep-beep, the alarm rings"
+                "ko": "삐뽀삐뽀 달려와요",
+                "en": "Wee-oo, wee-oo, here they come!"
               },
               {
                 "ko": "낮게 낮게 계단으로",
@@ -2283,8 +2284,8 @@ window.KIDS_DATA = {
                 "en": "When there's fire, call 119"
               },
               {
-                "ko": "삐삐 소리가 울려요",
-                "en": "Beep-beep, the alarm rings"
+                "ko": "삐뽀삐뽀 달려와요",
+                "en": "Wee-oo, wee-oo, here they come!"
               },
               {
                 "ko": "낮게 낮게 계단으로",
@@ -2298,22 +2299,22 @@ window.KIDS_DATA = {
           }
         ],
         "timesEn": [
-          5.24,
-          8.26,
-          11.28,
-          13.94,
-          16.06,
-          19.3,
-          22.54,
-          24.2,
-          25.44,
-          28.52,
-          31.42,
-          34.58,
-          36.4,
-          39.7,
-          42.86,
-          44.36
+          6.26,
+          8.76,
+          10.92,
+          13.18,
+          15.0,
+          19.42,
+          24.02,
+          26.08,
+          27.9,
+          30.54,
+          32.6,
+          34.88,
+          36.98,
+          41.36,
+          45.64,
+          47.9
         ]
       },
       {
@@ -2337,26 +2338,26 @@ window.KIDS_DATA = {
           "en": "🙅 Sing it out loud together"
         },
         "audio": {
-          "ko": "audio/safety_stranger.mp3",
-          "en": "audio/en/safety_stranger.mp3"
+          "ko": "audio/safety_stranger.mp3?v=3.2.2",
+          "en": "audio/en/safety_stranger.mp3?v=3.2.2"
         },
         "times": [
-          5.3,
-          7.61,
-          9.38,
-          11.95,
-          14.28,
-          16.44,
-          18.28,
-          20.64,
-          25.34,
-          27.46,
-          29.7,
-          32.02,
-          34.47,
-          36.65,
-          38.5,
-          40.8
+          5.24,
+          8.0,
+          10.48,
+          13.52,
+          16.06,
+          19.1,
+          21.34,
+          24.28,
+          26.02,
+          29.54,
+          32.24,
+          35.2,
+          37.74,
+          40.82,
+          43.24,
+          46.02
         ],
         "sections": [
           {
@@ -2417,8 +2418,8 @@ window.KIDS_DATA = {
                 "en": "No matter how cute the gift"
               },
               {
-                "ko": "거절하고 도와요",
-                "en": "Say no and run for help"
+                "ko": "거절하고 돌아가요",
+                "en": "Say no and walk away"
               }
             ]
           },
@@ -2445,22 +2446,22 @@ window.KIDS_DATA = {
           }
         ],
         "timesEn": [
-          0.52,
-          8.48,
-          10.98,
-          13.18,
-          15.46,
-          18.22,
-          21.18,
-          23.44,
-          27.14,
-          29.5,
-          32.28,
-          34.66,
-          36.84,
-          39.42,
-          42.22,
-          44.8
+          8.96,
+          12.34,
+          14.72,
+          17.34,
+          20.04,
+          22.54,
+          24.48,
+          27.82,
+          29.4,
+          32.7,
+          34.42,
+          37.5,
+          39.66,
+          42.98,
+          44.66,
+          48.06
         ]
       },
       {
@@ -5339,22 +5340,22 @@ window.KIDS_DATA = {
           "en": "🤱 Pat-pat, my love"
         },
         "audio": {
-          "ko": "audio/lullaby_momhug.mp3",
-          "en": "audio/en/lullaby_momhug.mp3"
+          "ko": "audio/lullaby_momhug.mp3?v=3.2.2",
+          "en": "audio/en/lullaby_momhug.mp3?v=3.2.2"
         },
         "times": [
-          7.98,
-          12.22,
-          16.86,
-          21.02,
-          24.84,
-          29.42,
-          34.18,
-          38.95,
-          null,
-          null,
-          null,
-          null
+          8.28,
+          12.26,
+          17.0,
+          19.84,
+          22.84,
+          27.5,
+          31.22,
+          35.2,
+          38.84,
+          43.02,
+          46.3,
+          50.54
         ],
         "sections": [
           {
@@ -5365,8 +5366,8 @@ window.KIDS_DATA = {
                 "en": "Snuggled warmly in mom's arms"
               },
               {
-                "ko": "토닥토닥 등을 맞아요",
-                "en": "Pat, pat goes my back"
+                "ko": "따뜻하게 토닥여 줘요",
+                "en": "Warmly pat, pat me"
               },
               {
                 "ko": "하루 동안 즐거웠던 일",
@@ -5422,18 +5423,18 @@ window.KIDS_DATA = {
           }
         ],
         "timesEn": [
-          6.32,
-          10.64,
-          13.36,
-          17.6,
-          21.36,
-          25.04,
-          28.54,
-          32.14,
-          35.32,
-          38.18,
-          39.88,
-          43.26
+          7.36,
+          10.8,
+          14.0,
+          17.3,
+          21.0,
+          23.18,
+          27.14,
+          30.42,
+          34.11,
+          36.48,
+          40.0,
+          44.14
         ]
       },
       {
