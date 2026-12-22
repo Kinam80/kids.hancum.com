@@ -1,4 +1,4 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.2)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.3)
  * 20년 차 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터
  * 4대 코너 × 10개 = 40가지 콘텐츠 + 한/영 전환(ko/en) + 놀이방 4종.
  *
@@ -12,9 +12,10 @@
  *   - lists.*: { id, emoji, title, situation, cover, coverAlt, note, audio, times:[줄 시작 초], timesEn:[영어 줄 시작 초], sections:[{tag, lines:[{ko,en}]}] }
  *     (v3.2.0: 영어 버전은 audio/en/... 와 영어 보컬에 맞춘 timesEn을 사용)
  *     (times는 sections의 모든 가사를 한 줄로 펼친 순서와 1:1 — 실제로 안 불린 줄은 null)
- *   - danceClips: 범용 율동 클립 8동작 + 치카치카 전용 6동작(tb_*, 무음 4초 루프 mp4 + 포스터 webp + ko/en 라벨)
+ *   - danceClips: 범용 율동 클립 8동작 + 치카치카 전용 6동작(tb_*) + 손 씻기 전용 6동작(hw_*) (무음 4초 루프 mp4 + 포스터 webp + ko/en 라벨)
  *     (v3.2.1: toothbrush 곡은 양치 전용 6동작 tb_squeeze/updown/molar/tongue/rinse/sparkle로 완전 교체)
  *     (v3.2.2: 사용자(사모님) 직접 수정 가사 5곡 반영 — toothbrush·seatbelt·stranger·momhug·fire119, 두 AI 목소리로 음원 재생성)
+ *     (v3.2.3: handwash 곡은 손 씻기 전용 6동작 hw_soap/palms/back/nails/rinse/towel로 완전 교체)
  *   - lists.*.dance.cues: 가사 줄과 1:1인 율동 [{ action, point:{ko,en} }] (v3.1.0 — 활성 가사 줄 전환과 같은 프레임에 전환)
  *   - i18n: 화면 UI 문구 ko/en
  *   - playroom: 사운드보드(soundboard) · 안전 OX 퀴즈(quiz) · 리듬/박수(rhythm)
@@ -22,7 +23,7 @@
  * 모든 그림·노래·낭독은 이 사이트를 위해 새로 만든 자체 창작물입니다.
  */
 window.KIDS_DATA = {
-  "version": "3.2.2",
+  "version": "3.2.3",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -1218,115 +1219,115 @@ window.KIDS_DATA = {
         "dance": {
           "cues": [
             {
-              "action": "wash",
+              "action": "hw_soap",
               "point": {
-                "ko": "비누를 쏙! 손을 씻을 준비해요",
-                "en": "Soap in hand, ready to wash!"
+                "ko": "비누를 쏙! 물을 틀어 적셔요",
+                "en": "Soap in hand, water on!"
               }
             },
             {
-              "action": "wash",
+              "action": "hw_palms",
               "point": {
-                "ko": "손바닥을 보글보글 비벼요!",
-                "en": "Rub your palms together!"
+                "ko": "손바닥을 쓱쓱 비벼요!",
+                "en": "Rub your palms rub-a-dub!"
               }
             },
             {
-              "action": "wash",
+              "action": "hw_back",
               "point": {
                 "ko": "손등도 손가락 사이도 쓱쓱!",
                 "en": "Back of hands and between fingers!"
               }
             },
             {
-              "action": "wash",
+              "action": "hw_nails",
               "point": {
                 "ko": "손톱 밑까지 보글보글!",
                 "en": "Bubbles under every nail!"
               }
             },
             {
-              "action": "clap",
+              "action": "hw_palms",
               "point": {
-                "ko": "짝짝짝! 같이 노래 불러요",
-                "en": "Clap along and sing!"
+                "ko": "보글보글! 손 씻기송 불러요",
+                "en": "Bubbly, bubbly hand-washing song!"
               }
             },
             {
-              "action": "wash",
+              "action": "hw_nails",
               "point": {
-                "ko": "거품이 솔솔 피어나요",
+                "ko": "거품이 솔솔솔 피어나요!",
                 "en": "Foamy bubbles float up high!"
               }
             },
             {
-              "action": "wash",
+              "action": "hw_rinse",
               "point": {
-                "ko": "흐르는 물에 쏙 헹궈요",
-                "en": "Rinse them under running water!"
+                "ko": "흐르는 물에 씻어 내요!",
+                "en": "Rinse them off with running water!"
               }
             },
             {
-              "action": "wave",
+              "action": "hw_towel",
               "point": {
-                "ko": "반짝반짝! 손을 흔들어요",
-                "en": "Sparkling clean! Wave your hands!"
+                "ko": "반짝반짝! 깨끗해졌어요",
+                "en": "Sparkling clean, oh so bright!"
               }
             },
             {
-              "action": "wash",
+              "action": "hw_back",
               "point": {
-                "ko": "엄지도 손목도 돌려 돌려",
+                "ko": "엄지 척척! 손목도 돌려 돌려",
                 "en": "Thumbs and wrists, turn them round!"
               }
             },
             {
-              "action": "wave",
+              "action": "hw_rinse",
               "point": {
-                "ko": "물기를 탁탁 털어요",
-                "en": "Shake your hands dry!"
+                "ko": "깨끗이 헹구고 물기를 탁탁!",
+                "en": "Wash them clean and shake them dry!"
               }
             },
             {
-              "action": "wave",
+              "action": "hw_towel",
               "point": {
-                "ko": "수건으로 싹싹 닦아요",
+                "ko": "수건으로 싹싹 닦아요!",
                 "en": "Wipe them with a towel!"
               }
             },
             {
-              "action": "clap",
+              "action": "hw_towel",
               "point": {
-                "ko": "냠냠! 신나게 박수 쳐요",
-                "en": "Yum-yum! Happy claps!"
+                "ko": "냠냠! 맛있는 간식 시간",
+                "en": "Yum-yum, snack time is here!"
               }
             },
             {
-              "action": "clap",
+              "action": "hw_palms",
               "point": {
-                "ko": "짝짝짝! 다시 한번 불러요",
-                "en": "Clap along one more time!"
+                "ko": "다시 한번! 보글보글 손 씻기송",
+                "en": "Once more! Bubbly, bubbly hand-washing song!"
               }
             },
             {
-              "action": "wash",
+              "action": "hw_nails",
               "point": {
-                "ko": "거품이 솔솔 피어나요",
+                "ko": "거품이 솔솔솔 피어나요!",
                 "en": "Foamy bubbles float up high!"
               }
             },
             {
-              "action": "wash",
+              "action": "hw_rinse",
               "point": {
-                "ko": "흐르는 물에 쏙 헹궈요",
-                "en": "Rinse them under running water!"
+                "ko": "흐르는 물에 씻어 내요!",
+                "en": "Rinse them off with running water!"
               }
             },
             {
-              "action": "wave",
+              "action": "hw_towel",
               "point": {
-                "ko": "반짝반짝! 손을 흔들어요",
-                "en": "Sparkling clean! Wave your hands!"
+                "ko": "반짝반짝! 깨끗해졌어요",
+                "en": "Sparkling clean, oh so bright!"
               }
             }
           ]
@@ -6872,6 +6873,54 @@ window.KIDS_DATA = {
       "label": {
         "ko": "반짝반짝 웃기",
         "en": "Sparkle smile"
+      }
+    },
+    "hw_soap": {
+      "src": "assets/dance_hw_soap.mp4",
+      "poster": "assets/dance_hw_soap.webp",
+      "label": {
+        "ko": "비누 쏙, 물 틀기",
+        "en": "Soap and running water"
+      }
+    },
+    "hw_palms": {
+      "src": "assets/dance_hw_palms.mp4",
+      "poster": "assets/dance_hw_palms.webp",
+      "label": {
+        "ko": "손바닥 쓱쓱",
+        "en": "Rub your palms"
+      }
+    },
+    "hw_back": {
+      "src": "assets/dance_hw_back.mp4",
+      "poster": "assets/dance_hw_back.webp",
+      "label": {
+        "ko": "손등·손가락 사이",
+        "en": "Back of hands and fingers"
+      }
+    },
+    "hw_nails": {
+      "src": "assets/dance_hw_nails.mp4",
+      "poster": "assets/dance_hw_nails.webp",
+      "label": {
+        "ko": "손톱 밑 보글보글",
+        "en": "Bubbles under nails"
+      }
+    },
+    "hw_rinse": {
+      "src": "assets/dance_hw_rinse.mp4",
+      "poster": "assets/dance_hw_rinse.webp",
+      "label": {
+        "ko": "물에 헹구기",
+        "en": "Rinse with water"
+      }
+    },
+    "hw_towel": {
+      "src": "assets/dance_hw_towel.mp4",
+      "poster": "assets/dance_hw_towel.webp",
+      "label": {
+        "ko": "수건으로 싹싹",
+        "en": "Dry with a towel"
       }
     }
   }
