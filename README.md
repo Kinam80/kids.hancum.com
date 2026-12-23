@@ -26,7 +26,7 @@
 - `dino_chomp` 말풍선(`dance.cues[3]`)도 아이에게 풀을 먹으라고 권하는 뉘앙스가 없도록 다듬었습니다: KO `냠냠냠, 맛있는 초록 풀!` → **`아기 공룡 냠냠냠! 손으로 따라 해 냠냠냠!`** / EN `Yum yum, tasty green grass!` → **`Baby dino munches! Chomp along with your hands!`** (16줄 `action` 매핑·가사·`times`/`timesEn`은 그대로)
 - 클립 규격은 기존과 동일: `assets/dance_dino_tail/chomp/splash.{mp4,webp}` — 무음·4초 루프·720×406·H.264 Main `yuv420p` `+faststart`, 각 242~373KB / 포스터 webp 720×406, 약 41~43KB. 기존 와이드 초원 배경(`base_dino_wide.png`)을 `--edit` 기준으로 3개 포즈만 새로 생성한 뒤 4초 영상으로 만들었습니다(8프레임·16프레임 접촉 시트와 확대 크롭 전수 육안 검수 완료).
 - 버전: `version.json`, `index.html`, `js/app.js`(`DANCE_QV = '?v=3.2.5'`), `js/data.js`(`version`), `README.md`를 `v3.2.5`로 올렸습니다.
-- 검증: Playwright 390×844 모바일에서 라이브 `https://kids.hancum.com/`의 `dino`를 한국어·영어 모드로 처음부터 끝까지 실시간 재생해, 교체한 3동작(`dino_tail`·`dino_chomp`·`dino_splash`)을 포함한 공룡 전용 6동작이 정상 응답(포스터 webp HTTP 200 · 영상 mp4 HTTP 200/206 Range 스트리밍)으로 실제 재생되고 콘솔·페이지 에러 0건임을 확인했습니다.
+- 검증: Playwright 390×844 모바일에서 라이브 `https://kids.hancum.com/`의 `dino`를 한국어·영어 모드로 처음부터 끝까지 실시간 재생해(각 16줄 전부 전환), 교체한 3동작(`dino_tail`·`dino_chomp`·`dino_splash`)을 포함한 공룡 전용 6동작이 정상 응답(포스터 webp HTTP 200 · 영상 mp4 HTTP 200/206 Range 스트리밍)으로 실제 재생되고 가사·율동 전환 오차 최대 0.02초(KO 0.018초 · EN 0.016초), 콘솔·페이지 에러 0건임을 확인했습니다. 수정 스크린샷 3장과 새 6동작 비교 접촉 시트는 `work/kids_dino_dance_shots/v325/`에 저장했습니다.
 
 ## v3.2.4 변경 — 🦖 아기 공룡 쿵쿵쿵 공룡 전용 율동 6동작
 - 공용 클립(`stomp`·`sway`·`clap`·`wave`·`jump`)을 돌려 쓰던 `🦖 아기 공룡 쿵쿵쿵`(`dino`) 1곡을 **공룡 전용 수채화 클립 6종**으로 완전히 교체했습니다.
