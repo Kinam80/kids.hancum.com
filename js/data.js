@@ -1,4 +1,4 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.4)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.5)
  * 20년 차 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터
  * 4대 코너 × 10개 = 40가지 콘텐츠 + 한/영 전환(ko/en) + 놀이방 4종.
  *
@@ -17,6 +17,7 @@
  *     (v3.2.2: 사용자(사모님) 직접 수정 가사 5곡 반영 — toothbrush·seatbelt·stranger·momhug·fire119, 두 AI 목소리로 음원 재생성)
  *     (v3.2.3: handwash 곡은 손 씻기 전용 6동작 hw_soap/palms/back/nails/rinse/towel로 완전 교체)
  *     (v3.2.4: dino 곡은 공룡 전용 6동작 dino_stomp/tail/chomp/jump/fly/splash로 완전 교체)
+ *     (v3.2.5: dino_tail·dino_chomp·dino_splash 3동작 재생성 — 하늘이 꼬리 소품 제거·풀 없는 흉내 율동·맨발 물장구+운동화 잔디 정리, dino_chomp 말풍선 풀 먹는 문구 제거)
  *   - lists.*.dance.cues: 가사 줄과 1:1인 율동 [{ action, point:{ko,en} }] (v3.1.0 — 활성 가사 줄 전환과 같은 프레임에 전환)
  *   - i18n: 화면 UI 문구 ko/en
  *   - playroom: 사운드보드(soundboard) · 안전 OX 퀴즈(quiz) · 리듬/박수(rhythm)
@@ -24,7 +25,7 @@
  * 모든 그림·노래·낭독은 이 사이트를 위해 새로 만든 자체 창작물입니다.
  */
 window.KIDS_DATA = {
-  "version": "3.2.4",
+  "version": "3.2.5",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -3326,8 +3327,8 @@ window.KIDS_DATA = {
             {
               "action": "dino_chomp",
               "point": {
-                "ko": "냠냠냠, 맛있는 초록 풀!",
-                "en": "Yum yum, tasty green grass!"
+                "ko": "아기 공룡 냠냠냠! 손으로 따라 해 냠냠냠!",
+                "en": "Baby dino munches! Chomp along with your hands!"
               }
             },
             {

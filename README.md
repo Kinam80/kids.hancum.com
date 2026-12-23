@@ -5,7 +5,7 @@
 상황별 동화와 노래를 한글·영어로 골라 보는 **초경량 정적 웹 놀이터**입니다.
 정적 HTML/CSS/JS만 사용하며, 선생님 인사는 8초짜리 가벼운 수채화 인사 영상(`assets/teacher_hello.mp4`, 무음·720×960·약 0.7MB)으로 동작합니다.
 
-## 화면 흐름 (v3.2.4)
+## 화면 흐름 (v3.2.5)
 1. **대문** — 파스텔 어린이집 나무문 + `🚪 똑똑, 문 열기` 버튼 (문이 좌우로 열림)
 2. **선생님 인사** — 부드러운 수채화 인사 영상(손 흔들기·미소) + `audio/teacher_hello.mp3` 나레이션 + 말풍선 페이드인 후 자동으로 허브로 이동
 3. **허브** — 4대 놀이 코너 카드(각 `10개`/`10곡`) + 하단 **`🎪 놀이방`** 카드
@@ -17,6 +17,16 @@
    - ⭕ **안전 OX 퀴즈**: 기존 안전동화·안전동요 기반 12문제. O/X 선택 즉시 정답·해설 표시, 정답 시 칭찬 스티커 +1
    - ⭐ **칭찬 스티커판**: 동화·동요 완청, OX 퀴즈 정답 시 도장 적립(localStorage 영구 저장). 도장 그리드 + 받은 내역 + 초기화(2단계 확인)
    - 👏 **리듬·박수 놀이**: 짝짝짝 박수·북·탬버린 패드, 7음 실로폰 건반, 손유희 챈트 2종(`머리 어깨 무릎 발`, `곰 세 마리`) 자동 재생/박자 탭 + 바운스 피드백 (Web Audio 합성)
+
+## v3.2.5 변경 — 🦖 아기 공룡 쿵쿵쿵 3동작(dino_tail·dino_chomp·dino_splash) 재생성
+- 사용자가 직접 지적한 **3개 클립만** 다시 만들어 교체했습니다. `dino_stomp`·`dino_jump`·`dino_fly` 3동작과 나머지 콘텐츠·가사·`times`/`timesEn`·음원 URL(`?v=3.2.2`)은 그대로 유지했습니다.
+  - `dino_tail`: 하늘이에게서 공룡 꼬리 소품을 완전히 빼고, 평범한 노란 반바지 차림으로 양손을 허리·엉덩이에 얹고 엉덩이를 살랑살랑 흔드는 율동만 하도록 재생성했습니다. 꼬리를 살랑살랑 흔드는 건 옆의 아기 공룡뿐입니다.
+  - `dino_chomp`: 하늘이의 입과 손에서 풀·잎사귀를 모두 뺐습니다. 하늘이는 입과 손에 풀이 전혀 없는 깨끗한 상태로 두 팔을 위아래로 크게 벌렸다 닫으며 '큰 입 벌려 냠냠' 흉내 율동만 하고, 풀잎 냠냠은 옆의 아기 공룡만 합니다.
+  - `dino_splash`: 하늘이는 신발을 벗고 맨발로 얕은 연못에서 첨벙첨벙 물장구를 치며, 벗어 둔 베이지 운동화 한 켤레는 연못가 마른 잔디밭 위에 가지런히 놓여 있습니다.
+- `dino_chomp` 말풍선(`dance.cues[3]`)도 아이에게 풀을 먹으라고 권하는 뉘앙스가 없도록 다듬었습니다: KO `냠냠냠, 맛있는 초록 풀!` → **`아기 공룡 냠냠냠! 손으로 따라 해 냠냠냠!`** / EN `Yum yum, tasty green grass!` → **`Baby dino munches! Chomp along with your hands!`** (16줄 `action` 매핑·가사·`times`/`timesEn`은 그대로)
+- 클립 규격은 기존과 동일: `assets/dance_dino_tail/chomp/splash.{mp4,webp}` — 무음·4초 루프·720×406·H.264 Main `yuv420p` `+faststart`, 각 242~373KB / 포스터 webp 720×406, 약 41~43KB. 기존 와이드 초원 배경(`base_dino_wide.png`)을 `--edit` 기준으로 3개 포즈만 새로 생성한 뒤 4초 영상으로 만들었습니다(8프레임·16프레임 접촉 시트와 확대 크롭 전수 육안 검수 완료).
+- 버전: `version.json`, `index.html`, `js/app.js`(`DANCE_QV = '?v=3.2.5'`), `js/data.js`(`version`), `README.md`를 `v3.2.5`로 올렸습니다.
+- 검증: Playwright 390×844 모바일에서 라이브 `https://kids.hancum.com/`의 `dino`를 한국어·영어 모드로 처음부터 끝까지 실시간 재생해, 교체한 3동작(`dino_tail`·`dino_chomp`·`dino_splash`)을 포함한 공룡 전용 6동작이 정상 응답(포스터 webp HTTP 200 · 영상 mp4 HTTP 200/206 Range 스트리밍)으로 실제 재생되고 콘솔·페이지 에러 0건임을 확인했습니다.
 
 ## v3.2.4 변경 — 🦖 아기 공룡 쿵쿵쿵 공룡 전용 율동 6동작
 - 공용 클립(`stomp`·`sway`·`clap`·`wave`·`jump`)을 돌려 쓰던 `🦖 아기 공룡 쿵쿵쿵`(`dino`) 1곡을 **공룡 전용 수채화 클립 6종**으로 완전히 교체했습니다.
@@ -84,7 +94,7 @@
   1. 🚦 보글보글 손 씻기송 (`handwash`) — v3.2.3에서 손 씻기 전용 6동작(hw_*)으로 교체
   2. 🚦 치카치카 반짝반짝 (`toothbrush`) — v3.2.1에서 양치 전용 6동작(tb_*)으로 교체
   3. 🚦 차 조심 길 조심 (`road`, "횡단보도 초록 불에 손을 번쩍" 구간) — look·sway·wave
-  4. 🎵 아기 공룡 쿵쿵쿵 (`dino`) — v3.2.4에서 공룡 전용 6동작(dino_*)으로 교체
+  4. 🎵 아기 공룡 쿵쿵쿵 (`dino`) — v3.2.4에서 공룡 전용 6동작(dino_*)으로 교체, v3.2.5에서 3동작(tail·chomp·splash) 재생성
   5. 🎵 숲속 동물 친구들 율동송 (`funsong`) — jump·sway·clap·wave
 - **율동 포인트 말풍선**: 영상 아래 말풍선이 현재 가사 줄에 맞는 율동 포인트를 보여 줍니다(한/영 지원, 예: `양손을 보글보글 비벼요!` / `Rub your palms together!`). 노래 시작 전에는 `준비됐나요? 같이 율동해요!`를 보여 줍니다.
 - **보호 유지**: 율동 `<video>`에도 `pointer-events:none`, `contextmenu`·`dragstart` 차단, `controlsList="nodownload noplaybackrate"`, `disablePictureInPicture`, 워터마크·저작권 표기를 그대로 적용했습니다.
@@ -154,7 +164,7 @@ assets/               그림·영상 (door.png, teacher_*.webp, teacher_hello.mp
 audio/                음성·동요·자장가 41종 (한국어 원본)
 audio/en/             영어 전용 음성 41종 (teacher_hello 1 + story_* 10 + safety/fun/lullaby_* 30)
 CNAME                 kids.hancum.com
-version.json          버전 정보 (3.2.4)
+version.json          버전 정보 (3.2.5)
 ```
 
 ## ➕ 앞으로 편수 늘리기 (확장 방법)
