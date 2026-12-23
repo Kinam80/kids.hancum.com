@@ -1,4 +1,4 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.5)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.6)
  * 20년 차 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터
  * 4대 코너 × 10개 = 40가지 콘텐츠 + 한/영 전환(ko/en) + 놀이방 4종.
  *
@@ -12,12 +12,13 @@
  *   - lists.*: { id, emoji, title, situation, cover, coverAlt, note, audio, times:[줄 시작 초], timesEn:[영어 줄 시작 초], sections:[{tag, lines:[{ko,en}]}] }
  *     (v3.2.0: 영어 버전은 audio/en/... 와 영어 보컬에 맞춘 timesEn을 사용)
  *     (times는 sections의 모든 가사를 한 줄로 펼친 순서와 1:1 — 실제로 안 불린 줄은 null)
- *   - danceClips: 범용 율동 클립 8동작 + 치카치카 전용 6동작(tb_*) + 손 씻기 전용 6동작(hw_*) + 공룡 전용 6동작(dino_*) (무음 4초 루프 mp4 + 포스터 webp + ko/en 라벨)
+ *   - danceClips: 범용 율동 클립 8동작 + 치카치카 전용 6동작(tb_*) + 손 씻기 전용 6동작(hw_*) + 공룡 전용 6동작(dino_*) + 교통안전 전용 6동작(road_*) (무음 4초 루프 mp4 + 포스터 webp + ko/en 라벨)
  *     (v3.2.1: toothbrush 곡은 양치 전용 6동작 tb_squeeze/updown/molar/tongue/rinse/sparkle로 완전 교체)
  *     (v3.2.2: 사용자(사모님) 직접 수정 가사 5곡 반영 — toothbrush·seatbelt·stranger·momhug·fire119, 두 AI 목소리로 음원 재생성)
  *     (v3.2.3: handwash 곡은 손 씻기 전용 6동작 hw_soap/palms/back/nails/rinse/towel로 완전 교체)
  *     (v3.2.4: dino 곡은 공룡 전용 6동작 dino_stomp/tail/chomp/jump/fly/splash로 완전 교체)
  *     (v3.2.5: dino_tail·dino_chomp·dino_splash 3동작 재생성 — 하늘이 꼬리 소품 제거·풀 없는 흉내 율동·맨발 물장구+운동화 잔디 정리, dino_chomp 말풍선 풀 먹는 문구 제거)
+ *     (v3.2.6: road 곡은 교통안전 전용 6동작 road_inside/hands_out/look/stop/alley/cross로 완전 교체)
  *   - lists.*.dance.cues: 가사 줄과 1:1인 율동 [{ action, point:{ko,en} }] (v3.1.0 — 활성 가사 줄 전환과 같은 프레임에 전환)
  *   - i18n: 화면 UI 문구 ko/en
  *   - playroom: 사운드보드(soundboard) · 안전 OX 퀴즈(quiz) · 리듬/박수(rhythm)
@@ -25,7 +26,7 @@
  * 모든 그림·노래·낭독은 이 사이트를 위해 새로 만든 자체 창작물입니다.
  */
 window.KIDS_DATA = {
-  "version": "3.2.5",
+  "version": "3.2.6",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -1894,115 +1895,115 @@ window.KIDS_DATA = {
         "dance": {
           "cues": [
             {
-              "action": "sway",
+              "action": "road_inside",
               "point": {
-                "ko": "안쪽으로 차분히 걸어요",
-                "en": "Walk on the inside!"
+                "ko": "보도 안쪽으로 차분히 걸어요",
+                "en": "Walk calmly on the inside of the sidewalk!"
               }
             },
             {
-              "action": "look",
+              "action": "road_inside",
               "point": {
-                "ko": "차가 다니는 곳은 조심!",
-                "en": "Keep away from where cars go!"
+                "ko": "차도 쪽에는 가까이 가지 않아요",
+                "en": "Stay far away from the road!"
               }
             },
             {
-              "action": "sway",
+              "action": "road_hands_out",
               "point": {
-                "ko": "손은 주머니에 넣지 않아요",
-                "en": "Hands out of your pockets!"
+                "ko": "손은 주머니 밖으로! 양손을 씽씽",
+                "en": "Hands out of your pockets! Swing, swing!"
               }
             },
             {
-              "action": "look",
+              "action": "road_hands_out",
               "point": {
-                "ko": "앞을 보고 걸어요",
-                "en": "Look ahead and walk along!"
+                "ko": "고개 들고 앞을 보며 걸어요",
+                "en": "Look straight ahead and walk along!"
               }
             },
             {
-              "action": "look",
+              "action": "road_stop",
               "point": {
-                "ko": "차 조심, 길 조심!",
-                "en": "Watch for cars, watch the road!"
+                "ko": "차 조심! 빨간 불이면 딱 멈춰요",
+                "en": "Watch for cars! Stop at the red light!"
               }
             },
             {
-              "action": "look",
+              "action": "road_look",
               "point": {
                 "ko": "왼쪽, 오른쪽 살펴요!",
                 "en": "Look left, look right!"
               }
             },
             {
-              "action": "look",
+              "action": "road_stop",
               "point": {
-                "ko": "멈추고, 듣고, 건너요!",
+                "ko": "멈추고, 귀 기울여 듣고, 건너요!",
                 "en": "Stop, listen, then cross!"
               }
             },
             {
-              "action": "sway",
+              "action": "road_cross",
               "point": {
-                "ko": "안전하게 건너요",
-                "en": "Cross the street safely!"
+                "ko": "초록 불! 손 번쩍 들고 안전하게 건너요",
+                "en": "Green light! Raise your hand and cross safely!"
               }
             },
             {
-              "action": "sway",
+              "action": "road_alley",
               "point": {
-                "ko": "골목길에서는 뛰지 않아요",
-                "en": "Don't run in the little alley!"
+                "ko": "골목에서는 뛰지 않고 멈춰서 살펴요",
+                "en": "Don't run in the alley — stop and peek!"
               }
             },
             {
-              "action": "look",
+              "action": "road_look",
               "point": {
-                "ko": "차가 나올까 살펴요",
-                "en": "Watch out for cars coming out!"
+                "ko": "차가 나올까요? 왼쪽, 오른쪽 살펴요",
+                "en": "Look both ways for cars coming out!"
               }
             },
             {
-              "action": "look",
+              "action": "road_cross",
               "point": {
-                "ko": "초록 불이 켜졌어요!",
-                "en": "The green light is on!"
+                "ko": "초록 불이 켜졌어요! 이제 건너요",
+                "en": "The green light is on! Time to cross!"
               }
             },
             {
-              "action": "wave",
+              "action": "road_cross",
               "point": {
-                "ko": "손을 번쩍 들고 건너요!",
-                "en": "Raise your hand high and cross!"
+                "ko": "한 손을 번쩍 높이 들고 건너요!",
+                "en": "Raise one hand high and cross!"
               }
             },
             {
-              "action": "look",
+              "action": "road_stop",
               "point": {
-                "ko": "차 조심, 길 조심!",
-                "en": "Watch for cars, watch the road!"
+                "ko": "차 조심! 빨간 불이면 딱 멈춰요",
+                "en": "Watch for cars! Stop at the red light!"
               }
             },
             {
-              "action": "look",
+              "action": "road_look",
               "point": {
-                "ko": "왼쪽, 오른쪽 살펴요!",
-                "en": "Look left, look right!"
+                "ko": "다시 한 번 왼쪽, 오른쪽 살펴요!",
+                "en": "Look left and right one more time!"
               }
             },
             {
-              "action": "look",
+              "action": "road_stop",
               "point": {
-                "ko": "멈추고, 듣고, 건너요!",
+                "ko": "멈추고, 귀 기울여 듣고, 건너요!",
                 "en": "Stop, listen, then cross!"
               }
             },
             {
-              "action": "sway",
+              "action": "road_cross",
               "point": {
-                "ko": "안전하게 건너요",
-                "en": "Cross the street safely!"
+                "ko": "손 번쩍 들고 안전하게 건너요!",
+                "en": "Hand up high — cross safely!"
               }
             }
           ]
@@ -6971,6 +6972,54 @@ window.KIDS_DATA = {
       "label": {
         "ko": "첨벙첨벙 물장구",
         "en": "Splash in the pond"
+      }
+    },
+    "road_inside": {
+      "src": "assets/dance_road_inside.mp4",
+      "poster": "assets/dance_road_inside.webp",
+      "label": {
+        "ko": "보도 안쪽 걷기",
+        "en": "Walk on the inside"
+      }
+    },
+    "road_hands_out": {
+      "src": "assets/dance_road_hands_out.mp4",
+      "poster": "assets/dance_road_hands_out.webp",
+      "label": {
+        "ko": "손 흔들며 앞 보고 걷기",
+        "en": "Hands out, look ahead"
+      }
+    },
+    "road_look": {
+      "src": "assets/dance_road_look.mp4",
+      "poster": "assets/dance_road_look.webp",
+      "label": {
+        "ko": "좌우로 살펴보기",
+        "en": "Look left and right"
+      }
+    },
+    "road_stop": {
+      "src": "assets/dance_road_stop.mp4",
+      "poster": "assets/dance_road_stop.webp",
+      "label": {
+        "ko": "멈춰서 귀 기울이기",
+        "en": "Stop and listen"
+      }
+    },
+    "road_alley": {
+      "src": "assets/dance_road_alley.mp4",
+      "poster": "assets/dance_road_alley.webp",
+      "label": {
+        "ko": "골목 모퉁이 살피기",
+        "en": "Peek at the alley corner"
+      }
+    },
+    "road_cross": {
+      "src": "assets/dance_road_cross.mp4",
+      "poster": "assets/dance_road_cross.webp",
+      "label": {
+        "ko": "손 들고 건너기",
+        "en": "Hand up, cross safely"
       }
     }
   }
