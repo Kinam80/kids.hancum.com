@@ -1,4 +1,4 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.6)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.7)
  * 20년 차 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터
  * 4대 코너 × 10개 = 40가지 콘텐츠 + 한/영 전환(ko/en) + 놀이방 4종.
  *
@@ -12,13 +12,14 @@
  *   - lists.*: { id, emoji, title, situation, cover, coverAlt, note, audio, times:[줄 시작 초], timesEn:[영어 줄 시작 초], sections:[{tag, lines:[{ko,en}]}] }
  *     (v3.2.0: 영어 버전은 audio/en/... 와 영어 보컬에 맞춘 timesEn을 사용)
  *     (times는 sections의 모든 가사를 한 줄로 펼친 순서와 1:1 — 실제로 안 불린 줄은 null)
- *   - danceClips: 범용 율동 클립 8동작 + 치카치카 전용 6동작(tb_*) + 손 씻기 전용 6동작(hw_*) + 공룡 전용 6동작(dino_*) + 교통안전 전용 6동작(road_*) (무음 4초 루프 mp4 + 포스터 webp + ko/en 라벨)
+ *   - danceClips: 범용 율동 클립 8동작 + 치카치카 전용 6동작(tb_*) + 손 씻기 전용 6동작(hw_*) + 공룡 전용 6동작(dino_*) + 교통안전 전용 6동작(road_*) + 숲속동물 전용 6동작(forest_*) (무음 4초 루프 mp4 + 포스터 webp + ko/en 라벨)
  *     (v3.2.1: toothbrush 곡은 양치 전용 6동작 tb_squeeze/updown/molar/tongue/rinse/sparkle로 완전 교체)
  *     (v3.2.2: 사용자(사모님) 직접 수정 가사 5곡 반영 — toothbrush·seatbelt·stranger·momhug·fire119, 두 AI 목소리로 음원 재생성)
  *     (v3.2.3: handwash 곡은 손 씻기 전용 6동작 hw_soap/palms/back/nails/rinse/towel로 완전 교체)
  *     (v3.2.4: dino 곡은 공룡 전용 6동작 dino_stomp/tail/chomp/jump/fly/splash로 완전 교체)
  *     (v3.2.5: dino_tail·dino_chomp·dino_splash 3동작 재생성 — 하늘이 꼬리 소품 제거·풀 없는 흉내 율동·맨발 물장구+운동화 잔디 정리, dino_chomp 말풍선 풀 먹는 문구 제거)
  *     (v3.2.6: road 곡은 교통안전 전용 6동작 road_inside/hands_out/look/stop/alley/cross로 완전 교체)
+ *     (v3.2.7: forest 곡은 숲속동물 전용 6동작 forest_rabbit/bear/squirrel/owl/fox/jump로 완전 교체)
  *   - lists.*.dance.cues: 가사 줄과 1:1인 율동 [{ action, point:{ko,en} }] (v3.1.0 — 활성 가사 줄 전환과 같은 프레임에 전환)
  *   - i18n: 화면 UI 문구 ko/en
  *   - playroom: 사운드보드(soundboard) · 안전 OX 퀴즈(quiz) · 리듬/박수(rhythm)
@@ -26,7 +27,7 @@
  * 모든 그림·노래·낭독은 이 사이트를 위해 새로 만든 자체 창작물입니다.
  */
 window.KIDS_DATA = {
-  "version": "3.2.6",
+  "version": "3.2.7",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -3042,112 +3043,112 @@ window.KIDS_DATA = {
         "dance": {
           "cues": [
             {
-              "action": "jump",
+              "action": "forest_rabbit",
               "point": {
-                "ko": "토끼처럼 깡충깡충!",
+                "ko": "토끼처럼 깡충깡충 뛰어요!",
                 "en": "Hop, hop like a bunny!"
               }
             },
             {
-              "action": "sway",
+              "action": "forest_bear",
               "point": {
-                "ko": "곰돌이처럼 엉금엉금",
-                "en": "Waddle, waddle like a bear!"
+                "ko": "곰돌이처럼 엉금엉금 걸어요!",
+                "en": "Waddle, waddle like a little bear!"
               }
             },
             {
-              "action": "clap",
+              "action": "forest_squirrel",
               "point": {
-                "ko": "도토리를 차곡차곡 모아요",
-                "en": "Gather acorns up!"
+                "ko": "다람쥐처럼 두 손 모아 도토리 모아요",
+                "en": "Cup your hands and gather acorns!"
               }
             },
             {
-              "action": "sway",
+              "action": "forest_owl",
               "point": {
-                "ko": "부엉이처럼 깜빡깜빡",
+                "ko": "부엉이처럼 눈을 깜빡깜빡!",
                 "en": "Blink, blink like an owl!"
               }
             },
             {
-              "action": "clap",
+              "action": "forest_jump",
               "point": {
-                "ko": "신나는 율동 시간! 짝짝",
-                "en": "Happy dance time! Clap!"
+                "ko": "신나는 숲속 율동 시간!",
+                "en": "Happy forest dance time!"
               }
             },
             {
-              "action": "wave",
+              "action": "forest_jump",
               "point": {
                 "ko": "손을 높이 흔들어요!",
                 "en": "Wave your hands up high!"
               }
             },
             {
-              "action": "sway",
+              "action": "forest_bear",
               "point": {
-                "ko": "어깨 씩씩, 무릎 굽혔다!",
+                "ko": "어깨 씩씩 무릎 굽혔다!",
                 "en": "Shoulders strong, knees bend down!"
               }
             },
             {
-              "action": "jump",
+              "action": "forest_jump",
               "point": {
                 "ko": "다 같이 점프! 짜잔!",
                 "en": "Everybody jump! Ta-da!"
               }
             },
             {
-              "action": "sway",
+              "action": "forest_fox",
               "point": {
-                "ko": "여우처럼 살금살금",
-                "en": "Tiptoe, sneak, sneak!"
+                "ko": "여우처럼 살금살금 걸어요!",
+                "en": "Tiptoe, sneak, sneak like a fox!"
               }
             },
             {
-              "action": "jump",
+              "action": "forest_rabbit",
               "point": {
-                "ko": "사슴처럼 폴짝폴짝!",
-                "en": "Leap, leap like a deer!"
+                "ko": "사슴이처럼 폴짝폴짝 뛰어요!",
+                "en": "Leap, leap high like a deer!"
               }
             },
             {
-              "action": "sway",
+              "action": "forest_squirrel",
               "point": {
-                "ko": "데굴데굴 굴러요",
-                "en": "Roll, roll round and round!"
+                "ko": "두 팔을 동글동글 데굴데굴!",
+                "en": "Roll your arms round and round!"
               }
             },
             {
-              "action": "clap",
+              "action": "forest_jump",
               "point": {
-                "ko": "모두 모여요! 짝짝",
-                "en": "All friends come gather round!"
+                "ko": "숲속 친구들 모두 모여요!",
+                "en": "All forest friends come gather round!"
               }
             },
             {
-              "action": "clap",
+              "action": "forest_jump",
               "point": {
-                "ko": "신나는 율동 시간! 짝짝",
-                "en": "Happy dance time! Clap!"
+                "ko": "신나는 숲속 율동 시간!",
+                "en": "Happy forest dance time!"
               }
             },
             {
-              "action": "wave",
+              "action": "forest_jump",
               "point": {
                 "ko": "손을 높이 흔들어요!",
                 "en": "Wave your hands up high!"
               }
             },
             {
-              "action": "sway",
+              "action": "forest_bear",
               "point": {
-                "ko": "어깨 씩씩, 무릎 굽혔다!",
+                "ko": "어깨 씩씩 무릎 굽혔다!",
                 "en": "Shoulders strong, knees bend down!"
               }
             },
             {
-              "action": "jump",
+              "action": "forest_jump",
               "point": {
                 "ko": "다 같이 점프! 짜잔!",
                 "en": "Everybody jump! Ta-da!"
@@ -7020,6 +7021,54 @@ window.KIDS_DATA = {
       "label": {
         "ko": "손 들고 건너기",
         "en": "Hand up, cross safely"
+      }
+    },
+    "forest_rabbit": {
+      "src": "assets/dance_forest_rabbit.mp4",
+      "poster": "assets/dance_forest_rabbit.webp",
+      "label": {
+        "ko": "토끼처럼 깡충깡충",
+        "en": "Hop like a bunny"
+      }
+    },
+    "forest_bear": {
+      "src": "assets/dance_forest_bear.mp4",
+      "poster": "assets/dance_forest_bear.webp",
+      "label": {
+        "ko": "곰돌이처럼 엉금엉금",
+        "en": "Waddle like a bear"
+      }
+    },
+    "forest_squirrel": {
+      "src": "assets/dance_forest_squirrel.mp4",
+      "poster": "assets/dance_forest_squirrel.webp",
+      "label": {
+        "ko": "다람쥐처럼 도토리 모으기",
+        "en": "Gather acorns like a squirrel"
+      }
+    },
+    "forest_owl": {
+      "src": "assets/dance_forest_owl.mp4",
+      "poster": "assets/dance_forest_owl.webp",
+      "label": {
+        "ko": "부엉이처럼 깜빡깜빡",
+        "en": "Blink like an owl"
+      }
+    },
+    "forest_fox": {
+      "src": "assets/dance_forest_fox.mp4",
+      "poster": "assets/dance_forest_fox.webp",
+      "label": {
+        "ko": "여우처럼 살금살금",
+        "en": "Tiptoe like a fox"
+      }
+    },
+    "forest_jump": {
+      "src": "assets/dance_forest_jump.mp4",
+      "poster": "assets/dance_forest_jump.webp",
+      "label": {
+        "ko": "다 같이 폴짝 점프",
+        "en": "Jump together, ta-da!"
       }
     }
   }
