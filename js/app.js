@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 앱 동작 v3.2.7
+/* 우리들의 어린이집 — 앱 동작 v3.2.8
+ *  · v3.2.8: 숲속 동물 친구들(funsong) 9번 줄 사슴 전용 forest_deer(아기 사슴)·10번 줄 고슴도치 전용 forest_hedgehog(아기 고슴도치) 2동작 추가 — 나머지 14줄·가사·음원 불변.
  *  · v3.2.7: 숲속 동물 친구들 율동송(funsong) 숲속동물 전용 율동 6동작(forest_*)으로 공용 클립 완전 교체 — 1차 5곡 전부 전용 율동 100%.
  *  · v3.2.6: 차 조심 길 조심(road) 교통안전 전용 율동 6동작(road_*)으로 공용 클립 완전 교체.
  *  · v3.2.5: 아기 공룡 쿵쿵쿵(dino) 3동작(dino_tail·dino_chomp·dino_splash) 재생성 — 하늘이 꼬리 소품 제거·풀 없는 흉내 율동·맨발 물장구+운동화 잔디 정리, dino_chomp 말풍선 문구 수정.
@@ -1119,7 +1120,7 @@
    * (= 같은 JS 실행, 같은 프레임)에 율동 클립과 율동 포인트를 함께 바꾼다.
    * → 가사 하이라이트 ↔ 율동 전환 오차 0.00초.
    */
-  var DANCE_QV = '?v=3.2.7';
+  var DANCE_QV = '?v=3.2.8';
   var danceVideo = $('#danceVideo');
   var danceToggle = $('#danceToggle');
   var danceBubble = $('#danceBubble');
