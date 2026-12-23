@@ -5,7 +5,7 @@
 상황별 동화와 노래를 한글·영어로 골라 보는 **초경량 정적 웹 놀이터**입니다.
 정적 HTML/CSS/JS만 사용하며, 선생님 인사는 8초짜리 가벼운 수채화 인사 영상(`assets/teacher_hello.mp4`, 무음·720×960·약 0.7MB)으로 동작합니다.
 
-## 화면 흐름 (v3.2.3)
+## 화면 흐름 (v3.2.4)
 1. **대문** — 파스텔 어린이집 나무문 + `🚪 똑똑, 문 열기` 버튼 (문이 좌우로 열림)
 2. **선생님 인사** — 부드러운 수채화 인사 영상(손 흔들기·미소) + `audio/teacher_hello.mp3` 나레이션 + 말풍선 페이드인 후 자동으로 허브로 이동
 3. **허브** — 4대 놀이 코너 카드(각 `10개`/`10곡`) + 하단 **`🎪 놀이방`** 카드
@@ -17,6 +17,15 @@
    - ⭕ **안전 OX 퀴즈**: 기존 안전동화·안전동요 기반 12문제. O/X 선택 즉시 정답·해설 표시, 정답 시 칭찬 스티커 +1
    - ⭐ **칭찬 스티커판**: 동화·동요 완청, OX 퀴즈 정답 시 도장 적립(localStorage 영구 저장). 도장 그리드 + 받은 내역 + 초기화(2단계 확인)
    - 👏 **리듬·박수 놀이**: 짝짝짝 박수·북·탬버린 패드, 7음 실로폰 건반, 손유희 챈트 2종(`머리 어깨 무릎 발`, `곰 세 마리`) 자동 재생/박자 탭 + 바운스 피드백 (Web Audio 합성)
+
+## v3.2.4 변경 — 🦖 아기 공룡 쿵쿵쿵 공룡 전용 율동 6동작
+- 공용 클립(`stomp`·`sway`·`clap`·`wave`·`jump`)을 돌려 쓰던 `🦖 아기 공룡 쿵쿵쿵`(`dino`) 1곡을 **공룡 전용 수채화 클립 6종**으로 완전히 교체했습니다.
+  `dino_stomp` 한 발 높이 쿵쿵쿵 공룡 걸음 · `dino_tail` 엉덩이를 살짝 돌려 연두 공룡 꼬리 소품 살랑살랑 · `dino_chomp` 두 팔을 큰 입처럼 벌렸다 닫으며 풀을 냠냠 · `dino_jump` 양손을 머리 위로 번쩍 들고 폴짝 점프 · `dino_fly` 양팔을 옆으로 활짝 펴 익룡처럼 펄럭펄럭 · `dino_splash` 초원 옆 얕은 파스텔 연못에서 첨벙첨벙 물장구
+- 욕실 시리즈(tb_*·hw_*)와 분위기가 확연히 다른 **초록빛 공룡 초원** 배경(파스텔 풀밭·둥근 언덕·멀리 작은 화산·구름, `cover_fun_dino.webp` 참고)에서 수채화 캐릭터(하늘이)가 작고 귀여운 연두빛 아기 공룡 친구와 함께 율동합니다. 기준 키 비주얼 1장을 만든 뒤 같은 이미지를 편집해 6동작의 그림체·캐릭터·배경을 일관되게 맞췄습니다.
+- 클립 규격은 기존과 동일: `assets/dance_dino_*.mp4`(무음·4초 루프·720×406·H.264 Main `yuv420p` `+faststart`, 각 256~410KB) + 포스터 `assets/dance_dino_*.webp`(720×406, 약 34~37KB).
+- `js/data.js`의 `danceClips`에 `dino_*` 6종을 추가하고, `dino` 곡의 `dance.cues` 16줄을 전용 동작으로 다시 매핑했습니다(0·4·11·12번 공룡 걸음 `dino_stomp`, 1·5·13번 꼬리 `dino_tail`, 2·3번 냠냠 큰 입 `dino_chomp`, 6·7·14·15번 폴짝 `dino_jump`, 8·9번 날개 `dino_fly`, 10번 물장구 `dino_splash`). 한/영 말풍선(`point`) 문구도 각 줄 가사에 맞게 다듬었습니다. `times`/`timesEn` 시간표와 `sections` 가사, 음원 URL은 **그대로** 유지해 60fps 1:1 싱크를 건드리지 않았습니다. 다른 곡(`toothbrush`·`handwash`·`road`·`funsong`)의 율동은 그대로입니다.
+- 버전: `version.json`, `index.html`, `js/app.js`(`DANCE_QV = '?v=3.2.4'`), `README.md`를 `v3.2.4`으로 올렸습니다. v3.2.2에서 5곡 MP3에 붙인 `?v=3.2.2`는 그대로 둡니다.
+- 검증: Playwright 390×844 모바일에서 라이브 `https://kids.hancum.com/`의 `dino`를 한국어·영어 모드로 처음부터 끝까지 실시간 재생해, 16줄 전환마다 공룡 전용 클립 6종이 정상 응답(포스터 webp HTTP 200 · 영상 mp4 HTTP 200/206 Range 스트리밍)으로 실제 재생되고(가사·율동 전환 오차 최대 0.02초) 콘솔 에러 0건임을 확인했습니다.
 
 ## v3.2.3 변경 — 🧼 보글보글 손 씻기송 손 씻기 전용 율동 6동작
 - 공용 클립(`wash`·`clap`·`wave`)을 돌려 쓰던 `🧼 보글보글 손 씻기송`(`handwash`) 1곡을 **손 씻기 전용 수채화 클립 6종**으로 완전히 교체했습니다.
@@ -75,7 +84,7 @@
   1. 🚦 보글보글 손 씻기송 (`handwash`) — v3.2.3에서 손 씻기 전용 6동작(hw_*)으로 교체
   2. 🚦 치카치카 반짝반짝 (`toothbrush`) — v3.2.1에서 양치 전용 6동작(tb_*)으로 교체
   3. 🚦 차 조심 길 조심 (`road`, "횡단보도 초록 불에 손을 번쩍" 구간) — look·sway·wave
-  4. 🎵 아기 공룡 쿵쿵쿵 (`dino`) — stomp·sway·clap·wave·jump
+  4. 🎵 아기 공룡 쿵쿵쿵 (`dino`) — v3.2.4에서 공룡 전용 6동작(dino_*)으로 교체
   5. 🎵 숲속 동물 친구들 율동송 (`funsong`) — jump·sway·clap·wave
 - **율동 포인트 말풍선**: 영상 아래 말풍선이 현재 가사 줄에 맞는 율동 포인트를 보여 줍니다(한/영 지원, 예: `양손을 보글보글 비벼요!` / `Rub your palms together!`). 노래 시작 전에는 `준비됐나요? 같이 율동해요!`를 보여 줍니다.
 - **보호 유지**: 율동 `<video>`에도 `pointer-events:none`, `contextmenu`·`dragstart` 차단, `controlsList="nodownload noplaybackrate"`, `disablePictureInPicture`, 워터마크·저작권 표기를 그대로 적용했습니다.
@@ -140,12 +149,12 @@ css/style.css         디자인·반응형(데스크톱 1280×800 / 모바일 39
 js/data.js            콘텐츠 데이터 v3 ({ko,en} 텍스트, audio:{ko,en}, i18n, playroom)
 js/player.js          단일 전역 오디오 컨트롤러 (KidsPlayer)
 js/app.js             화면 전환·목록·플립북·언어 전환·가사 싱크·미니 플레이어·슬립·키즈 락·놀이방 4종
-assets/               그림·영상 (door.png, teacher_*.webp, teacher_hello.mp4, dance_<동작>.mp4·webp(공용 8동작 + 치카치카 전용 tb_* 6동작 + 손 씻기 전용 hw_* 6동작),
+assets/               그림·영상 (door.png, teacher_*.webp, teacher_hello.mp4, dance_<동작>.mp4·webp(공용 8동작 + 치카치카 전용 tb_* 6동작 + 손 씻기 전용 hw_* 6동작 + 공룡 전용 dino_* 6동작),
                       card_*.webp, card_playroom.svg, story_{id}_{컷}.webp, cover_{safety|fun|lullaby}_{id}.webp)
 audio/                음성·동요·자장가 41종 (한국어 원본)
 audio/en/             영어 전용 음성 41종 (teacher_hello 1 + story_* 10 + safety/fun/lullaby_* 30)
 CNAME                 kids.hancum.com
-version.json          버전 정보 (3.2.3)
+version.json          버전 정보 (3.2.4)
 ```
 
 ## ➕ 앞으로 편수 늘리기 (확장 방법)

@@ -1,4 +1,4 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.3)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.4)
  * 20년 차 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터
  * 4대 코너 × 10개 = 40가지 콘텐츠 + 한/영 전환(ko/en) + 놀이방 4종.
  *
@@ -12,10 +12,11 @@
  *   - lists.*: { id, emoji, title, situation, cover, coverAlt, note, audio, times:[줄 시작 초], timesEn:[영어 줄 시작 초], sections:[{tag, lines:[{ko,en}]}] }
  *     (v3.2.0: 영어 버전은 audio/en/... 와 영어 보컬에 맞춘 timesEn을 사용)
  *     (times는 sections의 모든 가사를 한 줄로 펼친 순서와 1:1 — 실제로 안 불린 줄은 null)
- *   - danceClips: 범용 율동 클립 8동작 + 치카치카 전용 6동작(tb_*) + 손 씻기 전용 6동작(hw_*) (무음 4초 루프 mp4 + 포스터 webp + ko/en 라벨)
+ *   - danceClips: 범용 율동 클립 8동작 + 치카치카 전용 6동작(tb_*) + 손 씻기 전용 6동작(hw_*) + 공룡 전용 6동작(dino_*) (무음 4초 루프 mp4 + 포스터 webp + ko/en 라벨)
  *     (v3.2.1: toothbrush 곡은 양치 전용 6동작 tb_squeeze/updown/molar/tongue/rinse/sparkle로 완전 교체)
  *     (v3.2.2: 사용자(사모님) 직접 수정 가사 5곡 반영 — toothbrush·seatbelt·stranger·momhug·fire119, 두 AI 목소리로 음원 재생성)
  *     (v3.2.3: handwash 곡은 손 씻기 전용 6동작 hw_soap/palms/back/nails/rinse/towel로 완전 교체)
+ *     (v3.2.4: dino 곡은 공룡 전용 6동작 dino_stomp/tail/chomp/jump/fly/splash로 완전 교체)
  *   - lists.*.dance.cues: 가사 줄과 1:1인 율동 [{ action, point:{ko,en} }] (v3.1.0 — 활성 가사 줄 전환과 같은 프레임에 전환)
  *   - i18n: 화면 UI 문구 ko/en
  *   - playroom: 사운드보드(soundboard) · 안전 OX 퀴즈(quiz) · 리듬/박수(rhythm)
@@ -23,7 +24,7 @@
  * 모든 그림·노래·낭독은 이 사이트를 위해 새로 만든 자체 창작물입니다.
  */
 window.KIDS_DATA = {
-  "version": "3.2.3",
+  "version": "3.2.4",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -3302,115 +3303,115 @@ window.KIDS_DATA = {
         "dance": {
           "cues": [
             {
-              "action": "stomp",
+              "action": "dino_stomp",
               "point": {
-                "ko": "쿵쿵쿵! 공룡처럼 걸어요",
-                "en": "Stomp, stomp like a dino!"
+                "ko": "한 발 높이! 쿵쿵쿵 공룡 걸음",
+                "en": "Lift a foot high, stomp, stomp, stomp!"
               }
             },
             {
-              "action": "sway",
+              "action": "dino_tail",
               "point": {
-                "ko": "꼬리를 살랑살랑~",
-                "en": "Wiggle, wiggle your tail!"
+                "ko": "꼬리 살랑살랑~ 흔들흔들!",
+                "en": "Swish, swish your dino tail!"
               }
             },
             {
-              "action": "clap",
+              "action": "dino_chomp",
               "point": {
-                "ko": "큰 입 벌려 냠냠냠!",
-                "en": "Open wide, chomp, chomp, chomp!"
+                "ko": "팔을 활짝! 큰 입 벌려 냠냠냠!",
+                "en": "Open wide and chomp, chomp, chomp!"
               }
             },
             {
-              "action": "clap",
+              "action": "dino_chomp",
               "point": {
-                "ko": "냠냠, 맛있는 풀!",
-                "en": "Munching tasty green grass!"
+                "ko": "냠냠냠, 맛있는 초록 풀!",
+                "en": "Yum yum, tasty green grass!"
               }
             },
             {
-              "action": "stomp",
+              "action": "dino_stomp",
               "point": {
-                "ko": "쿵쿵쿵 아기 공룡!",
+                "ko": "쿵쿵쿵! 아기 공룡!",
                 "en": "Stomp, stomp, baby dino!"
               }
             },
             {
-              "action": "sway",
+              "action": "dino_tail",
               "point": {
-                "ko": "같이 신나게 춤을 춰요!",
-                "en": "Let's dance together!"
+                "ko": "꼬리 살랑살랑 같이 춤을 춰요!",
+                "en": "Wiggle your tail and dance together!"
               }
             },
             {
-              "action": "wave",
+              "action": "dino_jump",
               "point": {
-                "ko": "손을 높이 흔들어요!",
-                "en": "Wave your hands up high!"
+                "ko": "양손을 머리 위로 번쩍!",
+                "en": "Hands up high above your head!"
               }
             },
             {
-              "action": "jump",
+              "action": "dino_jump",
               "point": {
-                "ko": "발 구르고 폴짝!",
-                "en": "Stomp your feet and jump!"
+                "ko": "발을 구르며 폴짝 뛰어요!",
+                "en": "Stomp your feet and jump up high!"
               }
             },
             {
-              "action": "wave",
+              "action": "dino_fly",
               "point": {
-                "ko": "날개 펴고 날아요!",
-                "en": "Spread your wings and fly!"
+                "ko": "양팔 활짝! 익룡처럼 날아요!",
+                "en": "Arms out wide, flap, flap, fly!"
               }
             },
             {
-              "action": "wave",
+              "action": "dino_fly",
               "point": {
-                "ko": "익룡 친구 반가워!",
-                "en": "Hello, pterodactyl friend!"
+                "ko": "익룡 친구 반가워~ 펄럭펄럭!",
+                "en": "Hello, pterodactyl friend! Flap, flap!"
               }
             },
             {
-              "action": "stomp",
+              "action": "dino_splash",
               "point": {
-                "ko": "첨벙첨벙! 물속에서 쿵쿵",
-                "en": "Splash, splash in the water!"
+                "ko": "연못에서 첨벙첨벙! 물장구 쳐요!",
+                "en": "Splash, splash in the little pond!"
               }
             },
             {
-              "action": "clap",
+              "action": "dino_stomp",
               "point": {
-                "ko": "공룡 가족 모두 모여!",
-                "en": "All the dino family gather round!"
+                "ko": "쿵쿵쿵! 공룡 가족 모두 모여!",
+                "en": "Stomp, stomp! All the dino family gather round!"
               }
             },
             {
-              "action": "stomp",
+              "action": "dino_stomp",
               "point": {
-                "ko": "쿵쿵쿵 아기 공룡!",
+                "ko": "쿵쿵쿵! 아기 공룡!",
                 "en": "Stomp, stomp, baby dino!"
               }
             },
             {
-              "action": "sway",
+              "action": "dino_tail",
               "point": {
-                "ko": "같이 신나게 춤을 춰요!",
-                "en": "Let's dance together!"
+                "ko": "꼬리 살랑살랑 같이 춤을 춰요!",
+                "en": "Wiggle your tail and dance together!"
               }
             },
             {
-              "action": "wave",
+              "action": "dino_jump",
               "point": {
-                "ko": "손을 높이 흔들어요!",
-                "en": "Wave your hands up high!"
+                "ko": "양손을 머리 위로 번쩍!",
+                "en": "Hands up high above your head!"
               }
             },
             {
-              "action": "jump",
+              "action": "dino_jump",
               "point": {
-                "ko": "발 구르고 폴짝!",
-                "en": "Stomp your feet and jump!"
+                "ko": "발을 구르며 폴짝 뛰어요!",
+                "en": "Stomp your feet and jump up high!"
               }
             }
           ]
@@ -6921,6 +6922,54 @@ window.KIDS_DATA = {
       "label": {
         "ko": "수건으로 싹싹",
         "en": "Dry with a towel"
+      }
+    },
+    "dino_stomp": {
+      "src": "assets/dance_dino_stomp.mp4",
+      "poster": "assets/dance_dino_stomp.webp",
+      "label": {
+        "ko": "쿵쿵쿵 공룡 걸음",
+        "en": "Dino stomp walk"
+      }
+    },
+    "dino_tail": {
+      "src": "assets/dance_dino_tail.mp4",
+      "poster": "assets/dance_dino_tail.webp",
+      "label": {
+        "ko": "꼬리 살랑살랑",
+        "en": "Swish your tail"
+      }
+    },
+    "dino_chomp": {
+      "src": "assets/dance_dino_chomp.mp4",
+      "poster": "assets/dance_dino_chomp.webp",
+      "label": {
+        "ko": "냠냠 큰 입",
+        "en": "Chomp, chomp, chomp"
+      }
+    },
+    "dino_jump": {
+      "src": "assets/dance_dino_jump.mp4",
+      "poster": "assets/dance_dino_jump.webp",
+      "label": {
+        "ko": "폴짝 점프",
+        "en": "Jump up high"
+      }
+    },
+    "dino_fly": {
+      "src": "assets/dance_dino_fly.mp4",
+      "poster": "assets/dance_dino_fly.webp",
+      "label": {
+        "ko": "펄럭펄럭 날개",
+        "en": "Flap and fly"
+      }
+    },
+    "dino_splash": {
+      "src": "assets/dance_dino_splash.mp4",
+      "poster": "assets/dance_dino_splash.webp",
+      "label": {
+        "ko": "첨벙첨벙 물장구",
+        "en": "Splash in the pond"
       }
     }
   }
