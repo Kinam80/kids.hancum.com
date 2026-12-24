@@ -1,4 +1,4 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.9)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.10)
  * 20년 차 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터
  * 4대 코너 × 10개 = 40가지 콘텐츠 + 한/영 전환(ko/en) + 놀이방 4종.
  *
@@ -22,6 +22,7 @@
  *     (v3.2.7: forest 곡은 숲속동물 전용 6동작 forest_rabbit/bear/squirrel/owl/fox/jump로 완전 교체)
  *     (v3.2.8: funsong 9번 줄 forest_deer(아기 사슴)·10번 줄 forest_hedgehog(아기 고슴도치) 전용 2동작 추가 — 숲속동물 총 8동작)
  *     (v3.2.9: funsong 단체 컷 forest_jump를 하늘이+7친구(토끼·곰·다람쥐·부엉이·여우·아기 꽃사슴·아기 고슴도치) 전원이 모여 폴짝 점프하는 새 클립으로 교체)
+ *     (v3.2.10: 선생님 인사 영상 teacher_hello.mp4를 말하는 듯 입이 자연스럽게 열고 닫히는 새 영상으로 교체 — 가사·음원·율동 클립 불변)
  *   - lists.*.dance.cues: 가사 줄과 1:1인 율동 [{ action, point:{ko,en} }] (v3.1.0 — 활성 가사 줄 전환과 같은 프레임에 전환)
  *   - i18n: 화면 UI 문구 ko/en
  *   - playroom: 사운드보드(soundboard) · 안전 OX 퀴즈(quiz) · 리듬/박수(rhythm)
@@ -29,7 +30,7 @@
  * 모든 그림·노래·낭독은 이 사이트를 위해 새로 만든 자체 창작물입니다.
  */
 window.KIDS_DATA = {
-  "version": "3.2.9",
+  "version": "3.2.10",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
