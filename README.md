@@ -3,11 +3,11 @@
 **20년 차 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터**입니다.
 아이들이 문을 똑똑 두드리면 선생님이 플립북으로 반겨 주고, 네 가지 놀이 코너와 **놀이방**에서
 상황별 동화와 노래를 한글·영어로 골라 보는 **초경량 정적 웹 놀이터**입니다.
-정적 HTML/CSS/JS만 사용하며, 선생님 인사는 8초짜리 가벼운 수채화 인사 영상(`assets/teacher_hello.mp4`, 무음·720×960·약 0.9MB)으로 동작합니다.
+정적 HTML/CSS/JS만 사용하며, 선생님 인사는 수채화 인사 영상(무음·720×960·KO/EN 전용 립싱크 `assets/teacher_hello_ko.mp4`·`assets/teacher_hello_en.mp4`)으로 동작합니다.
 
-## 화면 흐름 (v3.2.10)
+## 화면 흐름 (v3.2.11)
 1. **대문** — 파스텔 어린이집 나무문 + `🚪 똑똑, 문 열기` 버튼 (문이 좌우로 열림)
-2. **선생님 인사** — 부드러운 수채화 인사 영상(손 흔들기·말하는 듯 입이 열고 닫히는 입 모양·미소) + `audio/teacher_hello.mp3` 나레이션 + 말풍선 페이드인 후 자동으로 허브로 이동
+2. **선생님 인사** — 손 흔들기 영상 + **음성 RMS 엔벨로프에 1:1로 잠긴 입 모양**(조용하면 다문 미소, 말소리 피크면 크게 벌림) + `audio/teacher_hello.mp3` 나레이션(SyncClock 60ms 잠금) + 말풍선 페이드인 후 자동으로 허브로 이동
 3. **허브** — 4대 놀이 코너 카드(각 `10개`/`10곡`) + 하단 **`🎪 놀이방`** 카드
 4. **상황별 목록** — 코너 카드를 누르면 10개 항목을 고르는 카드 목록
 5. **안전동화 (플립북)** — 컷 그림 + 자막 + 컷별 낭독 동기화 + 안전 약속 + `◀ 이전 동화 / 1/10 / 다음 동화 ▶` + 도구(재생 모드·슬립·키즈 락)
@@ -17,6 +17,19 @@
    - ⭕ **안전 OX 퀴즈**: 기존 안전동화·안전동요 기반 12문제. O/X 선택 즉시 정답·해설 표시, 정답 시 칭찬 스티커 +1
    - ⭐ **칭찬 스티커판**: 동화·동요 완청, OX 퀴즈 정답 시 도장 적립(localStorage 영구 저장). 도장 그리드 + 받은 내역 + 초기화(2단계 확인)
    - 👏 **리듬·박수 놀이**: 짝짝짝 박수·북·탬버린 패드, 7음 실로폰 건반, 손유희 챈트 2종(`머리 어깨 무릎 발`, `곰 세 마리`) 자동 재생/박자 탭 + 바운스 피드백 (Web Audio 합성)
+
+## v3.2.11 변경 — 🎯 골든 싱크 규격(4계층 · 목소리 마스터) + 선생님 인사 립싱크 1:1 잠금
+- 사용자 요청: "말소리랑 말소리가 더 빨라. 행동은 늦어. 안 맞아. 제발 좀 싱크 그거 좀 잡을 수 없어… 딱 체계화를 시켜 가지고 싱크가 딱 안 틀어지게 탁탁탁 정렬할 수는 없는 거야? 규격화 안 돼?" + "템플릿을 만들어 놔가지고 그걸 딱딱딱 끼워 넣게 해야 되는 거지" — 하나하나 손으로 맞추는 방식을 없애고, **목소리(`audio.currentTime`) 하나를 마스터 시계로 두고 글자 전환·글자 흐르는 색깔·율동/입모양이 모두 같은 타임라인에서 1:1로 잠기는 4계층 규격**을 만들었습니다.
+- **① 목소리(마스터)** — 새 `SyncClock` 헬퍼(`js/app.js`): ㉠ ready 게이트(영상 `readyState>=2` 또는 1.2초 타임아웃 뒤 오디오·영상을 같은 틱에 시작) ㉡ exact 모드(재생 시작 450ms 창에서 20ms 초과 시 시작 정렬 1회, 이후 `|video.currentTime - audio.currentTime| > 60ms`면 즉시 스냅·250ms 쿨다운) ㉢ follow 모드(율동 루프 클립은 준비되는 즉시 재생·오디오 재생/정지 추종). 인사(`#audioHello`+`#teacherVideo`)와 율동(`#globalAudio`+`#danceVideo`)이 같은 SyncClock을 씁니다.
+- **② 글자** — 기존 `times`/`timesEn` 그대로(줄 수 1:1·엄격 증가·음원 길이 이하). 레거시 null 10개(`handwash` 2·`seasons` 4·`cloudblanket` 1·`waves` 3)는 손대지 않고 검사기에서 WARN으로만 보고합니다.
+- **③ 글자 흐르는 색깔(카라오케 스윕)** — v3.2.11에서 새로 연결: 활성 가사 줄 안쪽을 `times[i]`부터 다음 유효 줄 시각(마지막 줄은 곡 끝)까지의 진행률만큼 왼쪽→오른쪽으로 칠합니다(`js/app.js updateLyricSweep()` → CSS 변수 `--ly-p` → `css/style.css .lyric-line .line-main` background-clip:text 그라데이션). 별도 타이머 없이 `audio.currentTime`으로 매 프레임 갱신하며, 줄이 바뀌지 않아도 진행되고 밤 테마(자장가) 색도 따로 맞췄습니다. 미지원 브라우저는 기존 줄 강조만 자동 폴백.
+- **④ 율동/입모양** — ㉠ 노래: 가사 줄 전환과 같은 JS 실행(같은 프레임)에서 `dance.cues[i].action` 클립 전환은 그대로, SyncClock(follow)로 클립 ready 즉시 재생. ㉡ 인사: 새 생성기 `scripts/build_teacher_lipsync.py`가 기존 로컬 프레임(`assets/teacher_base_8s.mp4` = v3.2.10 손흔들기 영상)만 재사용해(새 이미지·영상 생성 도구 0) **24fps RMS 음성 엔벨로프 → 입 3단계(다문 미소·벌린 미소·크게 벌림) 블렌드**를 만들고, 프레임마다 ECC 아핀 정합으로 고개 움직임(±20px·기울기 ±6°)을 따라가 입 주변만 교체합니다(손흔들기·눈깜빡임·호흡은 원본 그대로).
+  - 산출물: `assets/teacher_hello_ko.mp4` (720×960·24fps·140프레임 5.833초·무음 H.264 CRF26 faststart·692,594B) · `assets/teacher_hello_en.mp4` (109프레임 4.542초·603,025B) · `assets/teacher_hello.mp4` = KO 복사본 · `assets/teacher_lipsync_check.png`(파형·입 벌림 곡선·실제 프레임 대조).
+  - 베이스 8초 중 0~6.4초(손 흔들기~손 내리기)를 각 인사 음원 길이에 맞춰 선형 매핑 — KO는 1.10배·EN은 1.41배로 손 동작이 말과 함께 끝나고, 입은 조용한 구간에서 다문 미소로 닫힙니다.
+- **규격 파일(템플릿·문서·검사기)** — `templates/sync-template.json` (4계층을 한 마스터 타임라인에 나란히 놓은 단일 원본 스키마 + 실제 `teacher_hello`·`handwash`·`crosswalk` 예시 + 끼워 넣기 3단계) · `docs/SYNC_SPEC.md` (짧은 실무 규격서) · `scripts/check_sync.py` (배포 전 자동 검사: 인사 영상 길이=음원 길이·무음, 가사 줄 수=`times`/`timesEn`/`dance.cues` 1:1, 단조 증가, 음원 길이 초과, 파일 누락, 스윕 구간 — PASS/FAIL 종료 코드).
+- `js/data.js`: `teacher.helloVideo { ko, en }` 추가·`version 3.2.11` — 가사·음원·율동 클립·매핑·타이밍은 완전 불변입니다. `index.html`: 인사 영상 기본 src를 `assets/teacher_hello_ko.mp4?v=3.2.11`로, 언어 전환 시 KO/EN 전용 영상으로 즉시 교체·반대 언어 영상 미리 받기.
+- 버전: `version.json`, `index.html`, `js/app.js`(`DANCE_QV='?v=3.2.11'`·`TEACHER_QV='?v=3.2.11'`), `js/data.js`, `README.md`를 `v3.2.11`으로 올렸습니다.
+- 사전 검사(`python3 scripts/check_sync.py`): **RESULT: PASS** — 인사 KO 음원 5.830s↔영상 5.833s(Δ0.003s)·EN 4.530s↔4.542s(Δ0.012s)·무음 OK, 곡 30/30 PASS, 율동 있는 곡 5곡 cues 1:1·클립 파일 OK, 동화 10/10 PASS, 레거시 null 10개 WARN 4곡(수정 안 함).
 
 ## v3.2.10 변경 — 👩‍🏫 선생님 인사 영상(`teacher_hello.mp4`) 입 모양을 말하는 듯 열고 닫히게 수정
 - 사용자 요청을 반영했습니다: "이거 처음에 선생님이 말을 하잖아. 혹시 그 입 모양도 약간 뻥긋거리게 말하는 것처럼 수정해 줄 수 있니?" — 기존 영상은 손은 곱게 흔들지만 입이 닫힌 미소로 고정돼 있어 말하는 느낌이 없었습니다.
@@ -205,13 +218,16 @@ index.html            화면 전체 (대문·인사·허브·목록·동화·플
 css/style.css         디자인·반응형(데스크톱 1280×800 / 모바일 390×844 최적화)
 js/data.js            콘텐츠 데이터 v3 ({ko,en} 텍스트, audio:{ko,en}, i18n, playroom)
 js/player.js          단일 전역 오디오 컨트롤러 (KidsPlayer)
-js/app.js             화면 전환·목록·플립북·언어 전환·가사 싱크·미니 플레이어·슬립·키즈 락·놀이방 4종
-assets/               그림·영상 (door.png, teacher_*.webp, teacher_hello.mp4 — v3.2.10 말하는 입 모양으로 교체, dance_<동작>.mp4·webp(공용 8동작 + 치카치카 전용 tb_* 6동작 + 손 씻기 전용 hw_* 6동작 + 공룡 전용 dino_* 6동작 + 교통안전 전용 road_* 6동작 + 숲속동물 전용 forest_* 8동작 — v3.2.9 forest_jump 7친구 단체컷 교체),
+js/app.js             화면 전환·목록·플립북·언어 전환·가사 싱크·미니 플레이어·슬립·키즈 락·놀이방 4종·SyncClock(표준 싱크 엔진)·카라오케 스윕
+scripts/              build_teacher_lipsync.py(선생님 인사 음성 마스터 립싱크 생성기) · check_sync.py(배포 전 싱크 자동 검사)
+docs/SYNC_SPEC.md     싱크 규격서(골든 싱크 4계층 · 끼워 넣기 3단계)
+templates/sync-template.json  싱크 템플릿 스키마(4계층을 한 마스터 타임라인에)
+assets/               그림·영상 (door.png, teacher_*.webp, teacher_hello_ko.mp4·teacher_hello_en.mp4·teacher_hello.mp4(=KO 복사본)·teacher_base_8s.mp4·teacher_lipsync_check.png — v3.2.11 립싱크, dance_<동작>.mp4·webp(공용 8동작 + 치카치카 전용 tb_* 6동작 + 손 씻기 전용 hw_* 6동작 + 공룡 전용 dino_* 6동작 + 교통안전 전용 road_* 6동작 + 숲속동물 전용 forest_* 8동작 — v3.2.9 forest_jump 7친구 단체컷 교체),
                       card_*.webp, card_playroom.svg, story_{id}_{컷}.webp, cover_{safety|fun|lullaby}_{id}.webp)
 audio/                음성·동요·자장가 41종 (한국어 원본)
 audio/en/             영어 전용 음성 41종 (teacher_hello 1 + story_* 10 + safety/fun/lullaby_* 30)
 CNAME                 kids.hancum.com
-version.json          버전 정보 (3.2.10)
+version.json          버전 정보 (3.2.11)
 ```
 
 ## ➕ 앞으로 편수 늘리기 (확장 방법)

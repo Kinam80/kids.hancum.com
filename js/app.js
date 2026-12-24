@@ -1,4 +1,7 @@
-/* 우리들의 어린이집 — 앱 동작 v3.2.10
+/* 우리들의 어린이집 — 앱 동작 v3.2.11
+ *  · v3.2.11: 표준 싱크 규격(4계층: 목소리=마스터 → 글자 전환 → 글자 흐르는 색깔 → 율동/입모양) 적용.
+ *    SyncClock(ready 게이트 + 60ms 드리프트 스냅)으로 선생님 인사 립싱크(KO/EN 전용 영상)와 율동 클립을 잠그고,
+ *    가사 줄 카라오케 색 스윕을 audio.currentTime으로 구동 — 가사·음원·율동 클립 내용 불변.
  *  · v3.2.10: 선생님 인사 영상(assets/teacher_hello.mp4)을 손 흔들기와 함께 말하는 듯 입이 자연스럽게 열고 닫히는 새 영상으로 교체 — 가사·음원·율동 클립 불변.
  *  · v3.2.9: 숲속 동물 친구들(funsong) 단체 컷 forest_jump를 하늘이+7친구(토끼·곰·다람쥐·부엉이·여우·아기 꽃사슴·아기 고슴도치) 전원이 모여 폴짝 점프하는 새 클립으로 교체 — 가사·음원·16줄 매핑 불변.
  *  · v3.2.8: 숲속 동물 친구들(funsong) 9번 줄 사슴 전용 forest_deer(아기 사슴)·10번 줄 고슴도치 전용 forest_hedgehog(아기 고슴도치) 2동작 추가 — 나머지 14줄·가사·음원 불변.
@@ -56,6 +59,127 @@
     locked: false,
     sleepOpen: false,
     stickerAwardedForLoad: false
+  };
+
+  /* =========================================================
+     v3.2.11 표준 싱크 엔진 — SyncClock (목소리 = 마스터 시계)
+     규격: docs/SYNC_SPEC.md · templates/sync-template.json
+       · ready 게이트: 영상 readyState>=2(또는 1.2초 타임아웃)까지 기다렸다가 오디오·영상 같은 틱에 시작
+       · exact  모드(립싱크): |video.currentTime - audio.currentTime| > 0.06초면 영상을 오디오에 스냅
+       · follow 모드(율동 루프): 클립이 준비되는 즉시 재생, 재생/정지는 오디오를 따름
+     ========================================================= */
+  var SYNC_SNAP_THRESHOLD = 0.06;   // 60ms — 이 이상 벌어지면 영상을 오디오에 스냅
+  var SYNC_START_ALIGN_THRESHOLD = 0.02; // 20ms — 재생 시작 450ms 창 안에서만 적용
+  var SYNC_START_ALIGN_WINDOW = 450;     // ms — 시작 정렬 창(모바일 play() 지연 편차 상쇄)
+  var SYNC_SNAP_COOLDOWN = 250;     // ms — 스냅 직후 연속 시크 방지
+  var SYNC_READY_TIMEOUT = 1200;    // ms — 느린 네트워크에서도 오디오를 무한 대기시키지 않음
+  var SYNC_SETTLE_MS = 180;         // ms — 스냅 직후 시크가 반영되는 동안은 드리프트 통계에서 제외
+
+  function nowMs() {
+    return (window.performance && performance.now) ? performance.now() : Date.now();
+  }
+  function SyncClock(video, audio, mode) {
+    this.video = video;
+    this.audio = audio;
+    this.mode = mode || 'exact';
+    this.rafId = 0;
+    this.token = 0;
+    this.readyTimer = null;
+    this.lastSnapAt = 0;
+    this.startedAt = 0;
+    this.onBlocked = null;
+    this.stats = { samples: 0, maxDrift: 0, snaps: 0, lastDrift: 0, starts: 0, settlingSkipped: 0 };
+  }
+  SyncClock.prototype.ready = function () { return !!(this.video && this.video.readyState >= 2); };
+  SyncClock.prototype.cancel = function () {
+    this.token++;
+    if (this.readyTimer) { clearTimeout(this.readyTimer); this.readyTimer = null; }
+    if (this.rafId) { cancelAnimationFrame(this.rafId); this.rafId = 0; }
+  };
+  SyncClock.prototype.pause = function (reset) {
+    this.cancel();
+    try { if (this.video) this.video.pause(); } catch (e) {}
+    if (reset && this.video) { try { this.video.currentTime = 0; } catch (e) {} }
+  };
+  /** exact 모드: 영상이 준비(readyState>=2 또는 타임아웃)되면 오디오·영상을 같은 틱에 시작하고 60ms 잠금 루프를 건다. */
+  SyncClock.prototype.start = function () {
+    var self = this, v = this.video, a = this.audio;
+    if (!v || !a) return false;
+    this.cancel();
+    var my = this.token;
+    function go() {
+      if (my !== self.token) return;
+      if (self.readyTimer) { clearTimeout(self.readyTimer); self.readyTimer = null; }
+      try { v.removeEventListener('loadeddata', go); v.removeEventListener('canplay', go); } catch (e) {}
+      try { v.muted = true; v.defaultMuted = true; v.playsInline = true; } catch (e) {}
+      if (self.mode === 'exact') { try { v.currentTime = a.currentTime || 0; } catch (e) {} self.startedAt = nowMs(); }
+      try { var vp = v.play(); if (vp && typeof vp.catch === 'function') vp.catch(function () {}); } catch (e) {}
+      try {
+        var ap = a.play();
+        if (ap && typeof ap.catch === 'function') ap.catch(function () { if (self.onBlocked) self.onBlocked(); });
+      } catch (e) {}
+      self.stats.starts++;
+      if (self.mode === 'exact') self.loop();
+    }
+    if (this.ready()) { go(); return true; }
+    try { v.addEventListener('loadeddata', go); v.addEventListener('canplay', go); } catch (e) {}
+    this.readyTimer = setTimeout(go, SYNC_READY_TIMEOUT);
+    return true;
+  };
+  /** follow 모드: 오디오는 이미 재생 중. 영상만 준비되는 즉시 재생한다(루프 클립의 자체 타임라인 유지). */
+  SyncClock.prototype.follow = function () {
+    var self = this, v = this.video;
+    if (!v) return;
+    this.cancel();
+    var my = this.token;
+    function go() {
+      if (my !== self.token) return;
+      if (self.readyTimer) { clearTimeout(self.readyTimer); self.readyTimer = null; }
+      try { v.removeEventListener('loadeddata', go); v.removeEventListener('canplay', go); } catch (e) {}
+      try { v.muted = true; v.defaultMuted = true; v.playsInline = true; } catch (e) {}
+      try { var vp = v.play(); if (vp && typeof vp.catch === 'function') vp.catch(function () {}); } catch (e) {}
+      self.stats.starts++;
+    }
+    if (this.ready()) { go(); return; }
+    try { v.addEventListener('loadeddata', go); v.addEventListener('canplay', go); } catch (e) {}
+    this.readyTimer = setTimeout(go, SYNC_READY_TIMEOUT);
+  };
+  SyncClock.prototype.loop = function () {
+    var self = this;
+    if (this.rafId) return;
+    function tick() {
+      self.rafId = 0;
+      var v = self.video, a = self.audio;
+      if (!v || !a || self.mode !== 'exact') return;
+      if (a.paused || a.ended) return;
+      var now = nowMs();
+      if (v.readyState >= 2) {
+        var d = Math.abs((v.currentTime || 0) - (a.currentTime || 0));
+        if (now - self.lastSnapAt < SYNC_SETTLE_MS) {
+          self.stats.settlingSkipped++;          // 방금 스냅한 시크가 반영되는 중
+        } else {
+          self.stats.samples++;
+          self.stats.lastDrift = d;
+          if (d > self.stats.maxDrift) self.stats.maxDrift = d;
+          // 시작 정렬: 재생 시작 후 450ms 창 안에서는 20ms 넘게 벌어지면 맞춘다(모바일 play() 지연 편차 상쇄)
+          var inStart = (now - self.startedAt) < SYNC_START_ALIGN_WINDOW;
+          var thr = inStart ? SYNC_START_ALIGN_THRESHOLD : SYNC_SNAP_THRESHOLD;
+          var wait = inStart ? SYNC_SETTLE_MS : SYNC_SNAP_COOLDOWN;
+          if (d > thr && (now - self.lastSnapAt) > wait) {
+            try { v.currentTime = a.currentTime || 0; } catch (e) {}
+            self.lastSnapAt = now;
+            self.stats.snaps++;
+          }
+        }
+        // 영상이 준비됐는데 멈춰 있으면(모바일 버퍼링 자가 복구) 오디오 시점으로 맞춰 다시 재생
+        if (v.paused) {
+          try { v.currentTime = a.currentTime || 0; } catch (e) {}
+          try { var vp = v.play(); if (vp && typeof vp.catch === 'function') vp.catch(function () {}); } catch (e) {}
+        }
+      }
+      self.rafId = requestAnimationFrame(tick);
+    }
+    this.rafId = requestAnimationFrame(tick);
   };
 
   /* =========================================================
@@ -368,7 +492,8 @@
     if (typeof P.setLang === 'function') P.setLang(lang);
     applyStaticI18n();
     renderCurrentForLang();
-    if (currentView === 'intro') startIntro();   // v3.2.0: 인사 화면에서 언어를 바꾸면 그 언어 인사 음원으로 다시 재생
+    warmTeacherVideo();   // v3.2.11: 바뀐 언어 인사 영상을 준비(반대 언어도 캐시에 워밍)
+    if (currentView === 'intro') startIntro();   // v3.2.0: 인사 화면에서 언어를 바꾸면 그 언어 인사 음원·립싱크 영상으로 다시 재생
     showToast(lang === 'en' ? '🌍 English mode' : '🌍 한국어 모드', 1600);
   }
 
@@ -435,15 +560,53 @@
   doorStage.addEventListener('click', openDoor);
 
   /* =========================================================
-     2. 선생님 인사 (부드러운 인사 영상 + 나레이션)
+     2. 선생님 인사 (v3.2.11: 음성 마스터 립싱크 영상 + SyncClock 잠금)
      ========================================================= */
   var audioHello = $('#audioHello');
   var teacherVideo = $('#teacherVideo');
   var introLine1 = $('#introLine1');
   var introLine2 = $('#introLine2');
   var autoHubTimer = null, fallbackTimer = null, line2Timer = null;
+  var TEACHER_QV = '?v=3.2.11';          // v3.2.11 립싱크 영상 캐시버스팅
+  var teacherClock = (audioHello && teacherVideo) ? new SyncClock(teacherVideo, audioHello, 'exact') : null;
+  var teacherWarm = null;                 // 반대 언어 영상 미리 받기용 숨은 엘리먼트
 
+  function teacherVideoSrcFor(lang) {
+    var hv = (D.teacher && D.teacher.helloVideo) || {};
+    if (lang === 'en') return hv.en || hv.ko || 'assets/teacher_hello_ko.mp4';
+    return hv.ko || hv.en || 'assets/teacher_hello_ko.mp4';
+  }
+  function setTeacherVideoSrc(src) {
+    if (!teacherVideo || !src) return;
+    var full = src + TEACHER_QV;
+    if (teacherVideo.dataset.srcFull === full) return;
+    teacherVideo.dataset.srcFull = full;
+    teacherVideo.dataset.lang = (src.indexOf('_en') >= 0 ? 'en' : 'ko');
+    teacherVideo.setAttribute('src', full);
+    try { teacherVideo.load(); } catch (e) {}
+  }
+  function warmTeacherVideo() {
+    // 현재 언어는 #teacherVideo가 미리 받고, 반대 언어는 숨은 엘리먼트로 미리 받아 캐시에 올린다.
+    if (teacherVideo && currentView !== 'intro') setTeacherVideoSrc(teacherVideoSrcFor(state.lang));
+    var other = teacherVideoSrcFor(state.lang === 'en' ? 'ko' : 'en');
+    if (!other) return;
+    var full = other + TEACHER_QV;
+    if (!teacherWarm) {
+      try {
+        teacherWarm = document.createElement('video');
+        teacherWarm.muted = true; teacherWarm.defaultMuted = true; teacherWarm.playsInline = true;
+        teacherWarm.preload = 'auto'; teacherWarm.setAttribute('aria-hidden', 'true');
+      } catch (e) { teacherWarm = null; return; }
+    }
+    if (teacherWarm.dataset.srcFull !== full) {
+      teacherWarm.dataset.srcFull = full;
+      teacherWarm.setAttribute('src', full);
+      try { teacherWarm.load(); } catch (e) {}
+    }
+  }
   function playTeacherVideo() {
+    // v3.2.11: 재생은 SyncClock.start()가 음원·영상을 같은 틱에 잠가서 시작한다.
+    if (teacherClock) { teacherClock.start(); return; }
     if (!teacherVideo) return;
     try {
       teacherVideo.muted = true;
@@ -455,6 +618,7 @@
     } catch (e) {}
   }
   function pauseTeacherVideo(reset) {
+    if (teacherClock) { teacherClock.pause(reset); return; }
     if (!teacherVideo) return;
     try {
       teacherVideo.pause();
@@ -478,7 +642,8 @@
     try { if (!P.audioEl.paused) P.pause(); } catch (e) {}
     introLine1.classList.remove('show');
     introLine2.classList.remove('show');
-    playTeacherVideo();
+    // v3.2.11: 선택 언어의 립싱크 전용 영상(무음)과 인사 음원을 한 마스터 시계로 잠근다
+    setTeacherVideoSrc(teacherVideoSrcFor(state.lang));
     // v3.2.0: 선택한 언어(KR|EN)에 맞는 선생님 인사 음원
     var helloAudioMap = (D.teacher && D.teacher.helloAudio) || {};
     var helloSrc = (state.lang === 'en' ? (helloAudioMap.en || helloAudioMap.ko) : helloAudioMap.ko) || 'audio/teacher_hello.mp3';
@@ -489,11 +654,17 @@
     try { audioHello.currentTime = 0; } catch (e) {}
     requestAnimationFrame(function () { introLine1.classList.add('show'); });
     line2Timer = setTimeout(function () { introLine2.classList.add('show'); }, 950);
-    var p = audioHello.play();
-    if (p && typeof p.catch === 'function') {
-      p.catch(function () {
-        if (currentView === 'intro') showToast(t('toast.introSound'));
-      });
+    if (teacherClock) {
+      // ready 게이트: 영상 readyState>=2(또는 1.2초) 후 오디오·영상 같은 틱 시작 + 60ms 드리프트 스냅
+      teacherClock.onBlocked = function () { if (currentView === 'intro') showToast(t('toast.introSound')); };
+      teacherClock.start();
+    } else {
+      var p = audioHello.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(function () {
+          if (currentView === 'intro') showToast(t('toast.introSound'));
+        });
+      }
     }
     fallbackTimer = setTimeout(function () { if (currentView === 'intro') finishIntro(); }, 7600);
   }
@@ -509,6 +680,17 @@
     autoHubTimer = setTimeout(function () { if (currentView === 'intro') goTo('hub'); }, 1050);
   }
   audioHello.addEventListener('ended', function () { if (currentView === 'intro') finishIntro(); });
+  // v3.2.11: 오디오가 버퍼링으로 멈추면 영상도 즉시 멈추고, 다시 재생되면 같은 시점으로 붙여 재생
+  audioHello.addEventListener('waiting', function () {
+    if (currentView === 'intro' && teacherVideo) { try { teacherVideo.pause(); } catch (e) {} }
+  });
+  audioHello.addEventListener('playing', function () {
+    if (currentView !== 'intro' || !teacherVideo || !teacherClock) return;
+    if (teacherVideo.paused && !audioHello.ended) {
+      try { teacherVideo.currentTime = audioHello.currentTime || 0; } catch (e) {}
+      try { var vp = teacherVideo.play(); if (vp && typeof vp.catch === 'function') vp.catch(function () {}); } catch (e) {}
+    }
+  });
   audioHello.addEventListener('timeupdate', function () {
     if (currentView === 'intro' && audioHello.currentTime > 1.15) introLine2.classList.add('show');
   });
@@ -1122,8 +1304,9 @@
    * (= 같은 JS 실행, 같은 프레임)에 율동 클립과 율동 포인트를 함께 바꾼다.
    * → 가사 하이라이트 ↔ 율동 전환 오차 0.00초.
    */
-  var DANCE_QV = '?v=3.2.10';
+  var DANCE_QV = '?v=3.2.11';
   var danceVideo = $('#danceVideo');
+  var danceClock = (danceVideo && P.audioEl) ? new SyncClock(danceVideo, P.audioEl, 'follow') : null;
   var danceToggle = $('#danceToggle');
   var danceBubble = $('#danceBubble');
   var danceBubbleText = $('#danceBubbleText');
@@ -1144,6 +1327,7 @@
 
   function pauseDanceVideo() {
     if (!danceVideo) return;
+    if (danceClock) { danceClock.pause(false); return; }
     try { danceVideo.pause(); } catch (e) {}
   }
 
@@ -1153,7 +1337,9 @@
     var s = P.getState();
     var shouldPlay = s.kind === 'song' && s.playing && !s.ended;
     if (shouldPlay) {
-      try { var vp = danceVideo.play(); if (vp && typeof vp.catch === 'function') vp.catch(function () {}); } catch (e) {}
+      // v3.2.11 SyncClock(follow): 클립이 준비(readyState>=2)되는 즉시 재생 — 음원이 클립보다 앞서 달리지 않는다
+      if (danceClock) danceClock.follow();
+      else { try { var vp = danceVideo.play(); if (vp && typeof vp.catch === 'function') vp.catch(function () {}); } catch (e) {} }
     } else {
       pauseDanceVideo();
     }
@@ -1212,6 +1398,7 @@
       danceVideo.dataset.action = cue.action;
       danceVideo.dataset.song = item.id;
       danceVideo.poster = clip.poster + DANCE_QV;
+      if (danceClock) danceClock.pause(true);   // 이전 클립의 대기 중 시작 예약 취소
       danceVideo.src = clip.src + DANCE_QV;
       try { danceVideo.load(); } catch (e) {}
     } else if (ready && prev >= 0) {
@@ -1264,6 +1451,7 @@
     songLineEls = [];
     lastHiEls = null;
     lastHiIdx = -1;
+    sweepEl = null;
     var timesSrc = songTimesOf(item);
     var flat = 0;
     item.sections.forEach(function (sec) {
@@ -1341,11 +1529,38 @@
     return idx;
   }
 
+  /* v3.2.11 규격 3계층: 글자 흐르는 색깔(카라오케 스윕)
+   * 활성 줄 안쪽을 times[i] → times[i+1](마지막 줄은 곡 끝) 진행 비율만큼 왼쪽→오른쪽으로 칠한다.
+   * 진행률은 오직 audio.currentTime(tNow)으로만 계산 — 별도 타이머 없음. */
+  var sweepEl = null;
+  function updateLyricSweep(els, idx, tNow, dur, times) {
+    var el = (idx >= 0 && idx < els.length) ? els[idx] : null;
+    if (sweepEl && sweepEl !== el) sweepEl.style.removeProperty('--ly-p');
+    sweepEl = el;
+    if (!el) return;
+    var start = (times && times[idx] != null && isFinite(times[idx])) ? times[idx] - LYRIC_LEAD : null;
+    var end = null;
+    if (times) {
+      for (var j = idx + 1; j < times.length; j++) {
+        if (times[j] != null && isFinite(times[j]) && times[j] > (times[idx] || 0)) { end = times[j] - LYRIC_LEAD; break; }
+      }
+    }
+    if (end == null) end = (isFinite(dur) && dur > 0) ? dur : null;
+    if (start == null || end == null || end <= start) { el.style.setProperty('--ly-p', '0%'); return; }
+    var k = (tNow - start) / (end - start);
+    k = Math.max(0, Math.min(1, k));
+    el.style.setProperty('--ly-p', (k * 100).toFixed(1) + '%');
+  }
+
   function highlightLyrics(els, container, tNow, dur, times) {
     if (!els || !els.length) return;
     var useTimes = times && times.length === els.length;
     if (!useTimes && (!isFinite(dur) || dur <= 0)) return;
     var idx = useTimes ? lyricIndexAt(tNow, times) : Math.max(0, Math.min(els.length - 1, Math.floor((tNow / dur) * els.length)));
+    // v3.2.11: 줄이 바뀌지 않아도 매 프레임 스윕 진행률은 갱신해야 한다
+    if (els === songLineEls) {
+      try { updateLyricSweep(els, idx, tNow, dur, times); } catch (e) {}
+    }
     if (els === lastHiEls && idx === lastHiIdx) return;
     lastHiEls = els;
     lastHiIdx = idx;
@@ -2362,6 +2577,7 @@
   applyStaticI18n();
   placeLangToggle('gate');
   if (typeof P.setLang === 'function' && state.lang !== 'ko') P.setLang(state.lang);
+  warmTeacherVideo();   // v3.2.11: 현재 언어 인사 영상 + 반대 언어 영상 미리 받기
   document.body.dataset.repeatMode = P.getState().repeatMode;
   document.body.dataset.kidsLock = 'off';
   document.body.dataset.songCount = String(D.lists && D.lists.safetySong ? D.lists.safetySong.length : 0);
@@ -2382,6 +2598,14 @@
         sleepRemaining: P.getState().sleepRemaining
       };
     },
-    goTo: goTo, setLang: setLang, setShowKo: setShowKo
+    goTo: goTo, setLang: setLang, setShowKo: setShowKo,
+    getSyncStats: function () {
+      function cp(s) { return s ? { mode: s.mode, samples: s.stats.samples, maxDrift: s.stats.maxDrift, lastDrift: s.stats.lastDrift, snaps: s.stats.snaps, starts: s.stats.starts } : null; }
+      return { threshold: SYNC_SNAP_THRESHOLD, teacher: cp(teacherClock), dance: cp(danceClock) };
+    },
+    resetSyncStats: function () {
+      [teacherClock, danceClock].forEach(function (c) { if (c) { c.stats.samples = 0; c.stats.maxDrift = 0; c.stats.lastDrift = 0; c.stats.snaps = 0; c.stats.starts = 0; c.stats.settlingSkipped = 0; } });
+    }
   };
+  window.__syncClocks = { teacher: teacherClock, dance: danceClock };
 })();
