@@ -38,6 +38,7 @@
 - 사전 검사(`python3 scripts/check_sync.py`): **RESULT: PASS** — 치명 오류 0 · 곡 30/30 PASS · 율동 있는 곡 5곡 cues 1:1·클립 파일 OK · 동화 10/10 PASS · 레거시 null 10개(handwash KO 2 포함) WARN 4곡 그대로.
 - 버전: `version.json`, `index.html`, `js/app.js`(`DANCE_QV='?v=3.2.12'`·`TEACHER_QV='?v=3.2.12'`), `js/data.js`, `templates/sync-template.json`, `docs/SYNC_SPEC.md`, `scripts/check_sync.py`, `README.md`를 `v3.2.12`로 올렸습니다.
 - 시각 증거: `/workspace/work/kids_5songs_sync_audit/sync_5songs_summary.png` (줄별 오차 막대·handwash KO 꼬리 타임라인·보정 전후 요약).
+- 라이브 검증: Playwright 390×844 모바일에서 라이브 `https://kids.hancum.com/`을 직접 확인했습니다. `version.json` v3.2.12(반영 대기 0.2s) · md5 6종(`js/data.js`·`js/app.js`·`index.html`·`version.json`·`docs/SYNC_SPEC.md`·`templates/sync-template.json`) 라이브=로컬 일치 · 율동 5곡 × KO/EN 10트랙을 처음부터 끝까지 1배속 실시간 재생(rAF 샘플 31,438프레임, 줄 전환 158회): 줄 전환 시각은 `times[i]−0.05` 기준 +2ms~+19ms(중앙 +11ms, 한 프레임 이내), 카라오케 스윕 `--ly-p` 오차 중앙 0.03%p·최대 2.08%p(`dino` KO), 줄 전환과 율동 클립(`danceVideo.dataset.action`) 전환이 다른 프레임 0건(전환 불일치 0 · 모든 가사 줄에서 율동 영상 재생 확인 · 클립 종류 handwash 6·toothbrush 6·road 6·dino 6·funsong 8), 콘솔 에러 0·페이지 에러 0·요청 실패 0·4xx/5xx 응답 0.
 
 ## v3.2.11 변경 — 🎯 골든 싱크 규격(4계층 · 목소리 마스터) + 선생님 인사 립싱크 1:1 잠금
 - 사용자 요청: "말소리랑 말소리가 더 빨라. 행동은 늦어. 안 맞아. 제발 좀 싱크 그거 좀 잡을 수 없어… 딱 체계화를 시켜 가지고 싱크가 딱 안 틀어지게 탁탁탁 정렬할 수는 없는 거야? 규격화 안 돼?" + "템플릿을 만들어 놔가지고 그걸 딱딱딱 끼워 넣게 해야 되는 거지" — 하나하나 손으로 맞추는 방식을 없애고, **목소리(`audio.currentTime`) 하나를 마스터 시계로 두고 글자 전환·글자 흐르는 색깔·율동/입모양이 모두 같은 타임라인에서 1:1로 잠기는 4계층 규격**을 만들었습니다.
