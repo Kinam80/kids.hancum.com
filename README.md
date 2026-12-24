@@ -25,6 +25,7 @@
 - 검증(육안): 0.4초 간격 얼굴 확대 접촉 시트(20컷)와 0.5초 간격 전체 접촉 시트(16컷)를 직접 확인해 입 모양이 크게 벌어짐(웃음소리 나올 듯한 입) ↔ 치아 보이는 미소 ↔ 다문 작은 미소 ↔ 'ㅁ' 모양으로 계속 바뀌는 것을 확인했습니다. 손가락 5개 정상, 꽃 브로치·배경 일관, 텍스트·왜곡·카메라 점프 0건. 마지막(7~8초)은 눈웃음 미소로 포근하게 마무리됩니다. 대표 시트는 `work/teacher_lip_shots/teacher_mouth_sheet.png`, `work/teacher_lip_shots/final_mouth_sheet.png`에 저장했습니다.
 - `js/data.js`: `version 3.2.10`만 올렸으며 가사·음원·율동 클립·매핑·타이밍은 완전 불변입니다.
 - 버전: `version.json`, `index.html`, `js/app.js`(`DANCE_QV = '?v=3.2.10'`), `js/data.js`(`version`), `README.md`를 `v3.2.10`으로 올렸습니다.
+- 라이브 검증: Playwright 390×844 모바일에서 라이브 `https://kids.hancum.com/`의 대문을 열어 인사 화면을 확인했습니다. `version.json` v3.2.10 · `index.html`의 `assets/teacher_hello.mp4?v=3.2.10` 정상 반영, 영상은 HTTP 206 Range(`video/mp4`, 969,231B)로 로드되어 720×960·8.0초·readyState 4로 재생(`currentTime` 0.56→5.37초 구간 8컷 캡처에서 입이 벌어짐↔다문 미소로 바뀜), `audio/teacher_hello.mp3`(HTTP 206)가 끝나면 5.92초 포근한 미소(다문 입)에서 영상이 일시정지되고 허브(`view-hub`)로 자동 이동했습니다. 라이브 파일 md5 `521058f7dafda2576f50e8692e9c85a5`가 로컬 산출물과 일치하며 콘솔·페이지 에러 0건·HTTP 4xx/5xx 0건입니다. 대표 스크린샷: `work/teacher_lip_shots/live_home_v3210.png`(인사 화면 풀스크린·입 벌어짐) · `live_home_v3210_b.png`(입 다문 미소) · `teacher_mouth_sheet.png`(이전/새 입 모양 비교) · `live_frame_01~08_*.png`(실시간 재생 8컷).
 
 ## v3.2.9 변경 — 🎉 숲속 동물 친구들 단체 컷(forest_jump)을 7친구 전원 단체 율동으로 교체
 - 사용자가 지적한 문제를 해결했습니다: v3.2.8에서 9번 줄 사슴(`forest_deer`)·10번 줄 고슴도치(`forest_hedgehog`)가 추가됐지만, 후렴·마지막 단체 컷 `forest_jump`(4·5·7·11·12·13·15번 줄)에는 아직 토끼·곰·다람쥐·부엉이·여우 5마리만 있어 사슴과 고슴도치가 빠져 있었습니다. 이번 v3.2.9에서 `forest_jump` 영상·포스터를 **하늘이 + 7친구 전원**이 한 화면에 모여 폴짝 점프하는 새 그림으로 교체했습니다.
