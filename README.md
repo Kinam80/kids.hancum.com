@@ -25,6 +25,7 @@
 - `js/data.js`: 동화 대사·alt·`starts`/`startsEn`·오디오·다른 동화 9편은 그대로 두고, `crosswalk`의 `thumb`·`cuts[].img` 경로에만 캐시 버스터 `?v=3.2.15`를 붙였습니다(`index.html` 첫 컷 `src` 포함).
 - 버전: `version.json`·`index.html`·`js/app.js`(`TEACHER_QV`·`DANCE_QV='?v=3.2.15'`)·`js/data.js`·`templates/sync-template.json`·`docs/SYNC_SPEC.md`·`scripts/check_sync.py`·`scripts/build_teacher_lipsync.py`·`README.md`.
 - 사전 검사(`python3 scripts/check_sync.py`): **RESULT: PASS** — 동화 10/10 PASS · 치명 오류 0 · 경고 4(레거시 null 그대로).
+- 라이브 검증(2026-12-25 19:24): Playwright 390×844 모바일에서 라이브 `https://kids.hancum.com/`의 「횡단보도는 손을 번쩍!」 1/6~6/6을 직접 열어 캐처했습니다. `version.json` v3.2.15(반영 대기 0.0s) · md5 10종(`version.json`·`index.html`·`js/app.js`·`js/data.js` + `story_crosswalk_1..6.webp`) 라이브=로컬 일치 · 6컷 모두 1024×576 로드 · 컷별 자막·`n / 6` 표시 일치 · 워터마크 `우리들의 어린이집 · kids.hancum.com` 오버레이 6/6 표시 · 콘솔 에러 0·페이지 에러 0·요청 실패 0·4xx/5xx 0. 스크린샷: `work/kids_crosswalk_v3215/shots/live_cut_1.png`~`live_cut_6.png` · 비교 시트 `work/kids_crosswalk_v3215/crosswalk_v3215_sheet.png`.
 
 ## v3.2.14 변경 — 🌲✨ 자장가 `forest`(숲속 밤바람 자장가)·`firefly`(반딧불이 작은 불빛)에 6컷 수채화 컷 시퀀스 연결 (움직이는 곡 6곡 → 8곡)
 - 무료 집 PC GPU `/flipbook/ v1.2.5` 2차 배치(`kb_3c3edfbcb6a3`)에서 **6/6 컷 PASS**를 받은 자장가 `forest`·`firefly`의 6컷을 라이브에 연결했습니다. 기존과 **같은 `dance.cues` + `danceClips` 클립 규격**으로 가사 줄 전환과 같은 프레임에 컷이 바뀝니다(12줄 cues 1:1, `python3 scripts/check_sync.py` PASS — 율동 있는 곡 8곡 · 클립 58종).
