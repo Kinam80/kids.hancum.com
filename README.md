@@ -5,7 +5,7 @@
 상황별 동화와 노래를 한글·영어로 골라 보는 **초경량 정적 웹 놀이터**입니다.
 정적 HTML/CSS/JS만 사용하며, 선생님 인사는 수채화 인사 영상(무음·720×960·KO/EN 전용 립싱크 `assets/teacher_hello_ko.mp4`·`assets/teacher_hello_en.mp4`)으로 동작합니다.
 
-## 화면 흐름 (v3.2.18)
+## 화면 흐름 (v3.2.19)
 1. **대문** — 파스텔 어린이집 나무문 + `🚪 똑똑, 문 열기` 버튼 (문이 좌우로 열림)
 2. **선생님 인사** — 손 흔들기 영상 + **음성 RMS 엔벨로프에 1:1로 잠긴 입 모양**(조용하면 다문 미소, 말소리 피크면 크게 벌림) + `audio/teacher_hello.mp3` 나레이션(SyncClock 60ms 잠금) + 말풍선 페이드인 후 자동으로 허브로 이동
 3. **허브** — 4대 놀이 코너 카드(각 `10개`/`10곡`) + 하단 **`🎪 놀이방`** 카드
@@ -17,6 +17,19 @@
    - ⭕ **안전 OX 퀴즈**: 기존 안전동화·안전동요 기반 12문제. O/X 선택 즉시 정답·해설 표시, 정답 시 칭찬 스티커 +1
    - ⭐ **칭찬 스티커판**: 동화·동요 완청, OX 퀴즈 정답 시 도장 적립(localStorage 영구 저장). 도장 그리드 + 받은 내역 + 초기화(2단계 확인)
    - 👏 **리듬·박수 놀이**: 짝짝짝 박수·북·탬버린 패드, 7음 실로폰 건반, 손유희 챈트 2종(`머리 어깨 무릎 발`, `곰 세 마리`) 자동 재생/박자 탭 + 바운스 피드백 (Web Audio 합성)
+
+## v3.2.19 변경 — 🌍 영어(EN) 화면 경력 연차 금지 표현 3곳 정리 + 모바일 대문 kicker 겹침 방지
+
+- 라이브 `v3.2.18` 영어 모드에 남아 있던 경력 연차 표기 금지 표현 3곳을 규격 표현 **"Preschool Teacher"** 로 교체(한국어판은 `v3.2.16`/`v3.2.17`에서 정리 완료, EN 사전만 누락된 것).
+  - `doc.title` → `Our Little Daycare — Free Safety Stories, Songs & Lullabies by a Preschool Teacher`
+  - `gate.kicker` → `✨ Preschool Teacher's Story Playground ✨`
+  - `intro.badge` → `👩‍🏫 Preschool Teacher`
+- `css/style.css` `@media (max-width:760px)` 에 `.gate-heading{ padding-top:24px; }` 추가 — 대문 kicker가 우상단 `KR|EN` 토글 아래로 들어가던 문제 해결(EN·KO 공통, 데스크톱 레이아웃 불변).
+- 캐시 버스터 `?v=3.2.19`(`index.html` 6곳 · `js/app.js` `TEACHER_QV`·`DANCE_QV`), `version.json` → `3.2.19`(updated `2026-12-26`), `js/data.js` `"version": "3.2.19"`, `templates/sync-template.json`·`docs/SYNC_SPEC.md`·`scripts/*.py` 라벨.
+- 콘텐츠(그림·가사·동화·오디오)·로직 변경 없음. 커밋 `4c2ac42` (`main` = `gh-pages`).
+- **검증**: `python3 scripts/check_sync.py` → `RESULT: PASS`(치명 오류 0 · 경고 4 = 기존 레거시) · `js/data.js` JSON 파싱 정상(EN 사전 키 177개) · 금지어 9종 카운트 0.
+- **라이브 검증(2026-12-26 07:46:35 KST)**: Playwright 390×844·405×720·360×780 EN/KO에서 — md5 6/6 일치(`version.json`·`index.html`·`css/style.css`·`js/data.js`·`js/app.js`·`js/player.js`, HTTP 200) · 대문 kicker ↔ `KR|EN` 토글 **겹침 0/6** (EN 390×844 kicker y 79–92 vs toggle y 33–69 · EN 405×720 y 59–72 vs 17–53) · EN 인사 배지 `👩‍🏫 Preschool Teacher` · EN 허브 `What shall we play today?` · 화면별 금지어 히트 0 · 콘솔/페이지 에러 0.
+- 푸시 후 48.6초에 라이브 `version.json` `3.2.19` 반영 확인.
 
 ## v3.2.18 변경 — 🎙️ 안전동화 새 문구 9편 한국어·영어 낭독 전면 재녹음 + `starts`/`startsEn` 실측 재계산
 
