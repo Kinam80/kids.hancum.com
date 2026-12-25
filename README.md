@@ -30,7 +30,8 @@
   - Whisper(faster-whisper small, 로컬)로 18트랙 전사 대조: 문장 오류율 KO 0~3.8%·EN 0~0.95%(남은 차이는 ASR 고유 오인식, 스크립트 누락·추가 없음). `en_stranger`는 꼬리 무음 구간에서 ASR가 "Thank you for watching..."를 지어낸 것 확인(실제 음원은 마지막 컷 끝 29.84s 이후 무음).
   - 에너지 기반 발화 시작점 실측: 90컷 전부 `starts`와 0.00~0.06s 이내(EN 일부 컷은 TTS 클립 자체 앞 무음으로 최대 0.30s).
 - 버전: `version.json`·`index.html`·`js/app.js`(`TEACHER_QV`·`DANCE_QV='?v=3.2.18'`)·`js/data.js`·`templates/sync-template.json`·`docs/SYNC_SPEC.md`·`scripts/check_sync.py`·`scripts/build_teacher_lipsync.py`·`README.md`.
-- 빌드 산출물: `work/kids_audio_v3218/`(스크립트 `build_audio.py`·`apply_data.py`, 전사 QA `qa_transcribe.py`·`qa_summary.py`, 타이밍 `timing_ko.json`·`timing_en.json`, QA `qa_intra.json`) · `audio/story_*.mp3`·`audio/en/story_*.mp3` 18종.
+- 빌드 산출물: `work/kids_audio_v3218/`(스크립트 `build_audio.py`·`apply_data.py`, 전사 QA `qa_transcribe.py`·`qa_summary.py`, 타이밍 `timing_ko.json`·`timing_en.json`, QA `qa_intra.json`, 라이브 검증 `verify_live_v3218.py`) · `audio/story_*.mp3`·`audio/en/story_*.mp3` 18종.
+- 라이브 검증(2026-12-25 20:35 KST): Playwright 390×844 모바일에서 라이브 `https://kids.hancum.com/`의 9편×KO/EN 18트랙을 직접 열어 재생·전환을 실측했습니다. `version.json` v3.2.18(반영 대기 0.0s) · md5 22종(`version.json`·`index.html`·`js/app.js`·`js/data.js` + 음원 18종) 라이브=로컬 일치 · 음원 23요청 전부 HTTP 206 · 18트랙 `readyState 4` · `duration` = `total`/`totalEn` 오차 0.000s · 컷 전환 72곳의 표시 자막 = 새 문구 1:1 일치, 전환 시각은 `starts`/`startsEn` +0.027~+0.042s(앱 전환 여유 -0.04s + timeupdate 틱) · 첫 컷 자막 18/18 일치 · 콘솔 에러 0·페이지 에러 0·요청 실패 0·4xx/5xx 0. 스크린샷 18장: `work/kids_audio_v3218/shots/live_{ko,en}_{water,fire,playground,stranger,seatbelt,home,lost,rainsnow,toyfood}.png` · 리포트 `work/kids_audio_v3218/live_report_v3218.json`.
 
 ## v3.2.17 변경 — 🛡️ 안전동화 2차 배치 4편(fire·playground·stranger·seatbelt) 17컷 전면 재생성 + 남은 경력 문구 0건화
 
