@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.16)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.17)
+ *  · v3.2.17: 안전동화 2차 배치 4편(fire·playground·stranger·seatbelt) 17컷 전면 재생성 + seatbelt 1·4 선생님 복장 통일 — 배낭 제거, 보호자·고정 선생님 동행, 미끄럼틀 양손 손잡이·아래 친구 비켜 서기, 카시트에서 선생님이 채워 주는 가슴·무릎 안전벨트, 울타리 안 교사 시야, 집 실내복·슬리퍼, 젖은 수건으로 코·입 막고 낮게 기어가기, 계단 손잡이·초록 비상구, 대피로 안내도·소화기. lost 4/5 '엄마, 아빠' 이름과 전화번호, 긍정 언어 문구 정리, 남은 경력 문구 0건화. 4편 이미지 경로에 캐시 버스터 ?v=3.2.17(다른 동화·오디오·starts 불변)
  *  · v3.2.16: 안전동화 1차 배치 4편(water·home·rainsnow·toyfood) 20컷 전면 재생성 — 전 컷 보호자/선생님 동행, 장소별 복장(수영복·실내복·우비·패딩·장갑)·신발, 안전 환경(안전마개·모서리 가드·안전 울타리·높은 곳 보관), 대사·alt 문구 1:1 및 긍정 언어 정리. 기존 경력 문구 18곳 → "어린이집 선생님" 교체. 4편 이미지 경로에 캐시 버스터 ?v=3.2.16(다른 동화·오디오·starts 불변)
  *  · v3.2.15: 안전동화 1/10 「횡단보도는 손을 번쩍!」 6컷 전면 재생성 — 전 컷 보호자(엄마) 동행·손잡기, 한국 우측통행(노란 중앙선·정지선 뒤 정차·횡단보도 위 정차 금지), 건너기 전→건너는 중→건너온 뒤 반대편(어린이집 문 앞) 연속성. 이미지 경로에 캐시 버스터 ?v=3.2.15만 추가(대사·alt·starts·오디오·다른 동화 불변)
  * 어린이집 선생님이 직접 만든 무료 안전동화·동요·자장가 놀이터
@@ -36,7 +37,7 @@
  * 모든 그림·노래·낭독은 이 사이트를 위해 새로 만든 자체 창작물입니다.
  */
 window.KIDS_DATA = {
-  "version": "3.2.16",
+  "version": "3.2.17",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -76,8 +77,8 @@ window.KIDS_DATA = {
         "en": "Which safety story shall we hear?"
       },
       "teacherLine": {
-        "ko": "선생님 한마디 · 20년간 우리 반 아이들과 함께 읽어 온 안전 이야기를 아이들 눈높이에 꼭 맞게 담았어요.",
-        "en": "Teacher's note · Safety stories I have read with my class for 20 years, told just right for little ears."
+        "ko": "선생님 한마디 · 어린이집 선생님이 우리 반 아이들과 함께 읽어 온 안전 이야기를 아이들 눈높이에 꼭 맞게 담았어요.",
+        "en": "Teacher's note · Safety stories from our daycare class, told just right for little ears."
       },
       "kind": "story"
     },
@@ -362,10 +363,10 @@ window.KIDS_DATA = {
         "en": "When There's Fire, Stay Low, Low!"
       },
       "lesson": {
-        "ko": "불이 나면 젖은 수건으로 입을 막고, 낮게 기어서 계단으로 대피하고 119에 신고해요!",
-        "en": "If there's a fire, cover your mouth with a wet towel, crawl low to the stairs, and call 119!"
+        "ko": "불이 나면 젖은 수건으로 코와 입을 막고, 낮게 기어서 계단으로 대피해요. 어른이 119에 신고해요!",
+        "en": "If there's a fire, cover your nose and mouth with a wet towel, crawl low to the stairs, and a grown-up calls 119!"
       },
-      "thumb": "assets/story_fire_1.webp",
+      "thumb": "assets/story_fire_1.webp?v=3.2.17",
       "audio": {
         "ko": "audio/story_fire.mp3",
         "en": "audio/en/story_fire.mp3"
@@ -380,21 +381,21 @@ window.KIDS_DATA = {
       "total": 32.94,
       "cuts": [
         {
-          "img": "assets/story_fire_1.webp",
+          "img": "assets/story_fire_1.webp?v=3.2.17",
           "alt": {
-            "ko": "소방서 앞에서 소방차를 신기하게 바라보는 하늘이와 친구들",
-            "en": "Haneul and friends looking in awe at a fire truck in front of the fire station"
+            "ko": "소방서 앞에서 선생님과 함께 소방차를 신기하게 바라보는 하늘이와 친구들",
+            "en": "Haneul, friends and the teacher looking in awe at a fire truck in front of the fire station"
           },
           "text": {
-            "ko": "하늘이는 친구들과 함께 <em>소방서</em>에 견학을 갔어요. 멋진 소방차가 기다리고 있어요!",
-            "en": "Haneul went on a field trip to the <em>fire station</em> with friends. A cool fire truck is waiting!"
+            "ko": "하늘이는 선생님, 친구들과 함께 <em>소방서</em>에 견학을 갔어요. 멋진 소방차가 기다리고 있어요!",
+            "en": "Haneul went on a field trip to the <em>fire station</em> with the teacher and friends. A cool fire truck is waiting!"
           }
         },
         {
-          "img": "assets/story_fire_2.webp",
+          "img": "assets/story_fire_2.webp?v=3.2.17",
           "alt": {
-            "ko": "소방관 아저씨의 불조심 설명을 듣는 하늘이",
-            "en": "Haneul listening to the firefighter explain fire safety"
+            "ko": "소방관 아저씨의 불조심 설명을 나란히 앉아 듣는 하늘이와 친구들, 곁에 계신 선생님",
+            "en": "Haneul and friends sitting in a row listening to the firefighter, with their teacher beside them"
           },
           "text": {
             "ko": "소방관 아저씨가 불이 났을 때 어떻게 해야 하는지 알려 주셨어요.",
@@ -402,10 +403,10 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_fire_3.webp",
+          "img": "assets/story_fire_3.webp?v=3.2.17",
           "alt": {
-            "ko": "젖은 수건으로 코와 입을 막고 낮게 기어가는 하늘이",
-            "en": "Haneul covering nose and mouth with a wet towel and crawling low"
+            "ko": "젖은 수건으로 코와 입을 막고 엄마와 함께 낮게 기어가는 하늘이",
+            "en": "Haneul and mom crawling low together, covering nose and mouth with wet towels"
           },
           "text": {
             "ko": "연기는 위로 올라가요. <em>젖은 수건</em>으로 코와 입을 막고 <em>낮게 낮게</em> 기어요.",
@@ -413,25 +414,25 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_fire_4.webp",
+          "img": "assets/story_fire_4.webp?v=3.2.17",
           "alt": {
-            "ko": "비상구 초록 불빛을 따라 계단으로 내려가는 하늘이",
-            "en": "Haneul going down the stairs following the green exit light"
+            "ko": "비상구 초록 불빛을 따라 엄마 손과 손잡이를 꼭 잡고 계단으로 내려가는 하늘이",
+            "en": "Haneul and mom going down the stairs holding the handrail and each other's hands, following the green exit light"
           },
           "text": {
-            "ko": "불이 나면 <em>엘리베이터 말고 계단</em>으로, 초록색 비상구 불빛을 따라가요.",
-            "en": "When there's a fire, take the <em>stairs, not the elevator</em>, and follow the green exit light."
+            "ko": "불이 나면 <em>계단으로 내려가요.</em> 초록색 비상구 불빛을 따라가요.",
+            "en": "When there's a fire, go down the <em>stairs</em> and follow the green exit light."
           }
         },
         {
-          "img": "assets/story_fire_5.webp",
+          "img": "assets/story_fire_5.webp?v=3.2.17",
           "alt": {
             "ko": "운동장에 모여 선생님 말을 듣는 하늘이와 친구들",
             "en": "Haneul and friends gathered on the playground listening to the teacher"
           },
           "text": {
-            "ko": "운동장에 모여 선생님 말을 듣고, 어른이 <em>119</em>에 신고해요. 불장난은 절대 안 돼요!",
-            "en": "Gather on the playground, listen to the teacher, and a grown-up calls <em>119</em>. Never play with fire!"
+            "ko": "운동장에 모여 선생님 말을 듣고, 어른이 <em>119</em>에 신고해요. 불은 장난감이 아니에요.",
+            "en": "Gather on the playground, listen to the teacher, and a grown-up calls <em>119</em>. Fire is not a toy!"
           }
         }
       ],
@@ -456,10 +457,10 @@ window.KIDS_DATA = {
         "en": "Take Turns at the Playground!"
       },
       "lesson": {
-        "ko": "놀이터에서는 차례를 지키고, 손잡이를 꼭 잡고, 밀치지 않아요!",
-        "en": "At the playground, wait your turn, hold the handrail tight, and never push!"
+        "ko": "놀이터에서는 차례를 지키고, 손잡이를 꼭 잡고, 친구를 기다려 주며 사이좋게 놀아요!",
+        "en": "At the playground, wait your turn, hold the handrail tight, and play nicely with friends!"
       },
-      "thumb": "assets/story_playground_1.webp",
+      "thumb": "assets/story_playground_1.webp?v=3.2.17",
       "audio": {
         "ko": "audio/story_playground.mp3",
         "en": "audio/en/story_playground.mp3"
@@ -474,21 +475,21 @@ window.KIDS_DATA = {
       "total": 26.61,
       "cuts": [
         {
-          "img": "assets/story_playground_1.webp",
+          "img": "assets/story_playground_1.webp?v=3.2.17",
           "alt": {
-            "ko": "신나는 놀이터에 도착한 하늘이",
-            "en": "Haneul arriving at the fun playground"
+            "ko": "엄마와 손을 꼭 잡고 놀이터에 도착한 하늘이",
+            "en": "Haneul arriving at the fun playground holding mom's hand tight"
           },
           "text": {
-            "ko": "하늘이는 오늘도 신나게 <em>놀이터</em>에 왔어요.",
-            "en": "Haneul came to the <em>playground</em> happily again today."
+            "ko": "하늘이는 오늘도 엄마와 손을 꼭 잡고 신나게 <em>놀이터</em>에 왔어요.",
+            "en": "Holding mom's hand tight, Haneul came to the <em>playground</em> happily again today."
           }
         },
         {
-          "img": "assets/story_playground_2.webp",
+          "img": "assets/story_playground_2.webp?v=3.2.17",
           "alt": {
-            "ko": "미끄럼틀 앞에서 차례차례 줄을 서는 하늘이와 친구들",
-            "en": "Haneul and friends lining up in front of the slide"
+            "ko": "미끄럼틀 앞에서 차례차례 줄을 서는 하늘이와 친구들, 곁에서 지켜보는 엄마",
+            "en": "Haneul and friends lining up in front of the slide while mom watches beside them"
           },
           "text": {
             "ko": "미끄럼틀 앞에는 친구들이 <em>차례차례</em> 줄을 서요. 하늘이도 뒤에 서서 기다려요.",
@@ -496,21 +497,21 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_playground_3.webp",
+          "img": "assets/story_playground_3.webp?v=3.2.17",
           "alt": {
-            "ko": "손잡이를 꼭 잡고 엉덩이부터 앉아 미끄러지는 하늘이",
-            "en": "Haneul holding the handrail and sliding down feet first"
+            "ko": "양손으로 손잡이를 꼭 잡고 엉덩이부터 앉아 미끄러지는 하늘이",
+            "en": "Haneul holding both handrails tight and sliding down feet first"
           },
           "text": {
-            "ko": "손잡이를 <em>꼭 잡고</em>, 엉덩이부터 쏘옥 앉아 미끄러져요.",
-            "en": "Hold the handrail <em>tight</em>, sit down on your bottom, and slide down."
+            "ko": "손잡이를 <em>양손으로 꼭 잡고</em>, 엉덩이부터 쏘옥 앉아 미끄러져요.",
+            "en": "Hold the handrail <em>with both hands</em>, sit down on your bottom, and slide down."
           }
         },
         {
-          "img": "assets/story_playground_4.webp",
+          "img": "assets/story_playground_4.webp?v=3.2.17",
           "alt": {
-            "ko": "그네에 앉아 두 손으로 줄을 잡고 타는 하늘이",
-            "en": "Haneul sitting on the swing holding the ropes with both hands"
+            "ko": "그네에 앉아 두 손으로 줄을 잡고, 엄마가 뒤에서 밀어 주는 하늘이",
+            "en": "Haneul sitting on the swing holding the ropes with both hands while mom pushes from behind"
           },
           "text": {
             "ko": "그네는 <em>앉아서</em> 두 손으로 줄을 잡아요. 서서 타면 위험해요!",
@@ -518,14 +519,14 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_playground_5.webp",
+          "img": "assets/story_playground_5.webp?v=3.2.17",
           "alt": {
-            "ko": "놀이 후 장난감을 정리하고 웃는 하늘이와 친구들",
-            "en": "Haneul and friends smiling after tidying up the toys"
+            "ko": "모래 놀이터에서 친구와 모래 장난감을 사이좋게 나눠 쓰며 노는 하늘이",
+            "en": "Haneul happily sharing sand toys with a friend in the sandbox"
           },
           "text": {
-            "ko": "친구를 <em>밀치지 않고</em> 사이좋게 놀았더니 마음이 참 좋아요!",
-            "en": "When we played nicely <em>without pushing</em> friends, my heart feels so happy!"
+            "ko": "친구와 <em>모래 장난감을 사이좋게 나눠 쓰며</em> 놀았더니 마음이 참 좋아요!",
+            "en": "When I <em>shared the sand toys</em> nicely with my friend, my heart felt so happy!"
           }
         }
       ],
@@ -553,7 +554,7 @@ window.KIDS_DATA = {
         "ko": "낯선 사람이 주는 것도, 함께 가자는 말도 '안 돼요!' 하고 바로 어른에게 알려요!",
         "en": "If a stranger offers you something or asks you to come along, say 'No!' and tell a grown-up right away!"
       },
-      "thumb": "assets/story_stranger_1.webp",
+      "thumb": "assets/story_stranger_1.webp?v=3.2.17",
       "audio": {
         "ko": "audio/story_stranger.mp3",
         "en": "audio/en/story_stranger.mp3"
@@ -568,10 +569,10 @@ window.KIDS_DATA = {
       "total": 29.39,
       "cuts": [
         {
-          "img": "assets/story_stranger_1.webp",
+          "img": "assets/story_stranger_1.webp?v=3.2.17",
           "alt": {
-            "ko": "놀이터에서 모르는 어른이 사탕을 건네는 장면",
-            "en": "A stranger offering candy at the playground"
+            "ko": "울타리 안에서 선생님·친구들과 놀고 있는데 울타리 밖 모르는 어른이 사탕을 건네는 장면",
+            "en": "A stranger outside the fence offering candy while Haneul plays inside with her teacher and friends"
           },
           "text": {
             "ko": "놀이터에서 놀고 있는데, 모르는 어른이 <em>사탕</em>을 주며 말을 걸었어요.",
@@ -579,10 +580,10 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_stranger_2.webp",
+          "img": "assets/story_stranger_2.webp?v=3.2.17",
           "alt": {
-            "ko": "두 걸음 뒤로 물러서서 손바닥을 내미는 하늘이",
-            "en": "Haneul stepping back two steps and holding up a palm"
+            "ko": "두 걸음 뒤로 물러서서 손바닥을 내미는 하늘이, 달려오는 선생님",
+            "en": "Haneul stepping back and holding up a palm while the teacher runs to her"
           },
           "text": {
             "ko": "하늘이는 두 걸음 <em>뒤로 물러서서</em> '안 돼요!' 하고 큰 소리로 말했어요.",
@@ -590,18 +591,18 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_stranger_3.webp",
+          "img": "assets/story_stranger_3.webp?v=3.2.17",
           "alt": {
-            "ko": "고개를 저으며 선물을 거절하고 선생님 쪽을 바라보는 하늘이",
-            "en": "Haneul shaking head to refuse the gift and looking toward the teacher"
+            "ko": "고개를 저으며 선물을 거절하는 하늘이와 손을 들어 거절하는 선생님",
+            "en": "Haneul shaking her head to refuse the gift while the teacher holds up a hand to refuse"
           },
           "text": {
-            "ko": "선물이나 '같이 가자'는 말에도 <em>절대 따라가지 않아요.</em>",
-            "en": "Even for a gift or 'come with me,' <em>never go along.</em>"
+            "ko": "선물이나 '같이 가자'는 말에도 <em>그 자리에 멈춰 서서</em> 선생님을 불러요.",
+            "en": "Even for a gift or 'come with me,' <em>stay right where you are</em> and call your teacher."
           }
         },
         {
-          "img": "assets/story_stranger_4.webp",
+          "img": "assets/story_stranger_4.webp?v=3.2.17",
           "alt": {
             "ko": "선생님에게 달려가 손을 잡는 하늘이",
             "en": "Haneul running to the teacher and holding her hand"
@@ -612,10 +613,10 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_stranger_5.webp",
+          "img": "assets/story_stranger_5.webp?v=3.2.17",
           "alt": {
-            "ko": "엄마에게 오늘 일을 이야기하고 꼭 안아 주는 장면",
-            "en": "Haneul telling mom about the day and getting a big hug"
+            "ko": "집 소파에 나란히 앉아 엄마에게 오늘 있었던 일을 이야기하는 하늘이",
+            "en": "Haneul sitting on the sofa at home telling mom about what happened today"
           },
           "text": {
             "ko": "오늘 있었던 일을 <em>부모님께 꼭 말해요.</em> 하늘이 정말 잘했어요!",
@@ -644,10 +645,10 @@ window.KIDS_DATA = {
         "en": "Click! Buckle Up!"
       },
       "lesson": {
-        "ko": "차를 타면 안전벨트를 딸깍! 내릴 때는 멈춘 뒤 좌우를 살펴요!",
-        "en": "In a car, click your seat belt! Before getting off, wait until it stops and look both ways!"
+        "ko": "차를 타면 어른이 채워 주는 안전벨트를 딸깍! 내릴 때는 멈춘 뒤 좌우를 살펴요!",
+        "en": "In a car, click the seat belt a grown-up buckles for you! Before getting off, wait until it stops and look both ways!"
       },
-      "thumb": "assets/story_seatbelt_1.webp",
+      "thumb": "assets/story_seatbelt_1.webp?v=3.2.17",
       "audio": {
         "ko": "audio/story_seatbelt.mp3",
         "en": "audio/en/story_seatbelt.mp3"
@@ -662,7 +663,7 @@ window.KIDS_DATA = {
       "total": 26.81,
       "cuts": [
         {
-          "img": "assets/story_seatbelt_1.webp",
+          "img": "assets/story_seatbelt_1.webp?v=3.2.17",
           "alt": {
             "ko": "노란 통학버스 앞에 줄을 서는 하늘이와 친구들",
             "en": "Haneul and friends lining up in front of the yellow school bus"
@@ -673,29 +674,29 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_seatbelt_2.webp",
+          "img": "assets/story_seatbelt_2.webp?v=3.2.17",
           "alt": {
-            "ko": "버스 자리에 앉아 안전벨트를 딸깍 잠그는 하늘이",
-            "en": "Haneul sitting down and clicking the seat belt"
+            "ko": "어린이 카시트에 앉아 선생님이 채워 주는 안전벨트를 확인하는 하늘이",
+            "en": "Haneul sitting in a child car seat while the teacher buckles her seat belt"
           },
           "text": {
-            "ko": "자리에 앉아 <em>안전벨트</em>를 딸깍! 가슴과 무릎에 잘 맞는지 살펴요.",
-            "en": "Sit in your seat and click! your <em>seat belt</em>. Check that it fits your chest and knees."
+            "ko": "자리에 앉아 <em>선생님이 안전벨트를 딸깍!</em> 가슴과 무릎에 잘 맞는지 확인해요.",
+            "en": "Sit in your seat and the teacher clicks your <em>seat belt</em>! Check that it fits your chest and lap."
           }
         },
         {
-          "img": "assets/story_seatbelt_3.webp",
+          "img": "assets/story_seatbelt_3.webp?v=3.2.17",
           "alt": {
-            "ko": "버스 창가에 단정히 앉아 있는 하늘이와 친구들",
-            "en": "Haneul and friends sitting neatly by the bus window"
+            "ko": "버스 좌석에 안전벨트를 단단히 매고 단정히 앉아 있는 하늘이와 친구들",
+            "en": "Haneul and friends sitting neatly with their seat belts fastened"
           },
           "text": {
-            "ko": "버스가 움직이면 <em>자리에 앉아</em> 가만히 있어요. 창문 밖으로 손을 내밀지 않아요.",
-            "en": "Once the bus moves, <em>stay in your seat</em> and keep still. Don't put your hands out the window."
+            "ko": "버스가 움직이면 <em>자리에 앉아</em> 가만히 있어요. 손은 무릎 위에 가지런히 올려놓아요.",
+            "en": "Once the bus moves, <em>stay in your seat</em> and keep still. Rest your hands neatly on your lap."
           }
         },
         {
-          "img": "assets/story_seatbelt_4.webp",
+          "img": "assets/story_seatbelt_4.webp?v=3.2.17",
           "alt": {
             "ko": "버스가 완전히 멈춘 뒤 선생님과 함께 내리는 하늘이",
             "en": "Haneul getting off with the teacher after the bus stops completely"
@@ -706,14 +707,14 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_seatbelt_5.webp",
+          "img": "assets/story_seatbelt_5.webp?v=3.2.17",
           "alt": {
-            "ko": "버스 앞뒤를 살피며 어른 손을 잡고 길을 건너는 하늘이",
-            "en": "Haneul looking both ways around the bus and crossing holding an adult's hand"
+            "ko": "횡단보도 앞에서 선생님 손을 잡고 좌우를 살피는 하늘이",
+            "en": "Haneul holding the teacher's hand and looking both ways at the crosswalk"
           },
           "text": {
-            "ko": "버스 앞뒤를 <em>좌우로 살피고</em> 어른 손을 잡고 길을 건너요.",
-            "en": "<em>Look left and right</em> around the bus, hold a grown-up's hand, and cross the street."
+            "ko": "횡단보도 앞에서 <em>좌우로 살피고</em> 선생님 손을 잡고 길을 건너요.",
+            "en": "<em>Look left and right</em> at the crosswalk, hold the teacher's hand, and cross the street."
           }
         }
       ],
@@ -867,8 +868,8 @@ window.KIDS_DATA = {
             "en": "Haneul standing in place and taking a breath"
           },
           "text": {
-            "ko": "울거나 아무 데나 <em>뛰어가지 않고</em>, 서 있는 곳에서 숨을 고르며 생각해요.",
-            "en": "Don't cry and don't <em>run off</em> anywhere. Stand where you are, take a breath, and think."
+            "ko": "제자리에 서서 숨을 고르며 생각해요.",
+            "en": "Stand right where you are, take a breath, and think."
           }
         },
         {
@@ -885,11 +886,11 @@ window.KIDS_DATA = {
         {
           "img": "assets/story_lost_4.webp",
           "alt": {
-            "ko": "카운터에서 이름과 전화번호를 말하는 하늘이",
-            "en": "Haneul telling name and phone number at the counter"
+            "ko": "카운터에서 엄마 아빠 이름과 전화번호를 말하는 하늘이",
+            "en": "Haneul telling mom's and dad's names and phone number at the counter"
           },
           "text": {
-            "ko": "가게 안 <em>카운터</em>에서 '어머니, 아버지'와 <em>전화번호</em>를 말했어요.",
+            "ko": "가게 안 <em>카운터</em>에서 '엄마, 아빠' 이름과 <em>전화번호</em>를 말했어요.",
             "en": "At the <em>counter</em> in the shop, Haneul said mom's and dad's names and the <em>phone number</em>."
           }
         },
@@ -6086,7 +6087,7 @@ window.KIDS_DATA = {
       "gate.opendoor": "똑똑, 문 열기",
       "gate.openAria": "똑똑, 문 열기",
       "gate.hint": "문을 콕 눌러 주세요!",
-      "gate.signature": "“20년 동안 우리 반 아이들과 함께 만든 이야기와 노래만 담았어요.”",
+      "gate.signature": "“우리 반 아이들과 함께 만든 이야기와 노래만 담았어요.”",
       "intro.badge": "👩‍🏫 어린이집 선생님",
       "intro.line1": "안녕 친구들~",
       "intro.line2": "우리들의 어린이집에 온 걸 환영해요! 오늘은 무엇을 하고 놀까요?",
@@ -6258,24 +6259,24 @@ window.KIDS_DATA = {
     "en": {
       "doc.title": "Our Little Daycare — Free Safety Stories, Songs & Lullabies by a 20-Year Daycare Teacher",
       "brand.name": "Our Little Daycare",
-      "copyright.text": "© Our Little Daycare (kids.hancum.com) | Original content created from a current teacher's 20 years of know-how. Unauthorized copying, reposting, AI training, or commercial redistribution is prohibited.",
+      "copyright.text": "© Our Little Daycare (kids.hancum.com) | Original content created by a current daycare teacher. Unauthorized copying, reposting, AI training, or commercial redistribution is prohibited.",
       "gate.kicker": "✨ Story Playground of a 20-Year Teacher ✨",
       "gate.title": "Our Little Daycare",
-      "gate.taglineHtml": "Free safety stories, songs, and lullabies<br><b>made by a daycare teacher of 20 years</b>",
+      "gate.taglineHtml": "Free safety stories, songs, and lullabies<br><b>made by a daycare teacher</b>",
       "gate.opendoor": "Knock, Knock — Open the Door",
       "gate.openAria": "Knock, knock, open the door",
       "gate.hint": "Tap the door gently!",
-      "gate.signature": "“Only stories and songs made with my class children over 20 years.”",
+      "gate.signature": "“Only stories and songs made with my class children.”",
       "intro.badge": "👩‍🏫 20-Year Teacher",
       "intro.line1": "Hello, friends!",
       "intro.line2": "Welcome to Our Little Daycare! What shall we play today?",
-      "intro.credit": "👩‍🏫 Free safety stories, songs, and lullabies made by a current daycare teacher of 20 years",
+      "intro.credit": "👩‍🏫 Free safety stories, songs, and lullabies made by a current daycare teacher",
       "intro.replay": "Listen Again",
       "intro.go": "Let's Play",
       "hub.home": "Home",
       "hub.homeAria": "Back to the front door",
       "hub.title": "What shall we play today?",
-      "hub.credit": "👩‍🏫 Free safety stories, songs, and lullabies made by a current daycare teacher of 20 years",
+      "hub.credit": "👩‍🏫 Free safety stories, songs, and lullabies made by a current daycare teacher",
       "hub.teacherBubble": "Pick one!",
       "hub.foot": "Tap a card for 10 fun picks!",
       "unit.items": " items",

@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 앱 동작 v3.2.16
+/* 우리들의 어린이집 — 앱 동작 v3.2.17
+ *  · v3.2.17: 안전동화 2차 배치 4편(fire·playground·stranger·seatbelt) 17컷 재생성(+ seatbelt 1·4 선생님 복장 통일) — 동화 이미지 경로 캐시 버스터 ?v=3.2.17, 경력 문구 0건화 · 코드 로직·오디오·다른 동화 불변.
  *  · v3.2.16: 안전동화 1차 배치 4편(water·home·rainsnow·toyfood) 20컷 재생성 + 기존 경력 문구→"어린이집 선생님" 교체 — 동화 이미지 경로 캐시 버스터 ?v=3.2.16만 추가 · 코드 로직·대사·오디오·다른 동화 불변.
  *  · v3.2.15: 안전동화 1/10 「횡단보도는 손을 번쩍!」 6컷 전면 재생성(전 컷 엄마 동행·손잡기, 한국 우측통행·정지선 정차, 건너온 뒤 반대편 연속성) — 동화 이미지 경로 캐시 버스터 ?v=3.2.15만 추가 · 코드 로직·대사·오디오·다른 동화 불변.
  *  · v3.2.14: 자장가 forest(숲속 밤바람 자장가)·firefly(반딧불이 작은 불빛)에 6컷 수채화 컷 시퀀스(lull_forest_*·lull_firefly_* 12클립)를 기존과 같은 dance.cues/danceClips 규격으로 연결 — 12줄 cues 1:1 · 코드 로직·가사·음원·다른 곡 불변.
@@ -571,7 +572,7 @@
   var introLine1 = $('#introLine1');
   var introLine2 = $('#introLine2');
   var autoHubTimer = null, fallbackTimer = null, line2Timer = null;
-  var TEACHER_QV = '?v=3.2.16';          // v3.2.11 립싱크 영상 캐시버스팅
+  var TEACHER_QV = '?v=3.2.17';          // v3.2.11 립싱크 영상 캐시버스팅
   var teacherClock = (audioHello && teacherVideo) ? new SyncClock(teacherVideo, audioHello, 'exact') : null;
   var teacherWarm = null;                 // 반대 언어 영상 미리 받기용 숨은 엘리먼트
 
@@ -1308,7 +1309,7 @@
    * (= 같은 JS 실행, 같은 프레임)에 율동 클립과 율동 포인트를 함께 바꾼다.
    * → 가사 하이라이트 ↔ 율동 전환 오차 0.00초.
    */
-  var DANCE_QV = '?v=3.2.16';
+  var DANCE_QV = '?v=3.2.17';
   var danceVideo = $('#danceVideo');
   var danceClock = (danceVideo && P.audioEl) ? new SyncClock(danceVideo, P.audioEl, 'follow') : null;
   var danceToggle = $('#danceToggle');
