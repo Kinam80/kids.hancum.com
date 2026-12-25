@@ -5,7 +5,7 @@
 상황별 동화와 노래를 한글·영어로 골라 보는 **초경량 정적 웹 놀이터**입니다.
 정적 HTML/CSS/JS만 사용하며, 선생님 인사는 수채화 인사 영상(무음·720×960·KO/EN 전용 립싱크 `assets/teacher_hello_ko.mp4`·`assets/teacher_hello_en.mp4`)으로 동작합니다.
 
-## 화면 흐름 (v3.2.17)
+## 화면 흐름 (v3.2.18)
 1. **대문** — 파스텔 어린이집 나무문 + `🚪 똑똑, 문 열기` 버튼 (문이 좌우로 열림)
 2. **선생님 인사** — 손 흔들기 영상 + **음성 RMS 엔벨로프에 1:1로 잠긴 입 모양**(조용하면 다문 미소, 말소리 피크면 크게 벌림) + `audio/teacher_hello.mp3` 나레이션(SyncClock 60ms 잠금) + 말풍선 페이드인 후 자동으로 허브로 이동
 3. **허브** — 4대 놀이 코너 카드(각 `10개`/`10곡`) + 하단 **`🎪 놀이방`** 카드
@@ -17,6 +17,20 @@
    - ⭕ **안전 OX 퀴즈**: 기존 안전동화·안전동요 기반 12문제. O/X 선택 즉시 정답·해설 표시, 정답 시 칭찬 스티커 +1
    - ⭐ **칭찬 스티커판**: 동화·동요 완청, OX 퀴즈 정답 시 도장 적립(localStorage 영구 저장). 도장 그리드 + 받은 내역 + 초기화(2단계 확인)
    - 👏 **리듬·박수 놀이**: 짝짝짝 박수·북·탬버린 패드, 7음 실로폰 건반, 손유희 챈트 2종(`머리 어깨 무릎 발`, `곰 세 마리`) 자동 재생/박자 탭 + 바운스 피드백 (Web Audio 합성)
+
+## v3.2.18 변경 — 🎙️ 안전동화 새 문구 9편 한국어·영어 낭독 전면 재녹음 + `starts`/`startsEn` 실측 재계산
+
+- `v3.2.15`~`v3.2.17`에서 대사(`cuts[].text`)가 실제로 바뀐 안전동화 **9편**의 한국어·영어 낭독을 새 문구로 다시 녹음하고, 컷 시작 시각을 실측으로 다시 계산했습니다: **water·fire·playground·stranger·seatbelt·home·lost·rainsnow·toyfood**(각 5컷 × KO/EN = 90클립 → 18트랙). `crosswalk`는 `v3.2.15`에서 그림·alt만 바뀌고 대사·lesson은 그대로임을 diff로 확인해 대상에서 제외(기존 음원·시각 유지).
+- **녹음 규격(기존 안전동화와 동일)**: 컷별로 `speech` 생성 → 무음 패딩으로 이어 붙임. KO `ko-kr-storyteller-9`, EN `Sulafat`, 44.1kHz·모노·96kbps MP3, 첫 컷 앞 여유(`LEAD`) 0.40s, 컷 사이 쉼(`GAP`) 0.55s. `starts`/`startsEn`은 실제로 디코딩한 컷 길이에서 산출(`0.40 + Σ(컷 길이 + 0.55)`), `total`/`totalEn`은 완성 MP3 길이.
+- **시각 변경(실측)**: 예) water KO `[0.40, 5.26, 10.35, 16.80, 22.08]` / 30.84s · EN `[0.40, 4.73, 9.65, 14.89, 20.00]` / 27.19s. 9편 × 2언어 전부 `js/data.js`의 `starts`·`startsEn`·`total`·`totalEn`에 반영.
+- **캐시 버스터**: 9편의 음원 경로 `audio`(ko/en)에 `?v=3.2.18` 추가. 그림 경로(`?v=3.2.16`/`?v=3.2.17`)·대사·alt·lesson·다른 동화·동요·자장가는 불변.
+- **금지어 점검**: 새 낭독 스크립트(9편 컷 90문장)에 `20년`·`20 years`·`광고` 0건.
+- **검증**:
+  - `python3 scripts/check_sync.py`: **RESULT: PASS** — 동화 10/10 PASS · 치명 오류 0 · 경고 4(레거시 null 그대로).
+  - Whisper(faster-whisper small, 로컬)로 18트랙 전사 대조: 문장 오류율 KO 0~3.8%·EN 0~0.95%(남은 차이는 ASR 고유 오인식, 스크립트 누락·추가 없음). `en_stranger`는 꼬리 무음 구간에서 ASR가 "Thank you for watching..."를 지어낸 것 확인(실제 음원은 마지막 컷 끝 29.84s 이후 무음).
+  - 에너지 기반 발화 시작점 실측: 90컷 전부 `starts`와 0.00~0.06s 이내(EN 일부 컷은 TTS 클립 자체 앞 무음으로 최대 0.30s).
+- 버전: `version.json`·`index.html`·`js/app.js`(`TEACHER_QV`·`DANCE_QV='?v=3.2.18'`)·`js/data.js`·`templates/sync-template.json`·`docs/SYNC_SPEC.md`·`scripts/check_sync.py`·`scripts/build_teacher_lipsync.py`·`README.md`.
+- 빌드 산출물: `work/kids_audio_v3218/`(스크립트 `build_audio.py`·`apply_data.py`, 전사 QA `qa_transcribe.py`·`qa_summary.py`, 타이밍 `timing_ko.json`·`timing_en.json`, QA `qa_intra.json`) · `audio/story_*.mp3`·`audio/en/story_*.mp3` 18종.
 
 ## v3.2.17 변경 — 🛡️ 안전동화 2차 배치 4편(fire·playground·stranger·seatbelt) 17컷 전면 재생성 + 남은 경력 문구 0건화
 

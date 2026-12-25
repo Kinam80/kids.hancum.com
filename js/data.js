@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.17)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.18)
+ *  · v3.2.18: 안전동화 새 문구 9편(water·fire·playground·stranger·seatbelt·home·lost·rainsnow·toyfood) 한국어·영어 낭독 전면 재녹음 — 컷별 TTS(ko-kr-storyteller-9 / Sulafat, LEAD 0.40s·GAP 0.55s)를 이어 붙여 starts/startsEn·total/totalEn 실측 재계산(컷 전환 오차 0ms), 9편 음원 경로에 캐시 버스터 ?v=3.2.18. 대사·이미지·crosswalk·다른 동화·동요·자장가 불변
  *  · v3.2.17: 안전동화 2차 배치 4편(fire·playground·stranger·seatbelt) 17컷 전면 재생성 + seatbelt 1·4 선생님 복장 통일 — 배낭 제거, 보호자·고정 선생님 동행, 미끄럼틀 양손 손잡이·아래 친구 비켜 서기, 카시트에서 선생님이 채워 주는 가슴·무릎 안전벨트, 울타리 안 교사 시야, 집 실내복·슬리퍼, 젖은 수건으로 코·입 막고 낮게 기어가기, 계단 손잡이·초록 비상구, 대피로 안내도·소화기. lost 4/5 '엄마, 아빠' 이름과 전화번호, 긍정 언어 문구 정리, 남은 경력 문구 0건화. 4편 이미지 경로에 캐시 버스터 ?v=3.2.17(다른 동화·오디오·starts 불변)
  *  · v3.2.16: 안전동화 1차 배치 4편(water·home·rainsnow·toyfood) 20컷 전면 재생성 — 전 컷 보호자/선생님 동행, 장소별 복장(수영복·실내복·우비·패딩·장갑)·신발, 안전 환경(안전마개·모서리 가드·안전 울타리·높은 곳 보관), 대사·alt 문구 1:1 및 긍정 언어 정리. 기존 경력 문구 18곳 → "어린이집 선생님" 교체. 4편 이미지 경로에 캐시 버스터 ?v=3.2.16(다른 동화·오디오·starts 불변)
  *  · v3.2.15: 안전동화 1/10 「횡단보도는 손을 번쩍!」 6컷 전면 재생성 — 전 컷 보호자(엄마) 동행·손잡기, 한국 우측통행(노란 중앙선·정지선 뒤 정차·횡단보도 위 정차 금지), 건너기 전→건너는 중→건너온 뒤 반대편(어린이집 문 앞) 연속성. 이미지 경로에 캐시 버스터 ?v=3.2.15만 추가(대사·alt·starts·오디오·다른 동화 불변)
@@ -37,7 +38,7 @@
  * 모든 그림·노래·낭독은 이 사이트를 위해 새로 만든 자체 창작물입니다.
  */
 window.KIDS_DATA = {
-  "version": "3.2.17",
+  "version": "3.2.18",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -274,17 +275,17 @@ window.KIDS_DATA = {
       },
       "thumb": "assets/story_water_1.webp?v=3.2.16",
       "audio": {
-        "ko": "audio/story_water.mp3",
-        "en": "audio/en/story_water.mp3"
+        "ko": "audio/story_water.mp3?v=3.2.18",
+        "en": "audio/en/story_water.mp3?v=3.2.18"
       },
       "starts": [
         0.4,
-        5.31,
-        10.68,
-        16.03,
-        20.5
+        5.26,
+        10.35,
+        16.8,
+        22.08
       ],
-      "total": 27.69,
+      "total": 30.84,
       "cuts": [
         {
           "img": "assets/story_water_1.webp?v=3.2.16",
@@ -344,12 +345,12 @@ window.KIDS_DATA = {
       ],
       "startsEn": [
         0.4,
-        4.53,
-        9.54,
-        14.9,
-        19.54
+        4.73,
+        9.65,
+        14.89,
+        20.0
       ],
-      "totalEn": 27.41
+      "totalEn": 27.19
     },
     {
       "id": "fire",
@@ -368,17 +369,17 @@ window.KIDS_DATA = {
       },
       "thumb": "assets/story_fire_1.webp?v=3.2.17",
       "audio": {
-        "ko": "audio/story_fire.mp3",
-        "en": "audio/en/story_fire.mp3"
+        "ko": "audio/story_fire.mp3?v=3.2.18",
+        "en": "audio/en/story_fire.mp3?v=3.2.18"
       },
       "starts": [
         0.4,
-        7.22,
-        12.12,
-        18.57,
-        24.19
+        8.37,
+        13.62,
+        19.97,
+        25.38
       ],
-      "total": 32.94,
+      "total": 33.86,
       "cuts": [
         {
           "img": "assets/story_fire_1.webp?v=3.2.17",
@@ -438,12 +439,12 @@ window.KIDS_DATA = {
       ],
       "startsEn": [
         0.4,
-        6.46,
-        9.97,
-        15.94,
-        21.82
+        7.59,
+        11.33,
+        17.96,
+        23.09
       ],
-      "totalEn": 29.66
+      "totalEn": 30.41
     },
     {
       "id": "playground",
@@ -462,17 +463,17 @@ window.KIDS_DATA = {
       },
       "thumb": "assets/story_playground_1.webp?v=3.2.17",
       "audio": {
-        "ko": "audio/story_playground.mp3",
-        "en": "audio/en/story_playground.mp3"
+        "ko": "audio/story_playground.mp3?v=3.2.18",
+        "en": "audio/en/story_playground.mp3?v=3.2.18"
       },
       "starts": [
         0.4,
-        4.15,
-        10.89,
-        16.05,
-        21.55
+        6.65,
+        13.47,
+        19.63,
+        25.0
       ],
-      "total": 26.61,
+      "total": 31.1,
       "cuts": [
         {
           "img": "assets/story_playground_1.webp?v=3.2.17",
@@ -532,12 +533,12 @@ window.KIDS_DATA = {
       ],
       "startsEn": [
         0.4,
-        4.23,
-        10.09,
-        15.37,
-        21.71
+        5.28,
+        11.44,
+        16.63,
+        23.16
       ],
-      "totalEn": 27.04
+      "totalEn": 28.64
     },
     {
       "id": "stranger",
@@ -556,17 +557,17 @@ window.KIDS_DATA = {
       },
       "thumb": "assets/story_stranger_1.webp?v=3.2.17",
       "audio": {
-        "ko": "audio/story_stranger.mp3",
-        "en": "audio/en/story_stranger.mp3"
+        "ko": "audio/story_stranger.mp3?v=3.2.18",
+        "en": "audio/en/story_stranger.mp3?v=3.2.18"
       },
       "starts": [
         0.4,
-        5.64,
-        12.2,
-        17.26,
-        24.04
+        6.49,
+        12.97,
+        18.81,
+        25.19
       ],
-      "total": 29.39,
+      "total": 30.24,
       "cuts": [
         {
           "img": "assets/story_stranger_1.webp?v=3.2.17",
@@ -626,12 +627,12 @@ window.KIDS_DATA = {
       ],
       "startsEn": [
         0.4,
-        6.11,
-        10.86,
-        15.16,
-        21.77
+        6.78,
+        11.88,
+        17.99,
+        24.93
       ],
-      "totalEn": 26.99
+      "totalEn": 30.69
     },
     {
       "id": "seatbelt",
@@ -650,17 +651,17 @@ window.KIDS_DATA = {
       },
       "thumb": "assets/story_seatbelt_1.webp?v=3.2.17",
       "audio": {
-        "ko": "audio/story_seatbelt.mp3",
-        "en": "audio/en/story_seatbelt.mp3"
+        "ko": "audio/story_seatbelt.mp3?v=3.2.18",
+        "en": "audio/en/story_seatbelt.mp3?v=3.2.18"
       },
       "starts": [
         0.4,
-        4.03,
-        10.62,
-        16.82,
-        21.66
+        4.75,
+        11.27,
+        18.6,
+        23.37
       ],
-      "total": 26.81,
+      "total": 29.66,
       "cuts": [
         {
           "img": "assets/story_seatbelt_1.webp?v=3.2.17",
@@ -721,11 +722,11 @@ window.KIDS_DATA = {
       "startsEn": [
         0.4,
         3.48,
-        9.13,
-        14.14,
-        19.15
+        9.58,
+        16.12,
+        21.15
       ],
-      "totalEn": 24.47
+      "totalEn": 26.96
     },
     {
       "id": "home",
@@ -744,17 +745,17 @@ window.KIDS_DATA = {
       },
       "thumb": "assets/story_home_1.webp?v=3.2.16",
       "audio": {
-        "ko": "audio/story_home.mp3",
-        "en": "audio/en/story_home.mp3"
+        "ko": "audio/story_home.mp3?v=3.2.18",
+        "en": "audio/en/story_home.mp3?v=3.2.18"
       },
       "starts": [
         0.4,
-        5.73,
-        11.61,
-        16.65,
-        20.07
+        6.01,
+        13.7,
+        19.85,
+        25.18
       ],
-      "total": 23.95,
+      "total": 28.81,
       "cuts": [
         {
           "img": "assets/story_home_1.webp?v=3.2.16",
@@ -814,12 +815,12 @@ window.KIDS_DATA = {
       ],
       "startsEn": [
         0.4,
-        5.28,
-        10.54,
-        14.09,
-        17.7
+        4.76,
+        11.57,
+        17.36,
+        23.33
       ],
-      "totalEn": 21.74
+      "totalEn": 27.0
     },
     {
       "id": "lost",
@@ -838,17 +839,17 @@ window.KIDS_DATA = {
       },
       "thumb": "assets/story_lost_1.webp",
       "audio": {
-        "ko": "audio/story_lost.mp3",
-        "en": "audio/en/story_lost.mp3"
+        "ko": "audio/story_lost.mp3?v=3.2.18",
+        "en": "audio/en/story_lost.mp3?v=3.2.18"
       },
       "starts": [
         0.4,
-        5.22,
-        11.64,
-        16.6,
-        22.03
+        5.18,
+        9.41,
+        14.04,
+        19.0
       ],
-      "total": 29.79,
+      "total": 27.02,
       "cuts": [
         {
           "img": "assets/story_lost_1.webp",
@@ -908,12 +909,12 @@ window.KIDS_DATA = {
       ],
       "startsEn": [
         0.4,
-        4.04,
-        10.64,
-        14.43,
-        19.43
+        4.53,
+        9.33,
+        13.07,
+        18.12
       ],
-      "totalEn": 25.57
+      "totalEn": 23.96
     },
     {
       "id": "rainsnow",
@@ -932,17 +933,17 @@ window.KIDS_DATA = {
       },
       "thumb": "assets/story_rainsnow_1.webp?v=3.2.16",
       "audio": {
-        "ko": "audio/story_rainsnow.mp3",
-        "en": "audio/en/story_rainsnow.mp3"
+        "ko": "audio/story_rainsnow.mp3?v=3.2.18",
+        "en": "audio/en/story_rainsnow.mp3?v=3.2.18"
       },
       "starts": [
         0.4,
-        7.44,
-        12.59,
-        18.42,
-        25.05
+        7.24,
+        15.56,
+        21.66,
+        30.27
       ],
-      "total": 30.96,
+      "total": 36.57,
       "cuts": [
         {
           "img": "assets/story_rainsnow_1.webp?v=3.2.16",
@@ -1002,12 +1003,12 @@ window.KIDS_DATA = {
       ],
       "startsEn": [
         0.4,
-        4.88,
-        9.71,
-        13.46,
-        20.4
+        5.99,
+        12.46,
+        16.23,
+        23.4
       ],
-      "totalEn": 25.52
+      "totalEn": 28.15
     },
     {
       "id": "toyfood",
@@ -1026,17 +1027,17 @@ window.KIDS_DATA = {
       },
       "thumb": "assets/story_toyfood_1.webp?v=3.2.16",
       "audio": {
-        "ko": "audio/story_toyfood.mp3",
-        "en": "audio/en/story_toyfood.mp3"
+        "ko": "audio/story_toyfood.mp3?v=3.2.18",
+        "en": "audio/en/story_toyfood.mp3?v=3.2.18"
       },
       "starts": [
         0.4,
-        7.64,
-        12.23,
-        20.37,
-        25.48
+        7.59,
+        12.45,
+        20.17,
+        25.8
       ],
-      "total": 30.74,
+      "total": 31.34,
       "cuts": [
         {
           "img": "assets/story_toyfood_1.webp?v=3.2.16",
@@ -1096,12 +1097,12 @@ window.KIDS_DATA = {
       ],
       "startsEn": [
         0.4,
-        6.7,
-        11.13,
-        18.56,
-        23.55
+        6.43,
+        11.26,
+        18.95,
+        24.85
       ],
-      "totalEn": 29.46
+      "totalEn": 30.27
     }
   ],
   "lists": {
