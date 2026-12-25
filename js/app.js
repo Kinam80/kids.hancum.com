@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 앱 동작 v3.2.18
+/* 우리들의 어린이집 — 앱 동작 v3.2.19
+ *  · v3.2.19: 영어(EN) 화면 경력 표현 정리(data.js EN 사전 3곳 "20-Year"→"Preschool Teacher")에 따른 캐시 버스터 갱신뿐 · 코드 로직·콘텐츠 불변
  *  · v3.2.18: 안전동화 새 문구 9편(water·fire·playground·stranger·seatbelt·home·lost·rainsnow·toyfood) 한국어·영어 낭독 전면 재녹음 — data.js의 starts/startsEn·total/totalEn 실측 재계산과 음원 경로 캐시 버스터 ?v=3.2.18 반영 · 앱 로직·다른 동화 불변.
  *  · v3.2.17: 안전동화 2차 배치 4편(fire·playground·stranger·seatbelt) 17컷 재생성(+ seatbelt 1·4 선생님 복장 통일) — 동화 이미지 경로 캐시 버스터 ?v=3.2.17, 경력 문구 0건화 · 코드 로직·오디오·다른 동화 불변.
  *  · v3.2.16: 안전동화 1차 배치 4편(water·home·rainsnow·toyfood) 20컷 재생성 + 기존 경력 문구→"어린이집 선생님" 교체 — 동화 이미지 경로 캐시 버스터 ?v=3.2.16만 추가 · 코드 로직·대사·오디오·다른 동화 불변.
@@ -573,7 +574,7 @@
   var introLine1 = $('#introLine1');
   var introLine2 = $('#introLine2');
   var autoHubTimer = null, fallbackTimer = null, line2Timer = null;
-  var TEACHER_QV = '?v=3.2.18';          // v3.2.11 립싱크 영상 캐시버스팅
+  var TEACHER_QV = '?v=3.2.19';          // v3.2.11 립싱크 영상 캐시버스팅
   var teacherClock = (audioHello && teacherVideo) ? new SyncClock(teacherVideo, audioHello, 'exact') : null;
   var teacherWarm = null;                 // 반대 언어 영상 미리 받기용 숨은 엘리먼트
 
@@ -1310,7 +1311,7 @@
    * (= 같은 JS 실행, 같은 프레임)에 율동 클립과 율동 포인트를 함께 바꾼다.
    * → 가사 하이라이트 ↔ 율동 전환 오차 0.00초.
    */
-  var DANCE_QV = '?v=3.2.18';
+  var DANCE_QV = '?v=3.2.19';
   var danceVideo = $('#danceVideo');
   var danceClock = (danceVideo && P.audioEl) ? new SyncClock(danceVideo, P.audioEl, 'follow') : null;
   var danceToggle = $('#danceToggle');

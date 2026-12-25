@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.18)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.19)
+ *  · v3.2.19: 영어(EN) 화면 경력 표현 정리 — EN 사전 doc.title·gate.kicker·intro.badge의 "20-Year"를 "Preschool Teacher"로 교체(EN 금지어 0건). 모바일 대문 kicker ↔ KR|EN 토글 겹침 방지(CSS) · 콘텐츠·오디오·로직 불변
  *  · v3.2.18: 안전동화 새 문구 9편(water·fire·playground·stranger·seatbelt·home·lost·rainsnow·toyfood) 한국어·영어 낭독 전면 재녹음 — 컷별 TTS(ko-kr-storyteller-9 / Sulafat, LEAD 0.40s·GAP 0.55s)를 이어 붙여 starts/startsEn·total/totalEn 실측 재계산(컷 전환 오차 0ms), 9편 음원 경로에 캐시 버스터 ?v=3.2.18. 대사·이미지·crosswalk·다른 동화·동요·자장가 불변
  *  · v3.2.17: 안전동화 2차 배치 4편(fire·playground·stranger·seatbelt) 17컷 전면 재생성 + seatbelt 1·4 선생님 복장 통일 — 배낭 제거, 보호자·고정 선생님 동행, 미끄럼틀 양손 손잡이·아래 친구 비켜 서기, 카시트에서 선생님이 채워 주는 가슴·무릎 안전벨트, 울타리 안 교사 시야, 집 실내복·슬리퍼, 젖은 수건으로 코·입 막고 낮게 기어가기, 계단 손잡이·초록 비상구, 대피로 안내도·소화기. lost 4/5 '엄마, 아빠' 이름과 전화번호, 긍정 언어 문구 정리, 남은 경력 문구 0건화. 4편 이미지 경로에 캐시 버스터 ?v=3.2.17(다른 동화·오디오·starts 불변)
  *  · v3.2.16: 안전동화 1차 배치 4편(water·home·rainsnow·toyfood) 20컷 전면 재생성 — 전 컷 보호자/선생님 동행, 장소별 복장(수영복·실내복·우비·패딩·장갑)·신발, 안전 환경(안전마개·모서리 가드·안전 울타리·높은 곳 보관), 대사·alt 문구 1:1 및 긍정 언어 정리. 기존 경력 문구 18곳 → "어린이집 선생님" 교체. 4편 이미지 경로에 캐시 버스터 ?v=3.2.16(다른 동화·오디오·starts 불변)
@@ -38,7 +39,7 @@
  * 모든 그림·노래·낭독은 이 사이트를 위해 새로 만든 자체 창작물입니다.
  */
 window.KIDS_DATA = {
-  "version": "3.2.18",
+  "version": "3.2.19",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -6258,17 +6259,17 @@ window.KIDS_DATA = {
       "dance.offToast": "🖼️ 그림으로 보기로 바꿨어요"
     },
     "en": {
-      "doc.title": "Our Little Daycare — Free Safety Stories, Songs & Lullabies by a 20-Year Daycare Teacher",
+      "doc.title": "Our Little Daycare — Free Safety Stories, Songs & Lullabies by a Preschool Teacher",
       "brand.name": "Our Little Daycare",
       "copyright.text": "© Our Little Daycare (kids.hancum.com) | Original content created by a current daycare teacher. Unauthorized copying, reposting, AI training, or commercial redistribution is prohibited.",
-      "gate.kicker": "✨ Story Playground of a 20-Year Teacher ✨",
+      "gate.kicker": "✨ Preschool Teacher's Story Playground ✨",
       "gate.title": "Our Little Daycare",
       "gate.taglineHtml": "Free safety stories, songs, and lullabies<br><b>made by a daycare teacher</b>",
       "gate.opendoor": "Knock, Knock — Open the Door",
       "gate.openAria": "Knock, knock, open the door",
       "gate.hint": "Tap the door gently!",
       "gate.signature": "“Only stories and songs made with my class children.”",
-      "intro.badge": "👩‍🏫 20-Year Teacher",
+      "intro.badge": "👩‍🏫 Preschool Teacher",
       "intro.line1": "Hello, friends!",
       "intro.line2": "Welcome to Our Little Daycare! What shall we play today?",
       "intro.credit": "👩‍🏫 Free safety stories, songs, and lullabies made by a current daycare teacher",
