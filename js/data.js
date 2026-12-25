@@ -1,6 +1,7 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.15)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.16)
+ *  · v3.2.16: 안전동화 1차 배치 4편(water·home·rainsnow·toyfood) 20컷 전면 재생성 — 전 컷 보호자/선생님 동행, 장소별 복장(수영복·실내복·우비·패딩·장갑)·신발, 안전 환경(안전마개·모서리 가드·안전 울타리·높은 곳 보관), 대사·alt 문구 1:1 및 긍정 언어 정리. 기존 경력 문구 18곳 → "어린이집 선생님" 교체. 4편 이미지 경로에 캐시 버스터 ?v=3.2.16(다른 동화·오디오·starts 불변)
  *  · v3.2.15: 안전동화 1/10 「횡단보도는 손을 번쩍!」 6컷 전면 재생성 — 전 컷 보호자(엄마) 동행·손잡기, 한국 우측통행(노란 중앙선·정지선 뒤 정차·횡단보도 위 정차 금지), 건너기 전→건너는 중→건너온 뒤 반대편(어린이집 문 앞) 연속성. 이미지 경로에 캐시 버스터 ?v=3.2.15만 추가(대사·alt·starts·오디오·다른 동화 불변)
- * 20년 차 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터
+ * 어린이집 선생님이 직접 만든 무료 안전동화·동요·자장가 놀이터
  * 4대 코너 × 10개 = 40가지 콘텐츠 + 한/영 전환(ko/en) + 놀이방 4종.
  *
  * ▶ v3.0.0 구조
@@ -35,7 +36,7 @@
  * 모든 그림·노래·낭독은 이 사이트를 위해 새로 만든 자체 창작물입니다.
  */
 window.KIDS_DATA = {
-  "version": "3.2.15",
+  "version": "3.2.16",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -163,7 +164,7 @@ window.KIDS_DATA = {
         "ko": "횡단보도에서는 멈추고, 좌우를 살피고, 손을 번쩍 들어요!",
         "en": "At the crosswalk, stop, look both ways, and raise your hand high!"
       },
-      "thumb": "assets/story_crosswalk_1.webp?v=3.2.15",
+      "thumb": "assets/story_crosswalk_1.webp?v=3.2.16",
       "audio": {
         "ko": "audio/story_crosswalk.mp3",
         "en": "audio/en/story_crosswalk.mp3"
@@ -179,7 +180,7 @@ window.KIDS_DATA = {
       "total": 31.6,
       "cuts": [
         {
-          "img": "assets/story_crosswalk_1.webp?v=3.2.15",
+          "img": "assets/story_crosswalk_1.webp?v=3.2.16",
           "alt": {
             "ko": "햇살 좋은 골목길을 신나게 걷는 하늘이",
             "en": "Haneul happily walking down a sunny alley"
@@ -190,7 +191,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_crosswalk_2.webp?v=3.2.15",
+          "img": "assets/story_crosswalk_2.webp?v=3.2.16",
           "alt": {
             "ko": "횡단보도 앞에서 빨간 불을 올려다보는 하늘이",
             "en": "Haneul looking up at the red light by the crosswalk"
@@ -201,7 +202,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_crosswalk_3.webp?v=3.2.15",
+          "img": "assets/story_crosswalk_3.webp?v=3.2.16",
           "alt": {
             "ko": "길가에 멈춰 서서 빨간 불을 기다리는 하늘이",
             "en": "Haneul standing still by the road, waiting for the red light"
@@ -212,7 +213,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_crosswalk_4.webp?v=3.2.15",
+          "img": "assets/story_crosswalk_4.webp?v=3.2.16",
           "alt": {
             "ko": "초록 불이 켜지자 좌우를 살피는 하늘이",
             "en": "Haneul looking left and right as the green light comes on"
@@ -223,7 +224,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_crosswalk_5.webp?v=3.2.15",
+          "img": "assets/story_crosswalk_5.webp?v=3.2.16",
           "alt": {
             "ko": "횡단보도를 건너며 손을 높이 든 하늘이",
             "en": "Haneul crossing the street with one hand held high"
@@ -234,7 +235,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_crosswalk_6.webp?v=3.2.15",
+          "img": "assets/story_crosswalk_6.webp?v=3.2.16",
           "alt": {
             "ko": "횡단보도를 안전하게 다 건너 웃는 하늘이",
             "en": "Haneul smiling after crossing safely"
@@ -267,10 +268,10 @@ window.KIDS_DATA = {
         "en": "Safe Water Play!"
       },
       "lesson": {
-        "ko": "물놀이는 어른과 함께, 준비운동·구명조끼 챙기고, 물가에서는 뛰지 않아요!",
-        "en": "Play in the water with a grown-up, warm up and wear a life jacket, and never run by the water!"
+        "ko": "물놀이는 어른과 함께, 준비운동하고 구명조끼 입고, 물가에서는 천천히 걸어요!",
+        "en": "Play in the water with a grown-up, warm up and wear a life jacket, and walk slowly by the water!"
       },
-      "thumb": "assets/story_water_1.webp",
+      "thumb": "assets/story_water_1.webp?v=3.2.16",
       "audio": {
         "ko": "audio/story_water.mp3",
         "en": "audio/en/story_water.mp3"
@@ -285,10 +286,10 @@ window.KIDS_DATA = {
       "total": 27.69,
       "cuts": [
         {
-          "img": "assets/story_water_1.webp",
+          "img": "assets/story_water_1.webp?v=3.2.16",
           "alt": {
-            "ko": "수영장에 온 하늘이가 엄마와 함께 구명조끼를 들고 서 있다",
-            "en": "Haneul at the pool holding a life jacket with mom"
+            "ko": "수영장에 온 하늘이가 엄마와 손을 잡고 서 있고, 엄마가 구명조끼를 들고 있다",
+            "en": "Haneul at the pool holding mom's hand while mom holds a life jacket"
           },
           "text": {
             "ko": "여름날 하늘이는 엄마와 함께 <em>물놀이</em>를 하러 왔어요.",
@@ -296,10 +297,10 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_water_2.webp",
+          "img": "assets/story_water_2.webp?v=3.2.16",
           "alt": {
-            "ko": "풀 앞에서 준비운동을 하고 구명조끼를 입는 하늘이",
-            "en": "Haneul warming up and putting on a life jacket by the pool"
+            "ko": "풀 앞에서 엄마가 구명조끼를 채워 주고, 하늘이가 준비운동을 하는 장면",
+            "en": "Mom buckling Haneul's life jacket while Haneul warms up by the pool"
           },
           "text": {
             "ko": "물에 들어가기 전에 <em>준비운동</em>을 하고, 구명조끼를 꼭 입어요.",
@@ -307,36 +308,36 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_water_3.webp",
+          "img": "assets/story_water_3.webp?v=3.2.16",
           "alt": {
-            "ko": "얕은 물에서 엄마 손을 잡고 노는 하늘이",
-            "en": "Haneul holding mom's hand in the shallow water"
+            "ko": "얕은 물에서 구명조끼를 입고 엄마 손을 잡고 노는 하늘이",
+            "en": "Haneul in a life jacket holding mom's hand in the shallow water"
           },
           "text": {
-            "ko": "얕은 곳에서 <em>어른과 함께</em> 들어가고, 친구를 밀거나 장난치지 않아요.",
-            "en": "Go into the shallow water <em>with a grown-up</em>, and don't push or tease friends."
+            "ko": "얕은 곳에서 <em>어른과 함께</em> 들어가고, 친구와 사이좋게 차례차례 놀아요.",
+            "en": "Go into the shallow water <em>with a grown-up</em>, and play nicely with friends one by one."
           }
         },
         {
-          "img": "assets/story_water_4.webp",
+          "img": "assets/story_water_4.webp?v=3.2.16",
           "alt": {
-            "ko": "물가에서 천천히 걷는 하늘이와 미끄러운 바닥 표시",
-            "en": "Haneul walking slowly by the water's edge with a slippery floor sign"
+            "ko": "물가 미끄럼 주의 표지판 옆에서 엄마 손을 잡고 천천히 걷는 하늘이",
+            "en": "Haneul holding mom's hand and walking slowly beside a slippery-floor caution sign"
           },
           "text": {
-            "ko": "물가 바닥은 <em>미끄러워요.</em> 뛰지 말고 천천히 걸어요.",
-            "en": "The ground by the water is <em>slippery.</em> Don't run — walk slowly."
+            "ko": "물가 바닥은 <em>미끄러워요.</em> 작은 걸음으로 천천히 걸어요.",
+            "en": "The ground by the water is <em>slippery.</em> Take small steps and walk slowly."
           }
         },
         {
-          "img": "assets/story_water_5.webp",
+          "img": "assets/story_water_5.webp?v=3.2.16",
           "alt": {
-            "ko": "물놀이 후 수건으로 몸을 닦고 따뜻하게 쉬는 하늘이",
-            "en": "Haneul drying off with a towel and resting warmly after water play"
+            "ko": "물놀이 후 수건을 두르고 엄마가 머리를 말려 주는 하늘이",
+            "en": "Haneul wrapped in a towel while mom gently dries her hair after water play"
           },
           "text": {
-            "ko": "물이 들어가거나 힘들면 바로 <em>어른에게</em> 손을 흔들어요. 나와서 따뜻하게 몸을 말려요.",
-            "en": "If water goes in or you feel tired, wave to a <em>grown-up</em> right away. Come out and dry off warmly."
+            "ko": "물이 코에 들어가거나 힘들면 바로 <em>어른에게</em> 손을 흔들어요. 나와서 따뜻하게 몸을 말려요.",
+            "en": "If water gets in your nose or you feel tired, wave to a <em>grown-up</em> right away. Come out and dry off warmly."
           }
         }
       ],
@@ -737,10 +738,10 @@ window.KIDS_DATA = {
         "en": "Careful, Careful at Home!"
       },
       "lesson": {
-        "ko": "콘센트와 뜨거운 물건은 만지지 않고, 꼭 어른께 도와 달라고 해요!",
-        "en": "Don't touch outlets or hot things, and always ask a grown-up for help!"
+        "ko": "콘센트와 뜨거운 물건은 눈으로만 보고, 뒤로 물러나 어른을 불러요!",
+        "en": "Only look at outlets and hot things with your eyes, then step back and call a grown-up!"
       },
-      "thumb": "assets/story_home_1.webp",
+      "thumb": "assets/story_home_1.webp?v=3.2.16",
       "audio": {
         "ko": "audio/story_home.mp3",
         "en": "audio/en/story_home.mp3"
@@ -755,10 +756,10 @@ window.KIDS_DATA = {
       "total": 23.95,
       "cuts": [
         {
-          "img": "assets/story_home_1.webp",
+          "img": "assets/story_home_1.webp?v=3.2.16",
           "alt": {
-            "ko": "집에서 콘센트와 김이 나는 주전자를 궁금해하는 하늘이",
-            "en": "Haneul at home, curious about the outlet and the steaming kettle"
+            "ko": "엄마 곁에서 안전마개가 끼워진 콘센트와 높은 곳의 주전자를 바라보는 하늘이",
+            "en": "Haneul beside mom, looking at the safety-capped outlet and the kettle high out of reach"
           },
           "text": {
             "ko": "집에서 심심하던 하늘이는 <em>콘센트</em>와 김이 나는 주전자를 보았어요.",
@@ -766,43 +767,43 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_home_2.webp",
+          "img": "assets/story_home_2.webp?v=3.2.16",
           "alt": {
-            "ko": "콘센트에서 손을 멀리하며 고개를 흔드는 하늘이",
-            "en": "Haneul pulling hand away from the outlet and shaking head"
+            "ko": "안전마개가 끼워진 콘센트에서 떨어져 엄마가 마른 수건으로 손을 닦아 주는 하늘이",
+            "en": "Haneul staying back from the safety-capped outlet while mom dries her hands with a dry towel"
           },
           "text": {
-            "ko": "젖은 손으로 콘센트를 <em>만지면 안 돼요!</em> 막대기나 핀을 넣지도 않아요.",
-            "en": "Don't touch an outlet with <em>wet hands!</em> Don't stick sticks or pins in it either."
+            "ko": "콘센트는 <em>눈으로만 봐요.</em> 젖은 손은 닦고, 뒤로 물러나 어른을 불러요.",
+            "en": "Only <em>look at outlets with your eyes.</em> Dry wet hands, step back, and call a grown-up."
           }
         },
         {
-          "img": "assets/story_home_3.webp",
+          "img": "assets/story_home_3.webp?v=3.2.16",
           "alt": {
-            "ko": "냄비에서 멀리 떨어져 어른을 부르는 하늘이",
-            "en": "Haneul keeping away from the pot and calling a grown-up"
+            "ko": "노란 선 뒤에 서서 냄비가 있는 주방 너머로 엄마를 부르는 하늘이",
+            "en": "Haneul standing behind the yellow safety line, calling mom from the kitchen doorway"
           },
           "text": {
-            "ko": "김이 모락모락 나는 냄비와 뜨거운 물은 <em>가까이 가지 않아요.</em>",
-            "en": "Don't go <em>near</em> a steaming pot or hot water."
+            "ko": "김이 모락모락 나는 냄비와 뜨거운 물은 <em>노란 선 뒤에서</em> 어른을 불러요.",
+            "en": "Stand behind the yellow line and call a grown-up <em>near</em> a steaming pot or hot water."
           }
         },
         {
-          "img": "assets/story_home_4.webp",
+          "img": "assets/story_home_4.webp?v=3.2.16",
           "alt": {
-            "ko": "뜨거운 컵과 다리미를 가리키며 엄마께 부탁하는 하늘이",
-            "en": "Haneul pointing at a hot cup and iron, asking mom"
+            "ko": "뒤로 물러서서 높은 곳에 치워 둔 다리미를 보며 엄마를 부르는 하늘이",
+            "en": "Haneul stepping back and calling mom while the iron is safely stored high up"
           },
           "text": {
-            "ko": "뜨거운 컵이나 다리미는 <em>어른께 부탁해요.</em>",
-            "en": "Ask a <em>grown-up</em> for hot cups or irons."
+            "ko": "뜨거운 컵이나 다리미는 절대 만지지 않고, <em>뒤로 물러나 어른을 불러요!</em>",
+            "en": "Never touch a hot cup or an iron — step back and <em>call a grown-up</em>."
           }
         },
         {
-          "img": "assets/story_home_5.webp",
+          "img": "assets/story_home_5.webp?v=3.2.16",
           "alt": {
-            "ko": "안전하게 그림을 그리며 웃는 하늘이",
-            "en": "Haneul smiling and drawing safely"
+            "ko": "낮은 책상에 앉아 그림을 그리며 웃는 하늘이와 곁에서 지켜보는 엄마",
+            "en": "Haneul drawing at a low table while mom watches warmly"
           },
           "text": {
             "ko": "안전하게 놀았더니 <em>다치지 않고</em> 즐거워요!",
@@ -928,7 +929,7 @@ window.KIDS_DATA = {
         "ko": "비·눈 오는 날은 물웅덩이와 얼음길을 조심하고, 천천히 걸어요!",
         "en": "On rainy or snowy days, watch out for puddles and icy roads, and walk slowly!"
       },
-      "thumb": "assets/story_rainsnow_1.webp",
+      "thumb": "assets/story_rainsnow_1.webp?v=3.2.16",
       "audio": {
         "ko": "audio/story_rainsnow.mp3",
         "en": "audio/en/story_rainsnow.mp3"
@@ -943,54 +944,54 @@ window.KIDS_DATA = {
       "total": 30.96,
       "cuts": [
         {
-          "img": "assets/story_rainsnow_1.webp",
+          "img": "assets/story_rainsnow_1.webp?v=3.2.16",
           "alt": {
-            "ko": "노란 우산과 장화를 챙긴 하늘이가 현관에 서 있다",
-            "en": "Haneul at the doorway with a yellow umbrella and boots"
+            "ko": "노란 우비와 장화, 우산을 챙긴 하늘이가 엄마와 손을 잡고 현관에 서 있다",
+            "en": "Haneul in a yellow raincoat and boots holding mom's hand at the doorway with a yellow umbrella"
           },
           "text": {
-            "ko": "비가 주룩주룩 내리는 날, 하늘이는 <em>우산</em>과 장화를 챙겼어요.",
-            "en": "On a rainy day, Haneul got ready with an <em>umbrella</em> and boots."
+            "ko": "비가 주룩주룩 내리는 날, 하늘이는 엄마와 함께 <em>우산</em>과 장화를 챙겼어요.",
+            "en": "On a rainy day, Haneul got ready with mom, taking an <em>umbrella</em> and boots."
           }
         },
         {
-          "img": "assets/story_rainsnow_2.webp",
+          "img": "assets/story_rainsnow_2.webp?v=3.2.16",
           "alt": {
-            "ko": "우산을 앞이 보이게 들고 물웅덩이를 피해서 걷는 하늘이",
-            "en": "Haneul holding the umbrella so they can see ahead, avoiding puddles"
+            "ko": "엄마와 손을 잡고 우산을 앞이 보이게 들어 물웅덩이를 피해서 걷는 하늘이",
+            "en": "Haneul holding mom's hand and the umbrella up so she can see ahead, walking around the puddle"
           },
           "text": {
-            "ko": "우산은 <em>앞이 잘 보이게</em> 들고, 물웅덩이는 피해서 걸어요.",
-            "en": "Hold the umbrella <em>so you can see ahead</em>, and walk around puddles."
+            "ko": "엄마와 손을 잡고, 우산은 <em>앞이 잘 보이게</em> 들고 물웅덩이는 피해서 걸어요.",
+            "en": "Hold mom's hand, keep the umbrella <em>so you can see ahead</em>, and walk around puddles."
           }
         },
         {
-          "img": "assets/story_rainsnow_3.webp",
+          "img": "assets/story_rainsnow_3.webp?v=3.2.16",
           "alt": {
-            "ko": "눈 오는 날 장갑과 따뜻한 옷을 입고 나서는 하늘이",
-            "en": "Haneul heading out on a snowy day in gloves and warm clothes"
+            "ko": "패딩과 목도리, 장갑, 방한 부츠를 갖춰 입고 문을 여는 하늘이와 엄마",
+            "en": "Haneul in a padded coat, scarf, gloves and winter boots opening the door with mom on a snowy day"
           },
           "text": {
-            "ko": "눈이 소복소복 오는 날, 장갑과 미끄럼 방지 신발을 신어요.",
+            "ko": "눈이 소복소복 오는 날, 장갑을 끼고 미끄럼 방지 신발을 신어요.",
             "en": "On a snowy day, wear gloves and non-slip shoes."
           }
         },
         {
-          "img": "assets/story_rainsnow_4.webp",
+          "img": "assets/story_rainsnow_4.webp?v=3.2.16",
           "alt": {
-            "ko": "미끄러운 길에서 손잡이를 잡고 작은 걸음으로 걷는 하늘이",
-            "en": "Haneul walking with small steps holding the handrail on a slippery road"
+            "ko": "눈 덮인 계단에서 엄마 손을 잡고 다른 손으로 난간을 잡으며 작은 걸음으로 내려가는 하늘이",
+            "en": "Haneul holding mom's hand and the handrail, taking small steps down the snowy stairs"
           },
           "text": {
-            "ko": "길이 <em>미끄러우면</em> 작은 걸음으로 천천히, 계단에서는 손잡이를 꼭 잡아요.",
-            "en": "If the road is <em>slippery</em>, walk slowly with small steps, and hold the handrail on stairs."
+            "ko": "길이 <em>미끄러우면</em> 작은 걸음으로 천천히, 계단에서는 엄마 손과 손잡이를 꼭 잡아요.",
+            "en": "If the road is <em>slippery</em>, walk slowly with small steps, and on stairs hold mom's hand and the handrail."
           }
         },
         {
-          "img": "assets/story_rainsnow_5.webp",
+          "img": "assets/story_rainsnow_5.webp?v=3.2.16",
           "alt": {
-            "ko": "어린이집에 도착해 젖은 옷을 갈아입고 따뜻하게 웃는 하늘이",
-            "en": "Haneul arriving at daycare, changing into dry clothes, smiling warmly"
+            "ko": "어린이집에 도착해 젖은 옷을 갈아입고 선생님이 건넨 수건을 받는 하늘이",
+            "en": "Haneul at the daycare entrance, changed into dry clothes and taking a towel from the teacher"
           },
           "text": {
             "ko": "어린이집에 도착하면 젖은 옷과 양말을 <em>갈아입고</em> 따뜻하게 지내요.",
@@ -1019,10 +1020,10 @@ window.KIDS_DATA = {
         "en": "Into Your Mouth? No!"
       },
       "lesson": {
-        "ko": "작은 장난감은 입에 넣지 않고, 음식은 잘게 잘라 앉아서 꼭꼭 씹어 먹어요!",
-        "en": "Don't put small toys in your mouth, and cut food into small pieces, sit down, and chew well!"
+        "ko": "작은 장난감은 바구니에 담고, 음식은 잘게 잘라 앉아서 꼭꼭 씹어 먹어요!",
+        "en": "Put small toys in the basket, and cut food into small pieces, sit down, and chew well!"
       },
-      "thumb": "assets/story_toyfood_1.webp",
+      "thumb": "assets/story_toyfood_1.webp?v=3.2.16",
       "audio": {
         "ko": "audio/story_toyfood.mp3",
         "en": "audio/en/story_toyfood.mp3"
@@ -1037,32 +1038,32 @@ window.KIDS_DATA = {
       "total": 30.74,
       "cuts": [
         {
-          "img": "assets/story_toyfood_1.webp",
+          "img": "assets/story_toyfood_1.webp?v=3.2.16",
           "alt": {
-            "ko": "테이블 위에 작은 구슬·블록과 포도가 놓여 있는 장면",
-            "en": "Small marbles and blocks on the table with grapes on a snack plate"
+            "ko": "장난감 선반의 뚜껑 통에 든 작은 구슬·블록과, 떨어진 식탁 위에 놓인 잘게 자른 포도",
+            "en": "Small marbles and blocks in a lidded box on the toy shelf, and cut-up grapes on a separate snack table"
           },
           "text": {
-            "ko": "장난감 상자에 <em>작은 구슬과 블록</em>, 간식 접시에 동그란 포도가 있어요.",
-            "en": "In the toy box there are <em>small marbles and blocks</em>, and on the snack plate, round grapes."
+            "ko": "장난감 상자에 <em>작은 구슬과 블록</em>, 간식 접시에 잘게 자른 포도가 있어요.",
+            "en": "In the toy box there are <em>small marbles and blocks</em>, and on the snack plate, cut-up grapes."
           }
         },
         {
-          "img": "assets/story_toyfood_2.webp",
+          "img": "assets/story_toyfood_2.webp?v=3.2.16",
           "alt": {
-            "ko": "구슬을 입에 넣지 않고 바구니에 넣는 하늘이",
-            "en": "Haneul putting marbles into a basket instead of mouth"
+            "ko": "구슬을 바구니에 담으며 고개를 가로저은 하늘이와 곁을 지켜보는 선생님",
+            "en": "Haneul shaking her head gently as she puts marbles into a basket, watched by the teacher"
           },
           "text": {
-            "ko": "반짝이는 구슬은 사탕이 아니에요. <em>입에 넣으면 안 돼요!</em>",
-            "en": "Shiny marbles are not candy. <em>Don't put them in your mouth!</em>"
+            "ko": "반짝이는 구슬은 사탕이 아니에요. <em>바구니에 담아요!</em>",
+            "en": "Shiny marbles are not candy. <em>Put them in the basket!</em>"
           }
         },
         {
-          "img": "assets/story_toyfood_3.webp",
+          "img": "assets/story_toyfood_3.webp?v=3.2.16",
           "alt": {
-            "ko": "손을 씻고 앉아서 포도를 잘게 잘라 먹는 하늘이",
-            "en": "Haneul washing hands and sitting to eat cut-up grapes"
+            "ko": "의자에 바르게 앉아 잘게 자른 포도를 천천히 먹는 하늘이와 곁에 앉은 선생님",
+            "en": "Haneul sitting properly on a chair, eating cut-up grapes slowly while the teacher sits beside her"
           },
           "text": {
             "ko": "간식 먹기 전 <em>손을 씻고</em>, 앉아서 잘 씹어 먹어요. 작은 음식은 잘게 잘라요.",
@@ -1070,10 +1071,10 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_toyfood_4.webp",
+          "img": "assets/story_toyfood_4.webp?v=3.2.16",
           "alt": {
-            "ko": "친구에게 작은 장난감을 입에 넣지 말라고 알려 주는 하늘이",
-            "en": "Haneul telling a friend not to put a small toy in their mouth"
+            "ko": "작은 장난감을 입에 넣으려는 친구를 보고 선생님께 알리는 하늘이",
+            "en": "Haneul raising her hand to tell the teacher that a friend is about to put a small toy in his mouth"
           },
           "text": {
             "ko": "친구가 작은 장난감을 입에 넣으려 하면 <em>바로 선생님께</em> 알려요.",
@@ -1081,10 +1082,10 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_toyfood_5.webp",
+          "img": "assets/story_toyfood_5.webp?v=3.2.16",
           "alt": {
-            "ko": "장난감을 정리하고 비누로 손을 씻는 하늘이",
-            "en": "Haneul tidying toys and washing hands with soap"
+            "ko": "정리된 장난감 상자 옆에서 비누로 손을 씻는 하늘이와 수건을 든 선생님",
+            "en": "Haneul washing hands with soap at the sink beside the tidy toy boxes, with the teacher holding a towel"
           },
           "text": {
             "ko": "놀이가 끝나면 <em>종류별로 쏙쏙</em> 정리하고 비누로 손을 씻어요.",
@@ -6076,26 +6077,26 @@ window.KIDS_DATA = {
   },
   "i18n": {
     "ko": {
-      "doc.title": "우리들의 어린이집 — 20년 차 현직 어린이집 교사가 만든 무료 안전동화·동요·자장가 놀이터",
+      "doc.title": "우리들의 어린이집 — 어린이집 선생님이 만든 무료 안전동화·동요·자장가 놀이터",
       "brand.name": "우리들의 어린이집",
       "copyright.text": "© 우리들의 어린이집 (kids.hancum.com) | 현직 교사 노하우 기반 자체 창작 콘텐츠입니다. 무단 복제, 전재, AI 학습, 상업적 재배포를 금지합니다.",
-      "gate.kicker": "✨ 20년 차 선생님의 이야기 놀이터 ✨",
+      "gate.kicker": "✨ 어린이집 선생님의 이야기 놀이터 ✨",
       "gate.title": "우리들의 어린이집",
-      "gate.taglineHtml": "20년 차 현직 어린이집 교사가 직접 만든<br><b>무료 안전동화·동요·자장가 놀이터</b>",
+      "gate.taglineHtml": "어린이집 선생님이 직접 만든<br><b>무료 안전동화·동요·자장가 놀이터</b>",
       "gate.opendoor": "똑똑, 문 열기",
       "gate.openAria": "똑똑, 문 열기",
       "gate.hint": "문을 콕 눌러 주세요!",
       "gate.signature": "“20년 동안 우리 반 아이들과 함께 만든 이야기와 노래만 담았어요.”",
-      "intro.badge": "👩‍🏫 20년 차 선생님",
+      "intro.badge": "👩‍🏫 어린이집 선생님",
       "intro.line1": "안녕 친구들~",
       "intro.line2": "우리들의 어린이집에 온 걸 환영해요! 오늘은 무엇을 하고 놀까요?",
-      "intro.credit": "👩‍🏫 20년 차 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터",
+      "intro.credit": "👩‍🏫 어린이집 선생님이 직접 만든 무료 안전동화·동요·자장가 놀이터",
       "intro.replay": "다시 듣기",
       "intro.go": "놀이하러 가기",
       "hub.home": "대문",
       "hub.homeAria": "대문으로 돌아가기",
       "hub.title": "오늘은 무엇을 하고 놀까요?",
-      "hub.credit": "👩‍🏫 20년 차 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터",
+      "hub.credit": "👩‍🏫 어린이집 선생님이 직접 만든 무료 안전동화·동요·자장가 놀이터",
       "hub.teacherBubble": "하나 골라 볼까요?",
       "hub.foot": "카드를 콕 누르면 10가지가 쏙쏙!",
       "unit.items": "개",
