@@ -30,6 +30,8 @@
 - 버전: `version.json`·`index.html`·`js/app.js`(`TEACHER_QV`·`DANCE_QV='?v=3.2.16'`)·`js/data.js`·`templates/sync-template.json`·`docs/SYNC_SPEC.md`·`scripts/check_sync.py`·`scripts/build_teacher_lipsync.py`·`README.md`. 4편 이미지 경로(thumb·cuts[].img)와 crosswalk 경로에 캐시 버스터 `?v=3.2.16`.
 - 사전 검사(`python3 scripts/check_sync.py`): **RESULT: PASS** — 동화 10/10 PASS · 치명 오류 0 · 경고 4(레거시 null 그대로).
 - 원본 PNG(1344×756): `work/kids_safety_batch1_v3216/src/final/` · 비교 시트: `work/kids_safety_batch1_v3216/batch1_sheet.png`.
+- 라이브 검증(2026-12-25 19:55 KST): Playwright 390×844 모바일에서 라이브 `https://kids.hancum.com/`의 4편(water·home·rainsnow·toyfood) 1/5~5/5 총 20컷을 직접 열어 캡처했습니다. `version.json` v3.2.16(반영 대기 0.0s) · md5 24종(`version.json`·`index.html`·`js/app.js`·`js/data.js` + 20컷 webp) 라이브=로컬 일치 · 20컷 모두 1024×576 로드 · 컷별 자막·`n / 5` 표시 일치 · 워터마크 `우리들의 어린이집 · kids.hancum.com` 오버레이 20/20 · 콘솔 에러 0·페이지 에러 0·요청 실패 0·4xx/5xx 0 · 라이브 `index.html`·`js/data.js` 내 경력 문구 0건. 스크린샷: `work/kids_safety_batch1_v3216/shots/live_{water,home,rainsnow,toyfood}_{1..5}.png` · 리포트 `work/kids_safety_batch1_v3216/live_report_v3216.json`.
+- 참고(오디오): 대사 자막·alt는 새 그림에 맞춰 수정했지만, 기존 낭독 음원(`audio/story_{water,home,rainsnow,toyfood}.mp3`·`audio/en/...`)과 `starts`/`startsEn`은 재생성하지 않았습니다. 수정된 문장(특히 home 2·4/5, water 3·4/5, rainsnow 2·4/5, toyfood 1·2/5)은 낭독 음성과 자막 문구가 일부 다를 수 있어, 추후 음원 재생성이 필요하면 별도 작업이 필요합니다.
 
 ## v3.2.15 변경 — 🚸 안전동화 1/10 「횡단보도는 손을 번쩍!」 6컷 전면 재생성 (보호자 동행·한국 우측통행·반대편 연속성)
 - 불보라님 지적: ① 4세 하늘이가 혼자 등원·횡단 ② 중앙선 기준 한국 우측통행이 아닌 차선에 차가 정차 ③ 초록불에 건넌 뒤에도 6컷이 출발 인도 장면 그대로 — 6컷 전부를 같은 파스텔 수채화 화풍·같은 하늘이(갈색 단발·민트 후드·청바지 반바지·노란 배낭·빨간 운동화)·같은 엄마(갈색 묶음머리·베이지 카디건·크림 상의·베이지 바지)로 새로 만들었습니다.
