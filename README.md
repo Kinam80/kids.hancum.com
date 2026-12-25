@@ -18,6 +18,21 @@
    - ⭐ **칭찬 스티커판**: 동화·동요 완청, OX 퀴즈 정답 시 도장 적립(localStorage 영구 저장). 도장 그리드 + 받은 내역 + 초기화(2단계 확인)
    - 👏 **리듬·박수 놀이**: 짝짝짝 박수·북·탬버린 패드, 7음 실로폰 건반, 손유희 챈트 2종(`머리 어깨 무릎 발`, `곰 세 마리`) 자동 재생/박자 탭 + 바운스 피드백 (Web Audio 합성)
 
+## v3.2.17 변경 — 🛡️ 안전동화 2차 배치 4편(fire·playground·stranger·seatbelt) 17컷 전면 재생성 + 남은 경력 문구 0건화
+
+- 불보라님 지시 "다 수정해" 2차(최종) 배치로, 1차 4편(water·home·rainsnow·toyfood)에 이어 남은 지적 4편의 필수 17컷을 같은 2D 파스텔 수채화 화풍·같은 하늘이/엄마/고정 선생님(크림 블라우스·베이지 앞치마·베이지 바지) 얼굴로 전면 재생성했습니다.
+  - **playground (4/10 놀이터는 차례차례 쏙!, 5컷)**: 전 컷 노란 배낭 0, 엄마 동행. 1/5 엄마와 손잡고 놀이터 입장, 2/5 미끄럼틀 줄 옆에서 지켜보는 엄마, 3/5 **양손으로 손잡이 꼭 잡고** 엉덩이부터 앉기 + 아래 친구 한 걸음 비켜 섬, 4/5 그네 두 손 줄 잡기+엄마가 뒤에서 밀어 줌, 5/5 모래놀이에서 친구와 모래 장난감을 사이좋게 나눠 쓰기(대사·alt 1:1).
+  - **seatbelt (6/10 안전벨트 딸깍!, 2·3·5 컷 + 1·4 복장 통일)**: 2/5 배낭 벗어 발치에, **어린이 카시트에서 선생님이 가슴·무릎 안전벨트를 직접 채워 주고 확인**, 3/5 가슴·무릎 벨트 단단히 체결·손은 무릎 위·창밖 손 0·아이들 배낭 0, 5/5 하차 후 노란 중앙선 한국 우측통행·정지선 뒤 정지한 통학버스·횡단보도 앞에서 선생님 손잡고 좌우 살피기. 유지 컷 1·4는 선생님 복장을 고정 복장(크림 블라우스·베이지 앞치마·베이지 바지)으로 통일.
+  - **stranger (5/10 낯선 사람은 안 돼요!, 5컷)**: 전 컷 배낭 0·고정 선생님 복장. 1/5 울타리 안에서 선생님·친구들과 함께, 울타리 밖 낯선 어른이 사탕을 내밈(열린 대문 앞 혼자 X), 2/5 두 걸음 뒤로 물러서 손바닥 '안 돼요!' + 뒤에서 달려오는 선생님, 3/5 고개 저으며 거절 + 손을 들어 거절하는 선생님, 4/5 선생님에게 달려가 손을 잡고 곁에 서기, 5/5 집 소파에서 실내복+슬리퍼로 엄마에게 오늘 일 이야기(운동화·배낭 0).
+  - **fire (3/10 불이 나면 낮게 낮게!, 1~4 컷, 5컷 유지)**: 1/5 소방서 견학에 고정 선생님 동석(현장학습 배낭 허용), 2/5 실내 교육장에서 배낭을 의자 옆 바닥에 벗어 두고 나란히 앉아 듣기·선생님 동석·소방관은 소화기 그림 카드를 들고 설명, 3/5 연기 낀 집 복도에서 **엄마와 하늘이 둘 다** 물방울 맺힌 파란 젖은 수건으로 코와 입을 막고 낮게 기어가기(배낭 0, 실내복·슬리퍼), 4/5 대피 계단에서 초록 비상구 표시등·대피로 안내도·소화기를 두고 엄마와 하늘이 서로 손을 잡고 나머지 손으로 손잡이를 꼭 잡고 천천히 내려가기(배낭 0).
+- 문구(`js/data.js`)도 새 그림에 1:1로 맞추고 공식 영아반 안전교육 가이드의 **긍정 언어 원칙**으로 정리했습니다: playground 1/5·5/5·lesson, seatbelt 2/5·3/5·5/5·lesson, stranger 3/5, fire 4/5·5/5·lesson("어른이 119에 신고해요"), lost 2/5·4/5("'엄마, 아빠' 이름과 전화번호") 및 각 컷 alt(한/영 동기화). `starts`/`startsEn`·오디오 파일·다른 동화는 불변입니다.
+- **남은 경력 연차 표기 0건화**: `index.html`(대문 서명)·`js/data.js`(선생님 한마디·gate.signature·copyright·gate.taglineHtml·gate.signature EN·intro.credit·hub.credit)·`README.md`(v3.2.16 제목)의 "20년 동안/20년간/20 years" 문구를 모두 자연스럽게 정리했습니다(로컬·라이브 grep 0건).
+- 버전: `version.json`·`index.html`·`js/app.js`(`TEACHER_QV`·`DANCE_QV='?v=3.2.17'`)·`js/data.js`·`templates/sync-template.json`·`docs/SYNC_SPEC.md`·`scripts/check_sync.py`·`scripts/build_teacher_lipsync.py`·`README.md`. 4편(fire·playground·stranger·seatbelt) `thumb`·`cuts[].img` 경로에 캐시 버스터 `?v=3.2.17`.
+- 사전 검사(`python3 scripts/check_sync.py`): **RESULT: PASS** — 동화 10/10 PASS · 치명 오류 0 · 경고 4(레거시 null 그대로).
+- 원본 PNG(1344×756, seatbelt 1·4는 1024×576 원본 편집): `work/kids_safety_batch2_v3217/src/final/` · 비교 시트: `work/kids_safety_batch2_v3217/batch2_sheet.png`(17컷) · `batch2_kept_strip.png`(함께 손본 seatbelt 1·4·유지 fire 5).
+- 라이브 검증(2026-12-25 20:16 KST): Playwright 390×844 모바일에서 라이브 `https://kids.hancum.com/`의 4편 5컷씩 총 20컷(새 17컷+유지 3컷)을 직접 열어 캡처했습니다. `version.json` v3.2.17(반영 대기 0.0s) · md5 24종(`version.json`·`index.html`·`js/app.js`·`js/data.js` + 20컷 webp) 라이브=로컬 일치 · 20컷 모두 1024×576 로드 · 컷별 자막·`n / 5` 표시 일치 · 워터마크 `우리들의 어린이집 · kids.hancum.com` 오버레이 20/20 · 콘솔 에러 0·페이지 에러 0·요청 실패 0·4xx/5xx 0 · 라이브 `index.html`·`js/data.js` 내 "20년"/"20 years" 0건. 스크린샷: `work/kids_safety_batch2_v3217/shots/live_{playground,stranger,seatbelt,fire}_{1..5}.png` · 리포트 `work/kids_safety_batch2_v3217/live_report_v3217.json`.
+- 참고(오디오): 대사 자막·alt는 새 그림에 맞춰 수정했지만 기존 낭독 음원(`audio/story_{fire,playground,stranger,seatbelt,lost}.mp3`·`audio/en/...`)과 `starts`/`startsEn`은 재생성하지 않았습니다. 수정된 문장(특히 seatbelt 2·3·5/5·lesson, playground 1·5/5·lesson, fire lesson·4·5/5, stranger 3/5, lost 2·4/5)은 자막/그림과 음성이 일부 다릅니다.
+
 ## v3.2.16 변경 — 🛡️ 안전동화 1차 배치 4편(water·home·rainsnow·toyfood) 20컷 전면 재생성 + 기존 경력 연차 문구 → 「어린이집 선생님」 교체
 
 - 불보라님 제보로 가장 심각했던 **4편 × 5컷 = 20컷**을 같은 2D 파스텔 수채화 화풍·같은 하늘이와 엄마/선생님 얼굴로 전면 재생성했습니다.
