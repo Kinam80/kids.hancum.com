@@ -5,7 +5,7 @@
 상황별 동화와 노래를 한글·영어로 골라 보는 **초경량 정적 웹 놀이터**입니다.
 정적 HTML/CSS/JS만 사용하며, 선생님 인사는 수채화 인사 영상(무음·720×960·KO/EN 전용 립싱크 `assets/teacher_hello_ko.mp4`·`assets/teacher_hello_en.mp4`)으로 동작합니다.
 
-## 화면 흐름 (v3.2.13)
+## 화면 흐름 (v3.2.14)
 1. **대문** — 파스텔 어린이집 나무문 + `🚪 똑똑, 문 열기` 버튼 (문이 좌우로 열림)
 2. **선생님 인사** — 손 흔들기 영상 + **음성 RMS 엔벨로프에 1:1로 잠긴 입 모양**(조용하면 다문 미소, 말소리 피크면 크게 벌림) + `audio/teacher_hello.mp3` 나레이션(SyncClock 60ms 잠금) + 말풍선 페이드인 후 자동으로 허브로 이동
 3. **허브** — 4대 놀이 코너 카드(각 `10개`/`10곡`) + 하단 **`🎪 놀이방`** 카드
@@ -17,6 +17,15 @@
    - ⭕ **안전 OX 퀴즈**: 기존 안전동화·안전동요 기반 12문제. O/X 선택 즉시 정답·해설 표시, 정답 시 칭찬 스티커 +1
    - ⭐ **칭찬 스티커판**: 동화·동요 완청, OX 퀴즈 정답 시 도장 적립(localStorage 영구 저장). 도장 그리드 + 받은 내역 + 초기화(2단계 확인)
    - 👏 **리듬·박수 놀이**: 짝짝짝 박수·북·탬버린 패드, 7음 실로폰 건반, 손유희 챈트 2종(`머리 어깨 무릎 발`, `곰 세 마리`) 자동 재생/박자 탭 + 바운스 피드백 (Web Audio 합성)
+
+## v3.2.14 변경 — 🌲✨ 자장가 `forest`(숲속 밤바람 자장가)·`firefly`(반딧불이 작은 불빛)에 6컷 수채화 컷 시퀀스 연결 (움직이는 곡 6곡 → 8곡)
+- 무료 집 PC GPU `/flipbook/ v1.2.5` 2차 배치(`kb_3c3edfbcb6a3`)에서 **6/6 컷 PASS**를 받은 자장가 `forest`·`firefly`의 6컷을 라이브에 연결했습니다. 기존과 **같은 `dance.cues` + `danceClips` 클립 규격**으로 가사 줄 전환과 같은 프레임에 컷이 바뀝니다(12줄 cues 1:1, `python3 scripts/check_sync.py` PASS — 율동 있는 곡 8곡 · 클립 58종).
+- `forest` 컷 매핑(12줄 → `[C1,C1,C2,C2,C3,C3,C4,C4,C5,C6,C6,C6]`): 0·1 `lull_forest_1`(숲속을 지나는 밤바람이 / 나뭇잎에 속삭여요) · 2·3 `lull_forest_2`(사르르르 스르르르 / 자장가를 불러요) · 4·5 `lull_forest_3`(숲속 밤바람 자장가 / 포근하게 불어와) · 6·7 `lull_forest_4`(나뭇잎도 풀벌레도 / 모두 잠이 들어요) · 8 `lull_forest_5`(부엉이 눈을 감고 — 부엉이 단독 1줄 컷) · 9~11 `lull_forest_6`(여우도 웅크려 자요 / 초록 숲이 숨을 쉬어요 / 고요한 밤이에요 — 여우 웅크린 컷).
+- `firefly` 컷 매핑(가사 2줄당 1컷 `[C1,C1,C2,C2,C3,C3,C4,C4,C5,C5,C6,C6]`): 0·1 `lull_firefly_1`(개울가에 반딧불이 / 작은 불빛 반짝반짝) · 2·3 `lull_firefly_2`(깜빡 깜빡 날아가며 / 길을 알려 줘요) · 4·5 `lull_firefly_3`(반딧불이 작은 불빛 / 꿈길을 비춰 줘요) · 6·7 `lull_firefly_4`(살랑살랑 날아가면 / 꿈나라가 보여요) · 8·9 `lull_firefly_5`(풀잎 위에 내려앉아 / 조그맣게 속삭여요) · 10·11 `lull_firefly_6`(잘 자렴 내 친구야 / 별빛처럼 빛나요).
+- 새 클립 12종(`funsong`의 `forest_*`와 이름이 겹치지 않게 `lull_forest_*`·`lull_firefly_*`): `assets/dance_lull_forest_1..6.{mp4,webp}` · `assets/dance_lull_firefly_1..6.{mp4,webp}` — 기존 클립과 같은 규격(무음·4초 루프·720×406·24fps·H.264 mp4 + 포스터 webp 720×406). flipbook v1.2.5 배치가 6컷 PNG에서 만든 클립·포스터를 그대로 받아 배치했습니다(새 이미지·영상 생성 도구 0건, 유료 도구 0건).
+- `js/data.js`: `version 3.2.14`, `forest`·`firefly`에 `dance.cues` 12개씩 추가, `danceClips`에 `lull_forest_*`·`lull_firefly_*` 12종 추가(총 58종). 가사(`sections`)·`times`/`timesEn`·음원 URL·다른 곡·기존 46클립은 **그대로**입니다.
+- 버전: `version.json`, `index.html`, `js/app.js`(`DANCE_QV`·`TEACHER_QV = '?v=3.2.14'`), `js/data.js`, `templates/sync-template.json`, `docs/SYNC_SPEC.md`, `scripts/check_sync.py`, `scripts/build_teacher_lipsync.py`, `README.md`를 `v3.2.14`로 올렸습니다.
+- 사전 검사(`python3 scripts/check_sync.py`): **RESULT: PASS** — 치명 오류 0 · 곡 30/30 PASS · 율동 있는 곡 8곡(cues 1:1 · 클립 파일 OK) · 클립 58종 · 동화 10/10 PASS · 레거시 null 10개 WARN 4곡 그대로.
 
 ## v3.2.13 변경 — 🛏️ 자장가 `sleeptight`(아침까지 쿨쿨)에 6컷 수채화 컷 시퀀스 연결
 - 무료 집 PC GPU `/flipbook/ v1.2.5` 시범에서 **6/6 컷 PASS**를 받은 자장가 `sleeptight`(아침까지 쿨쿨) 6컷을 라이브에 연결했습니다. 기존 율동 5곡(`handwash`·`toothbrush`·`road`·`dino`·`funsong`)과 **같은 `dance.cues` + `danceClips` 클립 규격**으로, 6컷이 **가사 2줄당 1컷**씩 가사 줄 전환과 같은 프레임에 바뀝니다(12줄 cues 1:1, `python3 scripts/check_sync.py` PASS).
