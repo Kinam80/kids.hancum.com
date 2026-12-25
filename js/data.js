@@ -1,4 +1,4 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.12)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.13)
  * 20년 차 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터
  * 4대 코너 × 10개 = 40가지 콘텐츠 + 한/영 전환(ko/en) + 놀이방 4종.
  *
@@ -12,7 +12,7 @@
  *   - lists.*: { id, emoji, title, situation, cover, coverAlt, note, audio, times:[줄 시작 초], timesEn:[영어 줄 시작 초], sections:[{tag, lines:[{ko,en}]}] }
  *     (v3.2.0: 영어 버전은 audio/en/... 와 영어 보컬에 맞춘 timesEn을 사용)
  *     (times는 sections의 모든 가사를 한 줄로 펼친 순서와 1:1 — 실제로 안 불린 줄은 null)
- *   - danceClips: 범용 율동 클립 8동작 + 치카치카 전용 6동작(tb_*) + 손 씻기 전용 6동작(hw_*) + 공룡 전용 6동작(dino_*) + 교통안전 전용 6동작(road_*) + 숲속동물 전용 8동작(forest_*) (무음 4초 루프 mp4 + 포스터 webp + ko/en 라벨)
+ *   - danceClips: 범용 율동 클립 8동작 + 치카치카 전용 6동작(tb_*) + 손 씻기 전용 6동작(hw_*) + 공룡 전용 6동작(dino_*) + 교통안전 전용 6동작(road_*) + 숲속동물 전용 8동작(forest_*) + 자장가 sleeptight 6컷(sleep_*) (무음 4초 루프 mp4 + 포스터 webp + ko/en 라벨)
  *     (v3.2.1: toothbrush 곡은 양치 전용 6동작 tb_squeeze/updown/molar/tongue/rinse/sparkle로 완전 교체)
  *     (v3.2.2: 사용자(사모님) 직접 수정 가사 5곡 반영 — toothbrush·seatbelt·stranger·momhug·fire119, 두 AI 목소리로 음원 재생성)
  *     (v3.2.3: handwash 곡은 손 씻기 전용 6동작 hw_soap/palms/back/nails/rinse/towel로 완전 교체)
@@ -25,6 +25,7 @@
  *     (v3.2.10: 선생님 인사 영상 teacher_hello.mp4를 말하는 듯 입이 자연스럽게 열고 닫히는 새 영상으로 교체 — 가사·음원·율동 클립 불변)
  *     (v3.2.11: 표준 싱크 규격 — teacher.helloVideo KO/EN 전용 립싱크 영상(음성 RMS 엔벨로프 1:1) 추가, 가사·음원·율동 클립 내용 불변)
  *     (v3.2.12: 율동 5곡 한/영 실측 싱크 점검·보정 — 보컬 스템(로컬 분리) 실측 가창 시작 시각에 맞춰 handwash·toothbrush·road·dino·funsong의 times/timesEn 재정렬(영어 5곡 전면, toothbrush KO 15줄·road KO 7줄·funsong KO 3줄·handwash KO 2줄, dino KO 변화 없음 · 가사·음원·율동 클립 내용 불변))
+ *     (v3.2.13: 자장가 sleeptight(아침까지 쿨쿨)에 6컷 수채화 컷 시퀀스 sleep_bed/moon/dream/breath/morning/star 연결 — 가사 2줄당 1컷(12줄 cues 1:1), times/timesEn·가사·음원·기존 클립 불변)
  *   - lists.*.dance.cues: 가사 줄과 1:1인 율동 [{ action, point:{ko,en} }] (v3.1.0 — 활성 가사 줄 전환과 같은 프레임에 전환)
  *   - i18n: 화면 UI 문구 ko/en
  *   - playroom: 사운드보드(soundboard) · 안전 OX 퀴즈(quiz) · 리듬/박수(rhythm)
@@ -32,7 +33,7 @@
  * 모든 그림·노래·낭독은 이 사이트를 위해 새로 만든 자체 창작물입니다.
  */
 window.KIDS_DATA = {
-  "version": "3.2.12",
+  "version": "3.2.13",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -5790,6 +5791,94 @@ window.KIDS_DATA = {
             ]
           }
         ],
+        "dance": {
+          "cues": [
+            {
+              "action": "sleep_bed",
+              "point": {
+                "ko": "오늘 하루 참 즐거웠지",
+                "en": "What a lovely day we had"
+              }
+            },
+            {
+              "action": "sleep_bed",
+              "point": {
+                "ko": "이제는 잠잘 시간",
+                "en": "Now it's time to sleep"
+              }
+            },
+            {
+              "action": "sleep_moon",
+              "point": {
+                "ko": "방 안 불을 꺼 주면",
+                "en": "When the light goes out"
+              }
+            },
+            {
+              "action": "sleep_moon",
+              "point": {
+                "ko": "달빛이 들어와요",
+                "en": "Moonlight comes in to play"
+              }
+            },
+            {
+              "action": "sleep_dream",
+              "point": {
+                "ko": "아침까지 쿨쿨쿨",
+                "en": "Sleep tight till the morning"
+              }
+            },
+            {
+              "action": "sleep_dream",
+              "point": {
+                "ko": "좋은 꿈 꿔요",
+                "en": "Sweet dreams to you"
+              }
+            },
+            {
+              "action": "sleep_breath",
+              "point": {
+                "ko": "새근새근 숨 쉬는 소리",
+                "en": "The soft sound of breathing"
+              }
+            },
+            {
+              "action": "sleep_breath",
+              "point": {
+                "ko": "평화로운 밤이에요",
+                "en": "It's a peaceful night"
+              }
+            },
+            {
+              "action": "sleep_morning",
+              "point": {
+                "ko": "내일 일어나면 또",
+                "en": "When you wake up tomorrow"
+              }
+            },
+            {
+              "action": "sleep_morning",
+              "point": {
+                "ko": "신나는 하루가 기다려요",
+                "en": "A fun day is waiting for you"
+              }
+            },
+            {
+              "action": "sleep_star",
+              "point": {
+                "ko": "지금은 눈을 감고",
+                "en": "Now close your eyes"
+              }
+            },
+            {
+              "action": "sleep_star",
+              "point": {
+                "ko": "꿈나라로 가요",
+                "en": "And off to dreamland"
+              }
+            }
+          ]
+        },
         "timesEn": [
           7.6,
           11.38,
@@ -7094,6 +7183,54 @@ window.KIDS_DATA = {
       "label": {
         "ko": "두 팔 동글동글 데굴데굴",
         "en": "Roll your arms like a hedgehog"
+      }
+    },
+    "sleep_bed": {
+      "src": "assets/dance_sleep_bed.mp4",
+      "poster": "assets/dance_sleep_bed.webp",
+      "label": {
+        "ko": "포근한 침대에 쿨쿨",
+        "en": "Cozy in bed"
+      }
+    },
+    "sleep_moon": {
+      "src": "assets/dance_sleep_moon.mp4",
+      "poster": "assets/dance_sleep_moon.webp",
+      "label": {
+        "ko": "달빛 들어오는 창가",
+        "en": "Moonlit window"
+      }
+    },
+    "sleep_dream": {
+      "src": "assets/dance_sleep_dream.mp4",
+      "poster": "assets/dance_sleep_dream.webp",
+      "label": {
+        "ko": "쿨쿨 좋은 꿈",
+        "en": "Sweet dreams"
+      }
+    },
+    "sleep_breath": {
+      "src": "assets/dance_sleep_breath.mp4",
+      "poster": "assets/dance_sleep_breath.webp",
+      "label": {
+        "ko": "새근새근 잠든 얼굴",
+        "en": "Sleepy face"
+      }
+    },
+    "sleep_morning": {
+      "src": "assets/dance_sleep_morning.mp4",
+      "poster": "assets/dance_sleep_morning.webp",
+      "label": {
+        "ko": "내일 아침을 기다려요",
+        "en": "Tomorrow morning"
+      }
+    },
+    "sleep_star": {
+      "src": "assets/dance_sleep_star.mp4",
+      "poster": "assets/dance_sleep_star.webp",
+      "label": {
+        "ko": "꿈나라로 가요",
+        "en": "Off to dreamland"
       }
     }
   }

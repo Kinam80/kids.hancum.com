@@ -5,7 +5,7 @@
 상황별 동화와 노래를 한글·영어로 골라 보는 **초경량 정적 웹 놀이터**입니다.
 정적 HTML/CSS/JS만 사용하며, 선생님 인사는 수채화 인사 영상(무음·720×960·KO/EN 전용 립싱크 `assets/teacher_hello_ko.mp4`·`assets/teacher_hello_en.mp4`)으로 동작합니다.
 
-## 화면 흐름 (v3.2.12)
+## 화면 흐름 (v3.2.13)
 1. **대문** — 파스텔 어린이집 나무문 + `🚪 똑똑, 문 열기` 버튼 (문이 좌우로 열림)
 2. **선생님 인사** — 손 흔들기 영상 + **음성 RMS 엔벨로프에 1:1로 잠긴 입 모양**(조용하면 다문 미소, 말소리 피크면 크게 벌림) + `audio/teacher_hello.mp3` 나레이션(SyncClock 60ms 잠금) + 말풍선 페이드인 후 자동으로 허브로 이동
 3. **허브** — 4대 놀이 코너 카드(각 `10개`/`10곡`) + 하단 **`🎪 놀이방`** 카드
@@ -17,6 +17,14 @@
    - ⭕ **안전 OX 퀴즈**: 기존 안전동화·안전동요 기반 12문제. O/X 선택 즉시 정답·해설 표시, 정답 시 칭찬 스티커 +1
    - ⭐ **칭찬 스티커판**: 동화·동요 완청, OX 퀴즈 정답 시 도장 적립(localStorage 영구 저장). 도장 그리드 + 받은 내역 + 초기화(2단계 확인)
    - 👏 **리듬·박수 놀이**: 짝짝짝 박수·북·탬버린 패드, 7음 실로폰 건반, 손유희 챈트 2종(`머리 어깨 무릎 발`, `곰 세 마리`) 자동 재생/박자 탭 + 바운스 피드백 (Web Audio 합성)
+
+## v3.2.13 변경 — 🛏️ 자장가 `sleeptight`(아침까지 쿨쿨)에 6컷 수채화 컷 시퀀스 연결
+- 무료 집 PC GPU `/flipbook/ v1.2.5` 시범에서 **6/6 컷 PASS**를 받은 자장가 `sleeptight`(아침까지 쿨쿨) 6컷을 라이브에 연결했습니다. 기존 율동 5곡(`handwash`·`toothbrush`·`road`·`dino`·`funsong`)과 **같은 `dance.cues` + `danceClips` 클립 규격**으로, 6컷이 **가사 2줄당 1컷**씩 가사 줄 전환과 같은 프레임에 바뀝니다(12줄 cues 1:1, `python3 scripts/check_sync.py` PASS).
+- 컷 구성(가사 2줄 → 컷): 0·1 `sleep_bed`(오늘 하루 참 즐거웠지 / 이제는 잠잘 시간) · 2·3 `sleep_moon`(방 안 불을 꺼 주면 / 달빛이 들어와요) · 4·5 `sleep_dream`(아침까지 쿨쿨쿨 / 좋은 꿈 꿔요) · 6·7 `sleep_breath`(새근새근 숨 쉬는 소리 / 평화로운 밤이에요) · 8·9 `sleep_morning`(내일 일어나면 또 / 신나는 하루가 기다려요) · 10·11 `sleep_star`(지금은 눈을 감고 / 꿈나라로 가요). 말풍선(`point`) 문구는 해당 가사 줄 그대로입니다.
+- 새 클립 6종: `assets/dance_sleep_bed|moon|dream|breath|morning|star.{mp4,webp}` — 기존 클립과 같은 규격(무음·4초 루프·720×406·24fps·H.264 `yuv420p` mp4 + 포스터 webp 720×406). flipbook v1.2.5 배치가 6컷 PNG에서 만든 4초 무음 루프 클립·포스터를 그대로 받아 배치했습니다(새 이미지·영상 생성 도구 0건, 유료 도구 0건).
+- `js/data.js`: `version 3.2.13`, `sleeptight`에 `dance.cues` 12개 추가, `danceClips`에 `sleep_*` 6종 추가(총 46종). 가사(`sections`)·`times`/`timesEn`·음원 URL·다른 곡·기존 40클립은 **그대로**입니다.
+- 버전: `version.json`, `index.html`, `js/app.js`(`DANCE_QV`·`TEACHER_QV = '?v=3.2.13'`), `js/data.js`, `templates/sync-template.json`, `docs/SYNC_SPEC.md`, `scripts/check_sync.py`, `README.md`를 `v3.2.13`으로 올렸습니다.
+- 사전 검사(`python3 scripts/check_sync.py`): **RESULT: PASS** — 치명 오류 0 · 곡 30/30 PASS · 율동 있는 곡 6곡(cues 1:1 · 클립 파일 OK) · 클립 46종 · 동화 10/10 PASS · 레거시 null 10개 WARN 4곡 그대로.
 
 ## v3.2.12 변경 — 🎯 율동 5곡 한/영 실측 싱크 점검·보정 (전용 율동 5곡 × KO/EN 10트랙)
 - 요청: 전용 율동이 있는 5곡(`handwash`·`toothbrush`·`road`·`dino`·`funsong`)의 한/영 10개 음원을 4박자 골든 싱크 규격(`docs/SYNC_SPEC.md`)대로 **실측 점검**하고, 150ms 이상 어긋난 줄을 보정해 `v3.2.12`로 배포. 새 이미지·영상·음원 생성 도구는 쓰지 않고 기존 로컬 MP3/MP4/JS + Python(로컬 보컬 분리 MDX `Kim_Vocal_2`·faster-whisper `small`·numpy)·Playwright만 사용 — 가사·음원 파일·율동 클립 MP4 내용은 불변.
