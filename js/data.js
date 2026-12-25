@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.14)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.15)
+ *  · v3.2.15: 안전동화 1/10 「횡단보도는 손을 번쩍!」 6컷 전면 재생성 — 전 컷 보호자(엄마) 동행·손잡기, 한국 우측통행(노란 중앙선·정지선 뒤 정차·횡단보도 위 정차 금지), 건너기 전→건너는 중→건너온 뒤 반대편(어린이집 문 앞) 연속성. 이미지 경로에 캐시 버스터 ?v=3.2.15만 추가(대사·alt·starts·오디오·다른 동화 불변)
  * 20년 차 현직 어린이집 교사가 직접 만든 무료 안전동화·동요·자장가 놀이터
  * 4대 코너 × 10개 = 40가지 콘텐츠 + 한/영 전환(ko/en) + 놀이방 4종.
  *
@@ -34,7 +35,7 @@
  * 모든 그림·노래·낭독은 이 사이트를 위해 새로 만든 자체 창작물입니다.
  */
 window.KIDS_DATA = {
-  "version": "3.2.14",
+  "version": "3.2.15",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -162,7 +163,7 @@ window.KIDS_DATA = {
         "ko": "횡단보도에서는 멈추고, 좌우를 살피고, 손을 번쩍 들어요!",
         "en": "At the crosswalk, stop, look both ways, and raise your hand high!"
       },
-      "thumb": "assets/story_crosswalk_1.webp",
+      "thumb": "assets/story_crosswalk_1.webp?v=3.2.15",
       "audio": {
         "ko": "audio/story_crosswalk.mp3",
         "en": "audio/en/story_crosswalk.mp3"
@@ -178,7 +179,7 @@ window.KIDS_DATA = {
       "total": 31.6,
       "cuts": [
         {
-          "img": "assets/story_crosswalk_1.webp",
+          "img": "assets/story_crosswalk_1.webp?v=3.2.15",
           "alt": {
             "ko": "햇살 좋은 골목길을 신나게 걷는 하늘이",
             "en": "Haneul happily walking down a sunny alley"
@@ -189,7 +190,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_crosswalk_2.webp",
+          "img": "assets/story_crosswalk_2.webp?v=3.2.15",
           "alt": {
             "ko": "횡단보도 앞에서 빨간 불을 올려다보는 하늘이",
             "en": "Haneul looking up at the red light by the crosswalk"
@@ -200,7 +201,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_crosswalk_3.webp",
+          "img": "assets/story_crosswalk_3.webp?v=3.2.15",
           "alt": {
             "ko": "길가에 멈춰 서서 빨간 불을 기다리는 하늘이",
             "en": "Haneul standing still by the road, waiting for the red light"
@@ -211,7 +212,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_crosswalk_4.webp",
+          "img": "assets/story_crosswalk_4.webp?v=3.2.15",
           "alt": {
             "ko": "초록 불이 켜지자 좌우를 살피는 하늘이",
             "en": "Haneul looking left and right as the green light comes on"
@@ -222,7 +223,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_crosswalk_5.webp",
+          "img": "assets/story_crosswalk_5.webp?v=3.2.15",
           "alt": {
             "ko": "횡단보도를 건너며 손을 높이 든 하늘이",
             "en": "Haneul crossing the street with one hand held high"
@@ -233,7 +234,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_crosswalk_6.webp",
+          "img": "assets/story_crosswalk_6.webp?v=3.2.15",
           "alt": {
             "ko": "횡단보도를 안전하게 다 건너 웃는 하늘이",
             "en": "Haneul smiling after crossing safely"
