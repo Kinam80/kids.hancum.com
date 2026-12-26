@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.31)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.32)
+ *  · v3.2.32: 신나는 동요 birthday(생일 축하해!) 싱크 보정 — 실제 보컬 온셋 실측으로 times(KO 4줄: 1·3·7·15 보정, 나머지 12줄 ±10ms 유지)·timesEn(EN 16줄 전면 재보정) 교체, 「하나 둘 셋 후후 불고」→birthday_2 · 「소원을 빌어요」→birthday_7(새 컷 1장: 손 모아 소원) 분리 매핑, danceClips birthday_7 추가(94→95종), 가사·음원·다른 곡 불변
  *  · v3.2.31: 신나는 동요 birthday(생일 축하해!) 6컷 율동 재연결 — 합격 c3(vb2 c6) 원본 1장 기준으로 나머지 5컷(c1·c2·c4·c5·c6)을 images --edit 편집 파생(친구 3명 서로 다른 외모·주인공 1명만 파란 보석 금 왕관·두 눈 활짝), dance.cues 16개(가사 1:1)·danceClips birthday_* 6종 추가(88→94종), 가사·times/timesEn·음원·다른 곡 불변
  *  · v3.2.30: 신규 5곡(birthday·stars·space·rainbow·waves) 6컷 율동 롤백 — 가사 1:1·연속성·인원 수·표정 전수 재검수(kids_reaudit_v3229/AUDIT.md) 미달로 dance.cues·danceClips 참조 30종 제거(정지 화면 복구, 움직이는 곡 18→13곡). 가사·음원·합격 13곡 불변
  *  · v3.2.29: 자장가 waves(파도 소리 꿈나라)에 6컷 수채화 컷 시퀀스(waves_* 6클립) 연결 — dance.cues 12개(가사 2줄당 1컷), /flipbook/ v1.2.6 컷별 독립 생성(anchor_mode none)으로 꿈나라 배·고래 등·별똥별 교체, 가사·times/timesEn·음원·다른 곡 불변
@@ -52,7 +53,7 @@
  */
 window.KIDS_DATA =
 {
-  "version": "3.2.31",
+  "version": "3.2.32",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -4870,21 +4871,21 @@ window.KIDS_DATA =
         },
         "times": [
           5.78,
-          7.7,
+          8.59,
           11.24,
-          13.7,
-          16.22,
+          13.86,
+          16.24,
           19.24,
-          21.91,
-          23.78,
-          27.23,
+          21.92,
+          24.92,
+          27.24,
           29.9,
           32.56,
           34.9,
           37.56,
           40.58,
-          43.25,
-          45.32
+          43.24,
+          46.24
         ],
         "sections": [
           {
@@ -4973,22 +4974,22 @@ window.KIDS_DATA =
           }
         ],
         "timesEn": [
-          4.54,
-          8.2,
-          10.66,
-          13.14,
-          15.16,
-          18.5,
-          20.74,
-          24.0,
-          25.6,
-          29.06,
-          31.42,
-          34.1,
-          36.22,
-          38.98,
-          41.26,
-          44.34
+          5.57,
+          8.74,
+          11.04,
+          13.36,
+          15.57,
+          18.8,
+          21.4,
+          24.04,
+          26.64,
+          29.52,
+          31.82,
+          34.44,
+          36.07,
+          39.56,
+          42.18,
+          44.8
         ],
         "dance": {
           "cues": [
@@ -5014,7 +5015,7 @@ window.KIDS_DATA =
               }
             },
             {
-              "action": "birthday_2",
+              "action": "birthday_7",
               "point": {
                 "ko": "소원을 빌어요",
                 "en": "Make a special wish"
@@ -8416,8 +8417,8 @@ window.KIDS_DATA =
       "src": "assets/dance_birthday_2.mp4",
       "poster": "assets/dance_birthday_2.webp",
       "label": {
-        "ko": "소원을 빌어요",
-        "en": "Make a wish"
+        "ko": "하나 둘 셋 후후",
+        "en": "Blow, blow"
       }
     },
     "birthday_3": {
@@ -8450,6 +8451,14 @@ window.KIDS_DATA =
       "label": {
         "ko": "최고의 생일이야",
         "en": "Best birthday ever"
+      }
+    },
+    "birthday_7": {
+      "src": "assets/dance_birthday_7.mp4",
+      "poster": "assets/dance_birthday_7.webp",
+      "label": {
+        "ko": "소원을 빌어요",
+        "en": "Make a wish"
       }
     }
   }
