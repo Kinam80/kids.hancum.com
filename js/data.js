@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.24)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.25)
+ *  · v3.2.25: 자장가 stars(포근한 별빛 자장가)에 6컷 수채화 컷 시퀀스(stars_* 6클립) 연결 — dance.cues 12개(가사 2줄당 1컷), C2 '꿈나라 배'를 /flipbook/ v1.2.6 컷별 독립 생성으로 교체, 가사·times/timesEn·음원·다른 곡 불변
  *  · v3.2.24: 자장가 cloudblanket(구름 이불 덮어 줄게)에 6컷 수채화 컷 시퀀스(cloudblanket_* 6클립) 연결 — dance.cues 12개(가사 2줄당 1컷, 레거시 null 11번 줄은 미표시), 가사·times/timesEn·음원·다른 곡 불변
  *  · v3.2.23: 자장가 momhug(엄마 품 토닥토닥)에 6컷 수채화 컷 시퀀스(momhug_* 6클립) 연결 — dance.cues 12개(가사 2줄당 1컷), 가사·times/timesEn·음원·다른 곡 불변
  *  · v3.2.22: 신나는 동요 frog(개굴개굴 폴짝)에 6컷 수채화 컷 시퀀스(frog_* 6클립) 연결 — dance.cues 16개(가사 1:1, 일부 줄 재사용), 가사·times/timesEn·음원·다른 곡 불변
@@ -45,7 +46,7 @@
  */
 window.KIDS_DATA =
 {
-  "version": "3.2.24",
+  "version": "3.2.25",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -5102,7 +5103,95 @@ window.KIDS_DATA =
           39.12,
           42.52,
           46.0
-        ]
+        ],
+        "dance": {
+          "cues": [
+            {
+              "action": "stars_1",
+              "point": {
+                "ko": "포근한 밤하늘 별빛이 내려와",
+                "en": "Starlight falls from the cozy night sky"
+              }
+            },
+            {
+              "action": "stars_1",
+              "point": {
+                "ko": "구름 위 달님이 살며시 웃어요",
+                "en": "The moon smiles softly above the clouds"
+              }
+            },
+            {
+              "action": "stars_2",
+              "point": {
+                "ko": "바람은 자장가를 불러 주고",
+                "en": "The breeze sings a lullaby"
+              }
+            },
+            {
+              "action": "stars_2",
+              "point": {
+                "ko": "꿈나라 배가 살랑살랑 떠나요",
+                "en": "A dreamland boat drifts gently away"
+              }
+            },
+            {
+              "action": "stars_3",
+              "point": {
+                "ko": "자장자장 내 사랑 잠이 들어요",
+                "en": "Hush-a-bye, my love, fall asleep"
+              }
+            },
+            {
+              "action": "stars_3",
+              "point": {
+                "ko": "별님도 달님도 너를 지켜봐요",
+                "en": "Stars and moon watch over you"
+              }
+            },
+            {
+              "action": "stars_4",
+              "point": {
+                "ko": "포근한 별빛 속에 꿈을 꾸렴",
+                "en": "Dream inside the cozy starlight"
+              }
+            },
+            {
+              "action": "stars_4",
+              "point": {
+                "ko": "내일 아침 또 만나요",
+                "en": "See you again tomorrow morning"
+              }
+            },
+            {
+              "action": "stars_5",
+              "point": {
+                "ko": "작은 별 하나 둘 반짝반짝",
+                "en": "Little stars twinkle one by one"
+              }
+            },
+            {
+              "action": "stars_5",
+              "point": {
+                "ko": "고운 꿈 속으로 데려가요",
+                "en": "They lead you into sweet dreams"
+              }
+            },
+            {
+              "action": "stars_6",
+              "point": {
+                "ko": "자장자장 포근한 밤이 와요",
+                "en": "Hush-a-bye, the cozy night is here"
+              }
+            },
+            {
+              "action": "stars_6",
+              "point": {
+                "ko": "내 사랑 잘 자요",
+                "en": "My love, sleep tight"
+              }
+            }
+          ]
+        }
       },
       {
         "id": "moon",
@@ -8279,6 +8368,54 @@ window.KIDS_DATA =
       "label": {
         "ko": "어느새 새근새근",
         "en": "Breathing softly asleep"
+      }
+    },
+    "stars_1": {
+      "src": "assets/dance_stars_1.mp4",
+      "poster": "assets/dance_stars_1.webp",
+      "label": {
+        "ko": "별빛 내려와요",
+        "en": "Starlight falls softly"
+      }
+    },
+    "stars_2": {
+      "src": "assets/dance_stars_2.mp4",
+      "poster": "assets/dance_stars_2.webp",
+      "label": {
+        "ko": "꿈나라 배",
+        "en": "Dream boat"
+      }
+    },
+    "stars_3": {
+      "src": "assets/dance_stars_3.mp4",
+      "poster": "assets/dance_stars_3.webp",
+      "label": {
+        "ko": "별님 달님",
+        "en": "Moon and stars"
+      }
+    },
+    "stars_4": {
+      "src": "assets/dance_stars_4.mp4",
+      "poster": "assets/dance_stars_4.webp",
+      "label": {
+        "ko": "별빛 속 꿈",
+        "en": "Dream in starlight"
+      }
+    },
+    "stars_5": {
+      "src": "assets/dance_stars_5.mp4",
+      "poster": "assets/dance_stars_5.webp",
+      "label": {
+        "ko": "작은 별 반짝",
+        "en": "Tiny stars twinkle"
+      }
+    },
+    "stars_6": {
+      "src": "assets/dance_stars_6.mp4",
+      "poster": "assets/dance_stars_6.webp",
+      "label": {
+        "ko": "잘 자요",
+        "en": "Good night"
       }
     }
   }
