@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.27)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.28)
+ *  · v3.2.28: 신나는 동요 rainbow(알록달록 무지개)에 6컷 수채화 컷 시퀀스(rainbow_* 6클립) 연결 — dance.cues 16개(가사 1:1), /flipbook/ v1.2.6 컷별 독립 생성(anchor_mode none)으로 과일·바다포도·무지개다리·칠하기 표현, 가사·times/timesEn·음원·다른 곡 불변
  *  · v3.2.27: 신나는 동요 space(반짝반짝 우주 로켓)에 6컷 수채화 컷 시퀀스(space_* 6클립) 연결 — dance.cues 16개(가사 1:1), /flipbook/ v1.2.6 컷별 독립 생성(anchor_mode none)으로 로켓·지구·토성 고리·점프 표현, 가사·times/timesEn·음원·다른 곡 불변
  *  · v3.2.26: 신나는 동요 birthday(생일 축하해!)에 6컷 수채화 컷 시퀀스(birthday_* 6클립) 연결 — dance.cues 16개(가사 1:1), /flipbook/ v1.2.6 컷별 독립 생성으로 단독 주인공 통일, 가사·times/timesEn·음원·다른 곡 불변
  *  · v3.2.25: 자장가 stars(포근한 별빛 자장가)에 6컷 수채화 컷 시퀀스(stars_* 6클립) 연결 — dance.cues 12개(가사 2줄당 1컷), C2 '꿈나라 배'를 /flipbook/ v1.2.6 컷별 독립 생성으로 교체, 가사·times/timesEn·음원·다른 곡 불변
@@ -48,7 +49,7 @@
  */
 window.KIDS_DATA =
 {
-  "version": "3.2.27",
+  "version": "3.2.28",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -4103,7 +4104,123 @@ window.KIDS_DATA =
           40.54,
           43.04,
           46.34
-        ]
+        ],
+        "dance": {
+          "cues": [
+            {
+              "action": "rainbow_1",
+              "point": {
+                "ko": "빨간 딸기 주황 귤",
+                "en": "Red strawberry, orange tangerine"
+              }
+            },
+            {
+              "action": "rainbow_1",
+              "point": {
+                "ko": "노란 바나나 초록 잎",
+                "en": "Yellow banana, green leaf"
+              }
+            },
+            {
+              "action": "rainbow_2",
+              "point": {
+                "ko": "파란 하늘 남색 바다",
+                "en": "Blue sky, indigo sea"
+              }
+            },
+            {
+              "action": "rainbow_2",
+              "point": {
+                "ko": "보라 포도 알록달록",
+                "en": "Purple grapes, colorful!"
+              }
+            },
+            {
+              "action": "rainbow_3",
+              "point": {
+                "ko": "무지개 색깔 놀이",
+                "en": "Rainbow color play"
+              }
+            },
+            {
+              "action": "rainbow_3",
+              "point": {
+                "ko": "손으로 그려 봐요",
+                "en": "Let's draw it with our hands"
+              }
+            },
+            {
+              "action": "rainbow_4",
+              "point": {
+                "ko": "빨주노초파남보",
+                "en": "Red, orange, yellow, green, blue, indigo, violet"
+              }
+            },
+            {
+              "action": "rainbow_4",
+              "point": {
+                "ko": "예쁜 다리 건너요",
+                "en": "Cross the pretty bridge"
+              }
+            },
+            {
+              "action": "rainbow_5",
+              "point": {
+                "ko": "크레파스로 칠하고",
+                "en": "Color with your crayons"
+              }
+            },
+            {
+              "action": "rainbow_5",
+              "point": {
+                "ko": "물감으로 찍어요",
+                "en": "Dab, dab with paint"
+              }
+            },
+            {
+              "action": "rainbow_6",
+              "point": {
+                "ko": "무지개가 떴어요",
+                "en": "A rainbow has appeared"
+              }
+            },
+            {
+              "action": "rainbow_6",
+              "point": {
+                "ko": "모두 함께 웃어요",
+                "en": "Everyone smile together"
+              }
+            },
+            {
+              "action": "rainbow_3",
+              "point": {
+                "ko": "무지개 색깔 놀이",
+                "en": "Rainbow color play"
+              }
+            },
+            {
+              "action": "rainbow_3",
+              "point": {
+                "ko": "손으로 그려 봐요",
+                "en": "Let's draw it with our hands"
+              }
+            },
+            {
+              "action": "rainbow_4",
+              "point": {
+                "ko": "빨주노초파남보",
+                "en": "Red, orange, yellow, green, blue, indigo, violet"
+              }
+            },
+            {
+              "action": "rainbow_4",
+              "point": {
+                "ko": "예쁜 다리 건너요",
+                "en": "Cross the pretty bridge"
+              }
+            }
+          ]
+        }
       },
       {
         "id": "sea",
@@ -8746,6 +8863,54 @@ window.KIDS_DATA =
       "label": {
         "ko": "달에서 점프",
         "en": "Jump on the moon"
+      }
+    },
+    "rainbow_1": {
+      "src": "assets/dance_rainbow_1.mp4",
+      "poster": "assets/dance_rainbow_1.webp",
+      "label": {
+        "ko": "빨딸 주황 귤",
+        "en": "Strawberry and tangerine"
+      }
+    },
+    "rainbow_2": {
+      "src": "assets/dance_rainbow_2.mp4",
+      "poster": "assets/dance_rainbow_2.webp",
+      "label": {
+        "ko": "파란 하늘 남색 바다",
+        "en": "Blue sky and indigo sea"
+      }
+    },
+    "rainbow_3": {
+      "src": "assets/dance_rainbow_3.mp4",
+      "poster": "assets/dance_rainbow_3.webp",
+      "label": {
+        "ko": "손으로 그려요",
+        "en": "Draw with your hand"
+      }
+    },
+    "rainbow_4": {
+      "src": "assets/dance_rainbow_4.mp4",
+      "poster": "assets/dance_rainbow_4.webp",
+      "label": {
+        "ko": "무지개 다리",
+        "en": "Rainbow bridge"
+      }
+    },
+    "rainbow_5": {
+      "src": "assets/dance_rainbow_5.mp4",
+      "poster": "assets/dance_rainbow_5.webp",
+      "label": {
+        "ko": "물감으로 칠해요",
+        "en": "Paint with colors"
+      }
+    },
+    "rainbow_6": {
+      "src": "assets/dance_rainbow_6.mp4",
+      "poster": "assets/dance_rainbow_6.webp",
+      "label": {
+        "ko": "무지개가 떴어요",
+        "en": "A rainbow appeared"
       }
     }
   }

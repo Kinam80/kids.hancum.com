@@ -1,6 +1,6 @@
 # 싱크 규격서 (SYNC_SPEC) — 골든 싱크 4계층 · v1.0
 
-> 적용 버전: **v3.2.27** · 규격 원본: [`templates/sync-template.json`](../templates/sync-template.json) · 자동 검사: `python3 scripts/check_sync.py`
+> 적용 버전: **v3.2.28** · 규격 원본: [`templates/sync-template.json`](../templates/sync-template.json) · 자동 검사: `python3 scripts/check_sync.py`
 
 ## 한 줄 원칙
 
