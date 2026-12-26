@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.28)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.29)
+ *  · v3.2.29: 자장가 waves(파도 소리 꿈나라)에 6컷 수채화 컷 시퀀스(waves_* 6클립) 연결 — dance.cues 12개(가사 2줄당 1컷), /flipbook/ v1.2.6 컷별 독립 생성(anchor_mode none)으로 꿈나라 배·고래 등·별똥별 교체, 가사·times/timesEn·음원·다른 곡 불변
  *  · v3.2.28: 신나는 동요 rainbow(알록달록 무지개)에 6컷 수채화 컷 시퀀스(rainbow_* 6클립) 연결 — dance.cues 16개(가사 1:1), /flipbook/ v1.2.6 컷별 독립 생성(anchor_mode none)으로 과일·바다포도·무지개다리·칠하기 표현, 가사·times/timesEn·음원·다른 곡 불변
  *  · v3.2.27: 신나는 동요 space(반짝반짝 우주 로켓)에 6컷 수채화 컷 시퀀스(space_* 6클립) 연결 — dance.cues 16개(가사 1:1), /flipbook/ v1.2.6 컷별 독립 생성(anchor_mode none)으로 로켓·지구·토성 고리·점프 표현, 가사·times/timesEn·음원·다른 곡 불변
  *  · v3.2.26: 신나는 동요 birthday(생일 축하해!)에 6컷 수채화 컷 시퀀스(birthday_* 6클립) 연결 — dance.cues 16개(가사 1:1), /flipbook/ v1.2.6 컷별 독립 생성으로 단독 주인공 통일, 가사·times/timesEn·음원·다른 곡 불변
@@ -49,7 +50,7 @@
  */
 window.KIDS_DATA =
 {
-  "version": "3.2.28",
+  "version": "3.2.29",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -6308,7 +6309,95 @@ window.KIDS_DATA =
           38.32,
           41.12,
           45.14
-        ]
+        ],
+        "dance": {
+          "cues": [
+            {
+              "action": "waves_1",
+              "point": {
+                "ko": "사알랑 사알랑 파도 소리",
+                "en": "Swish, swish, go the gentle waves"
+              }
+            },
+            {
+              "action": "waves_1",
+              "point": {
+                "ko": "모래사장 쓸어 주고",
+                "en": "Sweeping across the sandy shore"
+              }
+            },
+            {
+              "action": "waves_2",
+              "point": {
+                "ko": "달빛이 반짝이는 바다 위로",
+                "en": "Over the moonlit, sparkling sea"
+              }
+            },
+            {
+              "action": "waves_2",
+              "point": {
+                "ko": "꿈나라 배가 떠요",
+                "en": "A dreamland boat sets sail"
+              }
+            },
+            {
+              "action": "waves_3",
+              "point": {
+                "ko": "파도 소리 자장가",
+                "en": "The waves sing a lullaby"
+              }
+            },
+            {
+              "action": "waves_3",
+              "point": {
+                "ko": "살랑살랑 불어와",
+                "en": "Blowing gently in"
+              }
+            },
+            {
+              "action": "waves_4",
+              "point": {
+                "ko": "고래 등에 기대어서",
+                "en": "Leaning on a whale's back"
+              }
+            },
+            {
+              "action": "waves_4",
+              "point": {
+                "ko": "깊은 꿈을 꿔요",
+                "en": "Into deep, deep dreams"
+              }
+            },
+            {
+              "action": "waves_5",
+              "point": {
+                "ko": "별똥별 하나 둘 떨어지고",
+                "en": "Shooting stars fall one by one"
+              }
+            },
+            {
+              "action": "waves_5",
+              "point": {
+                "ko": "조개가 노래해요",
+                "en": "The seashells sing a song"
+              }
+            },
+            {
+              "action": "waves_6",
+              "point": {
+                "ko": "내일 아침 해가 뜨면",
+                "en": "When the morning sun rises tomorrow"
+              }
+            },
+            {
+              "action": "waves_6",
+              "point": {
+                "ko": "또 만나요 바다",
+                "en": "See you again, dear sea"
+              }
+            }
+          ]
+        }
       },
       {
         "id": "momhug",
@@ -8911,6 +9000,54 @@ window.KIDS_DATA =
       "label": {
         "ko": "무지개가 떴어요",
         "en": "A rainbow appeared"
+      }
+    },
+    "waves_1": {
+      "src": "assets/dance_waves_1.mp4",
+      "poster": "assets/dance_waves_1.webp",
+      "label": {
+        "ko": "파도 소리",
+        "en": "Sound of waves"
+      }
+    },
+    "waves_2": {
+      "src": "assets/dance_waves_2.mp4",
+      "poster": "assets/dance_waves_2.webp",
+      "label": {
+        "ko": "꿈나라 배",
+        "en": "Dream boat"
+      }
+    },
+    "waves_3": {
+      "src": "assets/dance_waves_3.mp4",
+      "poster": "assets/dance_waves_3.webp",
+      "label": {
+        "ko": "파도 자장가",
+        "en": "Lullaby waves"
+      }
+    },
+    "waves_4": {
+      "src": "assets/dance_waves_4.mp4",
+      "poster": "assets/dance_waves_4.webp",
+      "label": {
+        "ko": "고래 등에",
+        "en": "On a whale's back"
+      }
+    },
+    "waves_5": {
+      "src": "assets/dance_waves_5.mp4",
+      "poster": "assets/dance_waves_5.webp",
+      "label": {
+        "ko": "별똥별",
+        "en": "Falling stars"
+      }
+    },
+    "waves_6": {
+      "src": "assets/dance_waves_6.mp4",
+      "poster": "assets/dance_waves_6.webp",
+      "label": {
+        "ko": "또 만나요 바다",
+        "en": "See you again, sea"
       }
     }
   }
