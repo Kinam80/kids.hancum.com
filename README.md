@@ -28,6 +28,7 @@
 - `js/data.js`: `version 3.2.31`, `birthday`에 `dance.cues` 16개 추가, `danceClips`에 `birthday_*` 6종 추가(총 88 → 94종). 가사(`sections`)·`times`/`timesEn`·음원·다른 곡 불변.
 - 버전: `version.json`, `index.html`, `js/app.js`(`DANCE_QV`·`TEACHER_QV = '?v=3.2.31'`), `js/data.js`, `templates/sync-template.json`, `docs/SYNC_SPEC.md`, `scripts/check_sync.py`, `scripts/build_teacher_lipsync.py`, `README.md`.
 - 사전 검사(`python3 scripts/check_sync.py`): **RESULT: PASS** — 치명 오류 0 · 곡 30/30 PASS · 율동 있는 곡 14곡(cues 1:1 · 클립 파일 OK) · 클립 94종 · 동화 10/10 PASS · 레거시 null 10개 WARN 4곡 그대로.
+- 라이브 검증: Playwright 390×844 모바일에서 라이브 `https://kids.hancum.com/`의 `birthday`를 한국어·영어 모드로 1배속 실시간 재생(KO 3,006샘플 · EN 3,020샘플)했습니다. `version.json` v3.2.31(반영 대기 55.6s) · 줄 전환 KO·EN 각 16회 +3~+18ms(중앙값 11ms) · 스윕 최대 1.089%p(KO)·0.893%p(EN) · 컷 전환 순서 `birthday_1→2→3→4→5→6→3→4` 불일치 0프레임 · 클립 미재생 줄 0 · 콘솔/페이지 에러 0 · HTTP 4xx/5xx 0 · md5 18종 라이브=로컬 일치(KO 실행의 인트로 영상 건너뛰기 `ERR_ABORTED` 1건은 무해) · 스크린샷 `work/kids_birthday_edit_v3231/live/shots/`. 최종 6컷 시트 `work/kids_birthday_edit_v3231/sheets/final_birthday_v3231.png`.
 
 ## v3.2.30 변경 — ⏪ 신규 5곡(`birthday`·`stars`·`space`·`rainbow`·`waves`) 6컷 율동 롤백 → 정지 화면 복구 (움직이는 곡 18곡 → 13곡)
 - v3.2.25~v3.2.29로 새로 붙인 5곡 30컷을 전수 재검수(`work/kids_reaudit_v3229/AUDIT.md`)한 결과, 가사 1:1·의상 연속성·인원 수·표정 기준에 미달했습니다(`birthday` 0/6, `rainbow` 2/6, `space` 1/6, `stars` 2/6, `waves` 3/6). 불보라님 결정(2026-12-26 21:22, 선택지 1)에 따라 5곡을 즉시 정지 화면(표지+가사)으로 롤백했습니다.
