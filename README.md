@@ -5,7 +5,7 @@
 상황별 동화와 노래를 한글·영어로 골라 보는 **초경량 정적 웹 놀이터**입니다.
 정적 HTML/CSS/JS만 사용하며, 선생님 인사는 수채화 인사 영상(무음·720×960·KO/EN 전용 립싱크 `assets/teacher_hello_ko.mp4`·`assets/teacher_hello_en.mp4`)으로 동작합니다.
 
-## 화면 흐름 (v3.2.25)
+## 화면 흐름 (v3.2.26)
 1. **대문** — 파스텔 어린이집 나무문 + `🚪 똑똑, 문 열기` 버튼 (문이 좌우로 열림)
 2. **선생님 인사** — 손 흔들기 영상 + **음성 RMS 엔벨로프에 1:1로 잠긴 입 모양**(조용하면 다문 미소, 말소리 피크면 크게 벌림) + `audio/teacher_hello.mp3` 나레이션(SyncClock 60ms 잠금) + 말풍선 페이드인 후 자동으로 허브로 이동
 3. **허브** — 4대 놀이 코너 카드(각 `10개`/`10곡`) + 하단 **`🎪 놀이방`** 카드
@@ -17,6 +17,16 @@
    - ⭕ **안전 OX 퀴즈**: 기존 안전동화·안전동요 기반 12문제. O/X 선택 즉시 정답·해설 표시, 정답 시 칭찬 스티커 +1
    - ⭐ **칭찬 스티커판**: 동화·동요 완청, OX 퀴즈 정답 시 도장 적립(localStorage 영구 저장). 도장 그리드 + 받은 내역 + 초기화(2단계 확인)
    - 👏 **리듬·박수 놀이**: 짝짝짝 박수·북·탬버린 패드, 7음 실로폰 건반, 손유희 챈트 2종(`머리 어깨 무릎 발`, `곰 세 마리`) 자동 재생/박자 탭 + 바운스 피드백 (Web Audio 합성)
+
+## v3.2.26 변경 — 🎂 신나는 동요 `birthday`(생일 축하해!)에 6컷 수채화 컷 시퀀스 연결 (움직이는 곡 14곡 → 15곡)
+- 무료 집 PC GPU `/flipbook/ v1.2.6`으로 만든 신나는 동요 `birthday`(생일 축하해!) 6컷을 라이브에 연결했습니다. 기존과 같은 `dance.cues` + `danceClips` 클립 규격으로, 6컷이 가사 2줄당 1컷씩(후렴 4줄은 3·4번 컷 반복) 가사 줄 전환과 같은 프레임에 바뀝니다(16줄 cues 1:1, `python3 scripts/check_sync.py` PASS).
+- v1.2.6 신규 **컷별 독립 앵커(`anchor_mode: "none"`)**로 6컷을 각각 독립 생성해, 지난 v1.2.5에서 문제였던 하늘 분신술(같은 아이 2명)을 없애고 컷마다 하늘 1명만 나오도록 했습니다. 컷1·2는 촛불 켜진 케이크 장면(케이크 배경 강조), 컷3 왕관, 컷4 박수·풍선, 컷5 선물 상자, 컷6 풍선과 미소.
+- 컷 매핑(16줄): 0·1 `birthday_1`(촛불이 반짝반짝 켜졌어요 / 생일 축하 노래 불러요) · 2·3 `birthday_2`(하나 둘 셋 후후 불고 / 소원을 빌어요) · 4·5 `birthday_3`(생일 축하해 축하해 / 오늘의 주인공) · 6·7 `birthday_4`(박수 치고 팡파르 / 다 같이 웃어요) · 8·9 `birthday_5`(선물 상자 활짝 열고 / 케이크 한 입 냠냠) · 10·11 `birthday_6`(친구들아 고마워 / 최고의 생일이야) · 12·13 `birthday_3` · 14·15 `birthday_4`.
+- 새 클립 6종: `assets/dance_birthday_1..6.{mp4,webp}` — 기존 클립과 같은 규격(무음·4초 루프·720×406·24fps·H.264 yuv420p mp4 + 포스터 webp).
+- 6대 안전·상식·가사 일치 검수 **6/6 PASS**: 하늘 1명(분신 0), 얼굴 잘림 0, 케이크 글자 0, 위험물·동물 부위 부착 없음, 금지어 0.
+- `js/data.js`: `version 3.2.26`, `birthday`에 `dance.cues` 16개 추가, `danceClips`에 `birthday_*` 6종 추가(총 100종). 가사(`sections`)·`times`/`timesEn`·음원·다른 곡 불변.
+- 버전: `version.json`, `index.html`, `js/app.js`(`DANCE_QV`·`TEACHER_QV = '?v=3.2.26'`), `js/data.js`, `templates/sync-template.json`, `docs/SYNC_SPEC.md`, `scripts/check_sync.py`, `scripts/build_teacher_lipsync.py`, `README.md`.
+- 사전 검사(`python3 scripts/check_sync.py`): **RESULT: PASS** — 치명 오류 0 · 곡 30/30 PASS · 율동 있는 곡 15곡(cues 1:1 · 클립 파일 OK) · 클립 100종 · 동화 10/10 PASS · 레거시 null 10개 WARN 4곡 그대로.
 
 ## v3.2.25 변경 — 🌙 자장가 `stars`(포근한 별빛 자장가)에 6컷 수채화 컷 시퀀스 연결 (움직이는 곡 13곡 → 14곡)
 - 무료 집 PC GPU `/flipbook/ v1.2.6`으로 만든 자장가 `stars`(포근한 별빛 자장가) 6컷을 라이브에 연결했습니다. 기존과 같은 `dance.cues` + `danceClips` 클립 규격으로, 6컷이 가사 2줄당 1컷씩 가사 줄 전환과 같은 프레임에 바뀝니다(12줄 cues 1:1, `python3 scripts/check_sync.py` PASS).
