@@ -26,6 +26,7 @@
 - `js/data.js`: `version 3.2.23`, `momhug`에 `dance.cues` 12개 추가, `danceClips`에 `momhug_*` 6종 추가(총 82종). 가사(`sections`)·`times`/`timesEn`·음원·다른 곡 불변.
 - 버전: `version.json`, `index.html`, `js/app.js`(`DANCE_QV`·`TEACHER_QV = '?v=3.2.23'`), `js/data.js`, `templates/sync-template.json`, `docs/SYNC_SPEC.md`, `scripts/check_sync.py`, `scripts/build_teacher_lipsync.py`, `README.md`.
 - 사전 검사(`python3 scripts/check_sync.py`): **RESULT: PASS** — 치명 오류 0 · 곡 30/30 PASS · 율동 있는 곡 12곡(cues 1:1 · 클립 파일 OK) · 클립 82종 · 동화 10/10 PASS · 레거시 null 10개 WARN 4곡 그대로.
+- 라이브 검증: Playwright 390×844 모바일에서 라이브 `https://kids.hancum.com/`의 `momhug`를 한국어·영어 모드로 1배속 실시간 재생(KO 3,465샘플 · EN 3,072샘플)했습니다. `version.json` v3.2.23(반영 대기 48.8s) · 줄 전환 12회씩 +3~+18ms(KO 중앙값 11ms) / +2~+17ms(EN 중앙값 13ms) · 스윕 최대 0.661%p(KO)·0.657%p(EN) · 컷 전환 순서 `momhug_1→2→3→4→5→6` 불일치 0프레임 · 클립 미재생 줄 0 · 콘솔/페이지 에러 0 · HTTP 4xx/5xx 0 (인트로 영상 건너뛰기 1건 ERR_ABORTED는 무해) · 스크린샷 `work/kids_safety_7songs_v125/reports/v3223/shots/`.
 
 ## v3.2.22 변경 — 🐸 신나는 동요 `frog`(개굴개굴 폴짝)에 6컷 수채화 컷 시퀀스 연결 (움직이는 곡 10곡 → 11곡)
 - 무료 집 PC GPU `/flipbook/ v1.2.5`로 만든 신나는 동요 `frog`(개굴개굴 폴짝) 6컷을 라이브에 연결했습니다. 기존과 같은 `dance.cues` + `danceClips` 클립 규격으로, 6컷이 가사 줄 전환과 같은 프레임에 바뀝니다(16줄 cues 1:1, `python3 scripts/check_sync.py` PASS).
