@@ -25,6 +25,7 @@
 - **재검수 기준 강화(AUDIT.md §5)**: 다음 배포부터 컷별 검수표 5항목 — ① 가사↔장면 명사·동작 1:1 ② 기준 컷 대비 옷·카라·리본·왕관·머리·배경 연속성 ③ `다 같이`/`친구들`/`모두 함께` 가사는 2명 이상 ④ 의도 외 눈 감김·윙크·무표정·어색한 손 ⑤ 동물 귀/꼬리·위험 행동·배 노출·가짜 글자 — 을 모두 통과해야 배포합니다. "약함 메모"는 PASS가 아니며, 한 곡은 한 배치에서 만들고 인물 컷은 `anchor_mode: "none"`을 쓰지 않습니다.
 - `version.json` **3.2.30**, `index.html`, `js/app.js`(`DANCE_QV`·`TEACHER_QV = '?v=3.2.30'`), `js/data.js`, `templates/sync-template.json`, `docs/SYNC_SPEC.md`, `scripts/check_sync.py`, `scripts/build_teacher_lipsync.py`, `README.md`.
 - 사전 검사(`python3 scripts/check_sync.py`): **RESULT: PASS** — 치명 오류 0 · 곡 30/30 PASS · 율동 있는 곡 13곡 · 클립 88종 · 동화 10/10 PASS · 레거시 null 10개 WARN 4곡 그대로.
+- 라이브 검증: Playwright 390×844 모바일에서 라이브 `https://kids.hancum.com/` (`version.json` v3.2.30, 반영 대기 52s)의 5곡 `birthday`·`rainbow`·`space`·`stars`·`waves`를 열어 정지 화면(표지+가사, `danceVideo`·`danceToggle` 숨김, `is-dance` 0, 율동 클립 요청 0)을 확인했고, 합격 13곡 표본 2곡(`frog`·`firefly`)은 율동 클립(`frog_1`·`lull_firefly_1`)이 그대로 재생됐습니다. 콘솔/페이지 에러 0 · HTTP 4xx/5xx 0 · md5 5종 라이브=로컬 일치 · 스크린샷 `work/kids_rollback_v3230/report_live/shots/`.
 
 ## v3.2.29 변경 — 🌊 자장가 `waves`(파도 소리 꿈나라)에 6컷 수채화 컷 시퀀스 연결 (움직이는 곡 17곡 → 18곡)
 - 무료 집 PC GPU `/flipbook/ v1.2.6`으로 만든 자장가 `waves`(파도 소리 꿈나라) 6컷을 라이브에 연결했습니다. 기존과 같은 `dance.cues` + `danceClips` 클립 규격으로, 6컷이 가사 2줄당 1컷씩 가사 줄 전환과 같은 프레임에 바뀝니다(12줄 cues 1:1, `python3 scripts/check_sync.py` PASS — 한국어 레거시 null 10~12번 줄은 그대로, 영어는 12줄 모두 표시).
