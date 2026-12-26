@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 앱 동작 v3.2.26
+/* 우리들의 어린이집 — 앱 동작 v3.2.27
+ *  · v3.2.27: 신나는 동요 space(반짝반짝 우주 로켓)에 6컷 수채화 컷 시퀀스(space_* 6클립)를 기존과 같은 dance.cues/danceClips 규격으로 연결 — 16줄 cues 1:1 · 코드 로직·가사·음원·다른 곡 불변.
  *  · v3.2.26: 신나는 동요 birthday(생일 축하해!)에 6컷 수채화 컷 시퀀스(birthday_* 6클립)를 기존과 같은 dance.cues/danceClips 규격으로 연결 — 16줄 cues 1:1 · 코드 로직·가사·음원·다른 곡 불변.
  *  · v3.2.25: 자장가 stars(포근한 별빛 자장가)에 6컷 수채화 컷 시퀀스(stars_* 6클립)를 기존과 같은 dance.cues/danceClips 규격으로 연결 — 12줄 cues 1:1 · 코드 로직·가사·음원·다른 곡 불변.
  *  · v3.2.24: 자장가 cloudblanket(구름 이불 덮어 줄게)에 6컷 수채화 컷 시퀀스(cloudblanket_* 6클립)를 기존과 같은 dance.cues/danceClips 규격으로 연결 — 12줄 cues 1:1 · 코드 로직·가사·음원·다른 곡 불변.
@@ -581,7 +582,7 @@
   var introLine1 = $('#introLine1');
   var introLine2 = $('#introLine2');
   var autoHubTimer = null, fallbackTimer = null, line2Timer = null;
-  var TEACHER_QV = '?v=3.2.26';          // v3.2.11 립싱크 영상 캐시버스팅
+  var TEACHER_QV = '?v=3.2.27';          // v3.2.11 립싱크 영상 캐시버스팅
   var teacherClock = (audioHello && teacherVideo) ? new SyncClock(teacherVideo, audioHello, 'exact') : null;
   var teacherWarm = null;                 // 반대 언어 영상 미리 받기용 숨은 엘리먼트
 
@@ -1318,7 +1319,7 @@
    * (= 같은 JS 실행, 같은 프레임)에 율동 클립과 율동 포인트를 함께 바꾼다.
    * → 가사 하이라이트 ↔ 율동 전환 오차 0.00초.
    */
-  var DANCE_QV = '?v=3.2.26';
+  var DANCE_QV = '?v=3.2.27';
   var danceVideo = $('#danceVideo');
   var danceClock = (danceVideo && P.audioEl) ? new SyncClock(danceVideo, P.audioEl, 'follow') : null;
   var danceToggle = $('#danceToggle');

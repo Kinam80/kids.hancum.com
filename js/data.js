@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.26)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.27)
+ *  · v3.2.27: 신나는 동요 space(반짝반짝 우주 로켓)에 6컷 수채화 컷 시퀀스(space_* 6클립) 연결 — dance.cues 16개(가사 1:1), /flipbook/ v1.2.6 컷별 독립 생성(anchor_mode none)으로 로켓·지구·토성 고리·점프 표현, 가사·times/timesEn·음원·다른 곡 불변
  *  · v3.2.26: 신나는 동요 birthday(생일 축하해!)에 6컷 수채화 컷 시퀀스(birthday_* 6클립) 연결 — dance.cues 16개(가사 1:1), /flipbook/ v1.2.6 컷별 독립 생성으로 단독 주인공 통일, 가사·times/timesEn·음원·다른 곡 불변
  *  · v3.2.25: 자장가 stars(포근한 별빛 자장가)에 6컷 수채화 컷 시퀀스(stars_* 6클립) 연결 — dance.cues 12개(가사 2줄당 1컷), C2 '꿈나라 배'를 /flipbook/ v1.2.6 컷별 독립 생성으로 교체, 가사·times/timesEn·음원·다른 곡 불변
  *  · v3.2.24: 자장가 cloudblanket(구름 이불 덮어 줄게)에 6컷 수채화 컷 시퀀스(cloudblanket_* 6클립) 연결 — dance.cues 12개(가사 2줄당 1컷, 레거시 null 11번 줄은 미표시), 가사·times/timesEn·음원·다른 곡 불변
@@ -47,7 +48,7 @@
  */
 window.KIDS_DATA =
 {
-  "version": "3.2.26",
+  "version": "3.2.27",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -3839,7 +3840,123 @@ window.KIDS_DATA =
           36.68,
           38.9,
           40.9
-        ]
+        ],
+        "dance": {
+          "cues": [
+            {
+              "action": "space_1",
+              "point": {
+                "ko": "우주 로켓 카운트다운",
+                "en": "Space rocket, countdown"
+              }
+            },
+            {
+              "action": "space_1",
+              "point": {
+                "ko": "다섯 넷 셋 둘 하나 발사!",
+                "en": "Five, four, three, two, one — blast off!"
+              }
+            },
+            {
+              "action": "space_2",
+              "point": {
+                "ko": "별들 사이 슝슝 날아",
+                "en": "Zooming past the twinkling stars"
+              }
+            },
+            {
+              "action": "space_2",
+              "point": {
+                "ko": "달나라로 출발해요",
+                "en": "Heading off to the moon"
+              }
+            },
+            {
+              "action": "space_3",
+              "point": {
+                "ko": "반짝반짝 우주 여행",
+                "en": "Twinkle, twinkle, space trip"
+              }
+            },
+            {
+              "action": "space_3",
+              "point": {
+                "ko": "은하수 건너서",
+                "en": "Across the Milky Way"
+              }
+            },
+            {
+              "action": "space_4",
+              "point": {
+                "ko": "행성 친구 손 흔들어",
+                "en": "Wave to planet friends"
+              }
+            },
+            {
+              "action": "space_4",
+              "point": {
+                "ko": "지구로 돌아와요",
+                "en": "Then come back to Earth"
+              }
+            },
+            {
+              "action": "space_5",
+              "point": {
+                "ko": "토성 고리 빙글빙글",
+                "en": "Saturn's rings spin round and round"
+              }
+            },
+            {
+              "action": "space_5",
+              "point": {
+                "ko": "화성은 빨갛게",
+                "en": "Mars is bright and red"
+              }
+            },
+            {
+              "action": "space_6",
+              "point": {
+                "ko": "우주복 입고 깡충깡충",
+                "en": "In a spacesuit, boing, boing"
+              }
+            },
+            {
+              "action": "space_6",
+              "point": {
+                "ko": "달에서 점프 점프",
+                "en": "Jump, jump on the moon"
+              }
+            },
+            {
+              "action": "space_3",
+              "point": {
+                "ko": "반짝반짝 우주 여행",
+                "en": "Twinkle, twinkle, space trip"
+              }
+            },
+            {
+              "action": "space_3",
+              "point": {
+                "ko": "은하수 건너서",
+                "en": "Across the Milky Way"
+              }
+            },
+            {
+              "action": "space_4",
+              "point": {
+                "ko": "행성 친구 손 흔들어",
+                "en": "Wave to planet friends"
+              }
+            },
+            {
+              "action": "space_4",
+              "point": {
+                "ko": "지구로 돌아와요",
+                "en": "Then come back to Earth"
+              }
+            }
+          ]
+        }
       },
       {
         "id": "rainbow",
@@ -8581,6 +8698,54 @@ window.KIDS_DATA =
       "label": {
         "ko": "최고의 생일이야",
         "en": "Best birthday ever"
+      }
+    },
+    "space_1": {
+      "src": "assets/dance_space_1.mp4",
+      "poster": "assets/dance_space_1.webp",
+      "label": {
+        "ko": "카운트다운 발사",
+        "en": "Countdown, blast off!"
+      }
+    },
+    "space_2": {
+      "src": "assets/dance_space_2.mp4",
+      "poster": "assets/dance_space_2.webp",
+      "label": {
+        "ko": "별들 사이 날아",
+        "en": "Flying through stars"
+      }
+    },
+    "space_3": {
+      "src": "assets/dance_space_3.mp4",
+      "poster": "assets/dance_space_3.webp",
+      "label": {
+        "ko": "우주 여행",
+        "en": "Space journey"
+      }
+    },
+    "space_4": {
+      "src": "assets/dance_space_4.mp4",
+      "poster": "assets/dance_space_4.webp",
+      "label": {
+        "ko": "행성 친구",
+        "en": "Hello planet friend"
+      }
+    },
+    "space_5": {
+      "src": "assets/dance_space_5.mp4",
+      "poster": "assets/dance_space_5.webp",
+      "label": {
+        "ko": "토성 고리",
+        "en": "Saturn's ring"
+      }
+    },
+    "space_6": {
+      "src": "assets/dance_space_6.mp4",
+      "poster": "assets/dance_space_6.webp",
+      "label": {
+        "ko": "달에서 점프",
+        "en": "Jump on the moon"
       }
     }
   }
