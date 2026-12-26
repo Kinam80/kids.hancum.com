@@ -26,6 +26,7 @@
 - `js/data.js`: `version 3.2.20`, `seatbelt`에 `dance.cues` 16개 추가, `danceClips`에 `seatbelt_*` 6종 추가(총 64종). 가사(`sections`)·`times`/`timesEn`·음원·다른 곡 불변.
 - 버전: `version.json`, `index.html`, `js/app.js`(`DANCE_QV`·`TEACHER_QV = '?v=3.2.20'`), `js/data.js`, `templates/sync-template.json`, `docs/SYNC_SPEC.md`, `scripts/check_sync.py`, `scripts/build_teacher_lipsync.py`, `README.md`.
 - 사전 검사(`python3 scripts/check_sync.py`): **RESULT: PASS** — 치명 오류 0 · 곡 30/30 PASS · 율동 있는 곡 9곡(cues 1:1 · 클립 파일 OK) · 클립 64종 · 동화 10/10 PASS · 레거시 null 10개 WARN 4곡 그대로.
+- 라이브 검증: Playwright 390×844 모바일에서 라이브 `https://kids.hancum.com/`의 `seatbelt`를 한국어·영어 모드로 처음부터 끝까지 1배속 실시간 재생(KO 3,336샘플 · EN 3,328샘플)했습니다. `version.json` v3.2.20(반영 대기 52.9s) · md5 18종(`js/data.js`·`js/app.js`·`index.html`·`version.json`·`docs/SYNC_SPEC.md`·`templates/sync-template.json` + `dance_seatbelt_*` mp4/webp 12종) 라이브=로컬 일치 · 줄 전환 16회씩 `times[i]−0.05` 기준 +2~+17ms(KO 중앙값 11ms) / +3~+19ms(EN 중앙값 12ms) · 스윕 최대 0.526%p(KO)·0.711%p(EN) · 6컷 전환 순서 `seatbelt_1→2→3→4→5→6→3→4` 불일치 0프레임 · 클립 미재생 줄 0 · 콘솔/페이지 에러 0 · HTTP 4xx/5xx 0 (인트로 영상 건너뛰기 1건 ERR_ABORTED는 무해) · 스크린샷 `work/kids_safety_7songs_v125/reports/v3220/shots/`.
 
 ## v3.2.19 변경 — 🌍 영어(EN) 화면 경력 연차 금지 표현 3곳 정리 + 모바일 대문 kicker 겹침 방지
 
