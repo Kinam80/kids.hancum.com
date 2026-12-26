@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 앱 동작 v3.2.30
+/* 우리들의 어린이집 — 앱 동작 v3.2.31
+ *  · v3.2.31: birthday 6컷 율동 재연결에 따른 캐시버스터 갱신 — 코드 로직·가사·음원·다른 곡 불변.
  *  · v3.2.30: 신규 5곡(birthday·stars·space·rainbow·waves) 6컷 율동 롤백에 따른 캐시버스터 갱신 — 코드 로직·가사·음원·합격 13곡 불변.
  *  · v3.2.29: 자장가 waves(파도 소리 꿈나라)에 6컷 수채화 컷 시퀀스(waves_* 6클립)를 기존과 같은 dance.cues/danceClips 규격으로 연결 — 12줄 cues 1:1 · 코드 로직·가사·음원·다른 곡 불변.
  *  · v3.2.28: 신나는 동요 rainbow(알록달록 무지개)에 6컷 수채화 컷 시퀀스(rainbow_* 6클립)를 기존과 같은 dance.cues/danceClips 규격으로 연결 — 16줄 cues 1:1 · 코드 로직·가사·음원·다른 곡 불변.
@@ -585,7 +586,7 @@
   var introLine1 = $('#introLine1');
   var introLine2 = $('#introLine2');
   var autoHubTimer = null, fallbackTimer = null, line2Timer = null;
-  var TEACHER_QV = '?v=3.2.30';          // v3.2.11 립싱크 영상 캐시버스팅
+  var TEACHER_QV = '?v=3.2.31';          // v3.2.11 립싱크 영상 캐시버스팅
   var teacherClock = (audioHello && teacherVideo) ? new SyncClock(teacherVideo, audioHello, 'exact') : null;
   var teacherWarm = null;                 // 반대 언어 영상 미리 받기용 숨은 엘리먼트
 
@@ -1322,7 +1323,7 @@
    * (= 같은 JS 실행, 같은 프레임)에 율동 클립과 율동 포인트를 함께 바꾼다.
    * → 가사 하이라이트 ↔ 율동 전환 오차 0.00초.
    */
-  var DANCE_QV = '?v=3.2.30';
+  var DANCE_QV = '?v=3.2.31';
   var danceVideo = $('#danceVideo');
   var danceClock = (danceVideo && P.audioEl) ? new SyncClock(danceVideo, P.audioEl, 'follow') : null;
   var danceToggle = $('#danceToggle');

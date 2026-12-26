@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.30)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.31)
+ *  · v3.2.31: 신나는 동요 birthday(생일 축하해!) 6컷 율동 재연결 — 합격 c3(vb2 c6) 원본 1장 기준으로 나머지 5컷(c1·c2·c4·c5·c6)을 images --edit 편집 파생(친구 3명 서로 다른 외모·주인공 1명만 파란 보석 금 왕관·두 눈 활짝), dance.cues 16개(가사 1:1)·danceClips birthday_* 6종 추가(88→94종), 가사·times/timesEn·음원·다른 곡 불변
  *  · v3.2.30: 신규 5곡(birthday·stars·space·rainbow·waves) 6컷 율동 롤백 — 가사 1:1·연속성·인원 수·표정 전수 재검수(kids_reaudit_v3229/AUDIT.md) 미달로 dance.cues·danceClips 참조 30종 제거(정지 화면 복구, 움직이는 곡 18→13곡). 가사·음원·합격 13곡 불변
  *  · v3.2.29: 자장가 waves(파도 소리 꿈나라)에 6컷 수채화 컷 시퀀스(waves_* 6클립) 연결 — dance.cues 12개(가사 2줄당 1컷), /flipbook/ v1.2.6 컷별 독립 생성(anchor_mode none)으로 꿈나라 배·고래 등·별똥별 교체, 가사·times/timesEn·음원·다른 곡 불변
  *  · v3.2.28: 신나는 동요 rainbow(알록달록 무지개)에 6컷 수채화 컷 시퀀스(rainbow_* 6클립) 연결 — dance.cues 16개(가사 1:1), /flipbook/ v1.2.6 컷별 독립 생성(anchor_mode none)으로 과일·바다포도·무지개다리·칠하기 표현, 가사·times/timesEn·음원·다른 곡 불변
@@ -51,7 +52,7 @@
  */
 window.KIDS_DATA =
 {
-  "version": "3.2.30",
+  "version": "3.2.31",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -4988,7 +4989,123 @@ window.KIDS_DATA =
           38.98,
           41.26,
           44.34
-        ]
+        ],
+        "dance": {
+          "cues": [
+            {
+              "action": "birthday_1",
+              "point": {
+                "ko": "촛불이 반짝반짝 켜졌어요",
+                "en": "The candles are shining bright"
+              }
+            },
+            {
+              "action": "birthday_1",
+              "point": {
+                "ko": "생일 축하 노래 불러요",
+                "en": "Let's sing the birthday song"
+              }
+            },
+            {
+              "action": "birthday_2",
+              "point": {
+                "ko": "하나 둘 셋 후후 불고",
+                "en": "One, two, three — blow, blow"
+              }
+            },
+            {
+              "action": "birthday_2",
+              "point": {
+                "ko": "소원을 빌어요",
+                "en": "Make a special wish"
+              }
+            },
+            {
+              "action": "birthday_3",
+              "point": {
+                "ko": "생일 축하해 축하해",
+                "en": "Happy birthday to you!"
+              }
+            },
+            {
+              "action": "birthday_3",
+              "point": {
+                "ko": "오늘의 주인공",
+                "en": "You're the star today"
+              }
+            },
+            {
+              "action": "birthday_4",
+              "point": {
+                "ko": "박수 치고 팡파르",
+                "en": "Clap your hands, fanfare!"
+              }
+            },
+            {
+              "action": "birthday_4",
+              "point": {
+                "ko": "다 같이 웃어요",
+                "en": "Everybody smile"
+              }
+            },
+            {
+              "action": "birthday_5",
+              "point": {
+                "ko": "선물 상자 활짝 열고",
+                "en": "Open the gift box wide"
+              }
+            },
+            {
+              "action": "birthday_5",
+              "point": {
+                "ko": "케이크 한 입 냠냠",
+                "en": "One bite of cake, yum-yum"
+              }
+            },
+            {
+              "action": "birthday_6",
+              "point": {
+                "ko": "친구들아 고마워",
+                "en": "Thank you, dear friends"
+              }
+            },
+            {
+              "action": "birthday_6",
+              "point": {
+                "ko": "최고의 생일이야",
+                "en": "Best birthday ever!"
+              }
+            },
+            {
+              "action": "birthday_3",
+              "point": {
+                "ko": "생일 축하해 축하해",
+                "en": "Happy birthday to you!"
+              }
+            },
+            {
+              "action": "birthday_3",
+              "point": {
+                "ko": "오늘의 주인공",
+                "en": "You're the star today"
+              }
+            },
+            {
+              "action": "birthday_4",
+              "point": {
+                "ko": "박수 치고 팡파르",
+                "en": "Clap your hands, fanfare!"
+              }
+            },
+            {
+              "action": "birthday_4",
+              "point": {
+                "ko": "다 같이 웃어요",
+                "en": "Everybody smile"
+              }
+            }
+          ]
+        }
       }
     ],
     "lullaby": [
@@ -8285,6 +8402,54 @@ window.KIDS_DATA =
       "label": {
         "ko": "어느새 새근새근",
         "en": "Breathing softly asleep"
+      }
+    },
+    "birthday_1": {
+      "src": "assets/dance_birthday_1.mp4",
+      "poster": "assets/dance_birthday_1.webp",
+      "label": {
+        "ko": "촛불이 반짝반짝",
+        "en": "Candles twinkle bright"
+      }
+    },
+    "birthday_2": {
+      "src": "assets/dance_birthday_2.mp4",
+      "poster": "assets/dance_birthday_2.webp",
+      "label": {
+        "ko": "소원을 빌어요",
+        "en": "Make a wish"
+      }
+    },
+    "birthday_3": {
+      "src": "assets/dance_birthday_3.mp4",
+      "poster": "assets/dance_birthday_3.webp",
+      "label": {
+        "ko": "오늘의 주인공",
+        "en": "Today's star"
+      }
+    },
+    "birthday_4": {
+      "src": "assets/dance_birthday_4.mp4",
+      "poster": "assets/dance_birthday_4.webp",
+      "label": {
+        "ko": "박수 치고 팡파르",
+        "en": "Clap and cheer"
+      }
+    },
+    "birthday_5": {
+      "src": "assets/dance_birthday_5.mp4",
+      "poster": "assets/dance_birthday_5.webp",
+      "label": {
+        "ko": "선물 상자 활짝",
+        "en": "Open the gift box"
+      }
+    },
+    "birthday_6": {
+      "src": "assets/dance_birthday_6.mp4",
+      "poster": "assets/dance_birthday_6.webp",
+      "label": {
+        "ko": "최고의 생일이야",
+        "en": "Best birthday ever"
       }
     }
   }
