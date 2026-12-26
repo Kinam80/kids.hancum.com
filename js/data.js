@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.21)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.22)
+ *  · v3.2.22: 신나는 동요 frog(개굴개굴 폴짝)에 6컷 수채화 컷 시퀀스(frog_* 6클립) 연결 — dance.cues 16개(가사 1:1, 일부 줄 재사용), 가사·times/timesEn·음원·다른 곡 불변
  *  · v3.2.21: 안전동요 mealtime(골고루 냠냠)에 6컷 수채화 컷 시퀀스(mealtime_* 6클립) 연결 — dance.cues 16개(가사 1:1, 후렴 12~15는 3·4번 컷 재사용), 가사·times/timesEn·음원·다른 곡 불변
  *  · v3.2.20: 안전동요 seatbelt(딸깍! 안전벨트송)에 6컷 수채화 컷 시퀀스(seatbelt_* 6클립) 연결 — dance.cues 16개(가사 1:1, 후렴 12~15는 3·4번 컷 재사용), 가사·times/timesEn·음원·다른 곡 불변
  *  · v3.2.19: 영어(EN) 화면 경력 표현 정리 — EN 사전 doc.title·gate.kicker·intro.badge의 "20-Year"를 "Preschool Teacher"로 교체(EN 금지어 0건). 모바일 대문 kicker ↔ KR|EN 토글 겹침 방지(CSS) · 콘텐츠·오디오·로직 불변
@@ -42,7 +43,7 @@
  */
 window.KIDS_DATA =
 {
-  "version": "3.2.21",
+  "version": "3.2.22",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -4716,7 +4717,123 @@ window.KIDS_DATA =
           39.18,
           41.3,
           43.7
-        ]
+        ],
+        "dance": {
+          "cues": [
+            {
+              "action": "frog_1",
+              "point": {
+                "ko": "비 오는 날 연못가에",
+                "en": "On a rainy day by the pond"
+              }
+            },
+            {
+              "action": "frog_1",
+              "point": {
+                "ko": "개구리가 개굴개굴",
+                "en": "Frogs go ribbit, ribbit"
+              }
+            },
+            {
+              "action": "frog_2",
+              "point": {
+                "ko": "연잎 위로 폴짝폴짝",
+                "en": "Hop, hop onto lotus leaves"
+              }
+            },
+            {
+              "action": "frog_2",
+              "point": {
+                "ko": "춤을 추고 놀아요",
+                "en": "Dancing and playing away"
+              }
+            },
+            {
+              "action": "frog_3",
+              "point": {
+                "ko": "개굴개굴 폴짝폴짝",
+                "en": "Ribbit, ribbit, hop, hop"
+              }
+            },
+            {
+              "action": "frog_3",
+              "point": {
+                "ko": "물가에서 신나게",
+                "en": "Happy by the water"
+              }
+            },
+            {
+              "action": "frog_4",
+              "point": {
+                "ko": "손을 모아 헤엄치고",
+                "en": "Palms together, swim along"
+              }
+            },
+            {
+              "action": "frog_2",
+              "point": {
+                "ko": "높이 높이 점프",
+                "en": "Jump up, up high"
+              }
+            },
+            {
+              "action": "frog_5",
+              "point": {
+                "ko": "빗방울이 톡톡톡",
+                "en": "Raindrops go tap, tap, tap"
+              }
+            },
+            {
+              "action": "frog_5",
+              "point": {
+                "ko": "우산 위에 촉촉",
+                "en": "Drip, drop on the umbrella"
+              }
+            },
+            {
+              "action": "frog_6",
+              "point": {
+                "ko": "개구리도 올챙이도",
+                "en": "Frogs and tadpoles too"
+              }
+            },
+            {
+              "action": "frog_6",
+              "point": {
+                "ko": "다 같이 노래해요",
+                "en": "All sing a song together"
+              }
+            },
+            {
+              "action": "frog_3",
+              "point": {
+                "ko": "개굴개굴 폴짝폴짝",
+                "en": "Ribbit, ribbit, hop, hop"
+              }
+            },
+            {
+              "action": "frog_3",
+              "point": {
+                "ko": "물가에서 신나게",
+                "en": "Happy by the water"
+              }
+            },
+            {
+              "action": "frog_4",
+              "point": {
+                "ko": "손을 모아 헤엄치고",
+                "en": "Palms together, swim along"
+              }
+            },
+            {
+              "action": "frog_2",
+              "point": {
+                "ko": "높이 높이 점프",
+                "en": "Jump up, up high"
+              }
+            }
+          ]
+        }
       },
       {
         "id": "birthday",
@@ -7840,6 +7957,54 @@ window.KIDS_DATA =
       "label": {
         "ko": "입에 음식 있으면 말하지 않아요",
         "en": "Mouth full, no talking"
+      }
+    },
+    "frog_1": {
+      "src": "assets/dance_frog_1.mp4",
+      "poster": "assets/dance_frog_1.webp",
+      "label": {
+        "ko": "연못가 개구리",
+        "en": "Frog by the pond"
+      }
+    },
+    "frog_2": {
+      "src": "assets/dance_frog_2.mp4",
+      "poster": "assets/dance_frog_2.webp",
+      "label": {
+        "ko": "연잎 위로 폴짝폴짝",
+        "en": "Hop hop on the lily pad"
+      }
+    },
+    "frog_3": {
+      "src": "assets/dance_frog_3.mp4",
+      "poster": "assets/dance_frog_3.webp",
+      "label": {
+        "ko": "물가에서 신나게",
+        "en": "Happy by the water"
+      }
+    },
+    "frog_4": {
+      "src": "assets/dance_frog_4.mp4",
+      "poster": "assets/dance_frog_4.webp",
+      "label": {
+        "ko": "손을 모아 헤엄치고",
+        "en": "Swimming hands together"
+      }
+    },
+    "frog_5": {
+      "src": "assets/dance_frog_5.mp4",
+      "poster": "assets/dance_frog_5.webp",
+      "label": {
+        "ko": "우산 위에 촉촉",
+        "en": "Rain on the umbrella"
+      }
+    },
+    "frog_6": {
+      "src": "assets/dance_frog_6.mp4",
+      "poster": "assets/dance_frog_6.webp",
+      "label": {
+        "ko": "개구리도 올챙이도",
+        "en": "Frog and little friend singing"
       }
     }
   }
