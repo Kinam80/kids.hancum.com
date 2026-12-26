@@ -31,7 +31,7 @@
 - `js/data.js`: `version 3.2.32`, `birthday.times`·`timesEn` 교체, `dance.cues[3].action` → `birthday_7`, `danceClips`에 `birthday_7` 추가(94 → **95종**). 가사(`sections`)·음원·다른 곡 불변.
 - 버전: `version.json`, `index.html`, `js/app.js`(`DANCE_QV`·`TEACHER_QV = '?v=3.2.32'`), `js/data.js`, `templates/sync-template.json`, `docs/SYNC_SPEC.md`, `scripts/check_sync.py`, `scripts/build_teacher_lipsync.py`, `README.md`.
 - 사전 검사(`python3 scripts/check_sync.py`): **RESULT: PASS** — 치명 오류 0 · 곡 30/30 PASS · 율동 있는 곡 14곡(cues 1:1 · 클립 파일 OK) · 클립 95종 · 동화 10/10 PASS · 레거시 null 10개 WARN 4곡 그대로.
-- 라이브 검증: (아래 결과 추가 예정)
+- 라이브 검증: Playwright 390×844 모바일에서 라이브 `https://kids.hancum.com/`의 `birthday`를 한국어·영어 모드로 1배속 실시간 재생(KO 3,010샘플 · EN 3,011샘플, `version.json` v3.2.32 반영 대기 52.7s). 줄 전환 KO·EN 각 16회 +2~+20ms(중앙값 8ms) · 스윕 최대 1.354%p(KO)·0.975%p(EN) · 컷 전환 순서 `birthday_1→2→7→3→4→5→6→3→4` 불일치 0프레임 · 클립 미재생 줄 0 · 콘솔/페이지 에러 0 · HTTP 4xx/5xx 0 · md5 20종 라이브=로컬 일치(KO 실행의 인트로 영상 건너뛰기 `ERR_ABORTED` 1건은 무해). 실제 줄 전환 시각은 측정 보컬 온셋보다 **33~48ms 이전**(설계 `LYRIC_LEAD` 0.05초) — KO 컷 전환 `birthday_2@11.199`(보컬 11.24) → `birthday_7@13.816`(13.86) → `birthday_3@16.199`(16.24). 스크린샷 `work/birthday_v3232/live/shots/` · 리포트 `work/birthday_v3232/live/live_report_v3232_birthday.json` · 측정표 `work/birthday_v3232/sync_measure_v3232.json` · 최종 7컷 시트 `work/birthday_v3232/sheets/final_birthday_v3232.png`.
 
 ## v3.2.31 변경 — 🎂 신나는 동요 `birthday`(생일 축하해!) 6컷 율동 재제작·재연결 (움직이는 곡 13곡 → 14곡)
 - v3.2.30 롤백으로 정지 화면이던 `birthday`에 **6컷을 새로 만들어** 기존과 같은 `dance.cues`(16줄 1:1) + `danceClips`(`birthday_1..6`) 규격으로 다시 연결했습니다.
