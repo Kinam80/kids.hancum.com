@@ -2,7 +2,7 @@
   "schema": "kids.hancum.com/sync-template@1",
   "name": "우리들의 어린이집 — 골든 싱크 템플릿 (4계층 · 목소리 마스터)",
   "version": "1.0",
-  "siteVersion": "3.2.32",
+  "siteVersion": "3.2.33",
   "purpose": "어떤 인사·동요·동화를 끼워 넣어도 글자·목소리·글자 흐르는 색깔·율동/입모양이 한 타임라인에서 1:1로 잠기게 하는 단일 규격. 새 콘텐츠는 이 템플릿의 timelineUnit 모양 그대로 데이터/파일만 끼워 넣는다(수동 싱크 보정 금지).",
 
   "goldenSyncStandard": {
@@ -39,8 +39,13 @@
         "name": "글자 흐르는 색깔 (Karaoke highlight sweep)",
         "source": "audio.currentTime → progress = (t - start) / (end - start)",
         "owner": "js/app.js updateLyricSweep() · css/style.css .lyric-line .line-main (--ly-p)",
-        "rule": "활성 줄 안쪽을 times[i]부터 다음 유효 줄 시각 times[i+1](마지막 줄은 곡 끝 duration)까지의 진행률만큼 왼쪽→오른쪽으로 칠한다. 진행률은 오직 audio.currentTime으로 매 프레임 갱신하며 CSS 변수 --ly-p(%)로만 전달. 줄이 바뀌지 않아도 갱신, seek/일시정지 즉시 반영.",
-        "status": "v3.2.11 구현됨: 줄 단위 노란 배경(is-current) + 줄 안 글자 색 스윕(미부른 부분 --ly-base → 부른 부분 --ly-sung) 동시 작동. background-clip:text 미지원 브라우저는 기존 줄 강조만 표시(자동 폴백)."
+        "rule": "활성 줄 안쪽을 왼쪽→오른쪽으로 칠한다(진행률은 오직 audio.currentTime으로 매 프레임 갱신, CSS 변수 --ly-p(%)로만 전달 — % 기준은 글자 폭 inline-block). 기본: times[i]부터 다음 유효 줄 times[i+1](마지막 줄은 곡 끝 duration)까지 등속. 선택(정밀): wordTimes[i]=[[c0,c1,t0,t1],...] 단어별 글자 구간을 t0→t1에 맞춰 칠하고 단어 사이는 멈춤, lineEnds[i]에서 100%(다음 줄 시작까지 유지). 둘 다 없으면 기본 등속 = 하위 호환.",
+        "optionalPrecision": {
+          "lineEnds": "줄별 실제 가창 끝 (초) · EN은 lineEndsEn",
+          "wordTimes": "줄별 [[c0,c1,t0,t1], ...] 글자 인덱스 c0≤i<c1, 시작 t0, 끝 t1(초) · EN은 wordTimesEn · 첫 단어 t0=times[i], 마지막 단어 t1=lineEnds[i]",
+          "validator": "scripts/check_sync.py [2] — 길이·단조·경계 일치 검산"
+        },
+        "status": "v3.2.33: 선택형 lineEnds·wordTimes + CSS % 기준 글자 폭 수정. birthday·rainbow KO/EN 정밀 싱크 적용. background-clip:text 미지원 브라우저는 기존 줄 강조만 표시(자동 폴백)."
       },
       {
         "layer": 4,

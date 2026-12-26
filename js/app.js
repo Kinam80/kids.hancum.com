@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 앱 동작 v3.2.32
+/* 우리들의 어린이집 — 앱 동작 v3.2.33
+ *  · v3.2.33: 카라오케 스윕 정밀 싱크 — 선택형 lineEnds(줄별 가창 끝)·wordTimes(단어별 [c0,c1,t0,t1]) 지원(없으면 기존 등속 스윕 그대로=하위 호환), CSS .line-main inline-block 으로 스윕 % 기준을 글자 폭에 맞춤. rainbow 6컷 재제작·연결(rainbow_1..6), birthday·rainbow 싱크 재실측. 가사·음원·다른 곡 불변.
  *  · v3.2.32: birthday 싱크 보정(times/timesEn) + 소원 컷(birthday_7) 분리 매핑에 따른 캐시버스터 갱신 — 코드 로직·가사·음원·다른 곡 불변.
  *  · v3.2.31: birthday 6컷 율동 재연결에 따른 캐시버스터 갱신 — 코드 로직·가사·음원·다른 곡 불변.
  *  · v3.2.30: 신규 5곡(birthday·stars·space·rainbow·waves) 6컷 율동 롤백에 따른 캐시버스터 갱신 — 코드 로직·가사·음원·합격 13곡 불변.
@@ -587,7 +588,7 @@
   var introLine1 = $('#introLine1');
   var introLine2 = $('#introLine2');
   var autoHubTimer = null, fallbackTimer = null, line2Timer = null;
-  var TEACHER_QV = '?v=3.2.32';          // v3.2.11 립싱크 영상 캐시버스팅
+  var TEACHER_QV = '?v=3.2.33';          // v3.2.11 립싱크 영상 캐시버스팅
   var teacherClock = (audioHello && teacherVideo) ? new SyncClock(teacherVideo, audioHello, 'exact') : null;
   var teacherWarm = null;                 // 반대 언어 영상 미리 받기용 숨은 엘리먼트
 
@@ -1080,6 +1081,7 @@
 
   var songLineEls = [];
   var songLineTimes = null;
+  var songSweepMeta = null;   // v3.2.33: 선택형 줄끝/단어 시각(lineEnds·wordTimes) — 없으면 기존 등속 스윕 그대로
   var lastHiEls = null;
   var lastHiIdx = -1;
   var lyricRaf = 0;
@@ -1324,7 +1326,7 @@
    * (= 같은 JS 실행, 같은 프레임)에 율동 클립과 율동 포인트를 함께 바꾼다.
    * → 가사 하이라이트 ↔ 율동 전환 오차 0.00초.
    */
-  var DANCE_QV = '?v=3.2.32';
+  var DANCE_QV = '?v=3.2.33';
   var danceVideo = $('#danceVideo');
   var danceClock = (danceVideo && P.audioEl) ? new SyncClock(danceVideo, P.audioEl, 'follow') : null;
   var danceToggle = $('#danceToggle');
@@ -1465,6 +1467,23 @@
     return (item && item.times && item.times.length === n) ? item.times : null;
   }
 
+  /* v3.2.33: 선택형 카라오케 정밀 싱크.
+   *  - lineEnds / lineEndsEn : 줄별 실제 가창 끝(초). 있으면 스윕이 다음 줄 시작이 아니라 가창 끝에서 100%에 닿는다.
+   *  - wordTimes / wordTimesEn : 줄별 단어 시각 [[c0,c1,t0,t1], ...] (글자 인덱스 c0~c1, 시작 t0, 끝 t1).
+   * 둘 다 없으면 v3.2.33 이전 방식(times[i]→times[i+1] 등속)을 그대로 쓴다 = 100% 하위 호환. */
+  function songSweepMetaOf(item) {
+    if (!item) return null;
+    var n = totalLinesOf(item);
+    var en = state.lang === 'en';
+    var ends = en ? item.lineEndsEn : item.lineEnds;
+    var words = en ? item.wordTimesEn : item.wordTimes;
+    var out = { ends: null, words: null };
+    if (ends && ends.length === n) out.ends = ends;
+    if (words && words.length === n) out.words = words;
+    if (!out.ends && !out.words) return null;
+    return out;
+  }
+
   function renderLyrics(item) {
     var container = $('#songLyrics');
     container.innerHTML = '';
@@ -1490,6 +1509,7 @@
         var main = document.createElement('span');
         main.className = 'line-main';
         main.textContent = L(lineObj);
+        if (main.textContent.length > 40) main.classList.add('is-long');   // v3.2.33: 긴 영어 줄(2줄 줄바꿈)은 글자를 조금 줄여 한 줄로 — 가로 스윕이 글자 순서와 어긋나지 않게
         p.appendChild(main);
         if (state.lang === 'en' && state.showKo) {
           var ko = document.createElement('span');
@@ -1531,6 +1551,7 @@
       container.appendChild(secEl);
     });
     songLineTimes = timesSrc;
+    songSweepMeta = timesSrc ? songSweepMetaOf(item) : null;
   }
   function totalLinesOf(item) {
     var n = 0;
@@ -1549,9 +1570,27 @@
     return idx;
   }
 
+  function sweepPctByWords(words, textLen, tNow) {
+    if (!words || !words.length || !textLen) return null;
+    var lead = LYRIC_LEAD;
+    if (tNow < words[0][2] - lead) return 0;
+    var prevC = 0;
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      var c0 = w[0], c1 = w[1], t0 = w[2] - lead, t1 = w[3] - lead;
+      if (tNow < t0) return Math.max(0, Math.min(1, prevC / textLen));   // 단어 사이 공백·숨쉬기: 색을 멈춘다
+      if (tNow <= t1) {
+        if (t1 <= t0) return Math.max(0, Math.min(1, c1 / textLen));
+        var f = (tNow - t0) / (t1 - t0);
+        return Math.max(0, Math.min(1, (c0 + (c1 - c0) * f) / textLen));
+      }
+      if (c1 > prevC) prevC = c1;
+    }
+    return 1;
+  }
+
   /* v3.2.11 규격 3계층: 글자 흐르는 색깔(카라오케 스윕)
-   * 활성 줄 안쪽을 times[i] → times[i+1](마지막 줄은 곡 끝) 진행 비율만큼 왼쪽→오른쪽으로 칠한다.
-   * 진행률은 오직 audio.currentTime(tNow)으로만 계산 — 별도 타이머 없음. */
+   * v3.2.33: wordTimes(단어별) → lineEnds(가창 끝) → 기존 times[i]→times[i+1] 순으로 선택 적용. */
   var sweepEl = null;
   function updateLyricSweep(els, idx, tNow, dur, times) {
     var el = (idx >= 0 && idx < els.length) ? els[idx] : null;
@@ -1559,8 +1598,17 @@
     sweepEl = el;
     if (!el) return;
     var start = (times && times[idx] != null && isFinite(times[idx])) ? times[idx] - LYRIC_LEAD : null;
+    var meta = (els === songLineEls) ? songSweepMeta : null;
+    if (meta && meta.words && meta.words[idx]) {
+      var mainEl = el.querySelector ? el.querySelector('.line-main') : null;
+      var textLen = mainEl ? mainEl.textContent.length : 0;
+      var pctW = sweepPctByWords(meta.words[idx], textLen, tNow);
+      if (pctW != null) { el.style.setProperty('--ly-p', (pctW * 100).toFixed(1) + '%'); return; }
+    }
     var end = null;
-    if (times) {
+    if (meta && meta.ends && meta.ends[idx] != null && isFinite(meta.ends[idx])) {
+      end = meta.ends[idx] - LYRIC_LEAD;   // 실제 가창 끝에서 100%
+    } else if (times) {
       for (var j = idx + 1; j < times.length; j++) {
         if (times[j] != null && isFinite(times[j]) && times[j] > (times[idx] || 0)) { end = times[j] - LYRIC_LEAD; break; }
       }

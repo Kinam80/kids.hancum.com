@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-build_teacher_lipsync.py — 선생님 인사 영상 '음성 마스터 립싱크' 생성기 (v3.2.32)
+build_teacher_lipsync.py — 선생님 인사 영상 '음성 마스터 립싱크' 생성기 (v3.2.33)
 
 [싱크 규격 4계층 중 4번: 율동/입모양]
   · 목소리(audio.currentTime)가 마스터다.

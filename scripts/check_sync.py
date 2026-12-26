@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-check_sync.py — kids.hancum.com '골든 싱크 규격' 배포 전 자동 검증기 (v3.2.32)
+check_sync.py — kids.hancum.com '골든 싱크 규격' 배포 전 자동 검증기 (v3.2.33)
 
 templates/sync-template.json 의 4계층(목소리 → 글자 → 글자 흐르는 색깔 → 율동/입모양)이
 실제 데이터(js/data.js)와 실제 파일(mp3/mp4/webp)에서 어긋나지 않는지 검사한다.
@@ -214,6 +214,46 @@ def check_songs(root, D, rep):
                         rep.fail('%s/%s %s[%d] 스윕 구간 역전(%.2f→%.2f)' % (corner, sid, key, i, start, end)); item_ok = False
                 if not valid:
                     rep.fail('%s/%s %s 유효 시각 0개' % (corner, sid, key)); item_ok = False
+            # v3.2.33 선택형 정밀 싱크(있을 때만 검산): lineEnds/lineEndsEn · wordTimes/wordTimesEn
+            tight = 0
+            for ek, wk, tk in (('lineEnds', 'wordTimes', 'times'), ('lineEndsEn', 'wordTimesEn', 'timesEn')):
+                ends = item.get(ek); words = item.get(wk); ts = item.get(tk)
+                if ends is None and words is None:
+                    continue
+                if not isinstance(ends, list) or len(ends) != lines:
+                    rep.fail('%s/%s %s 는 가사 %d줄짜리 배열이어야 함' % (corner, sid, ek, lines)); item_ok = False; continue
+                if not isinstance(ts, list) or len(ts) != lines or any(not is_num(v) for v in ts):
+                    rep.fail('%s/%s %s 가 있는데 %s 가 유효하지 않음' % (corner, sid, ek, tk)); item_ok = False; continue
+                for i in range(lines):
+                    e = ends[i]
+                    if not is_num(e) or e <= ts[i]:
+                        rep.fail('%s/%s %s[%d]=%r 가 시작 %.2f 보다 크지 않음' % (corner, sid, ek, i, e, ts[i])); item_ok = False; continue
+                    if i + 1 < lines and is_num(ts[i + 1]) and e > ts[i + 1] + 0.001:
+                        rep.fail('%s/%s %s[%d]=%.2f 가 다음 줄 시작 %.2f 보다 늦음' % (corner, sid, ek, i, e, ts[i + 1])); item_ok = False
+                if words is not None:
+                    if not isinstance(words, list) or len(words) != lines:
+                        rep.fail('%s/%s %s 는 가사 %d줄짜리 배열이어야 함' % (corner, sid, wk, lines)); item_ok = False; continue
+                    for i in range(lines):
+                        ws = words[i]
+                        if not isinstance(ws, list) or not ws:
+                            rep.fail('%s/%s %s[%d] 단어 목록 없음' % (corner, sid, wk, i)); item_ok = False; continue
+                        pc = -1; pt = ts[i] - 0.001
+                        for w in ws:
+                            if not (isinstance(w, list) and len(w) == 4 and all(is_num(v) for v in w)):
+                                rep.fail('%s/%s %s[%d] 항목 형식 오류: %r' % (corner, sid, wk, i, w)); item_ok = False; break
+                            c0, c1, t0, t1 = w
+                            if not (0 <= c0 < c1):
+                                rep.fail('%s/%s %s[%d] 글자 구간 오류: %r' % (corner, sid, wk, i, w)); item_ok = False; break
+                            if t1 <= t0 or t0 < pt - 0.001 or t1 > ends[i] + 0.001:
+                                rep.fail('%s/%s %s[%d] 시각 범위 오류: %r' % (corner, sid, wk, i, w)); item_ok = False; break
+                            if c0 < pc:
+                                rep.fail('%s/%s %s[%d] 글자 구간 비단조: %r' % (corner, sid, wk, i, w)); item_ok = False; break
+                            pc = c1; pt = t1
+                        if abs(ws[0][2] - ts[i]) > 0.001 or abs(ws[-1][3] - ends[i]) > 0.001:
+                            rep.fail('%s/%s %s[%d] 첫 단어 시작/마지막 단어 끝이 %s·%s 경계와 다름' % (corner, sid, wk, i, tk, ek)); item_ok = False
+                tight += 1
+            if tight:
+                rep.info('      정밀 싱크 %s: lineEnds·wordTimes %d개 언어 검산 통과' % (sid, tight))
             if item_ok:
                 ok += 1
     rep.info('    곡 %d/%d PASS · 율동 있는 곡 %d곡(cues 1:1 · 클립 파일 확인) · 레거시 null %d개(KO %d·EN %d, 경고 %d곡)'

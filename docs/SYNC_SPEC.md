@@ -1,6 +1,6 @@
 # 싱크 규격서 (SYNC_SPEC) — 골든 싱크 4계층 · v1.0
 
-> 적용 버전: **v3.2.32** · 규격 원본: [`templates/sync-template.json`](../templates/sync-template.json) · 자동 검사: `python3 scripts/check_sync.py`
+> 적용 버전: **v3.2.33** · 규격 원본: [`templates/sync-template.json`](../templates/sync-template.json) · 자동 검사: `python3 scripts/check_sync.py`
 
 ## 한 줄 원칙
 
@@ -14,7 +14,7 @@
 |---|---|---|---|---|
 | ① | **목소리** (Audio master clock) | `<audio>.currentTime` | `js/player.js` `#globalAudio` · 인사 `#audioHello` | 시작·끝의 기준. 영상은 무음, 소리는 음원 하나만 |
 | ② | **글자** (Line switch timing) | `times[i]` / `timesEn[i]` | `js/data.js` `lists.*.times` · `app.js` `lyricIndexAt()` | `t >= times[i] - 0.05`에서 `is-current` 전환 |
-| ③ | **글자 흐르는 색깔** (Karaoke sweep) | `audio.currentTime` → `(t - start) / (end - start)` | `app.js` `updateLyricSweep()` · `style.css` `.line-main { --ly-p }` | `times[i]`→`times[i+1]`(마지막 줄은 곡 끝) 왼쪽→오른쪽 채움 |
+| ③ | **글자 흐르는 색깔** (Karaoke sweep) | `audio.currentTime` → 단어별 글자 진행률(있으면) → 줄 끝 진행률 | `app.js` `updateLyricSweep()`·`sweepPctByWords()` · `style.css` `.line-main { --ly-p }` | 기본: `times[i]`→`times[i+1]` · 정밀(선택): `wordTimes[i]` 단어별 → `lineEnds[i]`에서 100% · **%는 글자 폭 기준**(`.line-main` inline-block, v3.2.33) |
 | ④ | **율동 / 입모양** (Visual) | 노래: `times[i]`와 **같은 프레임** 클립 전환 · 인사: 24fps **RMS 음성 엔벨로프** | `app.js` `SyncClock`·`syncDanceCue()` · `scripts/build_teacher_lipsync.py` | 노래 `times[i]` · 인사 음성 피크/무음 |
 
 ### SyncClock 공통 잠금 장치 (`js/app.js`)
@@ -37,6 +37,15 @@
 - 레거시 `null` 줄(현재 4곡 10개: `handwash` KO 2 · `seasons` KO 4 · `cloudblanket` KO 1 · `waves` KO 3)은 전환하지 않는다. **고치지 말고 그대로 보고**한다(`check_sync.py`가 WARN으로 집계).
 - 마지막 줄의 ③ 스윕 끝 = 곡 길이(`duration`).
 - ③ 스윕은 줄이 바뀌지 않아도 매 프레임 갱신한다. `background-clip:text` 미지원 브라우저는 기존 줄 강조만 표시.
+
+### ③ 스윕 정밀 싱크 — 선택형 `lineEnds` · `wordTimes` (v3.2.33, 하위 호환)
+
+- **기본(기존 28곡)**: `times[i]` → 다음 줄 `times[i+1]`(마지막 줄은 곡 끝) 등속. 데이터를 바꿀 필요 없음.
+- **정밀(현재 `birthday`·`rainbow` KO/EN)**: 곡 객체에 아래 세 배열을 선택적으로 더하면 `updateLyricSweep()`이 앞의 둘을 먼저 본다.
+  - `lineEnds[]` / `lineEndsEn[]`: 줄별 **실제 가창이 끝나는 초**. 스윕이 다음 줄 시작이 아니라 이 값(에서 -0.05s)에 **100%**에 닿고, 다음 줄이 시작될 때까지 100%로 머문다(조용한 틈에서 색이 더 가지 않는다).
+  - `wordTimes[]` / `wordTimesEn[]`: 줄별 `[[c0, c1, t0, t1], ...]` 목록 — 표시 글자(그 언어 가사 문자열)의 **글자 인덱스 c0~(c1-1)** 과 그 단어가 들리는 **시작 t0·끝 t1(초)**. 활성 줄은 단어 안에서는 c0→c1을 t0→t1에 맞춰 칠하고, 단어 사이(공백·숨쉬기)는 이전 단어 끝 글자에서 **멈춘다**. 줄의 첫 단어 `t0` = `times[i]`, 마지막 단어 `t1` = `lineEnds[i]`.
+  - 실측법: 보컬 스템(MDX `Kim_Vocal_2` 16kHz)의 10ms 에너지 엔벨로프(문구 경계 -32 dB, 줄 시작·끝 -36 dB 교차) + Whisper 단어 시각을 글자 단위로 정렬해 내부 경계를 에너지 딥(≥1.5 dB)으로 스냅. `check_sync.py [2]`가 길이·단조·경계 일치를 자동 검산한다.
+  - **스윕 % 기준은 줄 전체 블록이 아니라 글자 폭**: `.line-main{display:inline-block}` + 48자 긴 영어 줄은 `is-long`으로 `.9em`(한 줄에 맞춤). 이전 `display:block`에서는 `--ly-p`가 블록 폭 기준이라 짧은 줄은 28~44% 시점에 이미 100%가 되어 색이 노래보다 2~3.5배 먼저 갔다(불보라님 지적의 원인).
 
 ### 인사 립싱크 파이프라인 (④ 입모양)
 
