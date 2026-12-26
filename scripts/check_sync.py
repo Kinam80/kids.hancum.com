@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-check_sync.py — kids.hancum.com '골든 싱크 규격' 배포 전 자동 검증기 (v3.2.19)
+check_sync.py — kids.hancum.com '골든 싱크 규격' 배포 전 자동 검증기 (v3.2.20)
 
 templates/sync-template.json 의 4계층(목소리 → 글자 → 글자 흐르는 색깔 → 율동/입모양)이
 실제 데이터(js/data.js)와 실제 파일(mp3/mp4/webp)에서 어긋나지 않는지 검사한다.

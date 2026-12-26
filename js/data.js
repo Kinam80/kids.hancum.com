@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.19)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.20)
+ *  · v3.2.20: 안전동요 seatbelt(딸깍! 안전벨트송)에 6컷 수채화 컷 시퀀스(seatbelt_* 6클립) 연결 — dance.cues 16개(가사 1:1, 후렴 12~15는 3·4번 컷 재사용), 가사·times/timesEn·음원·다른 곡 불변
  *  · v3.2.19: 영어(EN) 화면 경력 표현 정리 — EN 사전 doc.title·gate.kicker·intro.badge의 "20-Year"를 "Preschool Teacher"로 교체(EN 금지어 0건). 모바일 대문 kicker ↔ KR|EN 토글 겹침 방지(CSS) · 콘텐츠·오디오·로직 불변
  *  · v3.2.18: 안전동화 새 문구 9편(water·fire·playground·stranger·seatbelt·home·lost·rainsnow·toyfood) 한국어·영어 낭독 전면 재녹음 — 컷별 TTS(ko-kr-storyteller-9 / Sulafat, LEAD 0.40s·GAP 0.55s)를 이어 붙여 starts/startsEn·total/totalEn 실측 재계산(컷 전환 오차 0ms), 9편 음원 경로에 캐시 버스터 ?v=3.2.18. 대사·이미지·crosswalk·다른 동화·동요·자장가 불변
  *  · v3.2.17: 안전동화 2차 배치 4편(fire·playground·stranger·seatbelt) 17컷 전면 재생성 + seatbelt 1·4 선생님 복장 통일 — 배낭 제거, 보호자·고정 선생님 동행, 미끄럼틀 양손 손잡이·아래 친구 비켜 서기, 카시트에서 선생님이 채워 주는 가슴·무릎 안전벨트, 울타리 안 교사 시야, 집 실내복·슬리퍼, 젖은 수건으로 코·입 막고 낮게 기어가기, 계단 손잡이·초록 비상구, 대피로 안내도·소화기. lost 4/5 '엄마, 아빠' 이름과 전화번호, 긍정 언어 문구 정리, 남은 경력 문구 0건화. 4편 이미지 경로에 캐시 버스터 ?v=3.2.17(다른 동화·오디오·starts 불변)
@@ -38,8 +39,9 @@
  *
  * 모든 그림·노래·낭독은 이 사이트를 위해 새로 만든 자체 창작물입니다.
  */
-window.KIDS_DATA = {
-  "version": "3.2.19",
+window.KIDS_DATA =
+{
+  "version": "3.2.20",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -1779,7 +1781,123 @@ window.KIDS_DATA = {
           43.02,
           45.38,
           48.06
-        ]
+        ],
+        "dance": {
+          "cues": [
+            {
+              "action": "seatbelt_1",
+              "point": {
+                "ko": "차에 올라 자리에 쏙 앉아요",
+                "en": "Hop in the car and sit right down"
+              }
+            },
+            {
+              "action": "seatbelt_1",
+              "point": {
+                "ko": "안전벨트 찾아서 딸깍!",
+                "en": "Find your seat belt, click!"
+              }
+            },
+            {
+              "action": "seatbelt_2",
+              "point": {
+                "ko": "목에 걸치지 않도록",
+                "en": "Make sure it's not across your neck"
+              }
+            },
+            {
+              "action": "seatbelt_2",
+              "point": {
+                "ko": "어깨와 무릎에 잘 맞춰요",
+                "en": "Fit it snug on shoulder and knee"
+              }
+            },
+            {
+              "action": "seatbelt_3",
+              "point": {
+                "ko": "딸깍 딸깍 안전벨트",
+                "en": "Click, click, seat belt on"
+              }
+            },
+            {
+              "action": "seatbelt_3",
+              "point": {
+                "ko": "지켜 줘요 내 몸을",
+                "en": "Keeps my body safe and sound"
+              }
+            },
+            {
+              "action": "seatbelt_4",
+              "point": {
+                "ko": "차가 움직여도 안심해요",
+                "en": "Even when the car starts to move"
+              }
+            },
+            {
+              "action": "seatbelt_4",
+              "point": {
+                "ko": "자리에 앉아 가만히",
+                "en": "Sit still and stay right there"
+              }
+            },
+            {
+              "action": "seatbelt_5",
+              "point": {
+                "ko": "창문 밖으로 손 내밀지 않고",
+                "en": "Keep your hands inside the window"
+              }
+            },
+            {
+              "action": "seatbelt_5",
+              "point": {
+                "ko": "버스 안에서 뛰지 않아요",
+                "en": "Don't run inside the bus"
+              }
+            },
+            {
+              "action": "seatbelt_6",
+              "point": {
+                "ko": "차가 멈추면 좌우 살피고",
+                "en": "When the car stops, look both ways"
+              }
+            },
+            {
+              "action": "seatbelt_6",
+              "point": {
+                "ko": "엄마 손잡고 내려요",
+                "en": "Hold mom's hand as you step down"
+              }
+            },
+            {
+              "action": "seatbelt_3",
+              "point": {
+                "ko": "딸깍 딸깍 안전벨트",
+                "en": "Click, click, seat belt on"
+              }
+            },
+            {
+              "action": "seatbelt_3",
+              "point": {
+                "ko": "지켜 줘요 내 몸을",
+                "en": "Keeps my body safe and sound"
+              }
+            },
+            {
+              "action": "seatbelt_4",
+              "point": {
+                "ko": "차가 움직여도 안심해요",
+                "en": "Even when the car starts to move"
+              }
+            },
+            {
+              "action": "seatbelt_4",
+              "point": {
+                "ko": "자리에 앉아 가만히",
+                "en": "Sit still and stay right there"
+              }
+            }
+          ]
+        }
       },
       {
         "id": "road",
@@ -7509,6 +7627,54 @@ window.KIDS_DATA = {
       "label": {
         "ko": "별빛 반딧불",
         "en": "Starlight fireflies"
+      }
+    },
+    "seatbelt_1": {
+      "src": "assets/dance_seatbelt_1.mp4",
+      "poster": "assets/dance_seatbelt_1.webp",
+      "label": {
+        "ko": "자리에 쏙 앉아요",
+        "en": "Sit right down in the seat"
+      }
+    },
+    "seatbelt_2": {
+      "src": "assets/dance_seatbelt_2.mp4",
+      "poster": "assets/dance_seatbelt_2.webp",
+      "label": {
+        "ko": "어깨와 무릎에 맞춰요",
+        "en": "Snug on shoulder and knee"
+      }
+    },
+    "seatbelt_3": {
+      "src": "assets/dance_seatbelt_3.mp4",
+      "poster": "assets/dance_seatbelt_3.webp",
+      "label": {
+        "ko": "딸깍 딸깍 안전벨트",
+        "en": "Click, click, seat belt on"
+      }
+    },
+    "seatbelt_4": {
+      "src": "assets/dance_seatbelt_4.mp4",
+      "poster": "assets/dance_seatbelt_4.webp",
+      "label": {
+        "ko": "자리에 앉아 가만히",
+        "en": "Sit still and stay right there"
+      }
+    },
+    "seatbelt_5": {
+      "src": "assets/dance_seatbelt_5.mp4",
+      "poster": "assets/dance_seatbelt_5.webp",
+      "label": {
+        "ko": "손은 창문 안쪽에",
+        "en": "Hands stay inside the window"
+      }
+    },
+    "seatbelt_6": {
+      "src": "assets/dance_seatbelt_6.mp4",
+      "poster": "assets/dance_seatbelt_6.webp",
+      "label": {
+        "ko": "엄마 손잡고 내려요",
+        "en": "Hold mom's hand as you step down"
       }
     }
   }

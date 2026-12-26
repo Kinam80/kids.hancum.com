@@ -2,7 +2,7 @@
   "schema": "kids.hancum.com/sync-template@1",
   "name": "우리들의 어린이집 — 골든 싱크 템플릿 (4계층 · 목소리 마스터)",
   "version": "1.0",
-  "siteVersion": "3.2.19",
+  "siteVersion": "3.2.20",
   "purpose": "어떤 인사·동요·동화를 끼워 넣어도 글자·목소리·글자 흐르는 색깔·율동/입모양이 한 타임라인에서 1:1로 잠기게 하는 단일 규격. 새 콘텐츠는 이 템플릿의 timelineUnit 모양 그대로 데이터/파일만 끼워 넣는다(수동 싱크 보정 금지).",
 
   "goldenSyncStandard": {
