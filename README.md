@@ -5,7 +5,7 @@
 상황별 동화와 노래를 한글·영어로 골라 보는 **초경량 정적 웹 놀이터**입니다.
 정적 HTML/CSS/JS만 사용하며, 선생님 인사는 수채화 인사 영상(무음·720×960·KO/EN 전용 립싱크 `assets/teacher_hello_ko.mp4`·`assets/teacher_hello_en.mp4`)으로 동작합니다.
 
-## 화면 흐름 (v3.2.23)
+## 화면 흐름 (v3.2.24)
 1. **대문** — 파스텔 어린이집 나무문 + `🚪 똑똑, 문 열기` 버튼 (문이 좌우로 열림)
 2. **선생님 인사** — 손 흔들기 영상 + **음성 RMS 엔벨로프에 1:1로 잠긴 입 모양**(조용하면 다문 미소, 말소리 피크면 크게 벌림) + `audio/teacher_hello.mp3` 나레이션(SyncClock 60ms 잠금) + 말풍선 페이드인 후 자동으로 허브로 이동
 3. **허브** — 4대 놀이 코너 카드(각 `10개`/`10곡`) + 하단 **`🎪 놀이방`** 카드
@@ -17,6 +17,15 @@
    - ⭕ **안전 OX 퀴즈**: 기존 안전동화·안전동요 기반 12문제. O/X 선택 즉시 정답·해설 표시, 정답 시 칭찬 스티커 +1
    - ⭐ **칭찬 스티커판**: 동화·동요 완청, OX 퀴즈 정답 시 도장 적립(localStorage 영구 저장). 도장 그리드 + 받은 내역 + 초기화(2단계 확인)
    - 👏 **리듬·박수 놀이**: 짝짝짝 박수·북·탬버린 패드, 7음 실로폰 건반, 손유희 챈트 2종(`머리 어깨 무릎 발`, `곰 세 마리`) 자동 재생/박자 탭 + 바운스 피드백 (Web Audio 합성)
+
+## v3.2.24 변경 — ☁️ 자장가 `cloudblanket`(구름 이불 덮어 줄게)에 6컷 수채화 컷 시퀀스 연결 (움직이는 곡 12곡 → 13곡)
+- 무료 집 PC GPU `/flipbook/ v1.2.5`로 만든 자장가 `cloudblanket`(구름 이불 덮어 줄게) 6컷을 라이브에 연결했습니다. 기존과 같은 `dance.cues` + `danceClips` 클립 규격으로, 6컷이 가사 2줄당 1컷씩 가사 줄 전환과 같은 프레임에 바뀝니다(12줄 cues 1:1, `python3 scripts/check_sync.py` PASS — 기존 레거시 null 11번 줄은 그대로).
+- 컷 매핑(12줄 → 2줄/컷): 0·1 `cloudblanket_1`(솜사탕 같은 구름 이불 / 하늘에서 소곤소곤 내려와) · 2·3 `cloudblanket_2`(내 어깨를 포근하게 덮어 주고 / 살랑살랑 잠이 와요) · 4·5 `cloudblanket_3`(구름 이불 덮어 줄게 / 걱정 없이 잘 자렴) · 6·7 `cloudblanket_4`(달빛이 노래하고 / 별이 지켜 봐요) · 8·9 `cloudblanket_5`(바람이 커튼을 살짝 걷고 / 꿈나라 문을 열어요) · 10·11 `cloudblanket_6`(엄마의 자장가 따라가면 / 어느새 새근새근).
+- 새 클립 6종: `assets/dance_cloudblanket_1..6.{mp4,webp}` — 기존 클립과 같은 규격(무음·4초 루프·720×406·24fps·H.264 yuv420p mp4 + 포스터 webp).
+- 6대 안전·상식·가사 일치 검수 **6/6 PASS**: 별과 구름이 가득한 밤 침실·구름 이불·창밖 달·커튼·잠든 하늘이 일관(실내복·신발 없음), 위험물·동물 부위 부착·분신술 없음, 금지어 0.
+- `js/data.js`: `version 3.2.24`, `cloudblanket`에 `dance.cues` 12개 추가, `danceClips`에 `cloudblanket_*` 6종 추가(총 88종). 가사(`sections`)·`times`/`timesEn`·음원·다른 곡 불변.
+- 버전: `version.json`, `index.html`, `js/app.js`(`DANCE_QV`·`TEACHER_QV = '?v=3.2.24'`), `js/data.js`, `templates/sync-template.json`, `docs/SYNC_SPEC.md`, `scripts/check_sync.py`, `scripts/build_teacher_lipsync.py`, `README.md`.
+- 사전 검사(`python3 scripts/check_sync.py`): **RESULT: PASS** — 치명 오류 0 · 곡 30/30 PASS · 율동 있는 곡 13곡(cues 1:1 · 클립 파일 OK) · 클립 88종 · 동화 10/10 PASS · 레거시 null 10개 WARN 4곡 그대로.
 
 ## v3.2.23 변경 — 🤱 자장가 `momhug`(엄마 품 토닥토닥)에 6컷 수채화 컷 시퀀스 연결 (움직이는 곡 11곡 → 12곡)
 - 무료 집 PC GPU `/flipbook/ v1.2.5`로 만든 자장가 `momhug`(엄마 품 토닥토닥) 6컷을 라이브에 연결했습니다. 기존과 같은 `dance.cues` + `danceClips` 클립 규격으로, 6컷이 가사 2줄당 1컷씩 가사 줄 전환과 같은 프레임에 바뀝니다(12줄 cues 1:1, `python3 scripts/check_sync.py` PASS).

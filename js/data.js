@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.23)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.24)
+ *  · v3.2.24: 자장가 cloudblanket(구름 이불 덮어 줄게)에 6컷 수채화 컷 시퀀스(cloudblanket_* 6클립) 연결 — dance.cues 12개(가사 2줄당 1컷, 레거시 null 11번 줄은 미표시), 가사·times/timesEn·음원·다른 곡 불변
  *  · v3.2.23: 자장가 momhug(엄마 품 토닥토닥)에 6컷 수채화 컷 시퀀스(momhug_* 6클립) 연결 — dance.cues 12개(가사 2줄당 1컷), 가사·times/timesEn·음원·다른 곡 불변
  *  · v3.2.22: 신나는 동요 frog(개굴개굴 폴짝)에 6컷 수채화 컷 시퀀스(frog_* 6클립) 연결 — dance.cues 16개(가사 1:1, 일부 줄 재사용), 가사·times/timesEn·음원·다른 곡 불변
  *  · v3.2.21: 안전동요 mealtime(골고루 냠냠)에 6컷 수채화 컷 시퀀스(mealtime_* 6클립) 연결 — dance.cues 16개(가사 1:1, 후렴 12~15는 3·4번 컷 재사용), 가사·times/timesEn·음원·다른 곡 불변
@@ -44,7 +45,7 @@
  */
 window.KIDS_DATA =
 {
-  "version": "3.2.23",
+  "version": "3.2.24",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -5337,7 +5338,95 @@ window.KIDS_DATA =
           38.36,
           42.38,
           46.14
-        ]
+        ],
+        "dance": {
+          "cues": [
+            {
+              "action": "cloudblanket_1",
+              "point": {
+                "ko": "솜사탕 같은 구름 이불",
+                "en": "A cloud blanket like cotton candy"
+              }
+            },
+            {
+              "action": "cloudblanket_1",
+              "point": {
+                "ko": "하늘에서 소곤소곤 내려와",
+                "en": "Comes whispering down from the sky"
+              }
+            },
+            {
+              "action": "cloudblanket_2",
+              "point": {
+                "ko": "내 어깨를 포근하게 덮어 주고",
+                "en": "Tucks my shoulders in warmly"
+              }
+            },
+            {
+              "action": "cloudblanket_2",
+              "point": {
+                "ko": "살랑살랑 잠이 와요",
+                "en": "Gently, sleep comes drifting in"
+              }
+            },
+            {
+              "action": "cloudblanket_3",
+              "point": {
+                "ko": "구름 이불 덮어 줄게",
+                "en": "I'll tuck you in with a cloud blanket"
+              }
+            },
+            {
+              "action": "cloudblanket_3",
+              "point": {
+                "ko": "걱정 없이 잘 자렴",
+                "en": "Sleep tight, no worries now"
+              }
+            },
+            {
+              "action": "cloudblanket_4",
+              "point": {
+                "ko": "달빛이 노래하고",
+                "en": "Moonlight sings a song"
+              }
+            },
+            {
+              "action": "cloudblanket_4",
+              "point": {
+                "ko": "별이 지켜 봐요",
+                "en": "And the stars watch over you"
+              }
+            },
+            {
+              "action": "cloudblanket_5",
+              "point": {
+                "ko": "바람이 커튼을 살짝 걷고",
+                "en": "The breeze lifts the curtain a little"
+              }
+            },
+            {
+              "action": "cloudblanket_5",
+              "point": {
+                "ko": "꿈나라 문을 열어요",
+                "en": "And opens the door to dreamland"
+              }
+            },
+            {
+              "action": "cloudblanket_6",
+              "point": {
+                "ko": "엄마의 자장가 따라가면",
+                "en": "Follow mom's lullaby"
+              }
+            },
+            {
+              "action": "cloudblanket_6",
+              "point": {
+                "ko": "어느새 새근새근",
+                "en": "And before you know it, fast asleep"
+              }
+            }
+          ]
+        }
       },
       {
         "id": "bear",
@@ -8142,6 +8231,54 @@ window.KIDS_DATA =
       "label": {
         "ko": "내일 아침 또 안아 줘요",
         "en": "One more hug tomorrow"
+      }
+    },
+    "cloudblanket_1": {
+      "src": "assets/dance_cloudblanket_1.mp4",
+      "poster": "assets/dance_cloudblanket_1.webp",
+      "label": {
+        "ko": "솜사탕 같은 구름 이불",
+        "en": "Fluffy cloud blanket"
+      }
+    },
+    "cloudblanket_2": {
+      "src": "assets/dance_cloudblanket_2.mp4",
+      "poster": "assets/dance_cloudblanket_2.webp",
+      "label": {
+        "ko": "살랑살랑 잠이 와요",
+        "en": "Sleep comes gently"
+      }
+    },
+    "cloudblanket_3": {
+      "src": "assets/dance_cloudblanket_3.mp4",
+      "poster": "assets/dance_cloudblanket_3.webp",
+      "label": {
+        "ko": "걱정 없이 잘 자렴",
+        "en": "Sleep without a worry"
+      }
+    },
+    "cloudblanket_4": {
+      "src": "assets/dance_cloudblanket_4.mp4",
+      "poster": "assets/dance_cloudblanket_4.webp",
+      "label": {
+        "ko": "달빛이 노래하고",
+        "en": "Moonlight sings"
+      }
+    },
+    "cloudblanket_5": {
+      "src": "assets/dance_cloudblanket_5.mp4",
+      "poster": "assets/dance_cloudblanket_5.webp",
+      "label": {
+        "ko": "꿈나라 문을 열어요",
+        "en": "Opening dreamland door"
+      }
+    },
+    "cloudblanket_6": {
+      "src": "assets/dance_cloudblanket_6.mp4",
+      "poster": "assets/dance_cloudblanket_6.webp",
+      "label": {
+        "ko": "어느새 새근새근",
+        "en": "Breathing softly asleep"
       }
     }
   }
