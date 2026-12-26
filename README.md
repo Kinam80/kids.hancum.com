@@ -5,7 +5,7 @@
 상황별 동화와 노래를 한글·영어로 골라 보는 **초경량 정적 웹 놀이터**입니다.
 정적 HTML/CSS/JS만 사용하며, 선생님 인사는 수채화 인사 영상(무음·720×960·KO/EN 전용 립싱크 `assets/teacher_hello_ko.mp4`·`assets/teacher_hello_en.mp4`)으로 동작합니다.
 
-## 화면 흐름 (v3.2.29)
+## 화면 흐름 (v3.2.30)
 1. **대문** — 파스텔 어린이집 나무문 + `🚪 똑똑, 문 열기` 버튼 (문이 좌우로 열림)
 2. **선생님 인사** — 손 흔들기 영상 + **음성 RMS 엔벨로프에 1:1로 잠긴 입 모양**(조용하면 다문 미소, 말소리 피크면 크게 벌림) + `audio/teacher_hello.mp3` 나레이션(SyncClock 60ms 잠금) + 말풍선 페이드인 후 자동으로 허브로 이동
 3. **허브** — 4대 놀이 코너 카드(각 `10개`/`10곡`) + 하단 **`🎪 놀이방`** 카드
@@ -17,6 +17,14 @@
    - ⭕ **안전 OX 퀴즈**: 기존 안전동화·안전동요 기반 12문제. O/X 선택 즉시 정답·해설 표시, 정답 시 칭찬 스티커 +1
    - ⭐ **칭찬 스티커판**: 동화·동요 완청, OX 퀴즈 정답 시 도장 적립(localStorage 영구 저장). 도장 그리드 + 받은 내역 + 초기화(2단계 확인)
    - 👏 **리듬·박수 놀이**: 짝짝짝 박수·북·탬버린 패드, 7음 실로폰 건반, 손유희 챈트 2종(`머리 어깨 무릎 발`, `곰 세 마리`) 자동 재생/박자 탭 + 바운스 피드백 (Web Audio 합성)
+
+## v3.2.30 변경 — ⏪ 신규 5곡(`birthday`·`stars`·`space`·`rainbow`·`waves`) 6컷 율동 롤백 → 정지 화면 복구 (움직이는 곡 18곡 → 13곡)
+- v3.2.25~v3.2.29로 새로 붙인 5곡 30컷을 전수 재검수(`work/kids_reaudit_v3229/AUDIT.md`)한 결과, 가사 1:1·의상 연속성·인원 수·표정 기준에 미달했습니다(`birthday` 0/6, `rainbow` 2/6, `space` 1/6, `stars` 2/6, `waves` 3/6). 불보라님 결정(2026-12-26 21:22, 선택지 1)에 따라 5곡을 즉시 정지 화면(표지+가사)으로 롤백했습니다.
+- `js/data.js`: `birthday`·`stars`·`space`·`rainbow`·`waves` 5곡의 `dance.cues` 블록을 삭제하고, `danceClips`의 `birthday_*`·`stars_*`·`space_*`·`rainbow_*`·`waves_*` 30종 참조를 삭제했습니다(클립 118종 → 88종). 클립 파일 `assets/dance_{birthday,stars,space,rainbow,waves}_{1..6}.{mp4,webp}`은 추후 재제작용으로 남겨 두고 참조만 해제했습니다.
+- 불변: 가사(`sections`)·`times`/`timesEn`·음원·합격한 13곡(`handwash`·`toothbrush`·`seatbelt`·`road`·`mealtime`·`funsong`·`dino`·`frog`·`cloudblanket`·`forest`·`momhug`·`firefly`·`sleeptight`)의 율동은 손대지 않았습니다.
+- **재검수 기준 강화(AUDIT.md §5)**: 다음 배포부터 컷별 검수표 5항목 — ① 가사↔장면 명사·동작 1:1 ② 기준 컷 대비 옷·카라·리본·왕관·머리·배경 연속성 ③ `다 같이`/`친구들`/`모두 함께` 가사는 2명 이상 ④ 의도 외 눈 감김·윙크·무표정·어색한 손 ⑤ 동물 귀/꼬리·위험 행동·배 노출·가짜 글자 — 을 모두 통과해야 배포합니다. "약함 메모"는 PASS가 아니며, 한 곡은 한 배치에서 만들고 인물 컷은 `anchor_mode: "none"`을 쓰지 않습니다.
+- `version.json` **3.2.30**, `index.html`, `js/app.js`(`DANCE_QV`·`TEACHER_QV = '?v=3.2.30'`), `js/data.js`, `templates/sync-template.json`, `docs/SYNC_SPEC.md`, `scripts/check_sync.py`, `scripts/build_teacher_lipsync.py`, `README.md`.
+- 사전 검사(`python3 scripts/check_sync.py`): **RESULT: PASS** — 치명 오류 0 · 곡 30/30 PASS · 율동 있는 곡 13곡 · 클립 88종 · 동화 10/10 PASS · 레거시 null 10개 WARN 4곡 그대로.
 
 ## v3.2.29 변경 — 🌊 자장가 `waves`(파도 소리 꿈나라)에 6컷 수채화 컷 시퀀스 연결 (움직이는 곡 17곡 → 18곡)
 - 무료 집 PC GPU `/flipbook/ v1.2.6`으로 만든 자장가 `waves`(파도 소리 꿈나라) 6컷을 라이브에 연결했습니다. 기존과 같은 `dance.cues` + `danceClips` 클립 규격으로, 6컷이 가사 2줄당 1컷씩 가사 줄 전환과 같은 프레임에 바뀝니다(12줄 cues 1:1, `python3 scripts/check_sync.py` PASS — 한국어 레거시 null 10~12번 줄은 그대로, 영어는 12줄 모두 표시).
