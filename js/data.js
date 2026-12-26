@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.20)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.21)
+ *  · v3.2.21: 안전동요 mealtime(골고루 냠냠)에 6컷 수채화 컷 시퀀스(mealtime_* 6클립) 연결 — dance.cues 16개(가사 1:1, 후렴 12~15는 3·4번 컷 재사용), 가사·times/timesEn·음원·다른 곡 불변
  *  · v3.2.20: 안전동요 seatbelt(딸깍! 안전벨트송)에 6컷 수채화 컷 시퀀스(seatbelt_* 6클립) 연결 — dance.cues 16개(가사 1:1, 후렴 12~15는 3·4번 컷 재사용), 가사·times/timesEn·음원·다른 곡 불변
  *  · v3.2.19: 영어(EN) 화면 경력 표현 정리 — EN 사전 doc.title·gate.kicker·intro.badge의 "20-Year"를 "Preschool Teacher"로 교체(EN 금지어 0건). 모바일 대문 kicker ↔ KR|EN 토글 겹침 방지(CSS) · 콘텐츠·오디오·로직 불변
  *  · v3.2.18: 안전동화 새 문구 9편(water·fire·playground·stranger·seatbelt·home·lost·rainsnow·toyfood) 한국어·영어 낭독 전면 재녹음 — 컷별 TTS(ko-kr-storyteller-9 / Sulafat, LEAD 0.40s·GAP 0.55s)를 이어 붙여 starts/startsEn·total/totalEn 실측 재계산(컷 전환 오차 0ms), 9편 음원 경로에 캐시 버스터 ?v=3.2.18. 대사·이미지·crosswalk·다른 동화·동요·자장가 불변
@@ -41,7 +42,7 @@
  */
 window.KIDS_DATA =
 {
-  "version": "3.2.20",
+  "version": "3.2.21",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -2748,7 +2749,123 @@ window.KIDS_DATA =
           40.36,
           43.06,
           45.68
-        ]
+        ],
+        "dance": {
+          "cues": [
+            {
+              "action": "mealtime_1",
+              "point": {
+                "ko": "손을 씻고 자리에 앉아",
+                "en": "Wash your hands and take your seat"
+              }
+            },
+            {
+              "action": "mealtime_1",
+              "point": {
+                "ko": "바른 자세로 냠냠",
+                "en": "Sit up straight, yum-yum"
+              }
+            },
+            {
+              "action": "mealtime_2",
+              "point": {
+                "ko": "채소도 고기도 골고루",
+                "en": "Veggies and meat, a little of each"
+              }
+            },
+            {
+              "action": "mealtime_2",
+              "point": {
+                "ko": "씹어 먹어요",
+                "en": "Chew it well and eat"
+              }
+            },
+            {
+              "action": "mealtime_3",
+              "point": {
+                "ko": "골고루 냠냠 잘 씹어요",
+                "en": "Eat it all and chew it well"
+              }
+            },
+            {
+              "action": "mealtime_3",
+              "point": {
+                "ko": "감사하며 먹어요",
+                "en": "Say thank you for your meal"
+              }
+            },
+            {
+              "action": "mealtime_4",
+              "point": {
+                "ko": "뛰지 않고 남기지 않고",
+                "en": "Don't run and don't leave food"
+              }
+            },
+            {
+              "action": "mealtime_4",
+              "point": {
+                "ko": "맛있게 냠냠",
+                "en": "Yum-yum, so tasty"
+              }
+            },
+            {
+              "action": "mealtime_5",
+              "point": {
+                "ko": "뜨거운 국은 후후 불어",
+                "en": "Blow, blow on hot soup"
+              }
+            },
+            {
+              "action": "mealtime_5",
+              "point": {
+                "ko": "천천히 먹어요",
+                "en": "And eat it slowly"
+              }
+            },
+            {
+              "action": "mealtime_6",
+              "point": {
+                "ko": "입에 음식 있으면",
+                "en": "When your mouth is full of food"
+              }
+            },
+            {
+              "action": "mealtime_6",
+              "point": {
+                "ko": "말하지 않아요",
+                "en": "Don't talk at all"
+              }
+            },
+            {
+              "action": "mealtime_3",
+              "point": {
+                "ko": "골고루 냠냠 잘 씹어요",
+                "en": "Eat it all and chew it well"
+              }
+            },
+            {
+              "action": "mealtime_3",
+              "point": {
+                "ko": "감사하며 먹어요",
+                "en": "Say thank you for your meal"
+              }
+            },
+            {
+              "action": "mealtime_4",
+              "point": {
+                "ko": "뛰지 않고 남기지 않고",
+                "en": "Don't run and don't leave food"
+              }
+            },
+            {
+              "action": "mealtime_4",
+              "point": {
+                "ko": "맛있게 냠냠",
+                "en": "Yum-yum, so tasty"
+              }
+            }
+          ]
+        }
       },
       {
         "id": "tidy",
@@ -7675,6 +7792,54 @@ window.KIDS_DATA =
       "label": {
         "ko": "엄마 손잡고 내려요",
         "en": "Hold mom's hand as you step down"
+      }
+    },
+    "mealtime_1": {
+      "src": "assets/dance_mealtime_1.mp4",
+      "poster": "assets/dance_mealtime_1.webp",
+      "label": {
+        "ko": "손 씻고 자리에 앉아",
+        "en": "Wash hands, take your seat"
+      }
+    },
+    "mealtime_2": {
+      "src": "assets/dance_mealtime_2.mp4",
+      "poster": "assets/dance_mealtime_2.webp",
+      "label": {
+        "ko": "채소도 고기도 골고루",
+        "en": "Veggies and meat, a little of each"
+      }
+    },
+    "mealtime_3": {
+      "src": "assets/dance_mealtime_3.mp4",
+      "poster": "assets/dance_mealtime_3.webp",
+      "label": {
+        "ko": "감사하며 먹어요",
+        "en": "Say thank you for your meal"
+      }
+    },
+    "mealtime_4": {
+      "src": "assets/dance_mealtime_4.mp4",
+      "poster": "assets/dance_mealtime_4.webp",
+      "label": {
+        "ko": "맛있게 냠냠",
+        "en": "Yum-yum, so tasty"
+      }
+    },
+    "mealtime_5": {
+      "src": "assets/dance_mealtime_5.mp4",
+      "poster": "assets/dance_mealtime_5.webp",
+      "label": {
+        "ko": "뜨거운 국은 후후 불어",
+        "en": "Blow, blow on hot soup"
+      }
+    },
+    "mealtime_6": {
+      "src": "assets/dance_mealtime_6.mp4",
+      "poster": "assets/dance_mealtime_6.webp",
+      "label": {
+        "ko": "입에 음식 있으면 말하지 않아요",
+        "en": "Mouth full, no talking"
       }
     }
   }

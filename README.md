@@ -5,7 +5,7 @@
 상황별 동화와 노래를 한글·영어로 골라 보는 **초경량 정적 웹 놀이터**입니다.
 정적 HTML/CSS/JS만 사용하며, 선생님 인사는 수채화 인사 영상(무음·720×960·KO/EN 전용 립싱크 `assets/teacher_hello_ko.mp4`·`assets/teacher_hello_en.mp4`)으로 동작합니다.
 
-## 화면 흐름 (v3.2.20)
+## 화면 흐름 (v3.2.21)
 1. **대문** — 파스텔 어린이집 나무문 + `🚪 똑똑, 문 열기` 버튼 (문이 좌우로 열림)
 2. **선생님 인사** — 손 흔들기 영상 + **음성 RMS 엔벨로프에 1:1로 잠긴 입 모양**(조용하면 다문 미소, 말소리 피크면 크게 벌림) + `audio/teacher_hello.mp3` 나레이션(SyncClock 60ms 잠금) + 말풍선 페이드인 후 자동으로 허브로 이동
 3. **허브** — 4대 놀이 코너 카드(각 `10개`/`10곡`) + 하단 **`🎪 놀이방`** 카드
@@ -17,6 +17,15 @@
    - ⭕ **안전 OX 퀴즈**: 기존 안전동화·안전동요 기반 12문제. O/X 선택 즉시 정답·해설 표시, 정답 시 칭찬 스티커 +1
    - ⭐ **칭찬 스티커판**: 동화·동요 완청, OX 퀴즈 정답 시 도장 적립(localStorage 영구 저장). 도장 그리드 + 받은 내역 + 초기화(2단계 확인)
    - 👏 **리듬·박수 놀이**: 짝짝짝 박수·북·탬버린 패드, 7음 실로폰 건반, 손유희 챈트 2종(`머리 어깨 무릎 발`, `곰 세 마리`) 자동 재생/박자 탭 + 바운스 피드백 (Web Audio 합성)
+
+## v3.2.21 변경 — 🍽️ 안전동요 `mealtime`(골고루 냠냠)에 6컷 수채화 컷 시퀀스 연결 (움직이는 곡 9곡 → 10곡)
+- 무료 집 PC GPU `/flipbook/ v1.2.5`로 만든 안전동요 `mealtime`(골고루 냠냠) 6컷을 라이브에 연결했습니다. 기존과 같은 `dance.cues` + `danceClips` 클립 규격으로, 6컷이 가사 줄 전환과 같은 프레임에 바뀝니다(16줄 cues 1:1, `python3 scripts/check_sync.py` PASS).
+- 컷 매핑(16줄 → `[C1,C1,C2,C2,C3,C3,C4,C4,C5,C5,C6,C6,C3,C3,C4,C4]`): 0·1 `mealtime_1`(손을 씻고 자리에 앉아 / 바른 자세로 냠냠) · 2·3 `mealtime_2`(채소도 고기도 골고루 / 씹어 먹어요) · 4·5 `mealtime_3`(골고루 냠냠 잘 씹어요 / 감사하며 먹어요) · 6·7 `mealtime_4`(뛰지 않고 남기지 않고 / 맛있게 냠냠) · 8·9 `mealtime_5`(뜨거운 국은 후후 불어 / 천천히 먹어요) · 10·11 `mealtime_6`(입에 음식 있으면 / 말하지 않아요) · 12~15(후렴) → `mealtime_3`·`mealtime_4` 재사용.
+- 새 클립 6종: `assets/dance_mealtime_1..6.{mp4,webp}` — 기존 클립과 같은 규격(무음·4초 루프·720×406·24fps·H.264 yuv420p mp4 + 포스터 webp).
+- 6대 안전·상식·가사 일치 검수 **6/6 PASS**: 식탁에 바르게 앉아 식사(뛰지 않음)·채소와 고기 골고루 담긴 식사·손 모은 감사 자세·김이 오르는 국을 후후 부는 모습·입 다물고 씹기, 주머니 손·꼬리/귀·위험물·가방 없음, 하늘이 1명, 금지어 0.
+- `js/data.js`: `version 3.2.21`, `mealtime`에 `dance.cues` 16개 추가, `danceClips`에 `mealtime_*` 6종 추가(총 70종). 가사(`sections`)·`times`/`timesEn`·음원·다른 곡 불변.
+- 버전: `version.json`, `index.html`, `js/app.js`(`DANCE_QV`·`TEACHER_QV = '?v=3.2.21'`), `js/data.js`, `templates/sync-template.json`, `docs/SYNC_SPEC.md`, `scripts/check_sync.py`, `scripts/build_teacher_lipsync.py`, `README.md`.
+- 사전 검사(`python3 scripts/check_sync.py`): **RESULT: PASS** — 치명 오류 0 · 곡 30/30 PASS · 율동 있는 곡 10곡(cues 1:1 · 클립 파일 OK) · 클립 70종 · 동화 10/10 PASS · 레거시 null 10개 WARN 4곡 그대로.
 
 ## v3.2.20 변경 — 🔗 안전동요 `seatbelt`(딸깍! 안전벨트송)에 6컷 수채화 컷 시퀀스 연결 (움직이는 곡 8곡 → 9곡)
 - 무료 집 PC GPU `/flipbook/ v1.2.5`로 만든 안전동요 `seatbelt`(딸깍! 안전벨트송) 6컷을 라이브에 연결했습니다. 기존과 같은 `dance.cues` + `danceClips` 클립 규격으로, 6컷이 가사 줄 전환과 같은 프레임에 바뀝니다(16줄 cues 1:1, `python3 scripts/check_sync.py` PASS).
