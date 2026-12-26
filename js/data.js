@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.22)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.23)
+ *  · v3.2.23: 자장가 momhug(엄마 품 토닥토닥)에 6컷 수채화 컷 시퀀스(momhug_* 6클립) 연결 — dance.cues 12개(가사 2줄당 1컷), 가사·times/timesEn·음원·다른 곡 불변
  *  · v3.2.22: 신나는 동요 frog(개굴개굴 폴짝)에 6컷 수채화 컷 시퀀스(frog_* 6클립) 연결 — dance.cues 16개(가사 1:1, 일부 줄 재사용), 가사·times/timesEn·음원·다른 곡 불변
  *  · v3.2.21: 안전동요 mealtime(골고루 냠냠)에 6컷 수채화 컷 시퀀스(mealtime_* 6클립) 연결 — dance.cues 16개(가사 1:1, 후렴 12~15는 3·4번 컷 재사용), 가사·times/timesEn·음원·다른 곡 불변
  *  · v3.2.20: 안전동요 seatbelt(딸깍! 안전벨트송)에 6컷 수채화 컷 시퀀스(seatbelt_* 6클립) 연결 — dance.cues 16개(가사 1:1, 후렴 12~15는 3·4번 컷 재사용), 가사·times/timesEn·음원·다른 곡 불변
@@ -43,7 +44,7 @@
  */
 window.KIDS_DATA =
 {
-  "version": "3.2.22",
+  "version": "3.2.23",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -5896,7 +5897,95 @@ window.KIDS_DATA =
           36.48,
           40.0,
           44.14
-        ]
+        ],
+        "dance": {
+          "cues": [
+            {
+              "action": "momhug_1",
+              "point": {
+                "ko": "엄마 품에 포근히 안겨",
+                "en": "Snuggled warmly in mom's arms"
+              }
+            },
+            {
+              "action": "momhug_1",
+              "point": {
+                "ko": "따뜻하게 토닥여 줘요",
+                "en": "Warmly pat, pat me"
+              }
+            },
+            {
+              "action": "momhug_2",
+              "point": {
+                "ko": "하루 동안 즐거웠던 일",
+                "en": "All the happy things from today"
+              }
+            },
+            {
+              "action": "momhug_2",
+              "point": {
+                "ko": "살며시 이야기해요",
+                "en": "We whisper to each other"
+              }
+            },
+            {
+              "action": "momhug_3",
+              "point": {
+                "ko": "엄마 품 토닥토닥",
+                "en": "Mom's arms, pat-pat"
+              }
+            },
+            {
+              "action": "momhug_3",
+              "point": {
+                "ko": "사랑해 우리 아가",
+                "en": "I love you, my baby"
+              }
+            },
+            {
+              "action": "momhug_4",
+              "point": {
+                "ko": "눈 감고 새근새근",
+                "en": "Close your eyes, breathe softly"
+              }
+            },
+            {
+              "action": "momhug_4",
+              "point": {
+                "ko": "좋은 꿈 꾸렴",
+                "en": "Sweet dreams now"
+              }
+            },
+            {
+              "action": "momhug_5",
+              "point": {
+                "ko": "엄마 노래 자장자장",
+                "en": "Mom sings hush-a-bye"
+              }
+            },
+            {
+              "action": "momhug_5",
+              "point": {
+                "ko": "방 안 가득 따뜻해요",
+                "en": "The room is full of warmth"
+              }
+            },
+            {
+              "action": "momhug_6",
+              "point": {
+                "ko": "내일 아침 또 안아 줘요",
+                "en": "Hug me again tomorrow morning"
+              }
+            },
+            {
+              "action": "momhug_6",
+              "point": {
+                "ko": "꼭 약속해요",
+                "en": "Promise me, okay?"
+              }
+            }
+          ]
+        }
       },
       {
         "id": "firefly",
@@ -8005,6 +8094,54 @@ window.KIDS_DATA =
       "label": {
         "ko": "개구리도 올챙이도",
         "en": "Frog and little friend singing"
+      }
+    },
+    "momhug_1": {
+      "src": "assets/dance_momhug_1.mp4",
+      "poster": "assets/dance_momhug_1.webp",
+      "label": {
+        "ko": "엄마 품에 포근히",
+        "en": "Snug in mom's arms"
+      }
+    },
+    "momhug_2": {
+      "src": "assets/dance_momhug_2.mp4",
+      "poster": "assets/dance_momhug_2.webp",
+      "label": {
+        "ko": "살며시 이야기해요",
+        "en": "Talking softly together"
+      }
+    },
+    "momhug_3": {
+      "src": "assets/dance_momhug_3.mp4",
+      "poster": "assets/dance_momhug_3.webp",
+      "label": {
+        "ko": "사랑해 우리 아가",
+        "en": "Love you, my baby"
+      }
+    },
+    "momhug_4": {
+      "src": "assets/dance_momhug_4.mp4",
+      "poster": "assets/dance_momhug_4.webp",
+      "label": {
+        "ko": "눈 감고 새근새근",
+        "en": "Eyes closed, breathing softly"
+      }
+    },
+    "momhug_5": {
+      "src": "assets/dance_momhug_5.mp4",
+      "poster": "assets/dance_momhug_5.webp",
+      "label": {
+        "ko": "엄마 노래 자장자장",
+        "en": "Mom's lullaby song"
+      }
+    },
+    "momhug_6": {
+      "src": "assets/dance_momhug_6.mp4",
+      "poster": "assets/dance_momhug_6.webp",
+      "label": {
+        "ko": "내일 아침 또 안아 줘요",
+        "en": "One more hug tomorrow"
       }
     }
   }
