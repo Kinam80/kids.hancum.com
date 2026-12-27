@@ -18,6 +18,20 @@
    - ⭐ **칭찬 스티커판**: 동화·동요 완청, OX 퀴즈 정답 시 도장 적립(localStorage 영구 저장). 도장 그리드 + 받은 내역 + 초기화(2단계 확인)
    - 👏 **리듬·박수 놀이**: 짝짝짝 박수·북·탬버린 패드, 7음 실로폰 건반, 손유희 챈트 2종(`머리 어깨 무릎 발`, `곰 세 마리`) 자동 재생/박자 탭 + 바운스 피드백 (Web Audio 합성)
 
+## v3.2.36 변경 — 🌙 코너명 '자장가 모음' → '꿈나라 동요' (EN: Dreamland Songs)
+- 불보라님 선택(2026-12-27 10:40): 가사 있는 기존 수면 동요 코너 이름을 **`꿈나라 동요`**로 변경 — 나중에 가사 없는 30분 잔잔한 연주곡이 **`자장가`**로 들어올 자리를 구분합니다.
+- `js/data.js`: `corners.lullaby.title` ko `자장가 모음`→`꿈나라 동요` · en `Lullabies`→`Dreamland Songs` · i18n `hub.lullaby.title` ko/en 같은 값으로 교체. `hub.lullaby.sub`(10곡 포근한 자장가 / 10 cozy lullabies)·`teacherLine`·`listHint` 설명 문구, 곡 제목(`포근한 별빛 자장가` 등)·가사 속 `자장가`, 내부 식별자(`lullaby` 키·`card-lullaby`·`isLullabyCorner()`·`lull.*` i18n 키)는 그대로입니다.
+- `index.html`: 홈 카드 제목·`aria-label`(`꿈나라 동요, 10곡`) 정적 마크업 · `meta description`(`…신나는 동요 10곡, 꿈나라 동요 10곡…`) · `og:description`(`…신나는 동요·꿈나라 동요를 코너마다…`). 사이트 표어(`무료 안전동화·동요·자장가 놀이터`)와 `keywords`의 `자장가`는 장르 표현이라 유지.
+- `README.md`·`css/style.css`(섹션 주석)의 코너 이름도 함께 교체. 목록 헤더·곡 화면 헤더·`aria-label`은 `corners.lullaby.title`을 그대로 읽으므로 코드 로직 변경은 없습니다.
+- 사전 검사(`python3 scripts/check_sync.py`): **RESULT: PASS** — FAIL 0 · 곡 30/30 · 율동 있는 곡 18곡 · 클립 120종 · 동화 10/10 · WARN 4(레거시 null 그대로).
+- 라이브 검증(390×844 모바일 Playwright, `version.json` v3.2.36 반영 60.9초 · md5 5종 라이브=로컬 일치):
+  - KO·EN 홈 카드: `꿈나라 동요`/`Dreamland Songs` · 카드 aria `꿈나라 동요, 10곡 포근한 자장가`/`Dreamland Songs, 10 cozy lullabies` · 버전 배지 `v3.2.36`.
+  - 목록 화면: 헤더 `꿈나라 동요`/`Dreamland Songs` · view aria `꿈나라 동요 목록`/`Dreamland Songs list` · 10곡.
+  - 곡 재생(`stars`): 곡 화면 코너 이름 `꿈나라 동요`/`Dreamland Songs` · aria `꿈나라 동요 포근한 별빛 자장가`/`Dreamland Songs: Cozy Starlight Lullaby` · 재생 정상 · v3.2.35 상태 유지(말풍선 숨김 · `율동|춤|dance|along` 히트 0 · 토글 `🖼️ 그림 보기`↔`🌙 그림 장면 보기`/`🖼️ Picture`↔`🌙 Picture scenes`).
+  - `lullaby` 10곡 × KO·EN 전수: 코너 이름 10/10 교체 · `같이 율동해요` 히트 0곡 · 잔류 `자장가 모음|Lullaby Collection` 0건(`KIDS_DATA` 포함) · 신나는 동요 `birthday`의 `같이 율동해요` 말풍선 유지 · 콘솔/페이지 에러 0.
+  - 스크린샷 `work/dreamland_rename_v3236/live/shots/` · 리포트 `work/dreamland_rename_v3236/live/report_v3236.json` (변경 전 `work/dreamland_rename_v3236/before/`).
+- 버전: `version.json`, `index.html`, `js/app.js`(`DANCE_QV`·`TEACHER_QV = '?v=3.2.36'`), `js/data.js`, `docs/SYNC_SPEC.md`, `templates/sync-template.json`, `scripts/check_sync.py`, `scripts/build_teacher_lipsync.py`, `README.md`. 가사·음원·컷 클립·다른 코너 불변.
+
 ## v3.2.35 변경 — 🌙 자장가 코너 '같이 율동해요' 안내 말풍선·배지 제거 (자장가 한정)
 - 불보라님 지적(2026-12-27 10:19): "자장가 모음에서 맨 처음에 시작할 때 같이 율동해요라는 자막은 자장가랑 어울리지 않잖아. 그거 빼줘."
 - `js/app.js`: `isLullabyCorner()`(`state.songCorner === 'lullaby'`) 분기 추가 — 자장가 곡에서는 시작 안내 말풍선(`준비됐나요? 같이 율동해요!` KO / `Ready? Let’s dance together!` EN)과 💃 배지·`지금 율동 포인트` aria를 띄우지 않습니다. 자장가에서는 말풍선을 통째로 숨기고 내용·dataset도 비워 다른 코너에서 돌아왔을 때 정상 복원됩니다(교차 전환 시험 완료). 그림 장면 컷 재생(`dance.cues`·`danceVideo`·`is-dance`)과 `그림 보기` 토글은 자장가에서도 그대로입니다.
