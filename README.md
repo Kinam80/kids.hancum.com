@@ -26,7 +26,16 @@
 - 새 전용 플레이어(`#view-lullaby`, `data-view="lullaby"`): **가사 영역 없음** · 저휘도 밤하늘·달·구름 배경 · 큰 재생/일시정지 버튼 · 진행 바(시킹, 0~1822초) · `00:00 / 30:22` · 반복 재생(`audio.loop`) · **취침 타이머(끄기 / 10분 / 20분 / 30분 — 종료 20초 전부터 서서히 페이드아웃 후 정지)** · 6악장 안내(탭하면 해당 악장으로 이동, 현재 악장 표시) · 하단 저작권 문구. `prefers-reduced-motion` 존중, 콘텐츠 보호(우클릭·길게 누르기·드래그·다운로드 차단) 동일 적용. 화면을 떠나면 재생과 타이머를 정리하고, 다른 화면에서 기존 플레이어를 재생하면 자장가 오디오가 자동으로 멈춥니다.
 - 데이터: `js/data.js`에 5번째 코너 `lullabyInst`(제목 `자장가`/`Lullaby`, `kind: "lullabyInst"`)와 최상위 `lullabyInst`(곡 메타·1822초·6악장 타임라인 0:00/5:02/10:04/15:06/20:08/25:10)를 추가하고 i18n `hub.lullabyInst.*`·`lullaby.*` 키를 ko/en 26개씩 더했습니다. 기존 `lists`·`stories`·가사·음원·타임라인·율동 클립·다른 코너는 그대로입니다.
 - 사전 검사(`python3 scripts/check_sync.py`): RESULT: PASS — FAIL 0 · 곡 30/30 · 율동 있는 곡 18곡 · 클립 120종 · 동화 10/10 · WARN 4(레거시 null 그대로).
-- 라이브 검증: (아래 커밋에서 추가)
+- 라이브 검증(390×844 모바일 Playwright, `https://kids.hancum.com/` `version.json` v3.2.37 반영 40.7초 · md5 8종(index.html·version.json·js/app.js·js/data.js·js/player.js·css/style.css·card_lullaby30.webp·lullaby_30min_full.mp3) 라이브=로컬 일치 · 61/61 체크 PASS):
+  - KO·EN 홈: `🌛 자장가`/`Lullaby` 카드(부제 `가사 없는 30분 연주곡`/`30-min instrumental lullaby` · aria `자장가, 가사 없는 30분 연주곡`/`Lullaby, 30-min instrumental lullaby` · 배지 `30분`/`30 min`)가 4대 코너·선생님 아래, `🎪 놀이방`과 나란히(모바일은 세로) 배치 · 카드 겹침 0 · `꿈나라 동요`/`Dreamland Songs`와 제목·부제 구분 · 버전 배지 `v3.2.37`.
+  - KO·EN 자장가 플레이어: 오디오 로드 `ready=4` · `duration=1822.000`초 · `00:00 / 30:22`(진행 max 1822) · 재생 3.16초+ 정상(⏸·`00:03`) · 반복 토글 `loop=true/false`·aria-pressed 동기 · 진행 바 600초 시킹 `600.60`(`10:00`) · 4악장 탭 `906.80`(`15:06`, 4번 악장 활성) · 타이머 `10분` → `남은 시간 09:59`/`Time left 09:59`·10분 칩 활성, `끄기` → 해제 · 일시정지 정상 · 뒤로 가면 오디오 정지.
+  - 가사·금지어: 플레이어 화면(보이는 글자·숨은 DOM·aria/title/alt·outerHTML) `율동|춤|dance|along|20년 차|20 years|광고 없는|#광고없는동요` 히트 **0** · 가사 영역 0 · 390×844에서 스크롤 없이 한 화면(844/844) · 오디오 `controlslist="nodownload noplaybackrate"`·PiP 차단.
+  - 타이머 페이드아웃(로컬 390×844, `Date.now` 가속): 종료 8초 전 볼륨 0.45 → 종료 시 일시정지·`currentTime=0`·볼륨 1·칩 `끄기` 복귀·토스트 `🌙 취침 타이머가 끝나 음악이 조용히 멈췄어요`.
+  - 언어 전환: 플레이어 안에서 KR→EN 시 곡 제목 `Moonlight Lullaby`·악장 6개·상태 문구가 즉시 영어로 바뀜.
+  - HTTP: `audio/lullaby_30min_full.mp3` Range `206`(`Content-Range: bytes 0-1023/18221049`, `Accept-Ranges: bytes`) · HEAD `200`(`Content-Length: 18221049`, `audio/mp3`) · `assets/card_lullaby30.webp` `200`(23,578 B, `image/webp`).
+  - 기존 코너 회귀(KO·EN): `꿈나라 동요`/`Dreamland Songs` 목록 10곡 → 첫 곡 `포근한 별빛 자장가`/`Cozy Starlight Lullaby` 재생 · `생일 축하해!`/`Happy Birthday!` 율동(그림 장면·`같이 율동해요` 말풍선) 유지 · 놀이방 4코너 · 콘솔/페이지/HTTP(≥400) 에러 0(시킹·이탈에 따른 미디어 `ERR_ABORTED`만 정상 발생).
+  - 데이터: 라이브 `js/data.js`의 `stories`(10)·`lists`(30곡)·`danceClips`(120종)·`playroom`·`teacher`·기존 corners 4개·기존 i18n 181키 전부 빌드 전과 동일.
+  - 스크린샷 `work/lullaby_upload_v3237/shots/` (`ko_01_hub_home.png`·`en_01_hub_home.png`·`ko_02_lullaby_player.png`·`en_02_lullaby_player.png`·`*_03_lullaby_playing.png`·`ko_04_lullaby_switched_en.png`) · 리포트 `work/lullaby_upload_v3237/live/report_v3237.json` · 변경 전 `work/lullaby_upload_v3237/before/`.
 - 버전: `version.json`(2026-12-28), `index.html`, `js/app.js`(`DANCE_QV`·`TEACHER_QV = '?v=3.2.37'`), `js/data.js`, `docs/SYNC_SPEC.md`, `templates/sync-template.json`, `scripts/check_sync.py`, `scripts/build_teacher_lipsync.py`, `README.md`. 기존 40편 불변.
 
 ## v3.2.36 변경 — 🌙 코너명 '자장가 모음' → '꿈나라 동요' (EN: Dreamland Songs)
