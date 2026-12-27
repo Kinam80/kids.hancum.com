@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 앱 동작 v3.2.34
+/* 우리들의 어린이집 — 앱 동작 v3.2.35
+ *  · v3.2.35: 자장가 코너(state.songCorner==='lullaby')는 율동 말풍선('같이 율동해요' 시작 안내·💃 배지·'지금 율동 포인트' aria)을 띄우지 않고, 그림 보기 토글·토스트는 자장가용 문구(lull.showScene·hideAria·showAria·onToast)로 분기. 안전동요·신나는 동요의 기존 문구·동작은 그대로 — 그림 장면 컷·가사·음원 불변.
  *  · v3.2.34: space·stars·waves 6컷 재제작·연결(space_1..6·stars_1..6·waves_1..6) + 3곡 KO/EN 정밀 싱크(lineEnds·wordTimes) 데이터, rainbow 파란 하늘 남색 바다 줄 전용 rainbow_7 추가·포도 컷(rainbow_2)은 보라 포도 줄 전용으로 분리. 코드 로직 변경 없음(가사·음원·다른 곡 불변).
  *  · v3.2.33: 카라오케 스윕 정밀 싱크 — 선택형 lineEnds(줄별 가창 끝)·wordTimes(단어별 [c0,c1,t0,t1]) 지원(없으면 기존 등속 스윕 그대로=하위 호환), CSS .line-main inline-block 으로 스윕 % 기준을 글자 폭에 맞춤. rainbow 6컷 재제작·연결(rainbow_1..6), birthday·rainbow 싱크 재실측. 가사·음원·다른 곡 불변.
  *  · v3.2.32: birthday 싱크 보정(times/timesEn) + 소원 컷(birthday_7) 분리 매핑에 따른 캐시버스터 갱신 — 코드 로직·가사·음원·다른 곡 불변.
@@ -589,7 +590,7 @@
   var introLine1 = $('#introLine1');
   var introLine2 = $('#introLine2');
   var autoHubTimer = null, fallbackTimer = null, line2Timer = null;
-  var TEACHER_QV = '?v=3.2.34';          // v3.2.11 립싱크 영상 캐시버스팅
+  var TEACHER_QV = '?v=3.2.35';          // v3.2.11 립싱크 영상 캐시버스팅
   var teacherClock = (audioHello && teacherVideo) ? new SyncClock(teacherVideo, audioHello, 'exact') : null;
   var teacherWarm = null;                 // 반대 언어 영상 미리 받기용 숨은 엘리먼트
 
@@ -1327,7 +1328,7 @@
    * (= 같은 JS 실행, 같은 프레임)에 율동 클립과 율동 포인트를 함께 바꾼다.
    * → 가사 하이라이트 ↔ 율동 전환 오차 0.00초.
    */
-  var DANCE_QV = '?v=3.2.34';
+  var DANCE_QV = '?v=3.2.35';
   var danceVideo = $('#danceVideo');
   var danceClock = (danceVideo && P.audioEl) ? new SyncClock(danceVideo, P.audioEl, 'follow') : null;
   var danceToggle = $('#danceToggle');
@@ -1385,20 +1386,36 @@
     danceBubble.setAttribute('aria-label', t('dance.bubbleAria') + ': ' + txt);
   }
 
+  // v3.2.35: 자장가 코너는 '같이 율동해요' 안내 말풍선·배지를 띄우지 않는다(그림 장면 컷·그림 보기 토글은 유지).
+  function isLullabyCorner() {
+    return state.songCorner === 'lullaby';
+  }
+
   function syncDanceCue(idx) {
     var item = currentSongItem();
     var cues = danceCuesFor(item);
     var inSong = currentView === 'song';
     var on = !!(cues && state.danceOn && inSong);
+    var lull = isLullabyCorner();
     if (danceToggle) {
       danceToggle.hidden = !cues || !inSong;
       danceToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
-      danceToggle.textContent = on ? t('dance.showPicture') : t('dance.showDance');
-      danceToggle.setAttribute('aria-label', on ? t('dance.hideAria') : t('dance.showAria'));
+      danceToggle.textContent = on ? t('dance.showPicture') : t(lull ? 'lull.showScene' : 'dance.showDance');
+      danceToggle.setAttribute('aria-label', on ? t(lull ? 'lull.hideAria' : 'dance.hideAria') : t(lull ? 'lull.showAria' : 'dance.showAria'));
     }
     var coverBox = $('#songCoverBox');
     if (coverBox) coverBox.classList.toggle('is-dance', on);
-    if (danceBubble) danceBubble.hidden = !on;
+    if (danceBubble) {
+      danceBubble.hidden = !on || lull;
+      if (lull) {
+        if (danceBubbleText.textContent) danceBubbleText.textContent = '';
+        danceBubble.removeAttribute('aria-label');
+        delete danceBubble.dataset.action;
+        delete danceBubble.dataset.line;
+        delete danceBubble.dataset.lang;
+        delete danceBubble.dataset.song;
+      }
+    }
     if (danceVideo) danceVideo.hidden = !on;
     if (!on) {
       pauseDanceVideo();
@@ -1410,7 +1427,9 @@
     var ci = Math.max(0, Math.min(idx, cues.length - 1));
     var cue = cues[ci];
     var prev = danceCueIdx;
-    if (prev !== idx || danceBubble.dataset.song !== item.id || danceBubble.dataset.lang !== state.lang) {
+    if (lull) {
+      danceCueIdx = idx;
+    } else if (prev !== idx || danceBubble.dataset.song !== item.id || danceBubble.dataset.lang !== state.lang) {
       danceCueIdx = idx;
       setDanceBubble(cue, ready, item);
     }
@@ -1439,7 +1458,8 @@
       var s = P.getState();
       var idx = songLineTimes ? lyricIndexAt(s.currentTime, songLineTimes) : -1;
       syncDanceCue(idx);
-      showToast(t(state.danceOn ? 'dance.onToast' : 'dance.offToast'), 1500);
+      var lullToast = isLullabyCorner();
+      showToast(t(state.danceOn ? (lullToast ? 'lull.onToast' : 'dance.onToast') : 'dance.offToast'), 1500);
     });
   }
   if (danceVideo) {
@@ -1694,7 +1714,7 @@
     $('#songNextItem').textContent = t('song.nextItem');
     $('#songRestartBtn').innerHTML = '⏮ <span>' + t('song.restart') + '</span>';
     $('#songShowKoBtn').setAttribute('aria-pressed', state.showKo ? 'true' : 'false');
-    if (danceToggle) { danceToggle.textContent = state.danceOn ? t('dance.showPicture') : t('dance.showDance'); }
+    if (danceToggle) { danceToggle.textContent = state.danceOn ? t('dance.showPicture') : t(state.songCorner === 'lullaby' ? 'lull.showScene' : 'dance.showDance'); }
 
     renderLyrics(item);
     if (newTrack) { $('#songLyrics').scrollTop = 0; }

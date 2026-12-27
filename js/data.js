@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.34)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.35)
+ *  · v3.2.35: 자장가 코너 한정 — 시작 안내 '같이 율동해요' 말풍선·배지(💃) 숨김, 자장가용 i18n lull.showScene/hideAria/showAria/onToast 추가(그림 보기 토글·토스트에서 율동·Dance 표현 제거). 그림 장면 컷·dance.cues·가사·음원·다른 코너 불변
  *  · v3.2.34: 남은 3곡(space·stars·waves) 6컷 재제작(기준 1장 + images --edit 5컷)·dance.cues(16/12/12줄 1:1)·danceClips space_*·stars_*·waves_* 18종 추가, 3곡 KO/EN 정밀 싱크(times·lineEnds·wordTimes) 실측 기록(waves KO 10~12번 줄은 레거시 null 유지), rainbow '파란 하늘 남색 바다' 줄 전용 rainbow_7(포도 없는 바다 컷) 추가·'보라 포도 알록달록' 줄은 rainbow_2(포도 컷)로 분리(101→120종), 가사·음원·다른 곡 불변
  *  · v3.2.33: 카라오케 스윕 정밀 싱크 — birthday·rainbow 에 선택형 lineEnds(줄별 실제 가창 끝)·wordTimes(단어별 [c0,c1,t0,t1]) 추가, times/timesEn 재실측(보컬 스템 Kim_Vocal_2 에너지 엔벨로프 -32/-36dB + Whisper 단어 시각), rainbow 6컷 재제작(기준 c3 + images --edit 5컷)·dance.cues 16개·danceClips rainbow_1..6 추가(95→101종), 가사·음원·다른 곡 불변
  *  · v3.2.32: 신나는 동요 birthday(생일 축하해!) 싱크 보정 — 실제 보컬 온셋 실측으로 times(KO 4줄: 1·3·7·15 보정, 나머지 12줄 ±10ms 유지)·timesEn(EN 16줄 전면 재보정) 교체, 「하나 둘 셋 후후 불고」→birthday_2 · 「소원을 빌어요」→birthday_7(새 컷 1장: 손 모아 소원) 분리 매핑, danceClips birthday_7 추가(94→95종), 가사·음원·다른 곡 불변
@@ -55,7 +56,7 @@
  */
 window.KIDS_DATA =
 {
-  "version": "3.2.34",
+  "version": "3.2.35",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -11137,7 +11138,11 @@ window.KIDS_DATA =
       "dance.ready": "준비됐나요? 같이 율동해요!",
       "dance.bubbleAria": "지금 율동 포인트",
       "dance.onToast": "💃 가사에 맞춰 율동 영상을 보여 줘요!",
-      "dance.offToast": "🖼️ 그림으로 보기로 바꿨어요"
+      "dance.offToast": "🖼️ 그림으로 보기로 바꿨어요",
+      "lull.showScene": "🌙 그림 장면 보기",
+      "lull.hideAria": "영상 대신 그림 한 장으로 보기",
+      "lull.showAria": "가사에 맞춘 그림 장면 보기",
+      "lull.onToast": "🌙 가사에 맞춰 그림 장면을 보여 줘요!"
     },
     "en": {
       "doc.title": "Our Little Daycare — Free Safety Stories, Songs & Lullabies by a Preschool Teacher",
@@ -11316,7 +11321,11 @@ window.KIDS_DATA =
       "dance.ready": "Ready? Let’s dance together!",
       "dance.bubbleAria": "Dance cue right now",
       "dance.onToast": "💃 Dancing along with the lyrics!",
-      "dance.offToast": "🖼️ Showing the picture now"
+      "dance.offToast": "🖼️ Showing the picture now",
+      "lull.showScene": "🌙 Picture scenes",
+      "lull.hideAria": "Show the still picture instead of the picture scenes",
+      "lull.showAria": "Show the picture scenes that follow the lyrics",
+      "lull.onToast": "🌙 Showing the picture scenes along with the lyrics!"
     }
   },
   "playroom": {
