@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.35)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.36)
+ *  · v3.2.36: 자장가 코너 이름 교체 — '자장가 모음'(Lullabies) → '꿈나라 동요'(Dreamland Songs). corners.lullaby.title(ko/en)·i18n hub.lullaby.title(ko/en)만 변경, 곡 제목·가사·lullaby 식별자·hubSub/teacherLine 설명 문구·다른 코너 불변
  *  · v3.2.35: 자장가 코너 한정 — 시작 안내 '같이 율동해요' 말풍선·배지(💃) 숨김, 자장가용 i18n lull.showScene/hideAria/showAria/onToast 추가(그림 보기 토글·토스트에서 율동·Dance 표현 제거). 그림 장면 컷·dance.cues·가사·음원·다른 코너 불변
  *  · v3.2.34: 남은 3곡(space·stars·waves) 6컷 재제작(기준 1장 + images --edit 5컷)·dance.cues(16/12/12줄 1:1)·danceClips space_*·stars_*·waves_* 18종 추가, 3곡 KO/EN 정밀 싱크(times·lineEnds·wordTimes) 실측 기록(waves KO 10~12번 줄은 레거시 null 유지), rainbow '파란 하늘 남색 바다' 줄 전용 rainbow_7(포도 없는 바다 컷) 추가·'보라 포도 알록달록' 줄은 rainbow_2(포도 컷)로 분리(101→120종), 가사·음원·다른 곡 불변
  *  · v3.2.33: 카라오케 스윕 정밀 싱크 — birthday·rainbow 에 선택형 lineEnds(줄별 실제 가창 끝)·wordTimes(단어별 [c0,c1,t0,t1]) 추가, times/timesEn 재실측(보컬 스템 Kim_Vocal_2 에너지 엔벨로프 -32/-36dB + Whisper 단어 시각), rainbow 6컷 재제작(기준 c3 + images --edit 5컷)·dance.cues 16개·danceClips rainbow_1..6 추가(95→101종), 가사·음원·다른 곡 불변
@@ -56,7 +57,7 @@
  */
 window.KIDS_DATA =
 {
-  "version": "3.2.35",
+  "version": "3.2.36",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -149,8 +150,8 @@ window.KIDS_DATA =
       "key": "lullaby",
       "emoji": "🌙",
       "title": {
-        "ko": "자장가 모음",
-        "en": "Lullabies"
+        "ko": "꿈나라 동요",
+        "en": "Dreamland Songs"
       },
       "theme": "theme-night",
       "hubSub": {
@@ -10992,7 +10993,7 @@ window.KIDS_DATA =
       "hub.safetySong.sub": "10가지 안전동요",
       "hub.funSong.title": "신나는 동요",
       "hub.funSong.sub": "10곡 신나는 동요",
-      "hub.lullaby.title": "자장가 모음",
+      "hub.lullaby.title": "꿈나라 동요",
       "hub.lullaby.sub": "10곡 포근한 자장가",
       "hub.playroom.title": "놀이방",
       "hub.playroom.sub": "4가지 신나는 놀이",
@@ -11175,7 +11176,7 @@ window.KIDS_DATA =
       "hub.safetySong.sub": "10 safety songs",
       "hub.funSong.title": "Fun Songs",
       "hub.funSong.sub": "10 fun action songs",
-      "hub.lullaby.title": "Lullabies",
+      "hub.lullaby.title": "Dreamland Songs",
       "hub.lullaby.sub": "10 cozy lullabies",
       "hub.playroom.title": "Playroom",
       "hub.playroom.sub": "4 fun play corners",

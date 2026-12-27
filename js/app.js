@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 앱 동작 v3.2.35
+/* 우리들의 어린이집 — 앱 동작 v3.2.36
+ *  · v3.2.36: 자장가 코너 표시 이름이 corners.lullaby.title(꿈나라 동요 / Dreamland Songs)로 바뀐 것에 맞춰 캐시버스터만 갱신 — 목록 헤더·곡 화면 헤더·aria는 코너 title을 그대로 읽으므로 코드 로직·가사·음원 불변.
  *  · v3.2.35: 자장가 코너(state.songCorner==='lullaby')는 율동 말풍선('같이 율동해요' 시작 안내·💃 배지·'지금 율동 포인트' aria)을 띄우지 않고, 그림 보기 토글·토스트는 자장가용 문구(lull.showScene·hideAria·showAria·onToast)로 분기. 안전동요·신나는 동요의 기존 문구·동작은 그대로 — 그림 장면 컷·가사·음원 불변.
  *  · v3.2.34: space·stars·waves 6컷 재제작·연결(space_1..6·stars_1..6·waves_1..6) + 3곡 KO/EN 정밀 싱크(lineEnds·wordTimes) 데이터, rainbow 파란 하늘 남색 바다 줄 전용 rainbow_7 추가·포도 컷(rainbow_2)은 보라 포도 줄 전용으로 분리. 코드 로직 변경 없음(가사·음원·다른 곡 불변).
  *  · v3.2.33: 카라오케 스윕 정밀 싱크 — 선택형 lineEnds(줄별 가창 끝)·wordTimes(단어별 [c0,c1,t0,t1]) 지원(없으면 기존 등속 스윕 그대로=하위 호환), CSS .line-main inline-block 으로 스윕 % 기준을 글자 폭에 맞춤. rainbow 6컷 재제작·연결(rainbow_1..6), birthday·rainbow 싱크 재실측. 가사·음원·다른 곡 불변.
@@ -590,7 +591,7 @@
   var introLine1 = $('#introLine1');
   var introLine2 = $('#introLine2');
   var autoHubTimer = null, fallbackTimer = null, line2Timer = null;
-  var TEACHER_QV = '?v=3.2.35';          // v3.2.11 립싱크 영상 캐시버스팅
+  var TEACHER_QV = '?v=3.2.36';          // v3.2.11 립싱크 영상 캐시버스팅
   var teacherClock = (audioHello && teacherVideo) ? new SyncClock(teacherVideo, audioHello, 'exact') : null;
   var teacherWarm = null;                 // 반대 언어 영상 미리 받기용 숨은 엘리먼트
 
@@ -1328,7 +1329,7 @@
    * (= 같은 JS 실행, 같은 프레임)에 율동 클립과 율동 포인트를 함께 바꾼다.
    * → 가사 하이라이트 ↔ 율동 전환 오차 0.00초.
    */
-  var DANCE_QV = '?v=3.2.35';
+  var DANCE_QV = '?v=3.2.36';
   var danceVideo = $('#danceVideo');
   var danceClock = (danceVideo && P.audioEl) ? new SyncClock(danceVideo, P.audioEl, 'follow') : null;
   var danceToggle = $('#danceToggle');
