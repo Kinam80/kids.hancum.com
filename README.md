@@ -11,12 +11,26 @@
 3. **허브** — 4대 놀이 코너 카드(각 `10개`/`10곡`) + 하단 **`🎪 놀이방`** 카드
 4. **상황별 목록** — 코너 카드를 누르면 10개 항목을 고르는 카드 목록
 5. **안전동화 (플립북)** — 컷 그림 + 자막 + 컷별 낭독 동기화 + 안전 약속 + `◀ 이전 동화 / 1/10 / 다음 동화 ▶` + 도구(재생 모드·슬립·키즈 락)
-6. **안전동요 · 신나는 동요 · 자장가 (공용 플레이어)** — 표지(또는 가사에 맞춘 **율동 영상**) + 가사 하이라이트/줄 탭 점프 + 재생 바 + 이전/다음 곡 + 도구
+6. **안전동요 · 신나는 동요 · 자장가 (공용 플레이어)** — 표지(또는 가사에 맞춘 **율동 영상** / 자장가는 **그림 장면 컷**·`같이 율동해요` 말풍선 없음) + 가사 하이라이트/줄 탭 점프 + 재생 바 + 이전/다음 곡 + 도구
 7. **놀이방** — 내부 4가지 코너
    - 🔊 **사운드 보드**: 동물·탈것·과일·색깔 4개 카테고리 × 6단어. 카드를 누르면 현재 언어에 맞는 발음(Web Speech API `speechSynthesis`) + Web Audio 효과음 + 시각 피드백/토스트
    - ⭕ **안전 OX 퀴즈**: 기존 안전동화·안전동요 기반 12문제. O/X 선택 즉시 정답·해설 표시, 정답 시 칭찬 스티커 +1
    - ⭐ **칭찬 스티커판**: 동화·동요 완청, OX 퀴즈 정답 시 도장 적립(localStorage 영구 저장). 도장 그리드 + 받은 내역 + 초기화(2단계 확인)
    - 👏 **리듬·박수 놀이**: 짝짝짝 박수·북·탬버린 패드, 7음 실로폰 건반, 손유희 챈트 2종(`머리 어깨 무릎 발`, `곰 세 마리`) 자동 재생/박자 탭 + 바운스 피드백 (Web Audio 합성)
+
+## v3.2.35 변경 — 🌙 자장가 코너 '같이 율동해요' 안내 말풍선·배지 제거 (자장가 한정)
+- 불보라님 지적(2026-12-27 10:19): "자장가 모음에서 맨 처음에 시작할 때 같이 율동해요라는 자막은 자장가랑 어울리지 않잖아. 그거 빼줘."
+- `js/app.js`: `isLullabyCorner()`(`state.songCorner === 'lullaby'`) 분기 추가 — 자장가 곡에서는 시작 안내 말풍선(`준비됐나요? 같이 율동해요!` KO / `Ready? Let’s dance together!` EN)과 💃 배지·`지금 율동 포인트` aria를 띄우지 않습니다. 자장가에서는 말풍선을 통째로 숨기고 내용·dataset도 비워 다른 코너에서 돌아왔을 때 정상 복원됩니다(교차 전환 시험 완료). 그림 장면 컷 재생(`dance.cues`·`danceVideo`·`is-dance`)과 `그림 보기` 토글은 자장가에서도 그대로입니다.
+- `js/data.js` i18n에 자장가 전용 4키 추가: `lull.showScene`(🌙 그림 장면 보기 / 🌙 Picture scenes) · `lull.hideAria`(영상 대신 그림 한 장으로 보기 / Show the still picture instead of the picture scenes) · `lull.showAria`(가사에 맞춘 그림 장면 보기 / Show the picture scenes that follow the lyrics) · `lull.onToast`(🌙 가사에 맞춰 그림 장면을 보여 줘요! / 🌙 Showing the picture scenes along with the lyrics!). 자장가에서 `그림 보기` 토글·토스트가 `💃 율동 보기`·`율동 영상`·`Dance` 문구를 쓰지 않도록 분기했습니다.
+- 신나는 동요(`birthday`)의 기존 `같이 율동해요` 말풍선·💃 배지·토글(`💃 율동 보기`/`💃 Dance`)·토스트는 그대로 유지됨을 확인했습니다(안전동요는 같은 `dance.*` 경로 그대로).
+- 사전 검사(`python3 scripts/check_sync.py`): **RESULT: PASS** — FAIL 0 · 곡 30/30 · 율동 있는 곡 18곡 · 클립 120종 · 동화 10/10 · WARN 4(레거시 null 그대로).
+- 로컬·라이브 검증(390×844 모바일 Playwright, `version.json` v3.2.35 반영 57.1초):
+  - 자장가 10곡 × KO·EN 시작 화면 전수: `율동|춤|dance|along` 히트 **0곡**(보이는 글자·숨은 DOM·aria/title/alt 모두 0) · 말풍선 `hidden=true` · 토글 `🖼️ 그림 보기`/`🖼️ Picture`(aria에 율동·dance 없음).
+  - `stars`·`waves`·`sleeptight` KO·EN 재생 중(≥2.2초): 말풍선 숨김 유지·히트 0 · 그림 장면 컷 정상 재생(`is-dance=true`) · 토글 끄기 → `🌙 그림 장면 보기`/`🌙 Picture scenes`·토스트 `🖼️ 그림으로 보기로 바꿨어요`/`🖼️ Showing the picture now` · 다시 켜기 → 토스트 `🌙 가사에 맞춰 그림 장면을 보여 줘요!`/`🌙 Showing the picture scenes along with the lyrics!` — 전부 히트 0.
+  - 신나는 동요 `birthday` KO·EN: 시작 말풍선 `준비됐나요? 같이 율동해요!`/`Ready? Let’s dance together!`(💃 배지) · 토글 `💃 율동 보기`/`💃 Dance` · 토스트 그대로 유지.
+  - 콘솔/페이지 에러 0 · md5 5종(`index.html`·`version.json`·`js/app.js`·`js/data.js`·`css/style.css`) 라이브=로컬 일치.
+  - 스크린샷 `work/lullaby_no_dance_v3235/live/shots/` · 리포트 `work/lullaby_no_dance_v3235/live/report_v3235.json` (변경 전 `work/lullaby_no_dance_v3235/before/`).
+- 버전: `version.json`, `index.html`, `js/app.js`(`DANCE_QV`·`TEACHER_QV = '?v=3.2.35'`), `js/data.js`, `docs/SYNC_SPEC.md`, `templates/sync-template.json`, `scripts/check_sync.py`, `scripts/build_teacher_lipsync.py`, `README.md`. 가사·음원·컷 클립·다른 코너 불변.
 
 ## v3.2.34 변경 — 🚀✨🌊 남은 3곡(`space`·`stars`·`waves`) 6컷 재제작·연결 + 정밀 싱크 + 🌈 `rainbow` '파란 하늘 남색 바다' 컷 분리(rainbow_7)
 - **남은 3곡**(v3.2.30 롤백 5곡 중 `birthday`·`rainbow` 완료분 제외)을 v3.2.33 `rainbow`와 같은 파이프라인으로 완성했습니다: 기준 1장 새 생성 + `images --edit` 5컷 파생(의상·얼굴·배경·화풍 통일), 5항목 확대 검수 PASS, 보컬 스템 실측 정밀 싱크(`times`·`timesEn`·`lineEnds`·`lineEndsEn`·`wordTimes`·`wordTimesEn`), 390×844 라이브 실시간 검증.
