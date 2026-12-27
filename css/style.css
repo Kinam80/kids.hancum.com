@@ -3473,3 +3473,404 @@ body.kids-locked .lang-toggle{ pointer-events:none; }
 @media (prefers-reduced-motion: reduce){
   .dance-bubble-text.is-pop{ animation:none; }
 }
+
+/* =========================================================
+   v3.2.37 — 🌛 자장가 (가사 없는 30분 연주곡 전용 플레이어)
+   · 허브: 자장가 카드 + 놀이방 카드를 넓은 카드 줄에 나란히(모바일은 세로)
+   · 플레이어: 밤하늘·달·구름 저휘도 배경, 큰 재생 버튼, 진행 바(시킹),
+     반복 재생, 취침 타이머(끄기/10/20/30분 · 마지막 20초 서서히 페이드아웃), 6악장 바로가기
+   ========================================================= */
+
+/* ---------- 허브: 자장가 카드 + 넓은 카드 줄 ---------- */
+.hub-wide-row{
+  grid-column:1 / -1;
+  justify-self:center;
+  width:min(100%, 1240px);
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:clamp(12px, 2.2vh, 20px);
+  align-items:stretch;
+}
+.hub-wide-row .corner-card{
+  grid-column:auto;
+  justify-self:stretch;
+  width:100%;
+  aspect-ratio:auto;
+  height:clamp(86px, 12vh, 112px);
+  border-radius:26px;
+}
+.hub-wide-row .card-playroom{ grid-column:auto; justify-self:stretch; width:100%; }
+.corner-card.card-lullabyinst{ border-color:#BFC6FF; }
+.card-lullabyinst .card-art img{ object-position:center 12%; }
+.card-lullabyinst .card-label{
+  padding:20px 16px 10px;
+  background:linear-gradient(180deg, rgba(18,16,54,0) 0%, rgba(18,16,54,.60) 52%, rgba(18,16,54,.86) 100%);
+}
+.card-lullabyinst .card-count{ color:#4F55C8; }
+.card-count-lullabyinst{ font-weight:900; font-size:13px; letter-spacing:-.01em; }
+.card-count-lullabyinst span{ line-height:1; }
+
+/* ---------- 자장가 전용 플레이어 (밤하늘 테마 · 저휘도) ---------- */
+.view-lullaby{
+  background:
+    radial-gradient(circle at 82% 6%, rgba(255,231,168,.15) 0, transparent 34%),
+    radial-gradient(circle at 12% 24%, rgba(140,132,255,.20) 0, transparent 46%),
+    linear-gradient(180deg, #242057 0%, #1E1B4E 42%, #16143C 78%, #100E30 100%);
+  color:#F2EEFF;
+}
+.view-lullaby > *{ position:relative; z-index:1; }
+.view-lullaby > .lullaby-sky,
+.view-lullaby > .stars-layer{ position:absolute; inset:0; z-index:0; }
+.view-lullaby .stars-layer{ display:block; }
+
+.lullaby-sky{
+  overflow:hidden;
+  pointer-events:none;
+}
+.ls-cloud{
+  position:absolute;
+  border-radius:999px;
+  background:rgba(196,190,255,.09);
+  filter:blur(2px);
+  animation:lullabyDrift 28s ease-in-out infinite alternate;
+}
+.ls-cloud::before,
+.ls-cloud::after{
+  content:"";
+  position:absolute;
+  border-radius:50%;
+  background:inherit;
+}
+.ls-cloud-1{ left:-8%; bottom:15%; width:46%; height:clamp(26px, 4vh, 44px); }
+.ls-cloud-1::before{ width:38%; height:150%; left:14%; top:-62%; }
+.ls-cloud-1::after{ width:30%; height:120%; left:52%; top:-44%; }
+.ls-cloud-2{ right:-12%; bottom:31%; width:42%; height:clamp(22px, 3.4vh, 38px); animation-duration:36s; animation-direction:alternate-reverse; opacity:.8; }
+.ls-cloud-2::before{ width:36%; height:150%; left:18%; top:-58%; }
+.ls-cloud-2::after{ width:26%; height:110%; left:56%; top:-36%; }
+.ls-cloud-3{ left:22%; bottom:5%; width:56%; height:clamp(30px, 4.6vh, 52px); opacity:.6; animation-duration:42s; }
+.ls-cloud-3::before{ width:34%; height:150%; left:12%; top:-58%; }
+.ls-cloud-3::after{ width:28%; height:120%; left:54%; top:-40%; }
+@keyframes lullabyDrift{
+  from{ transform:translateX(-3%); }
+  to{ transform:translateX(3%); }
+}
+
+.view-lullaby .corner-title{ color:#FBF7FF; text-shadow:0 2px 8px rgba(0,0,0,.35); }
+.view-lullaby .corner-title small{ color:#FFD88E; }
+.view-lullaby .btn-home{
+  background:rgba(255,255,255,.12);
+  border-color:rgba(255,255,255,.22);
+  color:#F4EEFF;
+  box-shadow:0 4px 0 rgba(0,0,0,.22);
+}
+.view-lullaby .ver-badge{
+  background:rgba(255,255,255,.1);
+  border-color:rgba(255,255,255,.18);
+  color:#D6CEFF;
+}
+.view-lullaby .lang-toggle{
+  background:rgba(255,255,255,.12);
+  border-color:rgba(255,255,255,.22);
+  box-shadow:0 3px 0 rgba(0,0,0,.22);
+}
+.view-lullaby .lang-btn{ color:#E2DAFF; }
+.view-lullaby .lang-btn.is-active{
+  background:linear-gradient(180deg,#FFE08A,#FFD166);
+  color:#3B2F63;
+  box-shadow:0 2px 0 #D9A647;
+}
+
+.lullaby-stage{
+  width:100%;
+  max-width:620px;
+  margin:0 auto;
+  padding:4px clamp(14px, 4vw, 24px) 8px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:clamp(8px, 1.4vh, 14px);
+}
+.lullaby-art{
+  position:relative;
+  width:min(100%, 320px);
+  aspect-ratio:16 / 10;
+  border-radius:24px;
+  overflow:hidden;
+  border:4px solid rgba(255,255,255,.82);
+  box-shadow:0 18px 40px rgba(8,6,30,.5), 0 0 0 6px rgba(255,255,255,.06);
+  background:#141236;
+}
+.lullaby-art img{ width:100%; height:100%; object-fit:cover; }
+.lullaby-art::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  border-radius:20px;
+  box-shadow:inset 0 0 38px rgba(10,8,44,.5);
+}
+.lullaby-art .wm-cover{ background:rgba(18,16,54,.5); color:rgba(255,255,255,.88); }
+
+.lullaby-head{ text-align:center; display:flex; flex-direction:column; gap:2px; }
+.lullaby-song-title{
+  margin:0;
+  font-size:clamp(22px, 3vw, 30px);
+  font-weight:900;
+  letter-spacing:-.02em;
+  color:#FFF6DC;
+  text-shadow:0 2px 10px rgba(0,0,0,.35);
+}
+.lullaby-mood{
+  font-size:clamp(11.5px, 1.4vw, 13.5px);
+  font-weight:800;
+  color:#C7BFF0;
+  letter-spacing:-.01em;
+}
+
+.lullaby-player{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:clamp(10px, 2vw, 16px);
+  background:rgba(255,255,255,.08);
+  border:2px solid rgba(255,255,255,.16);
+  border-radius:26px;
+  padding:12px 14px;
+  box-shadow:0 12px 30px rgba(8,6,30,.35);
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px);
+}
+.lullaby-playbtn{
+  flex:none;
+  width:74px;
+  height:74px;
+  border-radius:50%;
+  border:3px solid rgba(255,255,255,.9);
+  background:linear-gradient(180deg,#FFE9A8,#FFC65A);
+  color:#4A3A7A;
+  font-size:28px;
+  font-weight:900;
+  line-height:1;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 6px 0 #C98A2E, 0 12px 24px rgba(0,0,0,.35);
+  transition:transform .14s ease, box-shadow .14s ease;
+}
+.lullaby-playbtn:active{ transform:translateY(3px); box-shadow:0 3px 0 #C98A2E; }
+.lullaby-playbtn.is-playing{ background:linear-gradient(180deg,#FFF3D0,#FFE08A); }
+.lullaby-progress-wrap{
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.lullaby-times{
+  display:flex;
+  align-items:baseline;
+  gap:6px;
+  font-variant-numeric:tabular-nums;
+}
+.lullaby-time{ font-size:12.5px; font-weight:800; color:#C7BFF0; }
+.lullaby-time.cur{ font-size:15px; font-weight:900; color:#FFE9B8; }
+.lullaby-times-sep{ font-size:12px; font-weight:800; color:rgba(255,255,255,.42); }
+.lullaby-progress{
+  width:100%;
+  height:14px;
+  background:linear-gradient(90deg, #FFDD8A var(--p, 0%), rgba(255,255,255,.18) var(--p, 0%));
+}
+.lullaby-progress::-webkit-slider-thumb{
+  width:26px;
+  height:26px;
+  border:4px solid #FFD166;
+  background:#FFF8E0;
+}
+.lullaby-progress::-moz-range-thumb{
+  width:22px;
+  height:22px;
+  border:4px solid #FFD166;
+  background:#FFF8E0;
+}
+
+.lullaby-controls{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  gap:10px;
+}
+.lullaby-toggle{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:46px;
+  padding:0 18px;
+  border-radius:999px;
+  background:rgba(255,255,255,.10);
+  border:2px solid rgba(255,255,255,.2);
+  color:#EDE8FF;
+  font-weight:900;
+  font-size:13.5px;
+  letter-spacing:-.01em;
+  white-space:nowrap;
+  transition:transform .14s ease, background .18s ease, border-color .18s ease;
+}
+.lullaby-toggle:active{ transform:scale(.96); }
+.lullaby-toggle.is-on{
+  background:linear-gradient(180deg,#FFE08A,#FFD166);
+  border-color:#fff;
+  color:#3B2F63;
+  box-shadow:0 4px 0 #C98A2E, 0 0 0 3px rgba(255,209,102,.18);
+}
+.lullaby-toggle .lt-icon{ font-size:16px; }
+
+.lullaby-timer{
+  width:100%;
+  background:rgba(255,255,255,.07);
+  border:2px solid rgba(255,255,255,.14);
+  border-radius:22px;
+  padding:10px 12px 12px;
+}
+.lullaby-timer-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  min-height:20px;
+  margin-bottom:8px;
+}
+.lullaby-timer-label{ font-weight:900; font-size:12.5px; color:#D6CEFF; letter-spacing:-.01em; }
+.lullaby-timer-status{ font-weight:900; font-size:12px; color:#C7BFF0; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.lullaby-timer-status.is-active{ color:#FFE9B8; }
+.lullaby-timer-chips{
+  display:grid;
+  grid-template-columns:repeat(4, minmax(0, 1fr));
+  gap:8px;
+}
+.lullaby-chip{
+  min-height:44px;
+  border-radius:14px;
+  background:rgba(255,255,255,.08);
+  border:2px solid rgba(255,255,255,.18);
+  color:#EAE5FF;
+  font-weight:900;
+  font-size:13px;
+  white-space:nowrap;
+  transition:transform .12s ease, background .16s ease, border-color .16s ease;
+}
+.lullaby-chip:active{ transform:scale(.95); }
+.lullaby-chip.is-active{
+  background:linear-gradient(180deg,#FFE08A,#FFD166);
+  border-color:#fff;
+  color:#3B2F63;
+  box-shadow:0 3px 0 #C98A2E, 0 0 0 2px rgba(255,209,102,.16);
+}
+
+.lullaby-moves-wrap{ width:100%; }
+.lullaby-moves-label{
+  margin:0 0 6px 4px;
+  font-size:12px;
+  font-weight:900;
+  color:#C7BFF0;
+  letter-spacing:.01em;
+}
+.lullaby-moves{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:8px;
+}
+.lullaby-move{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-height:52px;
+  padding:7px 10px;
+  border-radius:16px;
+  background:rgba(255,255,255,.07);
+  border:2px solid rgba(255,255,255,.13);
+  color:#EAE5FF;
+  text-align:left;
+  transition:transform .12s ease, background .16s ease, border-color .16s ease;
+}
+.lullaby-move:active{ transform:scale(.97); }
+.lullaby-move.is-current{
+  background:rgba(255,225,150,.14);
+  border-color:rgba(255,209,102,.6);
+}
+.lm-num{
+  flex:none;
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  background:rgba(255,255,255,.12);
+  color:#FFE9B8;
+  font-size:11.5px;
+  font-weight:900;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.lullaby-move.is-current .lm-num{ background:#FFD166; color:#3B2F63; }
+.lm-body{ display:flex; flex-direction:column; min-width:0; gap:1px; }
+.lm-time{ font-size:10.5px; font-weight:900; color:#FFD88E; font-variant-numeric:tabular-nums; }
+.lm-title{ font-size:12.5px; font-weight:800; color:#EAE5FF; line-height:1.25; word-break:keep-all; }
+
+.lullaby-desc{
+  max-width:560px;
+  padding:0 4px;
+  text-align:center;
+  font-size:12px;
+  line-height:1.55;
+  font-weight:700;
+  color:#BDB4E6;
+  word-break:keep-all;
+}
+.view-lullaby .copyright-foot{ color:#BDB4E6; }
+
+@media (min-width:761px){
+  .lullaby-stage{
+    max-width:980px;
+    display:grid;
+    grid-template-columns:minmax(0, 360px) minmax(0, 1fr);
+    column-gap:clamp(20px, 2.6vw, 34px);
+    row-gap:10px;
+    align-items:start;
+    padding-top:6px;
+  }
+  .lullaby-art{ width:100%; max-width:360px; grid-column:1; grid-row:1; }
+  .lullaby-head{ grid-column:1; grid-row:2; }
+  .lullaby-player{ grid-column:2; grid-row:1; }
+  .lullaby-controls{ grid-column:2; grid-row:2; }
+  .lullaby-timer{ grid-column:2; grid-row:3; }
+  .lullaby-moves-wrap{ grid-column:2; grid-row:4; }
+  .lullaby-move{ min-height:48px; }
+  .lullaby-desc{ grid-column:1 / -1; grid-row:5; max-width:680px; }
+}
+
+@media (max-width:760px){
+  .hub-wide-row{ display:flex; flex-direction:column; gap:10px; order:10; }
+  .hub-wide-row .corner-card{
+    height:clamp(76px, 10vh, 94px);
+    border-radius:22px;
+    border-width:4px;
+  }
+  .card-lullabyinst .card-label{ padding:15px 12px 8px; }
+  .card-lullabyinst .card-title{ font-size:16.5px; }
+  .card-lullabyinst .card-sub{ font-size:12px; }
+  .card-count-lullabyinst{ min-width:44px; height:26px; padding:0 9px; font-size:11.5px; }
+
+  .lullaby-stage{ max-width:520px; gap:8px; padding:2px 12px 6px; }
+  .lullaby-art{ width:min(100%, 250px); border-radius:20px; border-width:3px; }
+  .lullaby-player{ border-radius:22px; padding:10px 12px; gap:10px; }
+  .lullaby-playbtn{ width:64px; height:64px; font-size:24px; border-width:2px; }
+  .lullaby-song-title{ font-size:21px; }
+  .lullaby-mood{ font-size:11px; }
+  .lullaby-toggle{ min-height:44px; padding:0 16px; font-size:12.5px; }
+  .lullaby-timer{ border-radius:18px; padding:8px 10px 10px; }
+  .lullaby-chip{ min-height:42px; font-size:12.5px; }
+  .lullaby-moves{ gap:6px; }
+  .lullaby-move{ min-height:46px; padding:6px 8px; border-radius:14px; gap:6px; }
+  .lm-title{ font-size:11.5px; }
+  .lullaby-desc{ font-size:11px; padding:0 10px; }
+}

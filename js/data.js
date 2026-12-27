@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.36)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.37)
+ *  · v3.2.37: 🌛 자장가(가사 없는 30분 연주곡 「달빛 자장가」) 새 코너 추가 — corners에 lullabyInst(자장가 / Lullaby·kind lullabyInst), 최상위 lullabyInst(곡 메타·6악장 타임라인·1822초), i18n hub.lullabyInst.*·lullaby.* 키 추가. 기존 40편(lists·stories)·가사·음원·타임라인·다른 코너 불변
  *  · v3.2.36: 자장가 코너 이름 교체 — '자장가 모음'(Lullabies) → '꿈나라 동요'(Dreamland Songs). corners.lullaby.title(ko/en)·i18n hub.lullaby.title(ko/en)만 변경, 곡 제목·가사·lullaby 식별자·hubSub/teacherLine 설명 문구·다른 코너 불변
  *  · v3.2.35: 자장가 코너 한정 — 시작 안내 '같이 율동해요' 말풍선·배지(💃) 숨김, 자장가용 i18n lull.showScene/hideAria/showAria/onToast 추가(그림 보기 토글·토스트에서 율동·Dance 표현 제거). 그림 장면 컷·dance.cues·가사·음원·다른 코너 불변
  *  · v3.2.34: 남은 3곡(space·stars·waves) 6컷 재제작(기준 1장 + images --edit 5컷)·dance.cues(16/12/12줄 1:1)·danceClips space_*·stars_*·waves_* 18종 추가, 3곡 KO/EN 정밀 싱크(times·lineEnds·wordTimes) 실측 기록(waves KO 10~12번 줄은 레거시 null 유지), rainbow '파란 하늘 남색 바다' 줄 전용 rainbow_7(포도 없는 바다 컷) 추가·'보라 포도 알록달록' 줄은 rainbow_2(포도 컷)로 분리(101→120종), 가사·음원·다른 곡 불변
@@ -57,7 +58,7 @@
  */
 window.KIDS_DATA =
 {
-  "version": "3.2.36",
+  "version": "3.2.37",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -167,6 +168,20 @@ window.KIDS_DATA =
         "en": "Teacher's note · Cozy lullabies from nap time, off on a dream trip to the stars."
       },
       "kind": "lullaby"
+    },
+    {
+      "key": "lullabyInst",
+      "emoji": "🌛",
+      "title": {
+        "ko": "자장가",
+        "en": "Lullaby"
+      },
+      "theme": "theme-night",
+      "hubSub": {
+        "ko": "가사 없는 30분 연주곡",
+        "en": "30-min instrumental lullaby"
+      },
+      "kind": "lullabyInst"
     }
   ],
   "stories": [
@@ -10961,6 +10976,24 @@ window.KIDS_DATA =
       }
     ]
   },
+  "lullabyInst": {
+    "id": "lullaby30",
+    "title": {
+      "ko": "달빛 자장가",
+      "en": "Moonlight Lullaby"
+    },
+    "audio": "audio/lullaby_30min_full.mp3",
+    "duration": 1822,
+    "cover": "assets/card_lullaby30.webp",
+    "movements": [
+      { "t": 0, "time": "0:00", "title": { "ko": "달빛 오르골", "en": "Moonlight Music Box" } },
+      { "t": 302, "time": "5:02", "title": { "ko": "구름 펠트 피아노", "en": "Cloud Felt Piano" } },
+      { "t": 604, "time": "10:04", "title": { "ko": "별빛 하프 아르페지오", "en": "Starlight Harp Arpeggio" } },
+      { "t": 906, "time": "15:06", "title": { "ko": "포근한 자장가 2절 변주", "en": "Cozy Lullaby Variation" } },
+      { "t": 1208, "time": "20:08", "title": { "ko": "깊은 밤 느린 현악 패드", "en": "Deep Night Slow Strings" } },
+      { "t": 1510, "time": "25:10", "title": { "ko": "새벽 잔향 페이드아웃", "en": "Dawn Echo Fade-out" } }
+    ]
+  },
   "i18n": {
     "ko": {
       "doc.title": "우리들의 어린이집 — 어린이집 선생님이 만든 무료 안전동화·동요·자장가 놀이터",
@@ -10995,6 +11028,9 @@ window.KIDS_DATA =
       "hub.funSong.sub": "10곡 신나는 동요",
       "hub.lullaby.title": "꿈나라 동요",
       "hub.lullaby.sub": "10곡 포근한 자장가",
+      "hub.lullabyInst.title": "자장가",
+      "hub.lullabyInst.sub": "가사 없는 30분 연주곡",
+      "hub.lullabyInst.badge": "30분",
       "hub.playroom.title": "놀이방",
       "hub.playroom.sub": "4가지 신나는 놀이",
       "hub.playroom.badge": "4",
@@ -11143,7 +11179,29 @@ window.KIDS_DATA =
       "lull.showScene": "🌙 그림 장면 보기",
       "lull.hideAria": "영상 대신 그림 한 장으로 보기",
       "lull.showAria": "가사에 맞춘 그림 장면 보기",
-      "lull.onToast": "🌙 가사에 맞춰 그림 장면을 보여 줘요!"
+      "lull.onToast": "🌙 가사에 맞춰 그림 장면을 보여 줘요!",
+      "lullaby.aria": "자장가 — 달빛 자장가",
+      "lullaby.kicker": "가사 없는 30분 연주곡",
+      "lullaby.songTitle": "달빛 자장가",
+      "lullaby.mood": "오르골 · 하프 · 부드러운 피아노",
+      "lullaby.playAria": "달빛 자장가 재생",
+      "lullaby.pauseAria": "달빛 자장가 일시정지",
+      "lullaby.progressAria": "재생 위치",
+      "lullaby.repeat": "반복 재생",
+      "lullaby.repeatAria": "반복 재생 켜기 또는 끄기",
+      "lullaby.repeatOnToast": "🔁 반복 재생을 켰어요 — 30분이 끝나도 다시 이어져요",
+      "lullaby.repeatOffToast": "➡️ 반복 재생을 껐어요 — 한 번 재생 후 멈춰요",
+      "lullaby.timerLabel": "취침 타이머",
+      "lullaby.timerOff": "끄기",
+      "lullaby.timer10": "10분",
+      "lullaby.timer20": "20분",
+      "lullaby.timer30": "30분",
+      "lullaby.timerSetToast": "💤 {m}분 뒤에 조용히 멈춰요",
+      "lullaby.timerOffToast": "💤 취침 타이머를 껐어요",
+      "lullaby.timerDoneToast": "🌙 취침 타이머가 끝나 음악이 조용히 멈췄어요",
+      "lullaby.movesLabel": "6개 악장",
+      "lullaby.jumpAria": "{n}악장 {title}, {time}로 이동",
+      "lullaby.desc": "달빛 아래 조용히 흐르는 30분 연주곡이에요. 가사 없이 오르골과 하프, 부드러운 피아노가 이어져요. 아이가 잠들 때 틀어 주세요."
     },
     "en": {
       "doc.title": "Our Little Daycare — Free Safety Stories, Songs & Lullabies by a Preschool Teacher",
@@ -11178,6 +11236,9 @@ window.KIDS_DATA =
       "hub.funSong.sub": "10 fun action songs",
       "hub.lullaby.title": "Dreamland Songs",
       "hub.lullaby.sub": "10 cozy lullabies",
+      "hub.lullabyInst.title": "Lullaby",
+      "hub.lullabyInst.sub": "30-min instrumental lullaby",
+      "hub.lullabyInst.badge": "30 min",
       "hub.playroom.title": "Playroom",
       "hub.playroom.sub": "4 fun play corners",
       "hub.playroom.badge": "4",
@@ -11326,7 +11387,29 @@ window.KIDS_DATA =
       "lull.showScene": "🌙 Picture scenes",
       "lull.hideAria": "Show the still picture instead of the picture scenes",
       "lull.showAria": "Show the picture scenes that follow the lyrics",
-      "lull.onToast": "🌙 Showing the picture scenes along with the lyrics!"
+      "lull.onToast": "🌙 Showing the picture scenes along with the lyrics!",
+      "lullaby.aria": "Lullaby — Moonlight Lullaby",
+      "lullaby.kicker": "30-min instrumental lullaby",
+      "lullaby.songTitle": "Moonlight Lullaby",
+      "lullaby.mood": "Music box · harp · soft piano",
+      "lullaby.playAria": "Play Moonlight Lullaby",
+      "lullaby.pauseAria": "Pause Moonlight Lullaby",
+      "lullaby.progressAria": "Playback position",
+      "lullaby.repeat": "Repeat",
+      "lullaby.repeatAria": "Turn repeat on or off",
+      "lullaby.repeatOnToast": "🔁 Repeat is on — it plays again after 30 minutes",
+      "lullaby.repeatOffToast": "➡️ Repeat is off — it stops after one play",
+      "lullaby.timerLabel": "Sleep timer",
+      "lullaby.timerOff": "Off",
+      "lullaby.timer10": "10 min",
+      "lullaby.timer20": "20 min",
+      "lullaby.timer30": "30 min",
+      "lullaby.timerSetToast": "💤 Fades out in {m} min",
+      "lullaby.timerOffToast": "💤 Sleep timer off",
+      "lullaby.timerDoneToast": "🌙 Sleep timer done — the music faded out gently",
+      "lullaby.movesLabel": "Six movements",
+      "lullaby.jumpAria": "Movement {n}, {title}, jump to {time}",
+      "lullaby.desc": "A 30-minute instrumental lullaby that drifts gently under the moonlight. With no lyrics, a music box, harp, and soft piano play on. Press play at bedtime."
     }
   },
   "playroom": {

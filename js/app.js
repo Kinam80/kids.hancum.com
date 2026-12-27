@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 앱 동작 v3.2.36
+/* 우리들의 어린이집 — 앱 동작 v3.2.37
+ *  · v3.2.37: 🌛 자장가(가사 없는 30분 연주곡 「달빛 자장가」) 전용 플레이어 추가 — 허브 자장가 카드(lullabyInst)는 목록 없이 전용 화면(view-lullaby)으로 이동, 전용 <audio id="instAudio">로 재생/일시정지·시킹 진행 바·반복 재생(audio.loop)·취침 타이머(끄기/10/20/30분 · 마지막 20초 페이드아웃)·6악장 바로가기. 기존 KidsPlayer·40편 로직·가사·음원 불변
  *  · v3.2.36: 자장가 코너 표시 이름이 corners.lullaby.title(꿈나라 동요 / Dreamland Songs)로 바뀐 것에 맞춰 캐시버스터만 갱신 — 목록 헤더·곡 화면 헤더·aria는 코너 title을 그대로 읽으므로 코드 로직·가사·음원 불변.
  *  · v3.2.35: 자장가 코너(state.songCorner==='lullaby')는 율동 말풍선('같이 율동해요' 시작 안내·💃 배지·'지금 율동 포인트' aria)을 띄우지 않고, 그림 보기 토글·토스트는 자장가용 문구(lull.showScene·hideAria·showAria·onToast)로 분기. 안전동요·신나는 동요의 기존 문구·동작은 그대로 — 그림 장면 컷·가사·음원 불변.
  *  · v3.2.34: space·stars·waves 6컷 재제작·연결(space_1..6·stars_1..6·waves_1..6) + 3곡 KO/EN 정밀 싱크(lineEnds·wordTimes) 데이터, rainbow 파란 하늘 남색 바다 줄 전용 rainbow_7 추가·포도 컷(rainbow_2)은 보라 포도 줄 전용으로 분리. 코드 로직 변경 없음(가사·음원·다른 곡 불변).
@@ -439,6 +440,7 @@
     if (currentView === 'intro') { clearIntroTimers(); pauseTeacherVideo(false); }
     if (currentView === 'playroom' && name !== 'playroom') stopChant();
     if (currentView === 'song' && name !== 'song') pauseDanceVideo();
+    if (currentView === 'lullaby' && name !== 'lullaby') leaveLullaby();
     pauseHello();
     if (views[currentView] && currentView !== name) views[currentView].classList.remove('is-active');
     views[name].classList.add('is-active');
@@ -459,6 +461,7 @@
     else if (name === 'list') enterList();
     else if (name === 'story') enterStory();
     else if (name === 'song') enterSong();
+    else if (name === 'lullaby') enterLullaby();
     else if (name === 'playroom') { if (state.playroomPanel == null) renderPlayroom(); else renderPlayroom(); }
   }
 
@@ -490,6 +493,10 @@
     $('#songSleepBtn').setAttribute('aria-label', t('tools.sleepAria'));
     $('#kidsLockHold').setAttribute('aria-label', t('lock.holdAria'));
     $('#sleepPanel').setAttribute('aria-label', t('sleep.title'));
+    if ($('#view-lullaby')) $('#view-lullaby').setAttribute('aria-label', t('lullaby.aria'));
+    if ($('#lullabyTimer')) $('#lullabyTimer').setAttribute('aria-label', t('lullaby.timerLabel'));
+    if ($('#lullabyProgress')) $('#lullabyProgress').setAttribute('aria-label', t('lullaby.progressAria'));
+    if ($('#lullabyRepeatBtn')) $('#lullabyRepeatBtn').setAttribute('aria-label', t('lullaby.repeatAria'));
     // 코너 카드 aria
     $$('.corner-card[data-corner]').forEach(function (c) {
       var cm = cornerMap[c.dataset.corner];
@@ -505,6 +512,7 @@
     updateShowKoRows();
     updatePlayTools();
     updateMiniPlayer();
+    updateInstUI();
   }
 
   function setLang(lang) {
@@ -525,6 +533,7 @@
     if (currentView === 'list') enterList();
     else if (currentView === 'story') renderStory(false);
     else if (currentView === 'song') renderSong(false);
+    else if (currentView === 'lullaby') renderLullaby();
     else if (currentView === 'playroom') renderPlayroom();
     refreshIntroTexts();
   }
@@ -591,7 +600,7 @@
   var introLine1 = $('#introLine1');
   var introLine2 = $('#introLine2');
   var autoHubTimer = null, fallbackTimer = null, line2Timer = null;
-  var TEACHER_QV = '?v=3.2.36';          // v3.2.11 립싱크 영상 캐시버스팅
+  var TEACHER_QV = '?v=3.2.37';          // v3.2.11 립싱크 영상 캐시버스팅
   var teacherClock = (audioHello && teacherVideo) ? new SyncClock(teacherVideo, audioHello, 'exact') : null;
   var teacherWarm = null;                 // 반대 언어 영상 미리 받기용 숨은 엘리먼트
 
@@ -734,6 +743,7 @@
   $$('.corner-card[data-corner]').forEach(function (card) {
     card.addEventListener('click', function () {
       if (state.locked) return;
+      if (card.dataset.corner === 'lullabyInst') { goTo('lullaby'); return; }
       state.corner = card.dataset.corner;
       goTo('list');
     });
@@ -1110,6 +1120,7 @@
   });
 
   P.on('play', function (s) {
+    if (instAudio && !instAudio.paused) { try { instAudio.pause(); } catch (e) {} }
     updateStoryPlayUI();
     updateSongUI();
     updateMiniPlayer();
@@ -1329,7 +1340,7 @@
    * (= 같은 JS 실행, 같은 프레임)에 율동 클립과 율동 포인트를 함께 바꾼다.
    * → 가사 하이라이트 ↔ 율동 전환 오차 0.00초.
    */
-  var DANCE_QV = '?v=3.2.36';
+  var DANCE_QV = '?v=3.2.37';
   var danceVideo = $('#danceVideo');
   var danceClock = (danceVideo && P.audioEl) ? new SyncClock(danceVideo, P.audioEl, 'follow') : null;
   var danceToggle = $('#danceToggle');
@@ -1771,7 +1782,7 @@
     var s = P.getState();
     var bar = $('#miniPlayer');
     if (!bar) return;
-    var show = s.hasTrack && currentView !== 'story' && currentView !== 'song' && !state.locked;
+    var show = s.hasTrack && currentView !== 'story' && currentView !== 'song' && currentView !== 'lullaby' && !state.locked;
     bar.hidden = !show;
     document.body.classList.toggle('has-mini-player', show);
     if (!show) return;
@@ -2557,6 +2568,7 @@
     if (state.locked) { e.preventDefault(); return; }
     if (state.sleepOpen) { closeSleepPanel(); return; }
     if (currentView === 'story' || currentView === 'song') goTo('list');
+    else if (currentView === 'lullaby') goTo('hub');
     else if (currentView === 'list') goTo('hub');
     else if (currentView === 'playroom') { if (state.playroomPanel) closePlayroomPanel(); else goTo('hub'); }
   });
@@ -2569,6 +2581,273 @@
       playPopTone(b.dataset.lang === 'en' ? 780 : 640);
     });
   });
+
+  /* =========================================================
+     v3.2.37 🌛 자장가 — 가사 없는 30분 연주곡 전용 플레이어
+     · 기존 KidsPlayer와 분리된 전용 <audio id="instAudio"> 하나만 사용
+     · 큰 재생/일시정지 · 진행 바(시킹) · 반복 재생 · 취침 타이머(끄기/10/20/30분)
+     · 타이머 종료 20초 전부터 서서히 볼륨을 줄여 조용히 멈춘다
+     ========================================================= */
+  var instAudio = $('#instAudio');
+  var INST_FADE_SEC = 20;
+  var inst = {
+    loop: lsGet('kids.v3.lullabyRepeat', '0') === '1',
+    timerMinutes: 0,
+    timerEndsAt: 0,
+    timerInterval: null,
+    scrubbing: false
+  };
+
+  function fmtClock(sec) {
+    sec = Math.max(0, Math.floor(Number(sec) || 0));
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function instDuration() {
+    var d = (instAudio && isFinite(instAudio.duration) && instAudio.duration > 0) ? instAudio.duration : 0;
+    if (!d) d = (D.lullabyInst && D.lullabyInst.duration) || 1822;
+    return d;
+  }
+  function instPlaying() { return !!(instAudio && !instAudio.paused && !instAudio.ended); }
+  function instRemainingSec() { return inst.timerEndsAt ? Math.max(0, (inst.timerEndsAt - Date.now()) / 1000) : 0; }
+
+  function instSnapshot() {
+    return {
+      playing: instPlaying(),
+      currentTime: instAudio ? (instAudio.currentTime || 0) : 0,
+      duration: instDuration(),
+      loop: !!inst.loop,
+      timerMinutes: inst.timerMinutes,
+      timerRemaining: instRemainingSec(),
+      volume: instAudio ? instAudio.volume : 1
+    };
+  }
+
+  function updateInstUI() {
+    if (!instAudio) return;
+    var dur = instDuration();
+    var cur = instAudio.currentTime || 0;
+    var playing = instPlaying();
+    var btn = $('#lullabyPlayBtn');
+    if (btn) {
+      btn.classList.toggle('is-playing', playing);
+      btn.setAttribute('aria-label', t(playing ? 'lullaby.pauseAria' : 'lullaby.playAria'));
+    }
+    var icon = $('#lullabyPlayIcon');
+    if (icon) icon.textContent = playing ? '⏸' : '▶';
+    var durEl = $('#lullabyTimeDur');
+    if (durEl) durEl.textContent = fmtClock(dur);
+    var pr = $('#lullabyProgress');
+    if (!inst.scrubbing) {
+      var curEl = $('#lullabyTimeCur');
+      if (curEl) curEl.textContent = fmtClock(cur);
+      if (pr) {
+        if (Math.floor(Number(pr.max)) !== Math.floor(dur)) pr.max = String(Math.floor(dur));
+        pr.value = String(Math.floor(cur));
+        pr.style.setProperty('--p', (dur > 0 ? Math.min(100, (cur / dur) * 100) : 0).toFixed(2) + '%');
+      }
+      var mv = (D.lullabyInst && D.lullabyInst.movements) || [];
+      var idx = 0;
+      for (var i = 0; i < mv.length; i++) { if (cur >= mv[i].t) idx = i; }
+      $$('.lullaby-move').forEach(function (b, bi) {
+        b.classList.toggle('is-current', bi === idx && (playing || cur > 0));
+      });
+    }
+    var rep = $('#lullabyRepeatBtn');
+    if (rep) {
+      rep.classList.toggle('is-on', !!inst.loop);
+      rep.setAttribute('aria-pressed', inst.loop ? 'true' : 'false');
+    }
+    var activeMin = inst.timerMinutes;
+    $$('#lullabyTimerChips .lullaby-chip').forEach(function (c) {
+      var on = (Number(c.dataset.min) || 0) === activeMin;
+      c.classList.toggle('is-active', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var st = $('#lullabyTimerStatus');
+    if (st) {
+      if (inst.timerMinutes > 0 && inst.timerEndsAt) {
+        st.textContent = t('sleep.remaining') + ' ' + fmtClock(instRemainingSec());
+        st.classList.add('is-active');
+      } else {
+        st.textContent = '';
+        st.classList.remove('is-active');
+      }
+    }
+  }
+
+  function renderLullaby() {
+    if (!instAudio) return;
+    var box = $('#lullabyMoves');
+    if (box) {
+      box.innerHTML = '';
+      var mv = (D.lullabyInst && D.lullabyInst.movements) || [];
+      mv.forEach(function (m, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'lullaby-move';
+        b.dataset.t = String(m.t);
+        b.setAttribute('aria-label', t('lullaby.jumpAria', { n: i + 1, title: L(m.title), time: m.time }));
+        var num = document.createElement('span');
+        num.className = 'lm-num';
+        num.textContent = String(i + 1);
+        var body = document.createElement('span');
+        body.className = 'lm-body';
+        var tm = document.createElement('span');
+        tm.className = 'lm-time';
+        tm.textContent = m.time;
+        var ti = document.createElement('span');
+        ti.className = 'lm-title';
+        ti.textContent = L(m.title);
+        body.appendChild(tm);
+        body.appendChild(ti);
+        b.appendChild(num);
+        b.appendChild(body);
+        b.addEventListener('click', function () {
+          if (state.locked) return;
+          seekInst(m.t);
+          instPlay();
+          showToast('▶ ' + L(m.title), 1500);
+        });
+        box.appendChild(b);
+      });
+    }
+    updateInstUI();
+  }
+
+  function instPlay() {
+    if (!instAudio) return;
+    if (P.getState().playing) P.pause();
+    var p = instAudio.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(function () { showToast(t('toast.soundOn'), 2600); });
+    }
+  }
+  function instPause() {
+    if (!instAudio) return;
+    try { instAudio.pause(); } catch (e) {}
+  }
+  function clearInstTimer() {
+    if (inst.timerInterval) { clearInterval(inst.timerInterval); inst.timerInterval = null; }
+    inst.timerMinutes = 0;
+    inst.timerEndsAt = 0;
+    if (instAudio) { try { instAudio.volume = 1; } catch (e) {} }
+  }
+  function leaveLullaby() {
+    instPause();
+    clearInstTimer();
+    inst.scrubbing = false;
+    updateInstUI();
+  }
+  function enterLullaby() {
+    if (P.getState().playing) P.pause();
+    renderLullaby();
+  }
+  function seekInst(sec) {
+    if (!instAudio) return;
+    var dur = instDuration();
+    sec = Math.max(0, Math.min(Math.max(0, dur - 0.05), Number(sec) || 0));
+    try { instAudio.currentTime = sec; } catch (e) {}
+    updateInstUI();
+  }
+  function setInstTimer(min) {
+    min = Number(min) || 0;
+    clearInstTimer();
+    if (min <= 0) {
+      updateInstUI();
+      showToast(t('lullaby.timerOffToast'), 1500);
+      return;
+    }
+    inst.timerMinutes = min;
+    inst.timerEndsAt = Date.now() + min * 60000;
+    inst.timerInterval = setInterval(instTimerTick, 250);
+    updateInstUI();
+    showToast(t('lullaby.timerSetToast', { m: min }), 1800);
+  }
+  function instTimerTick() {
+    if (!inst.timerEndsAt) return;
+    var remain = (inst.timerEndsAt - Date.now()) / 1000;
+    if (remain <= 0) {
+      clearInstTimer();
+      try { instAudio.pause(); instAudio.currentTime = 0; instAudio.volume = 1; } catch (e) {}
+      updateInstUI();
+      showToast(t('lullaby.timerDoneToast'), 2800);
+      return;
+    }
+    if (instAudio && !instAudio.paused) {
+      var v = remain < INST_FADE_SEC ? remain / INST_FADE_SEC : 1;
+      try { instAudio.volume = Math.max(0, Math.min(1, v)); } catch (e) {}
+    }
+    updateInstUI();
+  }
+
+  if (instAudio) {
+    instAudio.loop = !!inst.loop;
+    instAudio.addEventListener('play', function () {
+      if (P.getState().playing) P.pause();
+      updateInstUI();
+    });
+    instAudio.addEventListener('pause', function () {
+      if (inst.timerEndsAt && instRemainingSec() > 0) { try { instAudio.volume = 1; } catch (e) {} }
+      updateInstUI();
+    });
+    instAudio.addEventListener('timeupdate', function () { updateInstUI(); });
+    instAudio.addEventListener('loadedmetadata', updateInstUI);
+    instAudio.addEventListener('durationchange', updateInstUI);
+    instAudio.addEventListener('ended', function () {
+      try { instAudio.currentTime = 0; } catch (e) {}
+      updateInstUI();
+    });
+    instAudio.addEventListener('error', function () {
+      showToast('⚠️ 오디오를 불러오지 못했어요.', 2200);
+    });
+
+    $('#lullabyPlayBtn').addEventListener('click', function () {
+      if (state.locked) return;
+      if (instAudio.paused || instAudio.ended) instPlay(); else instPause();
+    });
+    $('#lullabyRepeatBtn').addEventListener('click', function () {
+      if (state.locked) return;
+      inst.loop = !inst.loop;
+      instAudio.loop = inst.loop;
+      lsSet('kids.v3.lullabyRepeat', inst.loop ? '1' : '0');
+      playPopTone(inst.loop ? 720 : 560);
+      showToast(t(inst.loop ? 'lullaby.repeatOnToast' : 'lullaby.repeatOffToast'), 1600);
+      updateInstUI();
+    });
+    var instPr = $('#lullabyProgress');
+    if (instPr) {
+      instPr.addEventListener('input', function () {
+        if (state.locked) return;
+        inst.scrubbing = true;
+        var v = Number(instPr.value) || 0;
+        try { instAudio.currentTime = v; } catch (e) {}
+        var dur = instDuration();
+        var curEl = $('#lullabyTimeCur');
+        if (curEl) curEl.textContent = fmtClock(v);
+        instPr.style.setProperty('--p', (dur > 0 ? Math.min(100, (v / dur) * 100) : 0).toFixed(2) + '%');
+      });
+      var endScrub = function () {
+        if (!inst.scrubbing) return;
+        inst.scrubbing = false;
+        seekInst(Number(instPr.value) || 0);
+      };
+      instPr.addEventListener('change', endScrub);
+      instPr.addEventListener('pointerup', endScrub);
+      instPr.addEventListener('touchend', endScrub);
+      instPr.addEventListener('keyup', endScrub);
+    }
+    var instChips = $('#lullabyTimerChips');
+    if (instChips) {
+      instChips.addEventListener('click', function (e) {
+        if (state.locked) return;
+        var c = e.target && e.target.closest ? e.target.closest('.lullaby-chip') : null;
+        if (!c) return;
+        setInstTimer(Number(c.dataset.min) || 0);
+      });
+    }
+  }
 
   /* =========================================================
      콘텐츠 보호 — 복사·선택·드래그·우클릭/길게 눌러 저장 방지
@@ -2665,6 +2944,7 @@
   }
 
   applyStaticI18n();
+  renderLullaby();
   placeLangToggle('gate');
   if (typeof P.setLang === 'function' && state.lang !== 'ko') P.setLang(state.lang);
   warmTeacherVideo();   // v3.2.11: 현재 언어 인사 영상 + 반대 언어 영상 미리 받기
@@ -2685,10 +2965,12 @@
         danceOn: state.danceOn,
         playroomPanel: state.playroomPanel, stickers: stickers.slice(),
         repeatMode: P.getState().repeatMode, sleepMinutes: P.getState().sleepMinutes,
-        sleepRemaining: P.getState().sleepRemaining
+        sleepRemaining: P.getState().sleepRemaining,
+        lullaby: instSnapshot()
       };
     },
     goTo: goTo, setLang: setLang, setShowKo: setShowKo,
+    getLullabyState: instSnapshot,
     getSyncStats: function () {
       function cp(s) { return s ? { mode: s.mode, samples: s.stats.samples, maxDrift: s.stats.maxDrift, lastDrift: s.stats.lastDrift, snaps: s.stats.snaps, starts: s.stats.starts } : null; }
       return { threshold: SYNC_SNAP_THRESHOLD, teacher: cp(teacherClock), dance: cp(danceClock) };
