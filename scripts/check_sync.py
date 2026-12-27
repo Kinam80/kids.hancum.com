@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-check_sync.py — kids.hancum.com '골든 싱크 규격' 배포 전 자동 검증기 (v3.2.33)
+check_sync.py — kids.hancum.com '골든 싱크 규격' 배포 전 자동 검증기 (v3.2.34)
 
 templates/sync-template.json 의 4계층(목소리 → 글자 → 글자 흐르는 색깔 → 율동/입모양)이
 실제 데이터(js/data.js)와 실제 파일(mp3/mp4/webp)에서 어긋나지 않는지 검사한다.
@@ -222,9 +222,14 @@ def check_songs(root, D, rep):
                     continue
                 if not isinstance(ends, list) or len(ends) != lines:
                     rep.fail('%s/%s %s 는 가사 %d줄짜리 배열이어야 함' % (corner, sid, ek, lines)); item_ok = False; continue
-                if not isinstance(ts, list) or len(ts) != lines or any(not is_num(v) for v in ts):
+                if not isinstance(ts, list) or len(ts) != lines or any(not (is_num(v) or v is None) for v in ts):
                     rep.fail('%s/%s %s 가 있는데 %s 가 유효하지 않음' % (corner, sid, ek, tk)); item_ok = False; continue
                 for i in range(lines):
+                    if ts[i] is None:
+                        # v3.2.34: 음원에 실제로 안 불리는 레거시 null 줄(waves 한국어 10~12번 줄)은 lineEnds·wordTimes 도 null 이어야 한다
+                        if ends[i] is not None or (words is not None and words[i] is not None):
+                            rep.fail('%s/%s %s[%d] 가 null 인데 %s/%s 가 있음' % (corner, sid, tk, i, ek, wk)); item_ok = False
+                        continue
                     e = ends[i]
                     if not is_num(e) or e <= ts[i]:
                         rep.fail('%s/%s %s[%d]=%r 가 시작 %.2f 보다 크지 않음' % (corner, sid, ek, i, e, ts[i])); item_ok = False; continue
@@ -234,6 +239,8 @@ def check_songs(root, D, rep):
                     if not isinstance(words, list) or len(words) != lines:
                         rep.fail('%s/%s %s 는 가사 %d줄짜리 배열이어야 함' % (corner, sid, wk, lines)); item_ok = False; continue
                     for i in range(lines):
+                        if ts[i] is None:
+                            continue
                         ws = words[i]
                         if not isinstance(ws, list) or not ws:
                             rep.fail('%s/%s %s[%d] 단어 목록 없음' % (corner, sid, wk, i)); item_ok = False; continue

@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 앱 동작 v3.2.33
+/* 우리들의 어린이집 — 앱 동작 v3.2.34
+ *  · v3.2.34: space·stars·waves 6컷 재제작·연결(space_1..6·stars_1..6·waves_1..6) + 3곡 KO/EN 정밀 싱크(lineEnds·wordTimes) 데이터, rainbow 파란 하늘 남색 바다 줄 전용 rainbow_7 추가·포도 컷(rainbow_2)은 보라 포도 줄 전용으로 분리. 코드 로직 변경 없음(가사·음원·다른 곡 불변).
  *  · v3.2.33: 카라오케 스윕 정밀 싱크 — 선택형 lineEnds(줄별 가창 끝)·wordTimes(단어별 [c0,c1,t0,t1]) 지원(없으면 기존 등속 스윕 그대로=하위 호환), CSS .line-main inline-block 으로 스윕 % 기준을 글자 폭에 맞춤. rainbow 6컷 재제작·연결(rainbow_1..6), birthday·rainbow 싱크 재실측. 가사·음원·다른 곡 불변.
  *  · v3.2.32: birthday 싱크 보정(times/timesEn) + 소원 컷(birthday_7) 분리 매핑에 따른 캐시버스터 갱신 — 코드 로직·가사·음원·다른 곡 불변.
  *  · v3.2.31: birthday 6컷 율동 재연결에 따른 캐시버스터 갱신 — 코드 로직·가사·음원·다른 곡 불변.
@@ -588,7 +589,7 @@
   var introLine1 = $('#introLine1');
   var introLine2 = $('#introLine2');
   var autoHubTimer = null, fallbackTimer = null, line2Timer = null;
-  var TEACHER_QV = '?v=3.2.33';          // v3.2.11 립싱크 영상 캐시버스팅
+  var TEACHER_QV = '?v=3.2.34';          // v3.2.11 립싱크 영상 캐시버스팅
   var teacherClock = (audioHello && teacherVideo) ? new SyncClock(teacherVideo, audioHello, 'exact') : null;
   var teacherWarm = null;                 // 반대 언어 영상 미리 받기용 숨은 엘리먼트
 
@@ -1326,7 +1327,7 @@
    * (= 같은 JS 실행, 같은 프레임)에 율동 클립과 율동 포인트를 함께 바꾼다.
    * → 가사 하이라이트 ↔ 율동 전환 오차 0.00초.
    */
-  var DANCE_QV = '?v=3.2.33';
+  var DANCE_QV = '?v=3.2.34';
   var danceVideo = $('#danceVideo');
   var danceClock = (danceVideo && P.audioEl) ? new SyncClock(danceVideo, P.audioEl, 'follow') : null;
   var danceToggle = $('#danceToggle');
