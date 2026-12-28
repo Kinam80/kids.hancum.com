@@ -538,7 +538,7 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
         </button>
       </div>
 
-      <p class="select-hint" data-ui="hint">👩‍🏫 부모님·선생님과 함께 사용해요. 단계가 바뀔 때마다 부드러운 소리로 알려 줘요.</p>
+      <p class="select-hint" data-ui="hint">👩‍🏫 부모님·선생님과 함께 사용해요. 신나는 배경음악과 다정한 목소리로 단계를 알려 줘요.</p>
     </section>
 
     <!-- ============ 2. 타이머 ============ -->
@@ -602,6 +602,14 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
 <audio id="sfxStep" src="audio/step.mp3" preload="auto" playsinline controlslist="nodownload noplaybackrate" hidden></audio>
 <audio id="sfxTick" src="audio/tick.mp3" preload="auto" playsinline controlslist="nodownload noplaybackrate" hidden></audio>
 <audio id="sfxDone" src="audio/done.mp3" preload="auto" playsinline controlslist="nodownload noplaybackrate" hidden></audio>
+
+<!-- ============ 배경음악 BGM 3종 (자체 창작 악보 · 무료 SoundFont 렌더링 · 유료 AI 0 · 루프) ============ -->
+<audio id="bgmBrush" src="audio/bgm_brush.mp3" preload="auto" loop playsinline controlslist="nodownload noplaybackrate" hidden></audio>
+<audio id="bgmTidy" src="audio/bgm_tidy.mp3" preload="auto" loop playsinline controlslist="nodownload noplaybackrate" hidden></audio>
+<audio id="bgmWash" src="audio/bgm_wash.mp3" preload="auto" loop playsinline controlslist="nodownload noplaybackrate" hidden></audio>
+
+<!-- ============ 단계별 음성 안내 (KR/EN · edge-tts 무료 음성 · 루틴 진입 시 해당 언어만 미리 불러오기) ============ -->
+<div id="voiceBank" hidden></div>
 
 <!-- ============ 자체 SVG 일러스트 (유료 AI 0 · 외부 이미지 0) ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -764,7 +772,7 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
       tag: '체험판',
       selectTitle: '오늘은 무엇을 해 볼까요?',
       selectSub: '루틴을 고르면 큰 타이머가 시작돼요',
-      hint: '👩‍🏫 부모님·선생님과 함께 사용해요. 단계가 바뀔 때마다 부드러운 소리로 알려 줘요.',
+      hint: '👩‍🏫 부모님·선생님과 함께 사용해요. 신나는 배경음악과 다정한 목소리로 단계를 알려 줘요.',
       back: '루틴 고르기',
       timeLeft: '남은 시간',
       start: '시작',
@@ -785,7 +793,7 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
       tag: 'Sample',
       selectTitle: 'What shall we do?',
       selectSub: 'Pick a routine and the big timer is ready',
-      hint: '👩‍🏫 Use together with a parent or teacher. A gentle chime marks each step.',
+      hint: '👩‍🏫 Use together with a parent or teacher. Cheerful music and a kind voice guide each step.',
       back: 'Routines',
       timeLeft: 'Time left',
       start: 'Start',
@@ -847,7 +855,8 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
     stepIndex: 0,
     endAt: 0,
     timerId: 0,
-    lastTickSec: null
+    lastTickSec: null,
+    duck: false          // 목소리 안내 중 BGM 덕킹 상태
   };
 
   let audioCtx = null;
@@ -1062,6 +1071,308 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
   function playFanfare(){ playSfx('done'); }                // 완료 축하 팡파르 (done.mp3)
   function playToggle(){ playSfx('step'); }                 // 소리 켜짐 확인 차임 (step.mp3)
 
+  /* ================= 배경음악(BGM) + 단계별 음성 안내 엔진 =================
+     - BGM: 루틴별 자체 창작 루프 MP3 3종 (<audio loop>), running 중 자동 재생
+     - 음성: 단계 시작·완료 시 다정한 안내 MP3 (KR/EN 각 루틴별 4~7개, 필요할 때만 로드)
+     - 덕킹: 목소리가 나오는 동안 BGM volume 0.65 → 0.22 → (끝나면) 0.65 로 부드럽게
+     - paused/done/뒤로 가기/소리 끔 = BGM·음성 즉시 정지 */
+  const BGM_BASE_VOL = 0.65;
+  const BGM_DUCK_VOL = 0.22;
+  const VOICE_DELAY_START = 480;   // 시작 딩동 뒤 첫 단계 안내
+  const VOICE_DELAY_STEP = 380;    // 단계 차임벨 뒤 안내
+  const VOICE_DELAY_DONE = 520;    // 완료 팡파르 뒤 마무리 안내
+  const BGM_IDS = { brush: 'bgmBrush', tidy: 'bgmTidy', wash: 'bgmWash' };
+  const bgm = {};
+  const voicePool = {};
+  const primeState = { bgm: {}, voice: {} };
+  let bgmFadeId = 0;
+  let voiceEl = null;
+  let voiceClip = '';
+  let voiceTimer = 0;
+  let voiceToken = 0;
+  const voiceArea = $('voiceBank');
+
+  for (const bk in BGM_IDS){
+    const el = document.getElementById(BGM_IDS[bk]);
+    if (!el) continue;
+    bgm[bk] = el;
+    el.preload = 'auto';
+    el.loop = true;
+    el.volume = BGM_BASE_VOL;
+    el.addEventListener('error', function(){ el.dataset.broken = '1'; });
+  }
+  app.dataset.bgm = 'none';
+  app.dataset.bgmState = 'stopped';
+  app.dataset.bgmVolume = String(BGM_BASE_VOL);
+  app.dataset.duck = '0';
+  app.dataset.voice = '';
+  app.dataset.voiceState = 'idle';
+
+  function currentBgm(){ return bgm[state.routine] || null; }
+  function voiceKey(routine, lang, step){ return routine + '_' + lang + '_' + step; }
+  function voiceKeyList(routine, lang){
+    const n = ROUTINES[routine].ko.steps.length;
+    const out = [];
+    for (let i = 1; i <= n; i++) out.push(voiceKey(routine, lang, i));
+    out.push(voiceKey(routine, lang, 'done'));
+    return out;
+  }
+
+  function ensureVoice(routine, lang){
+    if (!voiceArea || !ROUTINES[routine] || (lang !== 'ko' && lang !== 'en')) return;
+    const keys = voiceKeyList(routine, lang);
+    for (let i = 0; i < keys.length; i++){
+      const k = keys[i];
+      if (voicePool[k]) continue;
+      const a = document.createElement('audio');
+      a.id = 'voice-' + k;
+      a.src = 'audio/voice/' + k + '.mp3';
+      a.preload = 'auto';
+      a.setAttribute('playsinline', '');
+      a.setAttribute('controlslist', 'nodownload noplaybackrate');
+      a.hidden = true;
+      a.dataset.clip = k;
+      a.addEventListener('error', function(){ a.dataset.broken = '1'; });
+      voiceArea.appendChild(a);
+      voicePool[k] = a;
+    }
+  }
+
+  // 첫 사용자 제스처 안에서 BGM·음성을 조용히(muted) 한 번 재생→정지해 잠금 해제
+  function primeBgm(){
+    if (!state.sound) return;
+    const b = currentBgm();
+    const bk = state.routine;
+    if (!b || b.dataset.broken === '1' || primeState.bgm[bk]) return;
+    primeState.bgm[bk] = true;
+    try{
+      b.muted = true;
+      const p = b.play();
+      const reset = function(){
+        try{ if (b.muted && !b.dataset.realPlaying){ b.pause(); b.currentTime = 0; } }catch(e){}
+        try{ b.muted = false; if (!b.dataset.realPlaying) b.volume = BGM_BASE_VOL; }catch(e){}
+      };
+      if (p && p.then) p.then(reset, reset); else reset();
+    }catch(e){ try{ b.muted = false; }catch(_){} }
+  }
+  function primeVoices(exceptKey){
+    if (!state.sound) return;
+    const keys = voiceKeyList(state.routine, state.lang);
+    for (let i = 0; i < keys.length; i++){
+      const k = keys[i];
+      if (k === exceptKey || primeState.voice[k]) continue;
+      const a = voicePool[k];
+      if (!a || a.dataset.broken === '1') continue;
+      primeState.voice[k] = true;
+      try{
+        a.muted = true;
+        const p = a.play();
+        const reset = function(){
+          try{ if (a.muted && voiceEl !== a){ a.pause(); a.currentTime = 0; } }catch(e){}
+          try{ a.muted = false; }catch(e){}
+        };
+        if (p && p.then) p.then(reset, function(){ try{ a.muted = false; }catch(e){} }); else reset();
+      }catch(e){ try{ a.muted = false; }catch(_){} }
+    }
+  }
+
+  function setDuckMarker(on){
+    state.duck = !!on;
+    app.dataset.duck = on ? '1' : '0';
+  }
+
+  function clearBgmFade(){
+    if (bgmFadeId){ clearInterval(bgmFadeId); bgmFadeId = 0; }
+  }
+
+  function fadeBgm(target, ms){
+    const b = currentBgm();
+    if (!b) return;
+    clearBgmFade();
+    const from = b.volume;
+    if (!ms || ms <= 0 || Math.abs(from - target) < 0.004){
+      try{ b.volume = target; }catch(e){}
+      app.dataset.bgmVolume = target.toFixed(3);
+      return;
+    }
+    const t0 = Date.now();
+    bgmFadeId = setInterval(function(){
+      const k = Math.min(1, (Date.now() - t0) / ms);
+      const v = from + (target - from) * k;
+      try{ b.volume = Math.max(0, Math.min(1, v)); }catch(e){}
+      app.dataset.bgmVolume = v.toFixed(3);
+      if (k >= 1){
+        clearBgmFade();
+        try{ b.volume = target; }catch(e){}
+        app.dataset.bgmVolume = target.toFixed(3);
+      }
+    }, 20);
+  }
+
+  function stopBgm(){
+    clearBgmFade();
+    for (const bk in bgm){
+      const b = bgm[bk];
+      if (!b) continue;
+      delete b.dataset.realPlaying;
+      try{ b.pause(); b.currentTime = 0; }catch(e){}
+      try{ b.muted = false; b.volume = BGM_BASE_VOL; }catch(e){}
+    }
+    app.dataset.bgm = 'none';
+    app.dataset.bgmState = 'stopped';
+    app.dataset.bgmVolume = BGM_BASE_VOL.toFixed(3);
+    setDuckMarker(false);
+  }
+
+  function startBgm(){
+    if (!state.sound || state.status !== 'running') return;
+    clearBgmFade();
+    const key = state.routine;
+    for (const bk in bgm){
+      if (bk === key) continue;
+      const o = bgm[bk];
+      if (!o) continue;
+      delete o.dataset.realPlaying;
+      try{ o.pause(); o.currentTime = 0; }catch(e){}
+    }
+    const b = bgm[key];
+    if (!b || b.dataset.broken === '1'){
+      app.dataset.bgm = 'none';
+      app.dataset.bgmState = 'unavailable';
+      return;
+    }
+    try{
+      b.loop = true;
+      b.muted = false;
+      b.currentTime = 0;
+      b.volume = state.duck ? BGM_DUCK_VOL : BGM_BASE_VOL;
+      app.dataset.bgm = key;
+      app.dataset.bgmVolume = b.volume.toFixed(3);
+      app.dataset.bgmState = 'starting';
+      b.dataset.realPlaying = '1';
+      const p = b.play();
+      if (p && p.then){
+        p.then(function(){
+          if (state.status === 'running' && state.sound && b.dataset.realPlaying === '1'){
+            app.dataset.bgmState = 'playing';
+          }
+        }, function(){
+          if (app.dataset.bgm === key && app.dataset.bgmState === 'starting'){
+            app.dataset.bgmState = 'blocked';
+          }
+        });
+      } else {
+        app.dataset.bgmState = 'playing';
+      }
+    }catch(e){ app.dataset.bgmState = 'blocked'; }
+  }
+
+  function duckBgm(){
+    if (!state.sound || state.status !== 'running') return;
+    const b = currentBgm();
+    if (!b || b.paused) return;
+    setDuckMarker(true);
+    fadeBgm(BGM_DUCK_VOL, 180);
+  }
+
+  function restoreBgm(){
+    const b = currentBgm();
+    if (!b || b.paused || !state.sound || state.status !== 'running'){
+      setDuckMarker(false);
+      return;
+    }
+    setDuckMarker(false);
+    fadeBgm(BGM_BASE_VOL, 320);
+  }
+
+  function clearVoiceTimer(){
+    if (voiceTimer){ clearTimeout(voiceTimer); voiceTimer = 0; }
+    voiceToken++;
+  }
+
+  function stopVoice(withRestore){
+    const a = voiceEl;
+    voiceEl = null;
+    voiceClip = '';
+    if (a){
+      try{ a.onended = null; }catch(e){}
+      try{ a.pause(); a.currentTime = 0; }catch(e){}
+    }
+    const vs = app.dataset.voiceState;
+    if (vs === 'playing' || vs === 'starting') app.dataset.voiceState = 'stopped';
+    if (withRestore) restoreBgm(); else if (state.duck) setDuckMarker(false);
+  }
+
+  function playVoice(clip){
+    if (!state.sound) return false;
+    const a = voicePool[clip];
+    if (!a || a.dataset.broken === '1'){
+      app.dataset.voice = clip;
+      app.dataset.voiceState = 'missing';
+      return false;
+    }
+    stopVoice(false);
+    voiceEl = a;
+    voiceClip = clip;
+    app.dataset.voice = clip;
+    app.dataset.voiceState = 'starting';
+    try{
+      a.onended = function(){
+        if (voiceEl === a){
+          voiceEl = null;
+          voiceClip = '';
+          app.dataset.voiceState = 'ended';
+          restoreBgm();
+        }
+      };
+    }catch(e){}
+    duckBgm();
+    try{
+      a.muted = false;
+      a.currentTime = 0;
+      const p = a.play();
+      if (p && p.then){
+        p.then(function(){
+          if (voiceEl === a) app.dataset.voiceState = 'playing';
+        }, function(){
+          if (voiceEl === a){
+            voiceEl = null;
+            voiceClip = '';
+            app.dataset.voiceState = 'blocked';
+            restoreBgm();
+          }
+        });
+      } else {
+        app.dataset.voiceState = 'playing';
+      }
+      return true;
+    }catch(e){
+      voiceEl = null;
+      voiceClip = '';
+      app.dataset.voiceState = 'blocked';
+      restoreBgm();
+      return false;
+    }
+  }
+
+  function scheduleVoice(clip, delay){
+    clearVoiceTimer();
+    if (!state.sound) return;
+    const token = ++voiceToken;
+    voiceTimer = setTimeout(function(){
+      voiceTimer = 0;
+      if (token !== voiceToken) return;
+      playVoice(clip);
+    }, Math.max(0, delay));
+  }
+
+  function stepVoiceClip(idx){
+    return voiceKey(state.routine, state.lang, idx + 1);
+  }
+  function doneVoiceClip(){
+    return voiceKey(state.routine, state.lang, 'done');
+  }
+
   /* ================= 화면 깨어 있기 (가능할 때만) ================= */
   function requestWake(){
     try{
@@ -1224,7 +1535,11 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
     }
     updateSoundBtn();
     renderSelect();
-    if (state.view === 'timer'){ renderTimerUI(); updateButtons(); }
+    if (state.view === 'timer'){
+      ensureVoice(state.routine, lang);   // 실행 중 KR↔EN 전환 시 다음 단계부터 새 언어 음성
+      renderTimerUI();
+      updateButtons();
+    }
     if (!silent){
       try{ localStorage.setItem(STORE_LANG, lang); }catch(e){}
     }
@@ -1241,9 +1556,13 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
       if (!silent){
         primeSfx('step');
         playToggle();          // 소리 켜짐 확인 차임 — 누르면 바로 들리는지 확인 가능
+        if (state.status === 'running') startBgm();   // 실행 중이면 배경음악 다시 시작
       }
     } else {
+      clearVoiceTimer();
+      stopVoice(false);        // 목소리 안내 즉시 정지
       stopAllSfx();            // 끄면 재생 중인 효과음까지 즉시 정지 = 완전 무음
+      stopBgm();               // 배경음악도 즉시 정지 = 완전 무음
     }
   }
 
@@ -1254,11 +1573,15 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
 
   function resetState(){
     stopLoop();
+    clearVoiceTimer();
+    stopVoice(false);
+    stopBgm();
     state.status = 'idle';
     state.total = def().total;
     state.remaining = state.total;
     state.stepIndex = 0;
     state.lastTickSec = null;
+    setDuckMarker(false);
     app.dataset.status = 'idle';
     gauge.classList.remove('is-celebrating');
     releaseWake();
@@ -1283,6 +1606,7 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
     app.dataset.routine = key;
     app.dataset.view = 'timer';
     resetState();
+    ensureVoice(key, state.lang);       // 현재 언어의 단계별 음성 안내를 미리 불러오기
     viewSelect.hidden = true;
     viewSelect.classList.remove('is-active');
     viewTimer.hidden = false;
@@ -1307,6 +1631,12 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
     state.endAt = Date.now() + state.remaining * 1000;
     state.status = 'running';
     requestWake();
+    startBgm();                                                    // 배경음악 루프 시작
+    if (fromIdle){
+      ensureVoice(state.routine, state.lang);
+      setDuckMarker(false);
+      scheduleVoice(stepVoiceClip(0), VOICE_DELAY_START);          // 첫 단계 목소리 안내
+    }
     renderTimerUI();
     updateButtons();
     stopLoop();
@@ -1321,6 +1651,7 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
     state.endAt = Date.now() + state.remaining * 1000;
     state.status = 'running';
     requestWake();
+    startBgm();                                                    // 배경음악 다시 시작
     renderTimerUI();
     updateButtons();
     stopLoop();
@@ -1334,6 +1665,9 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
     state.status = 'paused';
     app.dataset.status = 'paused';
     stopLoop();
+    clearVoiceTimer();
+    stopVoice(false);                                              // 목소리 안내 즉시 정지
+    stopBgm();                                                     // 배경음악 즉시 정지
     releaseWake();
     renderTimerUI();
     updateButtons();
@@ -1345,11 +1679,15 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
     state.remaining = 0;
     state.stepIndex = def().ko.steps.length;
     app.dataset.status = 'done';
+    clearVoiceTimer();
+    stopVoice(false);                                              // 진행 중이던 단계 안내 정지
+    stopBgm();                                                     // 완료 시 BGM 즉시 정지
     releaseWake();
     renderTimerUI();
     updateButtons();
     gauge.classList.add('is-celebrating');
     playFanfare();
+    scheduleVoice(doneVoiceClip(), VOICE_DELAY_DONE);              // 완료 축하 목소리 안내
     launchConfetti();
   }
 
@@ -1369,6 +1707,7 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
       state.lastTickSec = null;
       playChime();
       renderTimerUI();
+      scheduleVoice(stepVoiceClip(idx), VOICE_DELAY_STEP);   // 새 단계 목소리 안내 (현재 KR/EN)
     } else {
       // 단계 길이가 10초 이상인 루틴만: 단계 끝 3초 부드러운 알림음
       if (per >= 10){
@@ -1390,12 +1729,16 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
     if (state.status === 'running'){ pauseTimer(); return; }
     if (state.status === 'paused'){ resumeRun(); return; }
     if (state.status === 'done'){
+      ensureVoice(state.routine, state.lang);
+      primeVoices(stepVoiceClip(0));
       resetState();
       renderTimerUI();
       updateButtons();
       beginRun(true);
       return;
     }
+    ensureVoice(state.routine, state.lang);
+    primeVoices(stepVoiceClip(0));
     beginRun(true);
   }
 
@@ -1411,6 +1754,8 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
     cards[i].addEventListener('click', function(){
       primeSfx('start');
       openRoutine(this.dataset.routine);
+      primeBgm();                          // 첫 제스처에서 BGM 잠금 해제
+      primeVoices();                       // + 단계별 음성 안내 잠금 해제
       playSfx('start', { volume: 0.72 });   // 루틴 카드로 진입할 때도 가벼운 딩동 1회
     });
   }
@@ -1419,12 +1764,28 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
   btnReset.addEventListener('click', doReset);
   btnSound.addEventListener('click', function(){ setSound(!state.sound, true, false); });
   for (let i = 0; i < langBtns.length; i++){
-    langBtns[i].addEventListener('click', function(){ setLang(this.dataset.setLang, false); });
+    langBtns[i].addEventListener('click', function(){
+      setLang(this.dataset.setLang, false);
+      if (state.view === 'timer'){
+        ensureVoice(state.routine, state.lang);
+        if (state.sound){
+          const n = ROUTINES[state.routine].ko.steps.length;
+          primeVoices(voiceKey(state.routine, state.lang, Math.min(state.stepIndex + 1, n)));
+        }
+      }
+    });
   }
   document.addEventListener('visibilitychange', function(){
     if (!document.hidden && state.status === 'running') tick();
   });
-  window.addEventListener('pagehide', function(){ stopLoop(); releaseWake(); });
+  window.addEventListener('pagehide', function(){
+    stopLoop();
+    releaseWake();
+    clearVoiceTimer();
+    stopVoice(false);
+    stopBgm();
+    stopAllSfx();
+  });
 
   /* ================= 시작 ================= */
   (function init(){
