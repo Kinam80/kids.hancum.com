@@ -657,3 +657,26 @@ version.json          버전 정보 (3.2.11)
 - 모든 화면 하단에 저작권·무단 사용 금지 문구 고정 표기
 - `<audio>`에는 `controlsList="nodownload noplaybackrate"` 적용
 - 방문·유입 기록: `https://api.hancum.com/static/hancum-track.js`
+
+## 🧪 체험판 샘플 — ⏱️ 생활 루틴 타이머 (`routine-timer/`, noindex · 대문 미수정)
+
+- **주소**: `https://kids.hancum.com/routine-timer/` — `routine-timer/index.html` 단독 폴더(단일 HTML 51,088 B). `<meta name="robots" content="noindex, nofollow">` 로 검색 색인에서 제외하며, 대문(`index.html`)·기존 40편·자장가 3곡·`version.json`(3.2.38)·`sitemap.xml`·`robots.txt` 는 바꾸지 않았습니다.
+- **루틴 3종 (부모님·어린이집 교사가 매일 아침·저녁 바로 켜 놓는 실전 도구)**
+  1. **🦷 양치하기 (2분 = 120초)** — 4단계 × 30초: 윗니 앞 → 아랫니 앞 → 어금니 왼쪽 → 어금니 오른쪽 → 완료 시 「마지막 헹구기 축하!」 (물로 부드럽게 헹구고 뱉어요)
+  2. **🧸 장난감 정리 (3분 = 180초)** — 3단계 × 60초: 블록 담기 → 인형 제자리 → 마무리 확인 → 완료 시 「정리 완성! 최고예요!」
+  3. **🧼 손 씻기 (30초 = 30초)** — 보건복지부·식약처 표준 6단계 × 5초: 손바닥 → 손등 → 손가락 사이 → 두 손 모아 → 엄지 → 손톱 밑 → 완료 시 「반짝반짝 손 씻기 완료!」
+- **화면·디자인**: `kids.hancum.com` 기존 톤(크림 파스텔 배경 `#FFF8EC`·`#FFF1DC`·`#FFE9D2`, 둥근 카드, `--ink #5C4033`, Pretendard/Noto Sans KR 글꼴, 주황 `#FFB450→#FF9736` 버튼)에 맞춘 선택 화면(3카드)과 타이머 화면(원형 SVG 진행 게이지·큰 숫자 카운트다운·단계 배지/이름/팁·단계 점·시작/일시정지/계속하기/다시하기 버튼). 상단 **KR | EN** 토글(진행 중에도 즉시 전환·타이머 유지), 하단 `© 우리들의 어린이집 (kids.hancum.com)` / `© Our Little Daycare (kids.hancum.com)`.
+- **일러스트**: **유료 AI 0회 · 외부 이미지·폰트·스크립트 요청 0건** — 문서 안에 인라인 SVG `#art-brush`(웃는 이+칫솔)·`#art-tidy`(곰돌이+장난감 바구니)·`#art-wash`(비누+거품+물방울)와 CSS 만 사용(키프레임·꽃가루 28개·링 채움). 라이브 요청은 문서 1건뿐입니다.
+- **Web Audio 자체 합성 사운드**(`AudioContext` 오실레이터 5종): 시작 딩동(E5→C5) · 단계 전환 차임벨(E5·G5) · 단계 끝 3초 부드러운 알림(10초 이상 단계만) · 완료 축하 팡파르(C5-E5-G5-C6 아르페지오+화음) · 소리 켜짐 확인음. **소리 켜기/끄기 토글**(상단 스피커 버튼, `aria-pressed`·localStorage `routineTimer.sound` 기억). **자동 음소거 방어** — 첫 사용자 제스처 전에는 `AudioContext` 를 만들지 않고(생성 0), 클릭 핸들러마다 `resume()` 로 잠금 해제하며, 소리가 꺼져 있으면 오디오를 아예 생성하지 않습니다.
+- **안전·원칙**: 아이가 따라 해도 안전한 문구만 사용(치약 삼킴·미끄러움 등 위험 지시 없음, 헹구고 뱉기·수건으로 닦기 안내), 금지어 6종(`20년 차`·`20 years`·`20-Year`·`광고 없는`·`#광고없는동요`·`ad-free`) 0건. **강제 다크 모드 방어** — `<meta name="color-scheme" content="light only">` + `color-scheme: light only !important; forced-color-adjust: none !important`(다크 강제 에뮬레이션에서도 라이트 색 유지). `prefers-reduced-motion` 존중(움직임·꽃가루 끔), 가능할 때 화면 켜짐 유지(`wakeLock`), 100dvh 한 화면(390×844 스크롤 0), 좁은 화면(≤640px 높이)에서만 세로 스크롤 허용.
+- **동작**: 마감 시각(`Date.now()`) 기준 100ms 틱 → 탭이 가려져도 남은 시간이 어긋나지 않음. 일시정지 시 남은 시간 보존, 완료 후 큰 버튼 「다시하기」는 한 번에 재시작. 실행 중엔 버튼이 「일시정지」(초록), 일시정지 중엔 「계속하기」(주황), 완료 시 「다시하기」(산호색).
+- **사전 검사(`python3 scripts/check_sync.py`)**: RESULT: PASS — FAIL 0 · 곡 30/30 · 율동 있는 곡 18곡 · 클립 120종 · 동화 10/10 · WARN 4(레거시 null 그대로, 이전과 동일) → `work/routine_timer_verify/check_sync_before.json`.
+- **로컬 종합 검증(390×844 모바일 Playwright, 가상 시계 + 실시간, `work/routine_timer_verify/verify_local.py`)**: **87/87 PASS** → `work/routine_timer_verify/report_local.json`. 가상 시계로 양치 4단계(0→30→60→90→120초)·정리 3단계(0→60→120→180초)·손 씻기 6단계(5초씩)·완료(꽃가루 28·팡파르)·일시정지/계속하기/리셋/완료→다시하기·실행 중 KR↔EN·소리 토글·저장값 복원·다크 강제·모션 줄이기·데스크톱 1280×800·360×640 검증. 실시간 손 씻기는 30.07초에 완료, 단계 간격 4.67~5.01초(±0.35초).
+- **라이브 검증(390×844 모바일 Playwright, `https://kids.hancum.com/routine-timer/`, `work/routine_timer_verify/verify_live.py`)**: **73/73 PASS** → `work/routine_timer_verify/report_live.json`.
+  - HTTP: `/routine-timer/`·`/routine-timer/index.html` 200(`text/html; charset=utf-8`, 51,088 B) · 로컬=라이브 md5 `8cc5520987304830a1e059b9ef60acd9` 일치 · 기존 8파일(`index.html`·`version.json`·`js/app.js`·`js/data.js`·`js/player.js`·`css/style.css`·`robots.txt`·`sitemap.xml`) 로컬=라이브 md5 일치 · 대문 `v3.2.38` 유지 · 대문에 `routine-timer` 언급 0 · sitemap 변경 0.
+  - 라이브 화면: 선택 KO/EN 3카드(양치하기·장난감 정리·손 씻기 / Brushing Teeth·Toy Cleanup·Washing Hands) · 양치 2:00→1:58→1:30(2단계 아랫니 앞)→1:00(3단계 어금니 왼쪽)→0:30(4단계 어금니 오른쪽)→완료(0:00·🎉 완료!·마지막 헹구기 축하!·점4✓·링 100%·꽃가루 28·팡파르) · 정리 3:00→2:00(인형 제자리)→1:00(마무리 확인)→완료(정리 완성! 최고예요!) · 손 씻기 6단계 이름 순서 정확·5초 간격·완료(반짝반짝 손 씻기 완료!) · 일시정지(5초간 시간·링·소리 변화 0)/계속하기(2초 감소)/리셋(2:00·링 0·리셋 비활성)/완료→다시하기(즉시 재시작·꽃가루 정리) · 실행 중 KR→EN 즉시 번역(제목·배지·단계·팁·버튼·남은 시간·저작권·`html lang=en`)·타이머 계속 · EN에서도 일시정지/계속/리셋 라벨 정상.
+  - 실시간 라이브: 소리 끄기(`aria-pressed=false`·localStorage 0·오디오 생성 0·타이머 정상) → 켜기(확인음 2음·`AudioContext.state=running`·localStorage 1) · 양치 20초(1:40·링 83.25·1단계 윗니 앞) · 손 씻기 실시간 완주 30.15초(단계 간격 4.69·5.07·4.97·5.02·4.99초·오실레이터 34개=시작 4+차임 15+팡파르 15) · 정리 EN(Pause·Time left·Blocks away 2:58).
+  - 한 화면 핏: 선택 KO/EN·양치 idle/실행/완료·손 씻기 실행/완료(EN 포함)·정리 EN 모두 `docScrollH 844 = innerHeight 844`, `scrollWidth 390`, 모든 요소가 화면 안(겹침·잘림 0).
+  - 금지어 6종 0건(소스·화면·KO/EN) · 콘솔/페이지/HTTP(≥400) 에러 0 · 외부 요청 0(문서 1건뿐) · 다크 강제 에뮬레이션에서도 배경 `rgb(255,243,226)`·카드 `rgb(255,255,255)`·글자 `rgb(92,64,51)` 유지.
+  - 대문 회귀(라이브): `우리들의 어린이집` · `v3.2.38` · 코너 카드 6개 · `routine-timer` 링크 0 · 콘솔/페이지/HTTP 에러 0(대문 미디어 프리로드의 `ERR_ABORTED` 1건은 정상).
+  - 증명 스크린샷 4장(780×1688, 390×844 DPR2): `work/routine_timer_shots/01_select_ko.png`(선택 KO) · `02_brush_running.png`(양치 실행 1:40·링 17%) · `03_wash_hands.png`(손 씻기 3단계 손가락 사이 0:19·점1·2✓) · `04_tidy_en.png`(정리 EN Blocks away 2:58).
