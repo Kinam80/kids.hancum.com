@@ -597,6 +597,12 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
   </footer>
 </div>
 
+<!-- ============ 효과음 MP3 4종 (자체 합성 · 유료 AI 0 · 미리 불러오기) ============ -->
+<audio id="sfxStart" src="audio/start.mp3" preload="auto" playsinline controlslist="nodownload noplaybackrate" hidden></audio>
+<audio id="sfxStep" src="audio/step.mp3" preload="auto" playsinline controlslist="nodownload noplaybackrate" hidden></audio>
+<audio id="sfxTick" src="audio/tick.mp3" preload="auto" playsinline controlslist="nodownload noplaybackrate" hidden></audio>
+<audio id="sfxDone" src="audio/done.mp3" preload="auto" playsinline controlslist="nodownload noplaybackrate" hidden></audio>
+
 <!-- ============ 자체 SVG 일러스트 (유료 AI 0 · 외부 이미지 0) ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
@@ -861,10 +867,100 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
     return m + ':' + (s < 10 ? '0' : '') + s;
   }
 
-  /* ================= Web Audio 자체 합성 사운드 ================= */
+  /* ================= 사운드 엔진 =================
+     1순위: 실제 HTML5 <audio> MP3 (모바일 Chrome·Safari·인앱 WebView·블루투스 스피커 호환 최강)
+     2순위: Web Audio 자체 합성 폴백 (<audio> 재생 실패·자동재생 차단·파일 없음일 때만) */
+  const SFX_KEYS = ['start', 'step', 'tick', 'done'];
+  const sfx = {};
+  let sfxPrimed = false;
+  let lastSfx = null;
+
+  for (let i = 0; i < SFX_KEYS.length; i++){
+    const k = SFX_KEYS[i];
+    const el = document.getElementById('sfx' + k.charAt(0).toUpperCase() + k.slice(1));
+    if (!el) continue;
+    sfx[k] = el;
+    el.preload = 'auto';
+    el.volume = 1;
+    el.addEventListener('error', function(){ el.dataset.broken = '1'; });
+  }
+
+  function markSfx(name, engine){
+    app.dataset.sfx = name;
+    app.dataset.sfxEngine = engine;
+  }
+
+  // 첫 사용자 제스처 안에서 <audio>들을 조용히(muted) 한 번 재생→정지해 잠금 해제
+  // (iOS Safari·인앱 WebView에서도 이후 setInterval 전환음 재생 허용)
+  function primeSfx(exceptKey){
+    if (sfxPrimed || !state.sound) return;
+    sfxPrimed = true;
+    for (let i = 0; i < SFX_KEYS.length; i++){
+      const k = SFX_KEYS[i];
+      if (k === exceptKey) continue;
+      const a = sfx[k];
+      if (!a || a.dataset.broken === '1') continue;
+      try{
+        a.muted = true;
+        const p = a.play();
+        const reset = function(){
+          try{ if (a.muted){ a.pause(); a.currentTime = 0; } }catch(e){}
+          try{ a.muted = false; }catch(e){}
+        };
+        if (p && typeof p.then === 'function') p.then(reset, reset);
+        else reset();
+      }catch(e){ try{ a.muted = false; }catch(_){} }
+    }
+  }
+
+  function stopAllSfx(){
+    for (let i = 0; i < SFX_KEYS.length; i++){
+      const a = sfx[SFX_KEYS[i]];
+      if (!a) continue;
+      try{ a.pause(); a.currentTime = 0; }catch(e){}
+    }
+    if (master && audioCtx){ try{ master.gain.value = 0; }catch(e){} }
+  }
+
+  function playSfx(name, opts){
+    if (!state.sound) return false;
+    opts = opts || {};
+    const a = sfx[name];
+    const vol = typeof opts.volume === 'number' ? Math.max(0, Math.min(1, opts.volume)) : 1;
+    lastSfx = { name: name, engine: 'pending' };
+    if (a && a.dataset.broken !== '1'){
+      try{
+        if (!a.paused) a.pause();
+        a.currentTime = 0;
+        a.muted = false;
+        a.volume = vol;
+        const p = a.play();
+        if (p && typeof p.then === 'function'){
+          p.then(function(){
+            lastSfx.engine = 'html5';
+            markSfx(name, 'html5');
+          }, function(){
+            lastSfx.engine = 'webaudio-fallback';
+            markSfx(name, 'webaudio-fallback');
+            fallbackSfx(name, vol);
+          });
+        } else {
+          lastSfx.engine = 'html5';
+          markSfx(name, 'html5');
+        }
+        return true;
+      }catch(e){}
+    }
+    lastSfx.engine = 'webaudio-fallback';
+    markSfx(name, 'webaudio-fallback');
+    fallbackSfx(name, vol);
+    return false;
+  }
+
+  /* ---- Web Audio 자체 합성 폴백 (배음 강화 + 큰 게인, resume 완료 후 재생) ---- */
   const N = {
     C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880, B5: 987.77,
-    C6: 1046.50, D6: 1174.66, E6: 1318.51, G6: 1567.98
+    C6: 1046.50, D6: 1174.66, E6: 1318.51, G6: 1567.98, C7: 2093.00
   };
 
   function ensureAudio(){
@@ -875,7 +971,7 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
       if (!audioCtx){
         audioCtx = new AC();
         master = audioCtx.createGain();
-        master.gain.value = 0.9;
+        master.gain.value = 0.95;
         master.connect(audioCtx.destination);
       }
       if (audioCtx.state === 'suspended' && audioCtx.resume){
@@ -886,66 +982,85 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
     }catch(e){ return null; }
   }
 
-  function note(freq, delay, dur, opts){
-    if (!state.sound || !audioCtx || !master) return;
+  // resume() 완료를 기다린 뒤에만 스케줄 (모바일에서 첫 소리가 먹히지 않게)
+  function withAudio(fn){
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    if (ctx.state === 'running'){ try{ fn(ctx); }catch(e){} return; }
+    try{
+      const run = function(){ if (ctx.state === 'running'){ try{ fn(ctx); }catch(e){} } };
+      const p = ctx.resume();
+      if (p && typeof p.then === 'function') p.then(run, run); else run();
+    }catch(e){}
+  }
+
+  function note(ctx, freq, delay, dur, opts){
+    if (!state.sound || !master) return;
     opts = opts || {};
     try{
-      const t0 = audioCtx.currentTime + (delay || 0);
-      const osc = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
-      osc.type = opts.type || 'sine';
+      const t0 = ctx.currentTime + (delay || 0);
+      const osc = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      const g = ctx.createGain();
+      const g2 = ctx.createGain();
+      osc.type = opts.type || 'triangle';
       osc.frequency.setValueAtTime(freq, t0);
-      if (opts.slide){
-        osc.frequency.exponentialRampToValueAtTime(opts.slide, t0 + dur);
-      }
-      const peak = opts.gain || 0.16;
-      const attack = opts.attack || 0.015;
+      osc2.type = 'sine';
+      osc2.frequency.setValueAtTime(freq * 2, t0);
+      g2.gain.value = 0.38;
+      const peak = opts.gain || 0.34;
+      const attack = opts.attack || 0.008;
       g.gain.setValueAtTime(0.0001, t0);
       g.gain.exponentialRampToValueAtTime(peak, t0 + attack);
       g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
       osc.connect(g);
+      osc2.connect(g2);
+      g2.connect(g);
       g.connect(master);
       osc.start(t0);
-      osc.stop(t0 + dur + 0.06);
+      osc2.start(t0);
+      osc.stop(t0 + dur + 0.05);
+      osc2.stop(t0 + dur + 0.05);
     }catch(e){}
   }
 
-  function playStart(){            // 시작 딩동 (E5 → C5)
-    note(N.E5, 0, 0.5, { type:'sine', gain:0.16 });
-    note(N.E6, 0, 0.24, { type:'triangle', gain:0.035 });
-    note(N.C5, 0.2, 0.72, { type:'sine', gain:0.17 });
-    note(N.C6, 0.2, 0.34, { type:'triangle', gain:0.035 });
+  function fallbackSfx(name, vol){
+    const v = typeof vol === 'number' ? vol : 1;
+    withAudio(function(ctx){
+      if (name === 'start'){
+        note(ctx, N.E5, 0, 0.42, { type:'triangle', gain:0.34*v });
+        note(ctx, N.E6, 0, 0.26, { type:'sine', gain:0.12*v });
+        note(ctx, N.C5, 0.17, 0.62, { type:'triangle', gain:0.36*v });
+        note(ctx, N.C6, 0.17, 0.42, { type:'sine', gain:0.13*v });
+      } else if (name === 'step'){
+        note(ctx, N.E5, 0, 0.42, { type:'triangle', gain:0.32*v });
+        note(ctx, N.G5, 0.14, 0.5, { type:'triangle', gain:0.33*v });
+        note(ctx, N.C6, 0.28, 0.62, { type:'triangle', gain:0.35*v });
+        note(ctx, N.E6, 0.28, 0.4, { type:'sine', gain:0.10*v });
+      } else if (name === 'tick'){
+        note(ctx, N.C6, 0, 0.085, { type:'triangle', gain:0.34*v, attack:0.004 });
+        note(ctx, N.E6, 0.066, 0.11, { type:'triangle', gain:0.32*v, attack:0.004 });
+      } else if (name === 'done'){
+        const seq = [N.C5, N.E5, N.G5, N.C6, N.E6];
+        for (let i = 0; i < seq.length; i++){
+          note(ctx, seq[i], i * 0.11, 0.42, { type:'triangle', gain:0.32*v });
+        }
+        const t = 0.58;
+        const chord = [N.C5, N.E5, N.G5, N.C6, N.E6, N.G6];
+        for (let i = 0; i < chord.length; i++){
+          note(ctx, chord[i], t, 1.25 - i * 0.04, { type:'triangle', gain:(i === 3 ? 0.34 : 0.26) * v });
+        }
+        note(ctx, N.C7, 0.95, 0.6, { type:'sine', gain:0.14*v });
+      }
+    });
   }
-  function playResume(){           // 다시 이어서 시작
-    note(N.C5, 0, 0.36, { type:'sine', gain:0.13 });
-    note(N.E5, 0.08, 0.32, { type:'sine', gain:0.07 });
-  }
-  function playChime(){            // 단계 바뀔 때 부드러운 차임벨
-    note(N.E5, 0, 0.55, { type:'sine', gain:0.15 });
-    note(N.G5, 0.15, 0.72, { type:'sine', gain:0.14 });
-    note(N.E6, 0.15, 0.4, { type:'triangle', gain:0.03 });
-  }
-  function playTick(){             // 단계 끝 3초 부드러운 알림
-    note(N.A5, 0, 0.085, { type:'sine', gain:0.065 });
-  }
-  function playFanfare(){          // 완료 축하 팡파르
-    const seq = [N.C5, N.E5, N.G5, N.C6];
-    for (let i = 0; i < seq.length; i++){
-      note(seq[i], i * 0.12, 0.32, { type:'triangle', gain:0.125 });
-      note(seq[i] * 2, i * 0.12, 0.22, { type:'sine', gain:0.038 });
-    }
-    const t = seq.length * 0.12 + 0.05;
-    for (let i = 0; i < seq.length; i++){
-      note(seq[i], t, 1.0, { type:'triangle', gain:0.095 });
-    }
-    note(N.C6, t, 1.15, { type:'sine', gain:0.125 });
-    note(N.E6, t + 0.16, 0.55, { type:'sine', gain:0.06 });
-    note(N.G6, t + 0.3, 0.65, { type:'sine', gain:0.05 });
-  }
-  function playToggle(){           // 소리 켜짐 확인음
-    note(N.A5, 0, 0.12, { type:'sine', gain:0.08 });
-    note(N.E6, 0.06, 0.14, { type:'sine', gain:0.05 });
-  }
+
+  function playStart(){ playSfx('start'); }                 // 시작 딩동 (start.mp3)
+  function playResume(){ playSfx('start', { volume: 0.62 }); } // 다시 이어서 시작 (가볍게)
+  function playChime(){ playSfx('step'); }                  // 단계 바뀔 때 차임벨 (step.mp3)
+  function playTick(){ playSfx('tick'); }                   // 단계 끝 3초 카운트다운 (tick.mp3)
+  function playFanfare(){ playSfx('done'); }                // 완료 축하 팡파르 (done.mp3)
+  function playToggle(){ playSfx('step'); }                 // 소리 켜짐 확인 차임 (step.mp3)
 
   /* ================= 화면 깨어 있기 (가능할 때만) ================= */
   function requestWake(){
@@ -1122,13 +1237,13 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
     }
     updateSoundBtn();
     if (state.sound){
+      if (master && audioCtx){ try{ master.gain.value = 0.95; }catch(e){} }
       if (!silent){
-        ensureAudio();
-        if (master) master.gain.value = 0.9;
-        playToggle();
+        primeSfx('step');
+        playToggle();          // 소리 켜짐 확인 차임 — 누르면 바로 들리는지 확인 가능
       }
     } else {
-      if (master) master.gain.value = 0;
+      stopAllSfx();            // 끄면 재생 중인 효과음까지 즉시 정지 = 완전 무음
     }
   }
 
@@ -1271,7 +1386,7 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
   }
 
   function toggleMain(){
-    ensureAudio();
+    primeSfx('start');
     if (state.status === 'running'){ pauseTimer(); return; }
     if (state.status === 'paused'){ resumeRun(); return; }
     if (state.status === 'done'){
@@ -1285,7 +1400,6 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
   }
 
   function doReset(){
-    ensureAudio();
     if (state.status === 'idle') return;
     resetState();
     renderTimerUI();
@@ -1295,11 +1409,12 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
   /* ================= 이벤트 ================= */
   for (let i = 0; i < cards.length; i++){
     cards[i].addEventListener('click', function(){
-      ensureAudio();
+      primeSfx('start');
       openRoutine(this.dataset.routine);
+      playSfx('start', { volume: 0.72 });   // 루틴 카드로 진입할 때도 가벼운 딩동 1회
     });
   }
-  btnBack.addEventListener('click', function(){ ensureAudio(); goSelect(); });
+  btnBack.addEventListener('click', function(){ goSelect(); });
   btnMain.addEventListener('click', toggleMain);
   btnReset.addEventListener('click', doReset);
   btnSound.addEventListener('click', function(){ setSound(!state.sound, true, false); });
