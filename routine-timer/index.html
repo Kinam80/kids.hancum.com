@@ -8,7 +8,7 @@
 <meta name="supported-color-schemes" content="light">
 <meta name="theme-color" content="#FFE9D2">
 <title>⏱️ 생활 루틴 타이머 — 우리들의 어린이집</title>
-<meta name="description" content="양치하기(2분)·장난감 정리(3분)·손 씻기(30초)를 아이와 함께하는 생활 루틴 타이머 체험판.">
+<meta name="description" content="양치하기·장난감 정리·손 씻기·등원·외출 준비·잠자리 마무리·놀이·영상 마무리 예고까지 6가지 생활 루틴 타이머 체험판.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%8F%B1%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <style>
 :root, html, body {
@@ -93,6 +93,9 @@ svg{ display:block; }
 .app[data-routine="brush"]{ --accent:#7BC9A8; --accent-2:#CFF5E3; --accent-deep:#2D9B79; --accent-soft:#E3F6EE; --accent-glow:rgba(123,201,168,.42); }
 .app[data-routine="tidy"]{ --accent:#FFC857; --accent-2:#FFE9B8; --accent-deep:#C9871B; --accent-soft:#FFF3D6; --accent-glow:rgba(255,200,87,.46); }
 .app[data-routine="wash"]{ --accent:#8DD0FA; --accent-2:#D6EEFF; --accent-deep:#2F80B8; --accent-soft:#E4F3FF; --accent-glow:rgba(141,208,250,.46); }
+.app[data-routine="ready"]{ --accent:#FFA27A; --accent-2:#FFE0D1; --accent-deep:#C55F35; --accent-soft:#FFEDE4; --accent-glow:rgba(255,162,122,.44); }
+.app[data-routine="bedtime"]{ --accent:#9B8CE8; --accent-2:#DDD6FF; --accent-deep:#5A4AA8; --accent-soft:#EEEBFF; --accent-glow:rgba(155,140,232,.46); }
+.app[data-routine="wrapup"]{ --accent:#F58BB5; --accent-2:#FFD6E5; --accent-deep:#B94A78; --accent-soft:#FFF0F5; --accent-glow:rgba(245,139,181,.44); }
 
 /* ---------- 상단 바 ---------- */
 .topbar{
@@ -175,63 +178,89 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
 }
 .cards{
   width:100%;
-  display:flex; flex-direction:column; gap:13px;
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:9px;
   margin:auto 0;
-  padding:8px 0;
+  padding:6px 0;
 }
 .routine-card{
   --c-soft:#E3F6EE; --c-border:#C9EEE0; --c-shadow:#CDEBDD; --c-deep:#2D9B79;
   position:relative;
-  display:flex; align-items:center; gap:13px;
-  width:100%;
-  padding:13px;
-  border-radius:26px;
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+  width:100%; min-width:0;
+  padding:8px 6px 8px;
+  border-radius:22px;
   background:#fff;
   border:3px solid var(--c-border);
-  box-shadow:0 6px 0 var(--c-shadow), 0 14px 26px rgba(122,83,64,.12);
-  text-align:left;
+  box-shadow:0 5px 0 var(--c-shadow), 0 10px 18px rgba(122,83,64,.10);
+  text-align:center;
   transition:transform .14s ease, box-shadow .14s ease;
 }
 .routine-card[data-routine="brush"]{ --c-soft:#E3F6EE; --c-border:#C9EEE0; --c-shadow:#CDEBDD; --c-deep:#2D9B79; }
 .routine-card[data-routine="tidy"]{ --c-soft:#FFF3D6; --c-border:#FFE4A8; --c-shadow:#F5DFB0; --c-deep:#C9871B; }
 .routine-card[data-routine="wash"]{ --c-soft:#E4F3FF; --c-border:#CBE9FF; --c-shadow:#CCE4F7; --c-deep:#2F80B8; }
+.routine-card[data-routine="ready"]{ --c-soft:#FFEDE4; --c-border:#FFD3C0; --c-shadow:#F7D3C2; --c-deep:#C55F35; }
+.routine-card[data-routine="bedtime"]{ --c-soft:#EEEBFF; --c-border:#D8D0FA; --c-shadow:#D6CFF3; --c-deep:#5A4AA8; }
+.routine-card[data-routine="wrapup"]{ --c-soft:#FFF0F5; --c-border:#FFD3E2; --c-shadow:#F6D2DF; --c-deep:#B94A78; }
 .routine-card:active{
   transform:translateY(3px) scale(.992);
   box-shadow:0 3px 0 var(--c-shadow), 0 6px 12px rgba(122,83,64,.12);
 }
 .rc-art{
-  flex:none; width:92px; height:92px;
-  border-radius:22px;
+  flex:none; width:60px; height:60px;
+  border-radius:18px;
   background:var(--c-soft);
   border:2px solid var(--c-border);
   display:flex; align-items:center; justify-content:center;
 }
-.rc-art svg{ width:80px; height:80px; }
+.rc-art svg{ width:52px; height:52px; }
 .rc-text{
-  flex:1; min-width:0;
-  display:flex; flex-direction:column; align-items:flex-start; gap:5px;
+  flex:none; width:100%; min-width:0;
+  display:flex; flex-direction:column; align-items:center; gap:3px;
 }
 .rc-name{
-  display:flex; align-items:center; gap:5px;
-  font-size:21px; font-weight:900; letter-spacing:-.03em; line-height:1.15;
-  color:var(--ink);
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:2px 4px;
+  font-size:14.5px; font-weight:900; letter-spacing:-.03em; line-height:1.18;
+  color:var(--ink); word-break:keep-all;
+  min-height:2.36em;
 }
-.rc-emoji{ font-size:21px; line-height:1; }
+.rc-emoji{ font-size:15px; line-height:1; }
 .rc-badge{
-  display:inline-flex; align-items:center;
-  padding:3px 10px; border-radius:999px;
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:2px 8px; border-radius:999px;
   background:var(--c-soft); color:var(--c-deep);
-  font-size:12.5px; font-weight:900; letter-spacing:-.01em;
+  font-size:10.5px; font-weight:900; letter-spacing:-.01em; line-height:1.25;
+  white-space:nowrap;
 }
 .rc-hint{
-  font-size:12.5px; font-weight:700; color:var(--ink-soft);
+  font-size:10.5px; font-weight:700; color:var(--ink-soft);
   line-height:1.3; letter-spacing:-.01em; word-break:keep-all;
+  min-height:2.6em;
+  display:flex; align-items:center; justify-content:center;
 }
 .rc-go{
-  flex:none; width:38px; height:38px; border-radius:999px;
+  position:absolute; top:7px; right:7px;
+  width:22px; height:22px; border-radius:999px;
   display:flex; align-items:center; justify-content:center;
   background:var(--c-soft); color:var(--c-deep);
-  font-size:13px; box-shadow:0 3px 0 var(--c-shadow);
+  font-size:9px; box-shadow:0 2px 0 var(--c-shadow);
+}
+.select-stars{ display:flex; justify-content:center; margin-top:7px; }
+.star-chip{
+  display:inline-flex; align-items:center; gap:4px;
+  padding:3px 11px; border-radius:999px;
+  background:#FFF6DC; border:2px solid #FFE29A; box-shadow:0 2px 0 #F3D58A;
+  font-size:11.5px; font-weight:900; color:#A66A08; line-height:1.15;
+  white-space:nowrap;
+}
+.star-chip .star-ico{ font-size:14px; line-height:1; }
+.star-chip b{ font-size:14px; font-variant-numeric:tabular-nums; }
+.star-chip.is-pop{ animation:starPop .65s ease; }
+@keyframes starPop{
+  0%{ transform:scale(1); }
+  40%{ transform:scale(1.22) rotate(-4deg); }
+  100%{ transform:scale(1); }
 }
 .select-hint{
   width:100%;
@@ -425,6 +454,76 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
   box-shadow:0 3px 0 #C94F38, 0 8px 14px rgba(201,79,56,.22);
 }
 
+/* ---------- 하단 고정 영역: 시간 토글 · 자장가 링크 · 별 보상 · 조작 버튼 ---------- */
+.bottom-stack{
+  margin-top:auto;
+  width:100%;
+  display:flex; flex-direction:column; align-items:center;
+}
+.bottom-stack .controls{ margin-top:0; }
+.dur-toggle{
+  display:inline-flex; align-items:center; gap:2px;
+  margin-bottom:10px; padding:3px; border-radius:999px;
+  background:#fff; border:2px solid #FFE0C4; box-shadow:0 3px 0 #F0D2B8;
+}
+.dur-toggle[hidden]{ display:none !important; }
+.dur-label{ font-size:11px; font-weight:800; color:#A08674; padding:0 6px 0 8px; white-space:nowrap; }
+.dur-btn{
+  min-height:30px; padding:4px 12px; border-radius:999px;
+  font-size:12px; font-weight:900; letter-spacing:-.01em; line-height:1;
+  color:#B08A70; white-space:nowrap;
+  transition:background .16s ease, color .16s ease, box-shadow .16s ease, opacity .15s ease;
+}
+.dur-btn.is-active{ background:linear-gradient(180deg,#FFB450,#FF9736); color:#fff; box-shadow:0 2px 0 #D9772A; }
+.dur-btn:disabled{ opacity:.5; }
+.dur-btn.is-active:disabled{ opacity:.9; }
+.link-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  margin-bottom:12px; padding:10px 20px; min-height:44px;
+  border-radius:999px;
+  background:linear-gradient(180deg,#8E7DE0,#6E5BC8);
+  border:3px solid #fff;
+  box-shadow:0 5px 0 #4E3FA0, 0 10px 18px rgba(78,63,160,.25);
+  color:#fff; font-size:15px; font-weight:900; letter-spacing:-.01em;
+  text-decoration:none; line-height:1; white-space:nowrap;
+  transition:transform .1s ease, box-shadow .1s ease;
+}
+.link-btn[hidden]{ display:none !important; }
+.link-btn:active{ transform:translateY(3px); box-shadow:0 2px 0 #4E3FA0; }
+.link-btn .lk-ico{ font-size:17px; line-height:1; }
+.star-reward{
+  display:inline-flex; align-items:center; gap:5px;
+  margin-top:1px; padding:4px 12px; border-radius:999px;
+  background:linear-gradient(180deg,#FFF7D8,#FFE9A8); border:2px solid #FFD666;
+  color:#8A5A04; font-size:12.5px; font-weight:900; white-space:nowrap;
+  box-shadow:0 2px 0 #EFC65A;
+  animation:starRewardPop .7s cubic-bezier(.2,1.5,.4,1) both;
+}
+.star-reward[hidden]{ display:none !important; }
+.star-reward .sr-star{ font-size:15px; display:inline-block; animation:starTwinkle 1.1s ease-in-out infinite; }
+.star-reward .sr-total{ font-weight:800; color:#A6781E; font-size:11.5px; }
+.star-reward .sr-total b{ font-size:13px; font-variant-numeric:tabular-nums; }
+@keyframes starRewardPop{
+  0%{ transform:scale(.4); opacity:0; }
+  60%{ transform:scale(1.12); opacity:1; }
+  100%{ transform:scale(1); opacity:1; }
+}
+@keyframes starTwinkle{
+  0%, 100%{ transform:scale(1) rotate(0deg); filter:drop-shadow(0 0 0 rgba(255,200,60,0)); }
+  50%{ transform:scale(1.28) rotate(12deg); filter:drop-shadow(0 0 6px rgba(255,200,60,.9)); }
+}
+.star-burst{ position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:4; }
+.star-burst span{
+  position:absolute; left:50%; top:31%;
+  font-size:var(--sz, 20px); line-height:1; opacity:0;
+  animation:starFly var(--dur, 1.6s) ease-out var(--delay, 0s) forwards;
+}
+@keyframes starFly{
+  0%{ transform:translate(-50%,-50%) scale(.3) rotate(0deg); opacity:0; }
+  18%{ opacity:1; }
+  100%{ transform:translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -120px))) scale(1) rotate(var(--rot, 180deg)); opacity:0; }
+}
+
 /* ---------- 축하 꽃가루 ---------- */
 .confetti{ position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:5; }
 .confetti span{
@@ -463,8 +562,9 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
   .app[data-status="running"] .gauge-art,
   .gauge.is-celebrating .gauge-art,
   .gauge.is-celebrating .gauge-svg,
+  .star-reward, .star-reward .sr-star, .star-chip.is-pop, .star-burst span,
   .confetti span{ animation:none !important; }
-  .confetti{ display:none; }
+  .confetti, .star-burst{ display:none; }
   .ring-fill, .dot, .routine-card, .btn-main, .btn-ghost, .sound-btn{ transition:none; }
 }
 </style>
@@ -498,6 +598,9 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
       <div class="select-head">
         <h1 class="select-title" data-ui="selectTitle">오늘은 무엇을 해 볼까요?</h1>
         <p class="select-sub" data-ui="selectSub">루틴을 고르면 큰 타이머가 시작돼요</p>
+      </div>
+      <div class="select-stars">
+        <span class="star-chip" id="selectStarChip"><span class="star-label" data-ui="starLabel">모은 별</span><span class="star-ico" aria-hidden="true">⭐</span><b id="starCount">0</b></span>
       </div>
 
       <div class="cards" id="routineCards">
@@ -533,6 +636,42 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
             <span class="rc-name"><span class="rc-emoji" aria-hidden="true">🧼</span><span class="rc-name-text">손 씻기</span></span>
             <span class="rc-badge">30초 · 6단계</span>
             <span class="rc-hint">손바닥부터 손톱 밑까지 5초씩!</span>
+          </span>
+          <span class="rc-go" aria-hidden="true">▶</span>
+        </button>
+
+        <button type="button" class="routine-card" data-routine="ready">
+          <span class="rc-art" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><use href="#art-ready"/></svg>
+          </span>
+          <span class="rc-text">
+            <span class="rc-name"><span class="rc-emoji" aria-hidden="true">👟</span><span class="rc-name-text">등원·외출 준비</span></span>
+            <span class="rc-badge">5분 · 4단계</span>
+            <span class="rc-hint">옷 → 양말 → 신발 → 가방, 75초씩!</span>
+          </span>
+          <span class="rc-go" aria-hidden="true">▶</span>
+        </button>
+
+        <button type="button" class="routine-card" data-routine="bedtime">
+          <span class="rc-art" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><use href="#art-bedtime"/></svg>
+          </span>
+          <span class="rc-text">
+            <span class="rc-name"><span class="rc-emoji" aria-hidden="true">🌙</span><span class="rc-name-text">잠자리 마무리</span></span>
+            <span class="rc-badge">5분 · 4단계</span>
+            <span class="rc-hint">세수 → 잠옷 → 이불 → 토닥토닥!</span>
+          </span>
+          <span class="rc-go" aria-hidden="true">▶</span>
+        </button>
+
+        <button type="button" class="routine-card" data-routine="wrapup">
+          <span class="rc-art" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><use href="#art-wrapup"/></svg>
+          </span>
+          <span class="rc-text">
+            <span class="rc-name"><span class="rc-emoji" aria-hidden="true">⏰</span><span class="rc-name-text">놀이·영상 마무리 예고</span></span>
+            <span class="rc-badge">5분 · 3단계</span>
+            <span class="rc-hint">3분도 돼요! 마지막 한 번 → 인사</span>
           </span>
           <span class="rc-go" aria-hidden="true">▶</span>
         </button>
@@ -575,20 +714,30 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
         <span class="step-badge" id="stepBadge">1단계 / 4</span>
         <h2 class="step-name" id="stepName">윗니 앞</h2>
         <p class="step-tip" id="stepTip">위 앞니를 위아래로 부드럽게 닦아요</p>
+        <span class="star-reward" id="starReward" hidden><span class="sr-star" aria-hidden="true">⭐</span><span data-ui="starPlus">별 스티커 +1!</span><span class="sr-total"><span data-ui="starTotalLabel">모은 별</span> <b id="starTotal">0</b><span data-ui="starUnit">개</span></span></span>
       </div>
 
       <div class="step-dots" id="stepDots" aria-hidden="true"></div>
 
-      <div class="controls">
-        <button type="button" class="btn-ghost" id="btnReset" disabled>
-          <span aria-hidden="true">↺</span><span id="btnResetLabel" data-ui="reset">다시하기</span>
-        </button>
-        <button type="button" class="btn-main" id="btnMain" data-status="idle">
-          <span id="btnMainIco" aria-hidden="true">▶</span><span id="btnMainLabel">시작</span>
-        </button>
+      <div class="bottom-stack">
+        <div class="dur-toggle" id="durToggle" role="group" aria-label="타이머 시간 고르기" hidden>
+          <span class="dur-label" data-ui="durLabel">시간</span>
+          <button type="button" class="dur-btn is-active" data-sec="300" aria-pressed="true"><span data-ui="dur5">5분</span></button>
+          <button type="button" class="dur-btn" data-sec="180" aria-pressed="false"><span data-ui="dur3">3분</span></button>
+        </div>
+        <a class="link-btn" id="btnLullaby" href="https://kids.hancum.com/" hidden><span class="lk-ico" aria-hidden="true">🌙</span><span data-ui="lullabyLink">자장가 들으러 가기</span></a>
+        <div class="controls">
+          <button type="button" class="btn-ghost" id="btnReset" disabled>
+            <span aria-hidden="true">↺</span><span id="btnResetLabel" data-ui="reset">다시하기</span>
+          </button>
+          <button type="button" class="btn-main" id="btnMain" data-status="idle">
+            <span id="btnMainIco" aria-hidden="true">▶</span><span id="btnMainLabel">시작</span>
+          </button>
+        </div>
       </div>
 
       <div class="confetti" id="confetti" aria-hidden="true"></div>
+      <div class="star-burst" id="starBurst" aria-hidden="true"></div>
     </section>
   </main>
 
@@ -607,6 +756,8 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
 <audio id="bgmBrush" src="audio/bgm_brush.mp3" preload="auto" loop playsinline controlslist="nodownload noplaybackrate" hidden></audio>
 <audio id="bgmTidy" src="audio/bgm_tidy.mp3" preload="auto" loop playsinline controlslist="nodownload noplaybackrate" hidden></audio>
 <audio id="bgmWash" src="audio/bgm_wash.mp3" preload="auto" loop playsinline controlslist="nodownload noplaybackrate" hidden></audio>
+<audio id="bgmReady" src="audio/bgm_ready.mp3" preload="auto" loop playsinline controlslist="nodownload noplaybackrate" hidden></audio>
+<audio id="bgmBedtime" src="audio/bgm_bedtime.mp3" preload="auto" loop playsinline controlslist="nodownload noplaybackrate" hidden></audio>
 
 <!-- ============ 단계별 음성 안내 (KR/EN · edge-tts 무료 음성 · 루틴 진입 시 해당 언어만 미리 불러오기) ============ -->
 <div id="voiceBank" hidden></div>
@@ -668,6 +819,42 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
       <path d="M34 90 q14 -6 32 -2" fill="none" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round"/>
       <ellipse cx="82" cy="96" rx="8" ry="5" fill="#FFFFFF" opacity=".7"/>
       <circle cx="68" cy="80" r="5" fill="#fff" stroke="#5C4033" stroke-width="3"/>
+    </symbol>
+
+    <symbol id="art-ready" viewBox="0 0 120 120">
+      <path d="M18 24 l3 6.8 6.8 3 -6.8 3 -3 6.8 -3 -6.8 -6.8 -3 6.8 -3z" fill="#FFC857"/>
+      <path d="M102 20 l2.4 5.4 5.4 2.4 -5.4 2.4 -2.4 5.4 -2.4 -5.4 -5.4 -2.4 5.4 -2.4z" fill="#FFC857"/>
+      <path d="M20 84 C20 72 24 58 32 50 C40 42 52 42 60 48 C66 52 70 58 76 62 C86 68 100 70 104 78 C106 82 104 88 100 88 L26 88 C22 88 20 87 20 84 Z" fill="#FFFFFF" stroke="#5C4033" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M78 86 C78 76 86 70 96 72 C101 73 103 78 102 82" fill="#FFD9C2" stroke="#5C4033" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M46 50 l8 8 M54 46 l8 8 M62 52 l8 6" stroke="#FF9D86" stroke-width="4" stroke-linecap="round"/>
+      <path d="M30 50 C34 44 42 42 48 44" fill="none" stroke="#FFC857" stroke-width="4" stroke-linecap="round"/>
+      <path d="M34 68 l2 4 4.4 0.6 -3.2 3 0.8 4.4 -4 -2.2 -4 2.2 0.8 -4.4 -3.2 -3 4.4 -0.6z" fill="#FFC857"/>
+      <path d="M14 88 h92 c4 0 6 3 5 7 l-2 6 c-1 3 -4 4 -7 4 H26 c-5 0 -9 -3 -11 -7 l-4 -6 c-1 -2 0 -4 3 -4z" fill="#FFB38F" stroke="#5C4033" stroke-width="4.2" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="art-bedtime" viewBox="0 0 120 120">
+      <path d="M74 12 A36 36 0 1 0 106 62 A29 29 0 1 1 74 12 Z" fill="#FFE28A" stroke="#5C4033" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M40 50 q5 5 10 0" fill="none" stroke="#5C4033" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M38 62 q7 7 14 0" fill="none" stroke="#5C4033" stroke-width="3.6" stroke-linecap="round"/>
+      <circle cx="31" cy="59" r="4" fill="#FFB3A0" opacity=".85"/>
+      <path d="M99 16 l2.6 5.8 5.8 2.6 -5.8 2.6 -2.6 5.8 -2.6 -5.8 -5.8 -2.6 5.8 -2.6z" fill="#FFC857" stroke="#5C4033" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M30 18 l2 4.4 4.4 2 -4.4 2 -2 4.4 -2 -4.4 -4.4 -2 4.4 -2z" fill="#C9B8FF" stroke="#5C4033" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M14 94 c0 -9 9 -15 22 -15 h48 c13 0 22 6 22 15 c0 6 -6 10 -14 10 H28 c-8 0 -14 -4 -14 -10z" fill="#DDD6FF" stroke="#5C4033" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M30 90 q4 -5 9 -1 M79 89 q5 -4 9 1" fill="none" stroke="#9B8CE8" stroke-width="3.6" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="art-wrapup" viewBox="0 0 120 120">
+      <path d="M26 36 a17 17 0 0 1 24 -8 l-7 13z" fill="#FFC857" stroke="#5C4033" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M94 36 a17 17 0 0 0 -24 -8 l7 13z" fill="#FFC857" stroke="#5C4033" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M60 20 v-9" stroke="#5C4033" stroke-width="4.4" stroke-linecap="round"/>
+      <circle cx="60" cy="10" r="5" fill="#FF9D86" stroke="#5C4033" stroke-width="3.4"/>
+      <path d="M36 96 l-10 12 M84 96 l10 12" stroke="#5C4033" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="60" cy="64" r="40" fill="#FFFFFF" stroke="#5C4033" stroke-width="4.8"/>
+      <circle cx="60" cy="64" r="31" fill="#FFF0F5" stroke="#F58BB5" stroke-width="3.4"/>
+      <path d="M60 64 V44 M60 64 l15 8" stroke="#5C4033" stroke-width="4.4" stroke-linecap="round"/>
+      <circle cx="60" cy="64" r="4" fill="#F58BB5" stroke="#5C4033" stroke-width="2.6"/>
+      <path d="M14 24 l2.4 5.2 5.2 2.4 -5.2 2.4 -2.4 5.2 -2.4 -5.2 -5.2 -2.4 5.2 -2.4z" fill="#FFC857"/>
+      <path d="M104 22 l2 4.4 4.4 2 -4.4 2 -2 4.4 -2 -4.4 -4.4 -2 4.4 -2z" fill="#FFC857"/>
     </symbol>
   </defs>
 </svg>
@@ -767,6 +954,97 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
         ],
         done: { name: 'Sparkly clean hands!', tip: 'Shake off the water and dry with a towel. Rinse off all the bubbles!' }
       }
+    },
+    ready: {
+      total: 300,
+      // 단계(75초) 안 중간 응원 멘트: 25초에 m1, 50초에 m2
+      midCues: [ { at: 25, key: 'm1' }, { at: 50, key: 'm2' } ],
+      emoji: '👟',
+      ko: {
+        name: '등원·외출 준비',
+        badge: '5분 · 4단계',
+        hint: '옷 → 양말 → 신발 → 가방, 75초씩!',
+        steps: [
+          { name: '옷 입기', tip: '오늘 입을 옷을 스스로 골라 입어요' },
+          { name: '양말 신기', tip: '양말을 양쪽 발에 하나씩 신어요' },
+          { name: '신발 신기', tip: '신발을 바르게 신고 발을 쏙 넣어요' },
+          { name: '가방 메기', tip: '챙길 물건을 가방에 넣고 어깨에 메요' }
+        ],
+        done: { name: '등원 준비 완성! 출발!', tip: '물병 챙겼는지 한 번 더 확인하고 신나게 출발해요!' }
+      },
+      en: {
+        name: 'Getting Ready',
+        badge: '5 min · 4 steps',
+        hint: 'Clothes → socks → shoes → backpack!',
+        steps: [
+          { name: 'Get dressed', tip: 'Choose your clothes and put them on by yourself' },
+          { name: 'Socks on', tip: 'Put one sock on each foot' },
+          { name: 'Shoes on', tip: 'Slip your feet in and put your shoes on nicely' },
+          { name: 'Backpack on', tip: 'Pack what you need and put your backpack on' }
+        ],
+        done: { name: 'Ready to go! Off we go!', tip: 'Check your water bottle one more time, then head out with a smile!' }
+      }
+    },
+    bedtime: {
+      total: 300,
+      // 단계(75초) 안 중간 응원 멘트: 30초에 m1, 55초에 m2
+      midCues: [ { at: 30, key: 'm1' }, { at: 55, key: 'm2' } ],
+      emoji: '🌙',
+      ko: {
+        name: '잠자리 마무리',
+        badge: '5분 · 4단계',
+        hint: '세수 → 잠옷 → 이불 → 토닥토닥!',
+        steps: [
+          { name: '세수·화장실', tip: '세수하고 화장실에 다녀와요' },
+          { name: '잠옷 갈아입기', tip: '포근한 잠옷으로 갈아입어요' },
+          { name: '이불 쏙 눕기', tip: '이불 속에 쏙 들어가 가만히 누워요' },
+          { name: '불 끄고 토닥토닥', tip: '어른이 불을 끄고 토닥토닥 해 줘요' }
+        ],
+        done: { name: '꿈나라로 출발! 안녕~', tip: '오늘 하루 참 잘했어요. 이제 자장가 들으며 포근하게 자요.' }
+      },
+      en: {
+        name: 'Bedtime Routine',
+        badge: '5 min · 4 steps',
+        hint: 'Wash → pajamas → blanket → goodnight!',
+        steps: [
+          { name: 'Wash up', tip: 'Wash your face and visit the bathroom' },
+          { name: 'Pajamas on', tip: 'Change into your cozy pajamas' },
+          { name: 'Under the blanket', tip: 'Snuggle under the blanket and lie down nicely' },
+          { name: 'Lights off, pat pat', tip: 'The grown-up turns off the light and pats you gently' }
+        ],
+        done: { name: 'Off to dreamland! Goodnight!', tip: 'You did so well today. Listen to a lullaby and sleep tight.' }
+      }
+    },
+    wrapup: {
+      total: 300,
+      durations: [300, 180],
+      // 단계(5분=100초·3분=60초): 20초 m1, 45초 m2, 72초 m3(5분에서만)
+      midCues: [ { at: 20, key: 'm1' }, { at: 45, key: 'm2' }, { at: 72, key: 'm3' } ],
+      emoji: '⏰',
+      ko: {
+        name: '놀이·영상 마무리 예고',
+        badge: '5분 · 3단계',
+        badge3: '3분 · 3단계',
+        hint: '3분도 돼요! 마지막 한 번 → 인사',
+        steps: [
+          { name: '마지막 한 번!', tip: '천천히, 오늘 놀이를 한 번만 더 하고 마무리해요' },
+          { name: '정리 준비', tip: '장난감과 리모컨을 내려놓아요' },
+          { name: '약속 지킬 시간!', tip: '다 같이 즐겁게 안녕이라고 인사해요' }
+        ],
+        done: { name: '약속을 지켰어요! 최고예요!', tip: '기분 좋게 마무리 완성! 내일 또 신나게 놀아요.' }
+      },
+      en: {
+        name: 'Play & Screen Wrap-up',
+        badge: '5 min · 3 steps',
+        badge3: '3 min · 3 steps',
+        hint: 'Or 3 min! Last one → tidy → bye',
+        steps: [
+          { name: 'One last time!', tip: 'Slowly finish your play with one last turn' },
+          { name: 'Get ready to tidy', tip: 'Put the toys and the remote down' },
+          { name: 'Time to keep our promise!', tip: 'Wave and say a happy goodbye together' }
+        ],
+        done: { name: 'You kept your promise! Awesome!', tip: 'A happy ending to playtime. We will play again tomorrow.' }
+      }
     }
   };
 
@@ -790,7 +1068,16 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
       soundOffAria: '소리 꺼짐 — 누르면 켜기',
       langAria: '언어 선택',
       stepOf: function(i, n){ return (i + 1) + '단계 / ' + n; },
-      selectAria: function(name, badge){ return name + ', ' + badge + ', 타이머 열기'; }
+      selectAria: function(name, badge){ return name + ', ' + badge + ', 타이머 열기'; },
+      starLabel: '모은 별',
+      starPlus: '별 스티커 +1!',
+      starTotalLabel: '모은 별',
+      starUnit: '개',
+      lullabyLink: '자장가 들으러 가기',
+      durLabel: '시간',
+      dur5: '5분',
+      dur3: '3분',
+      durAria: '타이머 시간 고르기'
     },
     en: {
       brand: 'Daily Routine Timer',
@@ -811,12 +1098,22 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
       soundOffAria: 'Sound off — tap to unmute',
       langAria: 'Language',
       stepOf: function(i, n){ return 'Step ' + (i + 1) + ' / ' + n; },
-      selectAria: function(name, badge){ return name + ', ' + badge + ', open timer'; }
+      selectAria: function(name, badge){ return name + ', ' + badge + ', open timer'; },
+      starLabel: 'Stars',
+      starPlus: 'Star sticker +1!',
+      starTotalLabel: 'Total',
+      starUnit: ' stars',
+      lullabyLink: 'Go to lullabies',
+      durLabel: 'Time',
+      dur5: '5 min',
+      dur3: '3 min',
+      durAria: 'Choose timer length'
     }
   };
 
   const STORE_LANG = 'routineTimer.lang';
   const STORE_SOUND = 'routineTimer.sound';
+  const STORE_STARS = 'routineTimer.stars';
 
   /* ================= DOM ================= */
   const $ = function(id){ return document.getElementById(id); };
@@ -846,6 +1143,14 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
   const btnMainIco = $('btnMainIco');
   const btnMainLabel = $('btnMainLabel');
   const confettiEl = $('confetti');
+  const selectStarChip = $('selectStarChip');
+  const starCount = $('starCount');
+  const starReward = $('starReward');
+  const starTotal = $('starTotal');
+  const btnLullaby = $('btnLullaby');
+  const durToggle = $('durToggle');
+  const durBtns = document.querySelectorAll('.dur-btn');
+  const starBurst = $('starBurst');
 
   /* ================= 상태 ================= */
   const state = {
@@ -856,6 +1161,8 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
     status: 'idle',       // idle | running | paused | done
     total: ROUTINES.brush.total,
     remaining: ROUTINES.brush.total,
+    duration: 300,        // wrapup처럼 durations가 있는 루틴의 선택 시간(초)
+    stars: 0,             // 모은 별 스티커 수 (localStorage 저장)
     stepIndex: 0,
     endAt: 0,
     timerId: 0,
@@ -873,7 +1180,8 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
   function UI_(){ return UI[state.lang]; }
   function def(){ return ROUTINES[state.routine]; }
   function text(){ return def()[state.lang]; }
-  function stepSec(){ return def().total / def().ko.steps.length; }
+  function routineTotal(){ return def().durations ? state.duration : def().total; }
+  function stepSec(){ return state.total / def().ko.steps.length; }
   function fmt(sec){
     sec = Math.max(0, Math.round(sec));
     const m = Math.floor(sec / 60);
@@ -1088,7 +1396,7 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
   const VOICE_DELAY_STEP = 380;    // 단계 차임벨 뒤 안내
   const VOICE_DELAY_DONE = 520;    // 완료 팡파르 뒤 마무리 안내
   const VOICE_DELAY_MID = 0;       // 중간 응원은 큐 시각에 바로
-  const BGM_IDS = { brush: 'bgmBrush', tidy: 'bgmTidy', wash: 'bgmWash' };
+  const BGM_IDS = { brush: 'bgmBrush', tidy: 'bgmTidy', wash: 'bgmWash', ready: 'bgmReady', bedtime: 'bgmBedtime', wrapup: 'bgmTidy' };
   const bgm = {};
   const voicePool = {};
   const primeState = { bgm: {}, voice: {} };
@@ -1431,6 +1739,55 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
     confettiTimer = setTimeout(stopConfetti, 4200);
   }
 
+  /* ================= 별 스티커 보상 ================= */
+  function loadStars(){
+    try{ const v = parseInt(localStorage.getItem(STORE_STARS), 10); if (isFinite(v) && v >= 0) state.stars = Math.min(v, 9999); }catch(e){}
+  }
+  function saveStars(){
+    try{ localStorage.setItem(STORE_STARS, String(state.stars)); }catch(e){}
+  }
+  function renderStars(){
+    if (starCount) starCount.textContent = String(state.stars);
+    app.dataset.stars = String(state.stars);
+  }
+  function grantStar(){
+    state.stars = Math.min(9999, state.stars + 1);
+    saveStars();
+    renderStars();
+    if (starTotal) starTotal.textContent = String(state.stars);
+    if (selectStarChip){
+      selectStarChip.classList.remove('is-pop');
+      void selectStarChip.offsetWidth;
+      selectStarChip.classList.add('is-pop');
+    }
+    app.dataset.starEarned = '1';
+  }
+  function stopStarBurst(){
+    if (starBurst) starBurst.innerHTML = '';
+  }
+  function launchStarBurst(){
+    stopStarBurst();
+    if (!starBurst) return;
+    try{
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    }catch(e){}
+    const icons = ['⭐', '✨', '🌟', '⭐', '✨', '💫', '⭐', '✨', '🌟', '⭐'];
+    for (let i = 0; i < icons.length; i++){
+      const s = document.createElement('span');
+      const ang = (Math.PI * 2 * i) / icons.length + (Math.random() * 0.5 - 0.25);
+      const dist = 92 + Math.random() * 70;
+      s.textContent = icons[i];
+      s.style.setProperty('--dx', Math.round(Math.cos(ang) * dist * 1.15) + 'px');
+      s.style.setProperty('--dy', Math.round(Math.sin(ang) * dist * 0.82 - 24) + 'px');
+      s.style.setProperty('--sz', (16 + Math.round(Math.random() * 12)) + 'px');
+      s.style.setProperty('--rot', Math.round(Math.random() * 360 - 180) + 'deg');
+      s.style.setProperty('--dur', (1.25 + Math.random() * 0.75).toFixed(2) + 's');
+      s.style.setProperty('--delay', (Math.random() * 0.28).toFixed(2) + 's');
+      starBurst.appendChild(s);
+    }
+    setTimeout(stopStarBurst, 3000);
+  }
+
   /* ================= 렌더 ================= */
   function renderSelect(){
     const u = UI_();
@@ -1439,11 +1796,12 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
       const key = btn.dataset.routine;
       const R = ROUTINES[key];
       const T = R[state.lang];
+      const badgeTxt = (R.durations && state.duration === 180 && T.badge3) ? T.badge3 : T.badge;
       btn.querySelector('.rc-emoji').textContent = R.emoji;
       btn.querySelector('.rc-name-text').textContent = T.name;
-      btn.querySelector('.rc-badge').textContent = T.badge;
+      btn.querySelector('.rc-badge').textContent = badgeTxt;
       btn.querySelector('.rc-hint').textContent = T.hint;
-      btn.setAttribute('aria-label', u.selectAria(R.emoji + ' ' + T.name, T.badge));
+      btn.setAttribute('aria-label', u.selectAria(R.emoji + ' ' + T.name, badgeTxt));
     }
   }
 
@@ -1504,6 +1862,30 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
     }
     renderDots();
     renderClock();
+    // 완료 화면 전용: 별 스티커 보상 + 잠자리 루틴의 자장가 링크
+    const isDone = state.status === 'done';
+    if (starReward) starReward.hidden = !isDone;
+    if (isDone && starTotal) starTotal.textContent = String(state.stars);
+    if (btnLullaby){
+      const showLink = isDone && state.routine === 'bedtime';
+      btnLullaby.hidden = !showLink;
+      if (showLink) btnLullaby.setAttribute('aria-label', u.lullabyLink);
+    }
+    if (durToggle){
+      const hasDur = !!R.durations;
+      durToggle.hidden = !hasDur;
+      if (hasDur){
+        const locked = state.status === 'running' || state.status === 'paused';
+        durToggle.classList.toggle('is-locked', locked);
+        durToggle.setAttribute('aria-label', u.durAria);
+        for (let i = 0; i < durBtns.length; i++){
+          const on = parseInt(durBtns[i].dataset.sec, 10) === state.duration;
+          durBtns[i].classList.toggle('is-active', on);
+          durBtns[i].setAttribute('aria-pressed', String(on));
+          durBtns[i].disabled = locked;
+        }
+      }
+    }
   }
 
   function updateButtons(){
@@ -1591,16 +1973,20 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
     stopVoice(false);
     stopBgm();
     state.status = 'idle';
-    state.total = def().total;
+    state.total = routineTotal();
     state.remaining = state.total;
     state.stepIndex = 0;
     state.lastTickSec = null;
     state.midFired = {};
     setDuckMarker(false);
     app.dataset.status = 'idle';
+    app.dataset.starEarned = '0';
     gauge.classList.remove('is-celebrating');
     releaseWake();
     stopConfetti();
+    stopStarBurst();
+    if (starReward) starReward.hidden = true;
+    if (btnLullaby) btnLullaby.hidden = true;
   }
 
   function goSelect(){
@@ -1634,7 +2020,7 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
   function beginRun(fromIdle){
     const R = def();
     if (fromIdle){
-      state.total = R.total;
+      state.total = routineTotal();
       state.remaining = state.total;
       state.stepIndex = 0;
       state.lastTickSec = null;
@@ -1709,12 +2095,14 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
     stopVoice(false);                                              // 진행 중이던 단계 안내 정지
     stopBgm();                                                     // 완료 시 BGM 즉시 정지
     releaseWake();
+    grantStar();                                                   // 별 스티커 +1 적립·저장
     renderTimerUI();
     updateButtons();
     gauge.classList.add('is-celebrating');
     playFanfare();
     scheduleVoice(doneVoiceClip(), VOICE_DELAY_DONE);              // 완료 축하 목소리 안내
     launchConfetti();
+    launchStarBurst();
   }
 
   function tick(){
@@ -1819,6 +2207,24 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
       }
     });
   }
+  for (let i = 0; i < durBtns.length; i++){
+    durBtns[i].addEventListener('click', function(){
+      const R = ROUTINES[state.routine];
+      if (!R || !R.durations) return;
+      if (state.status !== 'idle' && state.status !== 'done') return;
+      const sec = parseInt(this.dataset.sec, 10);
+      if (!isFinite(sec) || sec === state.duration) return;
+      state.duration = sec;
+      if (state.status === 'done') resetState();
+      state.total = routineTotal();
+      state.remaining = state.total;
+      state.stepIndex = 0;
+      state.lastTickSec = null;
+      state.midFired = {};
+      renderTimerUI();
+      updateButtons();
+    });
+  }
   document.addEventListener('visibilitychange', function(){
     if (!document.hidden && state.status === 'running') tick();
   });
@@ -1839,8 +2245,11 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
       const s = localStorage.getItem(STORE_SOUND);
       if (s === '0') state.sound = false;
     }catch(e){}
+    loadStars();
+    app.dataset.starEarned = '0';
     setSound(state.sound, false, true);
     setLang(state.lang, true);
+    renderStars();
     goSelect();
   })();
 })();
