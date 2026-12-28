@@ -1,4 +1,7 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.39)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.40)
+ *  · v3.2.40: 🌛 자장가 5곡 시리즈 — lullabyInst.tracks에 4번 「숲속 반딧불이 기타 자장가」·5번 「별빛 하프와 밤바다 파도」 추가
+ *    (곡별 title·audio·duration·cover·alt·mood·desc·6악장 movements). hubSub ko '5곡 · 각 30분' / en '5 tracks · 30 min each',
+ *    i18n lullaby.kicker·tracksLabel·tracksAria를 5곡에 맞게 갱신. 기존 곡 3곡·40편·lists·stories·danceClips·다른 코너 불변
  *  · v3.2.39: 허브에 `생활 루틴 타이머` / `Routine Timer` 카드 추가 — i18n hub.routinetimer.title·sub·aria(ko/en) 키만 추가(6가지 생활 루틴, 카드 클릭 → routine-timer/). version 문자열만 3.2.39로 갱신, 기존 40편·lists·stories·danceClips·playroom·teacher·corners·lullabyInst 불변
  *  · v3.2.38: 🌛 자장가 3곡 — 최상위 lullabyInst.tracks에 「달빛 자장가」·「구름 요람 오르골」·「포근한 밤의 피아노」
  *    (곡별 title·audio·duration·cover·alt·mood·desc·6악장 movements) 추가, corners.lullabyInst.hubSub을 '3곡 · 각 30분'으로,
@@ -62,7 +65,7 @@
  */
 window.KIDS_DATA =
 {
-  "version": "3.2.39",
+  "version": "3.2.40",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -182,8 +185,8 @@ window.KIDS_DATA =
       },
       "theme": "theme-night",
       "hubSub": {
-        "ko": "3곡 · 각 30분",
-        "en": "3 tracks · 30 min each"
+        "ko": "5곡 · 각 30분",
+        "en": "5 tracks · 30 min each"
       },
       "kind": "lullabyInst"
     }
@@ -11036,6 +11039,42 @@ window.KIDS_DATA =
           { "t": 1208, "time": "20:08", "title": { "ko": "깊은 밤 현악", "en": "Deep Night Strings" } },
           { "t": 1510, "time": "25:10", "title": { "ko": "새벽 꿈", "en": "Dawn Dream" } }
         ]
+      },
+      {
+        "id": "fireflyGuitar",
+        "title": { "ko": "숲속 반딧불이 기타 자장가", "en": "Firefly Guitar Lullaby" },
+        "audio": "audio/lullaby_firefly_guitar_30min.mp3",
+        "duration": 1820,
+        "cover": "assets/card_lullaby30_firefly.webp",
+        "alt": { "ko": "반딧불이 노랗게 반짝이는 밤 숲과 개울가", "en": "A teal night forest around a stream with warm glowing fireflies" },
+        "mood": { "ko": "통기타 · 플루트 · 글로켄슈필", "en": "Acoustic guitar · flute · glockenspiel" },
+        "desc": { "ko": "반딧불이 반짝이는 숲속에서 흐르는 30분 연주곡이에요. 가사 없이 통기타와 플루트, 글로켄슈필이 잔잔하게 이어져요. 아이가 잠들 때 틀어 주세요.", "en": "A 30-minute instrumental lullaby that drifts through a forest glowing with fireflies. With no lyrics, acoustic guitar, flute, and glockenspiel flow gently. Press play at bedtime." },
+        "movements": [
+          { "t": 0, "time": "0:00", "title": { "ko": "숲속 저녁", "en": "Forest Evening" } },
+          { "t": 301, "time": "5:01", "title": { "ko": "반딧불 산책", "en": "Firefly Stroll" } },
+          { "t": 603, "time": "10:03", "title": { "ko": "시냇가 기타", "en": "Creekside Guitar" } },
+          { "t": 904, "time": "15:04", "title": { "ko": "달빛 속삭임", "en": "Moonlight Whisper" } },
+          { "t": 1206, "time": "20:06", "title": { "ko": "깊은 숲 요람", "en": "Deep Forest Cradle" } },
+          { "t": 1507, "time": "25:07", "title": { "ko": "새벽 반딧불", "en": "Dawn Fireflies" } }
+        ]
+      },
+      {
+        "id": "starlightHarpWaves",
+        "title": { "ko": "별빛 하프와 밤바다 파도", "en": "Starlight Harp and Night Sea Waves" },
+        "audio": "audio/lullaby_starlight_harp_waves_30min.mp3",
+        "duration": 1819,
+        "cover": "assets/card_lullaby30_starlight.webp",
+        "alt": { "ko": "별이 총총한 밤하늘 아래 별빛이 물결에 비치는 고요한 밤바다", "en": "A calm night sea reflecting starlight under a starry sky" },
+        "mood": { "ko": "하프 · 셀레스타 · 첼로 · 파도 소리", "en": "Harp · celesta · cello · ocean waves" },
+        "desc": { "ko": "별빛이 내리는 밤바다와 잔잔한 파도 소리를 담은 30분 연주곡이에요. 가사 없이 하프와 셀레스타, 첼로가 파도와 어우러져요. 아이가 잠들 때 틀어 주세요.", "en": "A 30-minute instrumental lullaby of a starlit night sea and gentle waves. With no lyrics, harp, celesta, and cello blend with the soft ocean waves. Press play at bedtime." },
+        "movements": [
+          { "t": 0, "time": "0:00", "title": { "ko": "별빛 하프", "en": "Starlight Harp" } },
+          { "t": 301, "time": "5:01", "title": { "ko": "파도 소리", "en": "Sound of the Waves" } },
+          { "t": 603, "time": "10:03", "title": { "ko": "별 내리는 바다", "en": "Star-Falling Sea" } },
+          { "t": 904, "time": "15:04", "title": { "ko": "셀레스타 별빛", "en": "Celesta Starlight" } },
+          { "t": 1205, "time": "20:05", "title": { "ko": "고요한 밤바다", "en": "Quiet Night Sea" } },
+          { "t": 1507, "time": "25:07", "title": { "ko": "새벽의 파도", "en": "Dawn Waves" } }
+        ]
       }
     ]
   },
@@ -11074,7 +11113,7 @@ window.KIDS_DATA =
       "hub.lullaby.title": "꿈나라 동요",
       "hub.lullaby.sub": "10곡 포근한 자장가",
       "hub.lullabyInst.title": "자장가",
-      "hub.lullabyInst.sub": "3곡 · 각 30분",
+      "hub.lullabyInst.sub": "5곡 · 각 30분",
       "hub.lullabyInst.badge": "30분",
       "hub.playroom.title": "놀이방",
       "hub.playroom.sub": "4가지 신나는 놀이",
@@ -11229,9 +11268,9 @@ window.KIDS_DATA =
       "lull.showAria": "가사에 맞춘 그림 장면 보기",
       "lull.onToast": "🌙 가사에 맞춰 그림 장면을 보여 줘요!",
       "lullaby.aria": "자장가 — {title}",
-      "lullaby.kicker": "가사 없는 30분 연주곡 3곡",
-      "lullaby.tracksLabel": "3곡 · 골라서 들어요",
-      "lullaby.tracksAria": "자장가 3곡 선택",
+      "lullaby.kicker": "가사 없는 30분 연주곡 5곡",
+      "lullaby.tracksLabel": "5곡 · 골라서 들어요",
+      "lullaby.tracksAria": "자장가 5곡 선택",
       "lullaby.trackAria": "{title} — {mood}",
       "lullaby.playAria": "「{title}」 재생",
       "lullaby.pauseAria": "「{title}」 일시정지",
@@ -11285,7 +11324,7 @@ window.KIDS_DATA =
       "hub.lullaby.title": "Dreamland Songs",
       "hub.lullaby.sub": "10 cozy lullabies",
       "hub.lullabyInst.title": "Lullaby",
-      "hub.lullabyInst.sub": "3 tracks · 30 min each",
+      "hub.lullabyInst.sub": "5 tracks · 30 min each",
       "hub.lullabyInst.badge": "30 min",
       "hub.playroom.title": "Playroom",
       "hub.playroom.sub": "4 fun play corners",
@@ -11440,9 +11479,9 @@ window.KIDS_DATA =
       "lull.showAria": "Show the picture scenes that follow the lyrics",
       "lull.onToast": "🌙 Showing the picture scenes along with the lyrics!",
       "lullaby.aria": "Lullaby — {title}",
-      "lullaby.kicker": "3 instrumental lullabies · 30 min",
-      "lullaby.tracksLabel": "3 tracks · pick one",
-      "lullaby.tracksAria": "Choose one of 3 lullabies",
+      "lullaby.kicker": "5 instrumental lullabies · 30 min",
+      "lullaby.tracksLabel": "5 tracks · pick one",
+      "lullaby.tracksAria": "Choose one of 5 lullabies",
       "lullaby.trackAria": "{title} — {mood}",
       "lullaby.playAria": "Play {title}",
       "lullaby.pauseAria": "Pause {title}",

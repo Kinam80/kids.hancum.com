@@ -4030,3 +4030,47 @@ a.corner-card{ text-decoration:none; color:#fff; }
   .lt-now{ width:20px; height:20px; font-size:10px; left:4px; top:4px; }
   .lt-name{ min-height:30px; padding:2px 3px 4px; font-size:10.5px; }
 }
+
+/* =========================================================
+   v3.2.40 — 🌛 자장가 5곡 선택 카드 (3 + 2 가운데 정렬)
+   · 3곡 시절 grid(3열)를 flex-wrap으로 바꿔 4·5번째 카드가 가운데로 온다
+   · 카드 폭은 기존 3열과 동일: (100% - 2×gap) / 3
+   ========================================================= */
+.lullaby-tracks{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+}
+.lullaby-track{ flex:0 1 calc((100% - 16px) / 3); min-width:0; }
+/* 5곡 카드 2줄(3+2)이 390×844 한 화면에 들어오도록 세로 여백만 살짝 압축 (터치 높이 ≥40px 유지) */
+.lullaby-stage{ gap:clamp(5px, 1.0vh, 10px); }
+.lullaby-playbtn{ width:60px; height:60px; font-size:24px; }
+.lullaby-toggle{ min-height:40px; }
+.lullaby-timer{ padding:6px 10px 8px; }
+.lullaby-timer-head{ margin-bottom:4px; }
+.lullaby-chip{ min-height:40px; }
+.lullaby-moves-label{ margin-bottom:4px; }
+.lullaby-move{ min-height:44px; padding:5px 8px; }
+.lullaby-desc{ line-height:1.45; }
+@media (min-width:761px){
+  .lullaby-stage{ row-gap:6px; }
+  .lullaby-move{ min-height:42px; }
+}
+@media (max-width:760px){
+  .lullaby-tracks{ gap:6px; }
+  .lullaby-track{ flex-basis:calc((100% - 12px) / 3); }
+  .lullaby-stage{ gap:4px; }
+  .lullaby-player{ padding:8px 10px; gap:8px; }
+  .lullaby-playbtn{ width:54px; height:54px; font-size:22px; }
+  .lullaby-progress-wrap{ gap:4px; }
+  .lullaby-toggle{ min-height:40px; }
+  .lullaby-chip{ min-height:38px; }
+  .lullaby-timer{ padding:5px 10px 6px; }
+  .lullaby-timer-head{ min-height:18px; }
+  .lullaby-move{ min-height:42px; padding:4px 7px; }
+  .lullaby-moves{ gap:5px; }
+  .lullaby-moves-label{ margin-bottom:3px; }
+  .lullaby-desc{ font-size:10.5px; line-height:1.35; }
+  .lt-name{ min-height:28px; }
+}

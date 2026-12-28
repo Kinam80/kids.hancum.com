@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 앱 동작 v3.2.39
+/* 우리들의 어린이집 — 앱 동작 v3.2.40
+ *  · v3.2.40: 🌛 자장가 5곡 시리즈 — 「숲속 반딧불이 기타 자장가」·「별빛 하프와 밤바다 파도」 추가(v2 볼륨업 +20% 음원). 3곡 시절 코드는 그대로 두고 데이터(lullabyInst.tracks 5곡)만 늘어 카드·전환·타이머가 자동 적용. 기존 40편·KidsPlayer 불변
  *  · v3.2.39: 허브 대문에 `생활 루틴 타이머` / `Routine Timer` 카드(#cardRoutineTimer → /routine-timer/) 정식 등록 — 카드 aria를 i18n(hub.routinetimer.aria)으로 ko/en 전환, 카드 클릭 시 대문 언어를 routineTimer.lang으로 넘겨 EN 대문에서는 루틴 타이머도 EN으로 열림, 캐시버스터만 갱신. 기존 코너·40편·율동·자장가·KidsPlayer 로직 불변
  *  · v3.2.38: 🌛 자장가 3곡 선택/전환 플레이어 — 「달빛 자장가」·「구름 요람 오르골」·「포근한 밤의 피아노」 선택 카드(#lullabyTracks), 곡마다 제목·분위기·설명·6악장 타임라인·커버, 고른 곡 localStorage(kids.v3.lullabyTrack) 기억, 재생 중 전환 시 새 곡 이어서 재생. 재생/시킹/반복/취침 타이머/20초 페이드아웃 그대로, 기존 40편·KidsPlayer 불변
  *  · v3.2.37: 🌛 자장가(가사 없는 30분 연주곡 「달빛 자장가」) 전용 플레이어 추가 — 허브 자장가 카드(lullabyInst)는 목록 없이 전용 화면(view-lullaby)으로 이동, 전용 <audio id="instAudio">로 재생/일시정지·시킹 진행 바·반복 재생(audio.loop)·취침 타이머(끄기/10/20/30분 · 마지막 20초 페이드아웃)·6악장 바로가기. 기존 KidsPlayer·40편 로직·가사·음원 불변
@@ -604,7 +605,7 @@
   var introLine1 = $('#introLine1');
   var introLine2 = $('#introLine2');
   var autoHubTimer = null, fallbackTimer = null, line2Timer = null;
-  var TEACHER_QV = '?v=3.2.39';          // v3.2.11 립싱크 영상 캐시버스팅
+  var TEACHER_QV = '?v=3.2.40';          // v3.2.11 립싱크 영상 캐시버스팅
   var teacherClock = (audioHello && teacherVideo) ? new SyncClock(teacherVideo, audioHello, 'exact') : null;
   var teacherWarm = null;                 // 반대 언어 영상 미리 받기용 숨은 엘리먼트
 
@@ -1350,7 +1351,7 @@
    * (= 같은 JS 실행, 같은 프레임)에 율동 클립과 율동 포인트를 함께 바꾼다.
    * → 가사 하이라이트 ↔ 율동 전환 오차 0.00초.
    */
-  var DANCE_QV = '?v=3.2.39';
+  var DANCE_QV = '?v=3.2.40';
   var danceVideo = $('#danceVideo');
   var danceClock = (danceVideo && P.audioEl) ? new SyncClock(danceVideo, P.audioEl, 'follow') : null;
   var danceToggle = $('#danceToggle');
@@ -2601,7 +2602,7 @@
      ========================================================= */
   var instAudio = $('#instAudio');
   var INST_FADE_SEC = 20;
-  var INST_QV = '?v=3.2.39';
+  var INST_QV = '?v=3.2.40';
   var LULLABY_TRACKS = (D.lullabyInst && D.lullabyInst.tracks) || [];
   var inst = {
     track: Math.max(0, Math.min(LULLABY_TRACKS.length - 1, parseInt(lsGet('kids.v3.lullabyTrack', '0'), 10) || 0)),
