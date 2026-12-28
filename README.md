@@ -5,10 +5,10 @@
 상황별 동화와 노래를 한글·영어로 골라 보는 **초경량 정적 웹 놀이터**입니다.
 정적 HTML/CSS/JS만 사용하며, 선생님 인사는 수채화 인사 영상(무음·720×960·KO/EN 전용 립싱크 `assets/teacher_hello_ko.mp4`·`assets/teacher_hello_en.mp4`)으로 동작합니다.
 
-## 화면 흐름 (v3.2.38)
+## 화면 흐름 (v3.2.39)
 1. **대문** — 파스텔 어린이집 나무문 + `🚪 똑똑, 문 열기` 버튼 (문이 좌우로 열림)
 2. **선생님 인사** — 손 흔들기 영상 + **음성 RMS 엔벨로프에 1:1로 잠긴 입 모양**(조용하면 다문 미소, 말소리 피크면 크게 벌림) + `audio/teacher_hello.mp3` 나레이션(SyncClock 60ms 잠금) + 말풍선 페이드인 후 자동으로 허브로 이동
-3. **허브** — 4대 놀이 코너 카드(각 `10개`/`10곡`) + 하단 넓은 카드 두 장(**`🌛 자장가`** · **`🎪 놀이방`**)
+3. **허브** — 4대 놀이 코너 카드(각 `10개`/`10곡`) + 하단 넓은 카드 세 장(**`🌛 자장가`** · **`⏱️ 생활 루틴 타이머`** · **`🎪 놀이방`**) — 데스크톱 3열, 모바일은 자장가·생활 루틴 타이머 한 줄 + 놀이방 전체 폭
 4. **상황별 목록** — 코너 카드를 누르면 10개 항목을 고르는 카드 목록
 5. **안전동화 (플립북)** — 컷 그림 + 자막 + 컷별 낭독 동기화 + 안전 약속 + `◀ 이전 동화 / 1/10 / 다음 동화 ▶` + 도구(재생 모드·슬립·키즈 락)
 6. **안전동요 · 신나는 동요 · 꿈나라 동요 (공용 플레이어)** — 표지(또는 가사에 맞춘 **율동 영상** / 꿈나라 동요는 **그림 장면 컷**·`같이 율동해요` 말풍선 없음) + 가사 하이라이트/줄 탭 점프 + 재생 바 + 이전/다음 곡 + 도구
@@ -18,6 +18,25 @@
    - ⭐ **칭찬 스티커판**: 동화·동요 완청, OX 퀴즈 정답 시 도장 적립(localStorage 영구 저장). 도장 그리드 + 받은 내역 + 초기화(2단계 확인)
    - 👏 **리듬·박수 놀이**: 짝짝짝 박수·북·탬버린 패드, 7음 실로폰 건반, 손유희 챈트 2종(`머리 어깨 무릎 발`, `곰 세 마리`) 자동 재생/박자 탭 + 바운스 피드백 (Web Audio 합성)
 8. **🌛 자장가 (가사 없는 30분 연주곡 3곡 선택/전환 플레이어)** — 「달빛 자장가」·「구름 요람 오르골」·「포근한 밤의 피아노」(각 30분) 전용 화면. 밤하늘·달·구름 배경, 3곡 선택 카드(곡별 썸네일·제목), 큰 재생/일시정지 · 진행 바(시킹) · `00:00 / 30:22` · 반복 재생 · 취침 타이머(끄기/10/20/30분 · 서서히 페이드아웃) · 6악장 바로가기. 가사·율동 문구 없음
+
+9. **⏱️ 생활 루틴 타이머 (`/routine-timer/`)** — 대문 허브 카드에서 들어가는 6가지 생활 루틴 타이머(양치하기·등원·외출 준비·손 씻기·**영상·놀이 끄기 예고**·장난감 정리·잠자리 마무리). 루틴별 배경음악·다정한 음성 안내·별 스티커·잠자리 완료 `🌙 자장가 들으러 가기` 링크. 검색 노출(index, follow) · sitemap 등록
+
+## v3.2.39 변경 — ⏱️ 생활 루틴 타이머 문구 수정 + 대문 정식 등록 (2026-12-28)
+- 불보라님 승인 2건을 한 번에 반영했습니다: ① `⏰ 놀이·영상 마무리 예고` → **`📺 영상·놀이 끄기 예고`**로 이름 변경(장난감 정리와 역할 구분) ② **`생활 루틴 타이머`를 kids.hancum.com 대문 정식 메뉴로 등록**.
+- **`routine-timer/index.html`**: `wrapup` 카드·타이머 화면 제목 KO **`📺 영상·놀이 끄기 예고`**(이모지 📺) · EN **`Screen & Play Stop Timer`** · 1단계 팁 `천천히, 지금 보는 영상이나 놀이를 한 번만 더 하고 끌 준비를 해요` / EN `Slowly finish the video or play with one last turn`(부제·힌트·2·3단계·완료 문구는 그대로). **`체험판`/`Sample` 배지 제거**(span·CSS `.brand-tag`·i18n tag 키 삭제). `<meta name="robots">` **`noindex, nofollow` → `index, follow`** · meta description에서 `체험판` 빼고 새 이름·음성·배경음악 소개로 갱신. wrapup 제목만 좁은 화면 한 줄용 clamp 조정(KO 390px 14.2px / EN 13.1px, 360px KO 13.2px / EN 11.75px) — 줄 1·이모지 중심 일치·넘침 0. 6종 순서(brush→ready→wash→wrapup→tidy→bedtime)·음원 **147개 MP3**·별 스티커·완료 `🌙 자장가 들으러 가기` 링크·강제 다크 방어는 그대로.
+- **대문(`index.html`·`css/style.css`·`js/app.js`·`js/data.js`)**: 허브 넓은 카드 줄에 **`⏱️ 생활 루틴 타이머` / `⏱️ Routine Timer`** 카드(`#cardRoutineTimer`, `<a href="routine-timer/">`, 배지 `6`, 부제 `6가지 생활 루틴` / `6 daily routines`, aria `생활 루틴 타이머, 6가지 루틴` / `Routine Timer, 6 daily routines`)를 자장가와 놀이방 사이에 추가. 데스크톱 1280×800은 넓은 카드 3열(376×96씩), 모바일 390×844는 **자장가·생활 루틴 타이머가 한 줄(178×84씩) + 놀이방 전체 폭**이라 기존과 같은 높이로 한 화면(844/844)에 딱 들어갑니다. 카드 그림은 새 AI 없이 **직접 그린 SVG `assets/card_routinetimer.svg`**(800×400, 파스텔 배경 + 루틴 타이머 앱 아이콘과 같은 알람 타이머 시계 + 반짝이, 유료 AI 0·글자 0). i18n `hub.routinetimer.title`·`sub`·`aria` ko/en 3키씩 추가, 카드 클릭 시 대문 언어를 `routineTimer.lang`으로 넘겨 **EN 대문에서 들어가면 루틴 타이머도 EN으로 열립니다**. `meta description`·`keywords`·`og:description`에 생활 루틴 타이머 추가. `sitemap.xml`에 `https://kids.hancum.com/routine-timer/`(lastmod 2026-12-28) 추가.
+- 버전: `version.json`(3.2.39, 2026-12-28), `index.html`(v3.2.39 4곳·`?v=3.2.39` 8곳), `js/app.js`(헤더 주석·`TEACHER_QV`·`DANCE_QV`·`INST_QV`·cardRoutineTimer aria·언어 전달), `js/data.js`(version·i18n 6키), `css/style.css`, `docs/SYNC_SPEC.md`, `templates/sync-template.json`, `scripts/check_sync.py`, `scripts/build_teacher_lipsync.py`, `README.md`.
+- 사전 검사(`python3 scripts/check_sync.py`): **RESULT: PASS** — FAIL 0 · 곡 30/30 · 율동 있는 곡 18곡 · 클립 120종 · 동화 10/10 · WARN 4(레거시 null 그대로) → `work/routine_timer_v3239/check_sync_local.json`.
+- 라이브 검증(390×844 모바일 Playwright, `https://kids.hancum.com/`, v3.2.39 반영 65.7초 · md5 9종(index.html·version.json·js/app.js·js/data.js·js/player.js·css/style.css·sitemap.xml·routine-timer/index.html·assets/card_routinetimer.svg) 라이브=로컬 일치 · **86/86 PASS** → `work/routine_timer_v3239/report_live.json`; 로컬 72/72 PASS → `report_local.json`):
+  - KO·EN 홈: `v3.2.39` · 허브 카드 7장(4대 코너 + `🌛 자장가` + `⏱️ 생활 루틴 타이머`/`⏱️ Routine Timer` + `🎪 놀이방`) · 카드 겹침 0 · 390×844 한 화면(844/844, 가로 스크롤 0) · 카드 그림 로드 · 데스크톱 1280×800 넓은 카드 3장 한 줄(800/800).
+  - **실제 클릭 → `/routine-timer/` 진입**(KO·EN 모두): `⏱️ 생활 루틴 타이머 — 우리들의 어린이집` / `Daily Routine Timer` 화면 · EN 대문에서 진입 시 EN으로 열림.
+  - 루틴 타이머 KO·EN: `robots index, follow` · `체험판`/`Sample`/`.brand-tag` 0 · 카드 6종 순서·2열×3행 유지 · `📺 영상·놀이 끄기 예고`/`📺 Screen & Play Stop Timer` 한 줄(줄 1·이모지 중심 차 0px·카드 안·넘침 0) · 다른 5종 제목·부제 그대로 · 390×844 한 화면(844/844).
+  - wrapup 타이머 화면: 제목 `📺 영상·놀이 끄기 예고`(KO)·`📺 Screen & Play Stop Timer`(EN) 겹침 0 · 1단계 `마지막 한 번!`/`One last time!` · 시간 토글 5분/3분(3분 선택 → 카드 배지 `3분 · 3단계`) · 시작 → 실행·카운트다운·`bgm_tidy` 재생(덕킹 0.22)·`wrapup_ko_1.mp3` 음성 재생 · 일시정지 → 계속하기.
+  - 잠자리 완료(시간 가속): 별 스티커 +1(`localStorage routineTimer.stars=1`) · `🌙 자장가 들으러 가기` 링크(`https://kids.hancum.com/`) 노출.
+  - 강제 다크(`color_scheme=dark` + `forced_colors=active`): 루틴 선택·wrapup 화면 모두 `color-scheme: light only`·배경 `rgb(255,243,226)`·카드 `rgb(255,255,255)` 유지.
+  - 기존 코너 회귀(KO·EN): 안전동화 10편 목록 · 신나는 동요 10곡 목록 · 자장가 3곡 플레이어 · 놀이방 4코너 · 동화 10·곡 30·율동 18곡·클립 120·자장가 3곡 데이터 불변 · i18n 추가 키 `hub.routinetimer.*` ko/en 3개씩만 · 콘솔/페이지/HTTP 에러 0 · 루틴 타이머 외부 요청 0 · 음원 MP3 147개 집계 md5 그대로.
+  - 스크린샷: `work/routine_timer_v3239/01_live_hub_home_ko.png` · `02_live_hub_home_en.png` · `03_live_routine_timer_ko.png` (로컬 보조: `work/routine_timer_v3239/shots/`).
+- 폰 실기 청취·화면 확인은 불보라님 확인 전입니다.
 
 ## v3.2.38 변경 — 🌛 자장가 3곡 (「구름 요람 오르골」·「포근한 밤의 피아노」 추가 + 3곡 선택/전환 플레이어)
 - 불보라님 요청(2026-12-28): 오전에 완성해 둔 가사 없는 30분 연주곡 2곡을 기존 **`자장가` / `Lullaby`** 코너에 추가했습니다. 음원은 재생성 없이 원본 그대로 복사했습니다.
