@@ -142,6 +142,21 @@ img{
   max-width:760px;
   margin:0 auto;
 }
+.copyright-foot .privacy-link{
+  margin-top:2px;
+  pointer-events:auto;
+  font-size:clamp(10px, 1.05vw, 12px);
+}
+.copyright-foot .privacy-link a{
+  display:inline-block;
+  padding:3px 6px;
+  color:inherit;
+  text-decoration:underline;
+  text-underline-offset:2px;
+  border-radius:6px;
+}
+.copyright-foot .privacy-link a:hover,
+.copyright-foot .privacy-link a:focus-visible{ color:#C9654D; }
 .view-intro .copyright-foot,
 .view-hub .copyright-foot,
 .view-list .copyright-foot,
