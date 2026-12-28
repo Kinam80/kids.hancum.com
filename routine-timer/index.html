@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <meta name="color-scheme" content="light only">
 <meta name="supported-color-schemes" content="light">
 <meta name="theme-color" content="#FFE9D2">
 <title>⏱️ 생활 루틴 타이머 — 우리들의 어린이집</title>
-<meta name="description" content="양치하기·장난감 정리·손 씻기·등원·외출 준비·잠자리 마무리·놀이·영상 마무리 예고까지 6가지 생활 루틴 타이머 체험판.">
+<meta name="description" content="양치하기·등원·외출 준비·손 씻기·영상·놀이 끄기 예고·장난감 정리·잠자리 마무리까지 6가지 생활 루틴 타이머. 단계마다 다정한 목소리와 신나는 배경음악으로 아이 스스로 할 수 있게 도와줘요.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%8F%B1%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <style>
 :root, html, body {
@@ -112,12 +112,6 @@ svg{ display:block; }
   white-space:nowrap;
 }
 .brand-ico{ font-size:18px; line-height:1; }
-.brand-tag{
-  display:inline-flex; align-items:center;
-  padding:2px 7px; border-radius:999px;
-  background:#FFE9D2; color:#C9871B;
-  font-size:10px; font-weight:900; letter-spacing:0;
-}
 .top-actions{ display:flex; align-items:center; gap:7px; flex:none; }
 .sound-btn{
   width:38px; height:38px; border-radius:999px;
@@ -226,9 +220,12 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
   min-height:34px;
 }
 .rc-name-text{ flex:none; white-space:nowrap; }
-/* 가장 긴 제목(⏰ 놀이·영상 마무리 예고 / Play & Screen Wrap-up)만 좁은 화면에서도 이모지와 한 줄에 들어가도록 미세 조정 */
+/* 가장 긴 제목(📺 영상·놀이 끄기 예고 / Screen & Play Stop Timer)만 좁은 화면에서도 이모지와 한 줄에 들어가도록 미세 조정 */
 .routine-card[data-routine="wrapup"] .rc-name{
-  font-size:clamp(10px, calc(4.12vw - 2.5px), 14.2px);
+  font-size:clamp(10px, calc(4.5vw - 3px), 14.2px);
+}
+html[lang="en"] .routine-card[data-routine="wrapup"] .rc-name{
+  font-size:clamp(9px, calc(4.5vw - 4.45px), 13.2px);
 }
 .rc-emoji{ flex:none; font-size:15px; line-height:1; }
 .rc-badge{
@@ -582,7 +579,6 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
     <div class="brand">
       <span class="brand-ico" aria-hidden="true">⏱️</span>
       <span class="brand-name" data-ui="brand">생활 루틴 타이머</span>
-      <span class="brand-tag" data-ui="tag">체험판</span>
     </div>
     <div class="top-actions">
       <button type="button" class="sound-btn" id="btnSound" aria-pressed="true" aria-label="소리 켜짐 — 누르면 끄기" title="소리 켜짐 — 누르면 끄기">
@@ -650,7 +646,7 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
             <svg viewBox="0 0 120 120"><use href="#art-wrapup"/></svg>
           </span>
           <span class="rc-text">
-            <span class="rc-name"><span class="rc-emoji" aria-hidden="true">⏰</span><span class="rc-name-text">놀이·영상 마무리 예고</span></span>
+            <span class="rc-name"><span class="rc-emoji" aria-hidden="true">📺</span><span class="rc-name-text">영상·놀이 끄기 예고</span></span>
             <span class="rc-badge">5분 · 3단계</span>
             <span class="rc-hint">3분도 돼요! 마지막 한 번 → 인사</span>
           </span>
@@ -1025,26 +1021,26 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
       durations: [300, 180],
       // 단계(5분=100초·3분=60초): 20초 m1, 45초 m2, 72초 m3(5분에서만)
       midCues: [ { at: 20, key: 'm1' }, { at: 45, key: 'm2' }, { at: 72, key: 'm3' } ],
-      emoji: '⏰',
+      emoji: '📺',
       ko: {
-        name: '놀이·영상 마무리 예고',
+        name: '영상·놀이 끄기 예고',
         badge: '5분 · 3단계',
         badge3: '3분 · 3단계',
         hint: '3분도 돼요! 마지막 한 번 → 인사',
         steps: [
-          { name: '마지막 한 번!', tip: '천천히, 오늘 놀이를 한 번만 더 하고 마무리해요' },
+          { name: '마지막 한 번!', tip: '천천히, 지금 보는 영상이나 놀이를 한 번만 더 하고 끌 준비를 해요' },
           { name: '정리 준비', tip: '장난감과 리모컨을 내려놓아요' },
           { name: '약속 지킬 시간!', tip: '다 같이 즐겁게 안녕이라고 인사해요' }
         ],
         done: { name: '약속을 지켰어요! 최고예요!', tip: '기분 좋게 마무리 완성! 내일 또 신나게 놀아요.' }
       },
       en: {
-        name: 'Play & Screen Wrap-up',
+        name: 'Screen & Play Stop Timer',
         badge: '5 min · 3 steps',
         badge3: '3 min · 3 steps',
         hint: 'Or 3 min! Last one → tidy → bye',
         steps: [
-          { name: 'One last time!', tip: 'Slowly finish your play with one last turn' },
+          { name: 'One last time!', tip: 'Slowly finish the video or play with one last turn' },
           { name: 'Get ready to tidy', tip: 'Put the toys and the remote down' },
           { name: 'Time to keep our promise!', tip: 'Wave and say a happy goodbye together' }
         ],
@@ -1056,7 +1052,6 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
   const UI = {
     ko: {
       brand: '생활 루틴 타이머',
-      tag: '체험판',
       selectTitle: '오늘은 무엇을 해 볼까요?',
       selectSub: '루틴을 고르면 큰 타이머가 시작돼요',
       hint: '👩‍🏫 부모님·선생님과 함께 사용해요. 신나는 배경음악과 다정한 목소리로 단계를 알려 줘요.',
@@ -1086,7 +1081,6 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
     },
     en: {
       brand: 'Daily Routine Timer',
-      tag: 'Sample',
       selectTitle: 'What shall we do?',
       selectSub: 'Pick a routine and the big timer is ready',
       hint: '👩‍🏫 Use together with a parent or teacher. Cheerful music and a kind voice guide each step.',

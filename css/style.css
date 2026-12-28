@@ -3487,7 +3487,7 @@ body.kids-locked .lang-toggle{ pointer-events:none; }
   justify-self:center;
   width:min(100%, 1240px);
   display:grid;
-  grid-template-columns:repeat(2, minmax(0, 1fr));
+  grid-template-columns:repeat(3, minmax(0, 1fr));
   gap:clamp(12px, 2.2vh, 20px);
   align-items:stretch;
 }
@@ -3509,6 +3509,16 @@ body.kids-locked .lang-toggle{ pointer-events:none; }
 .card-lullabyinst .card-count{ color:#4F55C8; }
 .card-count-lullabyinst{ font-weight:900; font-size:13px; letter-spacing:-.01em; }
 .card-count-lullabyinst span{ line-height:1; }
+
+/* ---------- v3.2.39 허브: ⏱️ 생활 루틴 타이머 카드 (정식 등록 · links to /routine-timer/) ---------- */
+a.corner-card{ text-decoration:none; color:#fff; }
+.corner-card.card-routinetimer{ border-color:#FFD3C2; }
+.card-routinetimer .card-art img{ object-position:center 50%; }
+.card-routinetimer .card-label{
+  padding:20px 16px 10px;
+  background:linear-gradient(180deg, rgba(92,52,20,0) 0%, rgba(92,52,20,.52) 52%, rgba(92,52,20,.86) 100%);
+}
+.card-routinetimer .card-count{ color:#C55F35; }
 
 /* ---------- 자장가 전용 플레이어 (밤하늘 테마 · 저휘도) ---------- */
 .view-lullaby{
@@ -3849,16 +3859,22 @@ body.kids-locked .lang-toggle{ pointer-events:none; }
 }
 
 @media (max-width:760px){
-  .hub-wide-row{ display:flex; flex-direction:column; gap:10px; order:10; }
+  .hub-wide-row{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; order:10; }
   .hub-wide-row .corner-card{
     height:clamp(76px, 10vh, 94px);
     border-radius:22px;
     border-width:4px;
   }
+  .hub-wide-row .card-playroom{ grid-column:1 / -1; }
   .card-lullabyinst .card-label{ padding:15px 12px 8px; }
   .card-lullabyinst .card-title{ font-size:16.5px; }
   .card-lullabyinst .card-sub{ font-size:12px; }
   .card-count-lullabyinst{ min-width:44px; height:26px; padding:0 9px; font-size:11.5px; }
+  .card-routinetimer .card-label{ padding:14px 10px 7px; }
+  .card-routinetimer .card-title{ font-size:14px; gap:4px; white-space:nowrap; }
+  .card-routinetimer .card-sub{ font-size:11px; white-space:nowrap; }
+  .card-routinetimer .card-count{ top:8px; right:8px; min-width:30px; height:26px; padding:0 8px; }
+  .card-routinetimer .card-count b{ font-size:14px; }
 
   .lullaby-stage{ max-width:520px; gap:8px; padding:2px 12px 6px; }
   .lullaby-art{ width:min(100%, 250px); border-radius:20px; border-width:3px; }

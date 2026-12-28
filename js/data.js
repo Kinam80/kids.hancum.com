@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.38)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.39)
+ *  · v3.2.39: 허브에 `생활 루틴 타이머` / `Routine Timer` 카드 추가 — i18n hub.routinetimer.title·sub·aria(ko/en) 키만 추가(6가지 생활 루틴, 카드 클릭 → routine-timer/). version 문자열만 3.2.39로 갱신, 기존 40편·lists·stories·danceClips·playroom·teacher·corners·lullabyInst 불변
  *  · v3.2.38: 🌛 자장가 3곡 — 최상위 lullabyInst.tracks에 「달빛 자장가」·「구름 요람 오르골」·「포근한 밤의 피아노」
  *    (곡별 title·audio·duration·cover·alt·mood·desc·6악장 movements) 추가, corners.lullabyInst.hubSub을 '3곡 · 각 30분'으로,
  *    i18n lullaby.* 키를 곡별 안내(aria·playAria·pauseAria에 {title})에 맞게 정리. 기존 40편(lists·stories)·가사·음원·다른 코너 불변
@@ -61,7 +62,7 @@
  */
 window.KIDS_DATA =
 {
-  "version": "3.2.38",
+  "version": "3.2.39",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -11079,6 +11080,9 @@ window.KIDS_DATA =
       "hub.playroom.sub": "4가지 신나는 놀이",
       "hub.playroom.badge": "4",
       "hub.playroom.aria": "놀이방, 4가지 놀이",
+      "hub.routinetimer.title": "생활 루틴 타이머",
+      "hub.routinetimer.sub": "6가지 생활 루틴",
+      "hub.routinetimer.aria": "생활 루틴 타이머, 6가지 루틴",
       "nav.hub": "코너",
       "nav.hubAria": "놀이 코너로 돌아가기",
       "list.foot.story": "이야기를 콕 누르면 선생님이 읽어 줘요!",
@@ -11287,6 +11291,9 @@ window.KIDS_DATA =
       "hub.playroom.sub": "4 fun play corners",
       "hub.playroom.badge": "4",
       "hub.playroom.aria": "Playroom, 4 fun corners",
+      "hub.routinetimer.title": "Routine Timer",
+      "hub.routinetimer.sub": "6 daily routines",
+      "hub.routinetimer.aria": "Routine Timer, 6 daily routines",
       "nav.hub": "Hub",
       "nav.hubAria": "Back to the play hub",
       "list.foot.story": "Tap a story and the teacher reads it to you!",
