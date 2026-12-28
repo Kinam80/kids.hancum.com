@@ -763,3 +763,10 @@ version.json          버전 정보 (3.2.11)
   - 라이브 스크린샷: `work/routine_timer_shots/v4_05_live_select_6_ko.png` · `v4_06_live_bedtime_done.png` · `v4_07_live_wrapup_en.png`.
 - **증명 스크린샷(로컬)**: `work/routine_timer_shots/v4_01_select_6_ko.png`(6종 2열×3행) · `v4_02_ready_running.png`(등원 25초 중간 응원·덕킹 중) · `v4_03_bedtime_done_lullaby.png`(잠자리 완료·별 보상·자장가 링크) · `v4_04_wrapup_en.png`(마무리예고 EN 실행·시간 토글).
 - ⚠️ 자동 검증은 디코딩·재생 상태·덕킹 볼륨·화면 픽셀까지 확인한 것이며 **새 BGM 2곡(특히 잠자리 오르골)과 새 음성 78종의 실제 폰 스피커 청취·아이 반응은 불보라님 폰 실기 확인 필요**.
+
+### ⏱️ 루틴 타이머 카드 순서 정렬 + 제목 이모지 줄바꿈 수정 (2026-12-28, 커밋 `bd0b8f4` · 대문 v3.2.38 미수정)
+
+- **카드 순서**: 선택 화면 2열×3행을 하루 일과 흐름대로 변경 — 1 좌상 `🦷 양치하기`(brush) · 2 우상 `👟 등원·외출 준비`(ready) · 3 좌중 `🧼 손 씻기`(wash) · 4 우중 `⏰ 놀이·영상 마무리 예고`(wrapup) · 5 좌하 `🧸 장난감 정리`(tidy) · 6 우하 `🌙 잠자리 마무리`(bedtime). DOM 순서 = 시각 좌표 일치, 카드 클릭 시 해당 루틴 타이머 진입 그대로.
+- **이모지 줄바꿈 수정**: `.rc-name`을 `flex-wrap:nowrap`·`white-space:nowrap`·`min-height:34px`(고정 px)로 바꿔 6장 모두 이모지+제목이 한 줄·같은 높이에 정렬. 가장 긴 제목(`wrapup`)만 `font-size:clamp(10px, calc(4.12vw - 2.5px), 14.2px)` → 390px에서 13.57px(이모지 세로 중심 = 제목 중심, 넘침 0), 나머지 5장은 14.5px 그대로. 의미·제목·이모지·일러스트·음원 147 MP3·타이머 로직·별 스티커 무변경, `noindex,nofollow` 유지.
+- **검증**: 로컬 `verify_reorder.py local` **28/28 PASS** · v4 회귀 `verify_v4_local.py` **135/135 PASS** · 라이브(반영 후, 390×844 KO/EN, `verify_reorder.py live`) **31/31 PASS** → `work/routine_timer_verify/reorder_report_live.json` (index md5 `f0a6fc826dff009eaa4d45233624b1d7` 로컬=라이브, 대문 md5 `551ac0cd…`·`v3.2.38` 유지). 390×844·360×640 모두 2열 유지·가로 넘침 0·이모지 줄바꿈 0·에러 0.
+- **라이브 스크린샷**: `work/routine_timer_shots/v4_08_live_reorder_ko.png` · `v4_09_live_reorder_en.png`.
