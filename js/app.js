@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 앱 동작 v3.2.37
+/* 우리들의 어린이집 — 앱 동작 v3.2.38
+ *  · v3.2.38: 🌛 자장가 3곡 선택/전환 플레이어 — 「달빛 자장가」·「구름 요람 오르골」·「포근한 밤의 피아노」 선택 카드(#lullabyTracks), 곡마다 제목·분위기·설명·6악장 타임라인·커버, 고른 곡 localStorage(kids.v3.lullabyTrack) 기억, 재생 중 전환 시 새 곡 이어서 재생. 재생/시킹/반복/취침 타이머/20초 페이드아웃 그대로, 기존 40편·KidsPlayer 불변
  *  · v3.2.37: 🌛 자장가(가사 없는 30분 연주곡 「달빛 자장가」) 전용 플레이어 추가 — 허브 자장가 카드(lullabyInst)는 목록 없이 전용 화면(view-lullaby)으로 이동, 전용 <audio id="instAudio">로 재생/일시정지·시킹 진행 바·반복 재생(audio.loop)·취침 타이머(끄기/10/20/30분 · 마지막 20초 페이드아웃)·6악장 바로가기. 기존 KidsPlayer·40편 로직·가사·음원 불변
  *  · v3.2.36: 자장가 코너 표시 이름이 corners.lullaby.title(꿈나라 동요 / Dreamland Songs)로 바뀐 것에 맞춰 캐시버스터만 갱신 — 목록 헤더·곡 화면 헤더·aria는 코너 title을 그대로 읽으므로 코드 로직·가사·음원 불변.
  *  · v3.2.35: 자장가 코너(state.songCorner==='lullaby')는 율동 말풍선('같이 율동해요' 시작 안내·💃 배지·'지금 율동 포인트' aria)을 띄우지 않고, 그림 보기 토글·토스트는 자장가용 문구(lull.showScene·hideAria·showAria·onToast)로 분기. 안전동요·신나는 동요의 기존 문구·동작은 그대로 — 그림 장면 컷·가사·음원 불변.
@@ -493,7 +494,8 @@
     $('#songSleepBtn').setAttribute('aria-label', t('tools.sleepAria'));
     $('#kidsLockHold').setAttribute('aria-label', t('lock.holdAria'));
     $('#sleepPanel').setAttribute('aria-label', t('sleep.title'));
-    if ($('#view-lullaby')) $('#view-lullaby').setAttribute('aria-label', t('lullaby.aria'));
+    if ($('#view-lullaby')) $('#view-lullaby').setAttribute('aria-label', t('lullaby.aria', { title: instTrackTitle() }));
+    if ($('#lullabyTracks')) $('#lullabyTracks').setAttribute('aria-label', t('lullaby.tracksAria'));
     if ($('#lullabyTimer')) $('#lullabyTimer').setAttribute('aria-label', t('lullaby.timerLabel'));
     if ($('#lullabyProgress')) $('#lullabyProgress').setAttribute('aria-label', t('lullaby.progressAria'));
     if ($('#lullabyRepeatBtn')) $('#lullabyRepeatBtn').setAttribute('aria-label', t('lullaby.repeatAria'));
@@ -600,7 +602,7 @@
   var introLine1 = $('#introLine1');
   var introLine2 = $('#introLine2');
   var autoHubTimer = null, fallbackTimer = null, line2Timer = null;
-  var TEACHER_QV = '?v=3.2.37';          // v3.2.11 립싱크 영상 캐시버스팅
+  var TEACHER_QV = '?v=3.2.38';          // v3.2.11 립싱크 영상 캐시버스팅
   var teacherClock = (audioHello && teacherVideo) ? new SyncClock(teacherVideo, audioHello, 'exact') : null;
   var teacherWarm = null;                 // 반대 언어 영상 미리 받기용 숨은 엘리먼트
 
@@ -1340,7 +1342,7 @@
    * (= 같은 JS 실행, 같은 프레임)에 율동 클립과 율동 포인트를 함께 바꾼다.
    * → 가사 하이라이트 ↔ 율동 전환 오차 0.00초.
    */
-  var DANCE_QV = '?v=3.2.37';
+  var DANCE_QV = '?v=3.2.38';
   var danceVideo = $('#danceVideo');
   var danceClock = (danceVideo && P.audioEl) ? new SyncClock(danceVideo, P.audioEl, 'follow') : null;
   var danceToggle = $('#danceToggle');
@@ -2583,14 +2585,18 @@
   });
 
   /* =========================================================
-     v3.2.37 🌛 자장가 — 가사 없는 30분 연주곡 전용 플레이어
+     v3.2.38 🌛 자장가 — 가사 없는 30분 연주곡 3곡 선택/전환 플레이어
      · 기존 KidsPlayer와 분리된 전용 <audio id="instAudio"> 하나만 사용
+     · 곡 선택(달빛 자장가 · 구름 요람 오르골 · 포근한 밤의 피아노) · 재생 중 전환
      · 큰 재생/일시정지 · 진행 바(시킹) · 반복 재생 · 취침 타이머(끄기/10/20/30분)
      · 타이머 종료 20초 전부터 서서히 볼륨을 줄여 조용히 멈춘다
      ========================================================= */
   var instAudio = $('#instAudio');
   var INST_FADE_SEC = 20;
+  var INST_QV = '?v=3.2.38';
+  var LULLABY_TRACKS = (D.lullabyInst && D.lullabyInst.tracks) || [];
   var inst = {
+    track: Math.max(0, Math.min(LULLABY_TRACKS.length - 1, parseInt(lsGet('kids.v3.lullabyTrack', '0'), 10) || 0)),
     loop: lsGet('kids.v3.lullabyRepeat', '0') === '1',
     timerMinutes: 0,
     timerEndsAt: 0,
@@ -2604,15 +2610,18 @@
     var s = sec % 60;
     return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
   }
+  function instTrack() { return LULLABY_TRACKS[inst.track] || LULLABY_TRACKS[0] || null; }
+  function instTrackTitle() { var tr = instTrack(); return tr ? L(tr.title) : ''; }
   function instDuration() {
     var d = (instAudio && isFinite(instAudio.duration) && instAudio.duration > 0) ? instAudio.duration : 0;
-    if (!d) d = (D.lullabyInst && D.lullabyInst.duration) || 1822;
+    if (!d) { var tr = instTrack(); d = (tr && tr.duration) || 1822; }
     return d;
   }
   function instPlaying() { return !!(instAudio && !instAudio.paused && !instAudio.ended); }
   function instRemainingSec() { return inst.timerEndsAt ? Math.max(0, (inst.timerEndsAt - Date.now()) / 1000) : 0; }
 
   function instSnapshot() {
+    var tr = instTrack();
     return {
       playing: instPlaying(),
       currentTime: instAudio ? (instAudio.currentTime || 0) : 0,
@@ -2620,19 +2629,43 @@
       loop: !!inst.loop,
       timerMinutes: inst.timerMinutes,
       timerRemaining: instRemainingSec(),
-      volume: instAudio ? instAudio.volume : 1
+      volume: instAudio ? instAudio.volume : 1,
+      track: inst.track,
+      trackId: tr ? tr.id : '',
+      trackTitle: instTrackTitle(),
+      trackCount: LULLABY_TRACKS.length,
+      src: instAudio ? String(instAudio.currentSrc || instAudio.src || '').split('/').pop() : ''
     };
   }
 
   function updateInstUI() {
     if (!instAudio) return;
+    var tr = instTrack();
     var dur = instDuration();
     var cur = instAudio.currentTime || 0;
     var playing = instPlaying();
+    var tt = instTrackTitle();
+    var snow = $('#view-lullaby');
+    if (snow) snow.setAttribute('aria-label', t('lullaby.aria', { title: tt }));
+    var tiEl = $('.lullaby-song-title');
+    if (tiEl && tiEl.textContent !== tt) tiEl.textContent = tt;
+    if (tr) {
+      var moodTxt = L(tr.mood);
+      var moEl = $('.lullaby-mood');
+      if (moEl && moEl.textContent !== moodTxt) moEl.textContent = moodTxt;
+      var descTxt = L(tr.desc);
+      var deEl = $('.lullaby-desc');
+      if (deEl && deEl.textContent !== descTxt) deEl.textContent = descTxt;
+    }
+    $$('.lullaby-track').forEach(function (b, bi) {
+      var on = bi === inst.track;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
     var btn = $('#lullabyPlayBtn');
     if (btn) {
       btn.classList.toggle('is-playing', playing);
-      btn.setAttribute('aria-label', t(playing ? 'lullaby.pauseAria' : 'lullaby.playAria'));
+      btn.setAttribute('aria-label', t(playing ? 'lullaby.pauseAria' : 'lullaby.playAria', { title: tt }));
     }
     var icon = $('#lullabyPlayIcon');
     if (icon) icon.textContent = playing ? '⏸' : '▶';
@@ -2647,7 +2680,7 @@
         pr.value = String(Math.floor(cur));
         pr.style.setProperty('--p', (dur > 0 ? Math.min(100, (cur / dur) * 100) : 0).toFixed(2) + '%');
       }
-      var mv = (D.lullabyInst && D.lullabyInst.movements) || [];
+      var mv = (tr && tr.movements) || [];
       var idx = 0;
       for (var i = 0; i < mv.length; i++) { if (cur >= mv[i].t) idx = i; }
       $$('.lullaby-move').forEach(function (b, bi) {
@@ -2679,10 +2712,54 @@
 
   function renderLullaby() {
     if (!instAudio) return;
+    var tBox = $('#lullabyTracks');
+    if (tBox) {
+      tBox.innerHTML = '';
+      LULLABY_TRACKS.forEach(function (tr, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'lullaby-track';
+        b.dataset.track = String(i);
+        b.setAttribute('aria-pressed', i === inst.track ? 'true' : 'false');
+        b.setAttribute('aria-label', t('lullaby.trackAria', { title: L(tr.title), mood: L(tr.mood) }));
+        var art = document.createElement('span');
+        art.className = 'lt-art';
+        var im = document.createElement('img');
+        im.src = tr.cover;
+        im.alt = L(tr.alt);
+        im.draggable = false;
+        var wm = document.createElement('span');
+        wm.className = 'wm wm-thumb';
+        wm.setAttribute('aria-hidden', 'true');
+        wm.textContent = 'kids.hancum.com';
+        var now = document.createElement('span');
+        now.className = 'lt-now';
+        now.setAttribute('aria-hidden', 'true');
+        now.textContent = '♪';
+        art.appendChild(im);
+        art.appendChild(wm);
+        art.appendChild(now);
+        var nm = document.createElement('span');
+        nm.className = 'lt-name';
+        nm.textContent = L(tr.title);
+        b.appendChild(art);
+        b.appendChild(nm);
+        b.addEventListener('click', function () {
+          if (state.locked) return;
+          if (i === inst.track) {
+            if (instAudio.paused || instAudio.ended) instPlay();
+            return;
+          }
+          switchInstTrack(i);
+        });
+        tBox.appendChild(b);
+      });
+    }
     var box = $('#lullabyMoves');
     if (box) {
       box.innerHTML = '';
-      var mv = (D.lullabyInst && D.lullabyInst.movements) || [];
+      var trc = instTrack();
+      var mv = (trc && trc.movements) || [];
       mv.forEach(function (m, i) {
         var b = document.createElement('button');
         b.type = 'button';
@@ -2712,6 +2789,18 @@
         });
         box.appendChild(b);
       });
+    }
+    // 저장된 곡(=inst.track)과 실제 오디오 src 맞춤 (처음 한 번)
+    var tr = instTrack();
+    if (tr) {
+      var want = tr.audio + INST_QV;
+      var have = instAudio.getAttribute('src') || '';
+      if (have !== want) {
+        try { instAudio.pause(); } catch (e) {}
+        try { instAudio.volume = 1; } catch (e) {}
+        instAudio.setAttribute('src', want);
+        try { instAudio.load(); } catch (e) {}
+      }
     }
     updateInstUI();
   }
@@ -2750,6 +2839,22 @@
     sec = Math.max(0, Math.min(Math.max(0, dur - 0.05), Number(sec) || 0));
     try { instAudio.currentTime = sec; } catch (e) {}
     updateInstUI();
+  }
+  function switchInstTrack(i) {
+    var tr = LULLABY_TRACKS[i];
+    if (!tr || !instAudio) return;
+    var wasPlaying = instPlaying();
+    inst.track = i;
+    lsSet('kids.v3.lullabyTrack', String(i));
+    inst.scrubbing = false;
+    try { instAudio.pause(); } catch (e) {}
+    try { instAudio.volume = 1; } catch (e) {}
+    instAudio.setAttribute('src', tr.audio + INST_QV);
+    try { instAudio.load(); } catch (e) {}
+    renderLullaby();
+    if (wasPlaying) instPlay();
+    playPopTone(660);
+    showToast('🎵 ' + L(tr.title), 1500);
   }
   function setInstTimer(min) {
     min = Number(min) || 0;

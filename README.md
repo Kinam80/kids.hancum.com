@@ -5,7 +5,7 @@
 상황별 동화와 노래를 한글·영어로 골라 보는 **초경량 정적 웹 놀이터**입니다.
 정적 HTML/CSS/JS만 사용하며, 선생님 인사는 수채화 인사 영상(무음·720×960·KO/EN 전용 립싱크 `assets/teacher_hello_ko.mp4`·`assets/teacher_hello_en.mp4`)으로 동작합니다.
 
-## 화면 흐름 (v3.2.37)
+## 화면 흐름 (v3.2.38)
 1. **대문** — 파스텔 어린이집 나무문 + `🚪 똑똑, 문 열기` 버튼 (문이 좌우로 열림)
 2. **선생님 인사** — 손 흔들기 영상 + **음성 RMS 엔벨로프에 1:1로 잠긴 입 모양**(조용하면 다문 미소, 말소리 피크면 크게 벌림) + `audio/teacher_hello.mp3` 나레이션(SyncClock 60ms 잠금) + 말풍선 페이드인 후 자동으로 허브로 이동
 3. **허브** — 4대 놀이 코너 카드(각 `10개`/`10곡`) + 하단 넓은 카드 두 장(**`🌛 자장가`** · **`🎪 놀이방`**)
@@ -17,7 +17,21 @@
    - ⭕ **안전 OX 퀴즈**: 기존 안전동화·안전동요 기반 12문제. O/X 선택 즉시 정답·해설 표시, 정답 시 칭찬 스티커 +1
    - ⭐ **칭찬 스티커판**: 동화·동요 완청, OX 퀴즈 정답 시 도장 적립(localStorage 영구 저장). 도장 그리드 + 받은 내역 + 초기화(2단계 확인)
    - 👏 **리듬·박수 놀이**: 짝짝짝 박수·북·탬버린 패드, 7음 실로폰 건반, 손유희 챈트 2종(`머리 어깨 무릎 발`, `곰 세 마리`) 자동 재생/박자 탭 + 바운스 피드백 (Web Audio 합성)
-8. **🌛 자장가 (가사 없는 30분 연주곡 전용 플레이어)** — 「달빛 자장가」(30:22) 전용 화면. 밤하늘·달·구름 배경, 큰 재생/일시정지 · 진행 바(시킹) · `00:00 / 30:22` · 반복 재생 · 취침 타이머(끄기/10/20/30분 · 서서히 페이드아웃) · 6악장 바로가기. 가사·율동 문구 없음
+8. **🌛 자장가 (가사 없는 30분 연주곡 3곡 선택/전환 플레이어)** — 「달빛 자장가」·「구름 요람 오르골」·「포근한 밤의 피아노」(각 30분) 전용 화면. 밤하늘·달·구름 배경, 3곡 선택 카드(곡별 썸네일·제목), 큰 재생/일시정지 · 진행 바(시킹) · `00:00 / 30:22` · 반복 재생 · 취침 타이머(끄기/10/20/30분 · 서서히 페이드아웃) · 6악장 바로가기. 가사·율동 문구 없음
+
+## v3.2.38 변경 — 🌛 자장가 3곡 (「구름 요람 오르골」·「포근한 밤의 피아노」 추가 + 3곡 선택/전환 플레이어)
+- 불보라님 요청(2026-12-28): 오전에 완성해 둔 가사 없는 30분 연주곡 2곡을 기존 **`자장가` / `Lullaby`** 코너에 추가했습니다. 음원은 재생성 없이 원본 그대로 복사했습니다.
+  - **`구름 요람 오르골` / `Cloud Cradle Music Box`** — `audio/lullaby_cloud_musicbox_30min.mp3` (1822.0초=30:22, 18,221,055 B, 80 kbps CBR, G장조 6/8 점4분 55 BPM, 오르골·글로켄슈필·셀레스타·하프, 6악장)
+  - **`포근한 밤의 피아노` / `Warm Night Piano`** — `audio/lullaby_warm_night_piano_30min.mp3` (1823.1초=30:23, 18,231,768 B, 80 kbps CBR, Eb장조 4/4 52 BPM, 부드러운 피아노·첼로·현악·웜패드, 6악장)
+  - 기존 **`달빛 자장가` / `Moonlight Lullaby`** — `audio/lullaby_30min_full.mp3` (1822.0초=30:22) 그대로.
+- 허브: `🌛 자장가` 카드 부제를 **`3곡 · 각 30분` / `3 tracks · 30 min each`**로 갱신(배지 `30분` / `30 min` 유지). meta description·og:description·keywords에 새 두 곡 이름 추가.
+- 3곡 선택/전환 플레이어(`#view-lullaby`): 기존 큰 커버 자리에 **3곡 선택 카드**(`#lullabyTracks` — 곡별 밤 풍경 썸네일 + 곡 이름, 고른 곡은 금빛 테두리·♪ 배지)를 두고, 아래 플레이어 영역(곡 제목·분위기·설명·6악장 목록)은 고른 곡에 맞춰 바뀝니다. 재생 중에 다른 곡을 누르면 새 곡으로 바로 이어서 재생하고, 멈춰 있을 때는 곡만 바꿔 둡니다. 고른 곡은 `localStorage`(`kids.v3.lullabyTrack`)에 기억합니다.
+- 기존 기능 100% 유지: 큰 재생/일시정지 · 진행 바(시킹) · 반복 재생(`audio.loop`, `kids.v3.lullabyRepeat`) · 취침 타이머(끄기/10/20/30분 · 종료 20초 전 페이드아웃) · 6악장 바로가기 · 가사/율동 문구 0건 · 콘텐츠 보호(`controlslist="nodownload noplaybackrate"`, PiP 차단, 워터마크) · 화면을 떠나면 정지·타이머 정리.
+- 커버 그림: **유료 AI 0건 · 새 AI 생성 0건** — 기존 밤 풍경 자산 `assets/card_lullaby30.webp`(v3.2.37 무료 GPU 작)을 잘라 색을 다듬어 `assets/card_lullaby30_sky.webp`(달빛 자장가 하늘 클로즈업 → 2번 곡) · `assets/card_lullaby30_lake.webp`(달빛 호수 반영 → 3번 곡)로 만들었습니다(인물·동물·글자 0). 집 PC GPU 워커가 꺼져 있어 flipbook 무료 폴백 2종을 시험한 결과 화풍이 맞지 않아 폐기했습니다.
+- 데이터: `js/data.js` 최상위 `lullabyInst`를 `tracks` 배열(3곡 — 곡별 `id`·`title`·`audio`·`duration`·`cover`·`alt`·`mood`·`desc`·`movements` 6악장)로 확장, i18n `lullaby.*`를 곡별 안내(`{title}`·`{mood}` 자리표시자)에 맞게 정리하고 `lullaby.tracksLabel`·`tracksAria`·`trackAria` 추가(ko/en 206키). 기존 `stories`·`lists`·`danceClips`·`playroom`·`teacher`·다른 코너·기존 40편 i18n 불변.
+- 사전 검사(`python3 scripts/check_sync.py`): (아래 커밋에서 추가)
+- 라이브 검증: (아래 커밋에서 추가)
+- 버전: `version.json`(2026-12-28), `index.html`, `js/app.js`(`DANCE_QV`·`TEACHER_QV = '?v=3.2.38'`), `js/data.js`, `docs/SYNC_SPEC.md`, `templates/sync-template.json`, `scripts/check_sync.py`, `scripts/build_teacher_lipsync.py`, `README.md`. 기존 40편·18곡 율동 불변.
 
 ## v3.2.37 변경 — 🌛 달빛 자장가(30:22) 업로드 + 새 「자장가」/「Lullaby」 코너
 - 불보라님 요청(2026-12-28): 어제 완성한 가사 없는 30분 연주곡 **「달빛 자장가」**(`audio/lullaby_30min_full.mp3`, 1822.0초=30:22, 17.38 MiB, 80 kbps CBR, F장조 60 BPM 3/4, 6악장, 드럼 0%)를 kids.hancum.com에 새 **`자장가` / `Lullaby`** 코너로 올렸습니다. 음원은 재생성하지 않고 원본 그대로 사용했습니다.
@@ -546,8 +560,10 @@
 ### 🌙 꿈나라 동요 (10곡)
 1 포근한 별빛 자장가 · 2 달님 코코 · 3 구름 이불 덮어 줄게 · 4 아기 곰의 겨울잠 · 5 숲속 밤바람 자장가 · 6 파도 소리 꿈나라 · 7 엄마 품 토닥토닥 · 8 반딧불이 작은 불빛 · 9 기차 타고 꿈나라 · 10 아침까지 쿨쿨
 
-### 🌛 자장가 (가사 없는 30분 연주곡 1곡)
-- **달빛 자장가** (30:22 · F장조 60 BPM 3/4 · 6악장 · 가사 없는 연주곡 · 오르골·하프·펠트 피아노·현악 패드 · `audio/lullaby_30min_full.mp3`)
+### 🌛 자장가 (가사 없는 30분 연주곡 3곡)
+- **달빛 자장가** / Moonlight Lullaby (30:22 · F장조 60 BPM 3/4 · 6악장 · 오르골·하프·펠트 피아노·현악 패드 · `audio/lullaby_30min_full.mp3`)
+- **구름 요람 오르골** / Cloud Cradle Music Box (30:22 · G장조 6/8 점4분 55 BPM · 6악장 · 오르골·글로켄슈필·셀레스타·하프 · `audio/lullaby_cloud_musicbox_30min.mp3`)
+- **포근한 밤의 피아노** / Warm Night Piano (30:23 · Eb장조 4/4 52 BPM · 6악장 · 부드러운 피아노·첼로·현악·웜패드 · `audio/lullaby_warm_night_piano_30min.mp3`)
 
 ## 파일 구조
 ```
@@ -560,8 +576,8 @@ scripts/              build_teacher_lipsync.py(선생님 인사 음성 마스터
 docs/SYNC_SPEC.md     싱크 규격서(골든 싱크 4계층 · 끼워 넣기 3단계)
 templates/sync-template.json  싱크 템플릿 스키마(4계층을 한 마스터 타임라인에)
 assets/               그림·영상 (door.png, teacher_*.webp, teacher_hello_ko.mp4·teacher_hello_en.mp4·teacher_hello.mp4(=KO 복사본)·teacher_base_8s.mp4·teacher_lipsync_check.png — v3.2.11 립싱크, dance_<동작>.mp4·webp(공용 8동작 + 치카치카 전용 tb_* 6동작 + 손 씻기 전용 hw_* 6동작 + 공룡 전용 dino_* 6동작 + 교통안전 전용 road_* 6동작 + 숲속동물 전용 forest_* 8동작 — v3.2.9 forest_jump 7친구 단체컷 교체),
-                      card_*.webp, card_lullaby30.webp(자장가 코너), card_playroom.svg, story_{id}_{컷}.webp, cover_{safety|fun|lullaby}_{id}.webp)
-audio/                음성·동요·자장가 41종 (한국어 원본) + lullaby_30min_full.mp3 (달빛 자장가 30:22 연주곡)
+                      card_*.webp, card_lullaby30.webp(자장가 코너)·card_lullaby30_sky.webp·card_lullaby30_lake.webp(자장가 3곡 커버), card_playroom.svg, story_{id}_{컷}.webp, cover_{safety|fun|lullaby}_{id}.webp)
+audio/                음성·동요·자장가 41종 (한국어 원본) + 30분 연주 자장가 3종(lullaby_30min_full.mp3 달빛 자장가 · lullaby_cloud_musicbox_30min.mp3 구름 요람 오르골 · lullaby_warm_night_piano_30min.mp3 포근한 밤의 피아노)
 audio/en/             영어 전용 음성 41종 (teacher_hello 1 + story_* 10 + safety/fun/lullaby_* 30)
 CNAME                 kids.hancum.com
 version.json          버전 정보 (3.2.11)
