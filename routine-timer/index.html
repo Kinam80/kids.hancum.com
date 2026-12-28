@@ -220,12 +220,17 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
   display:flex; flex-direction:column; align-items:center; gap:3px;
 }
 .rc-name{
-  display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:2px 4px;
+  display:flex; align-items:center; justify-content:center; flex-wrap:nowrap; gap:3px;
   font-size:14.5px; font-weight:900; letter-spacing:-.03em; line-height:1.18;
-  color:var(--ink); word-break:keep-all;
-  min-height:2.36em;
+  color:var(--ink); word-break:keep-all; white-space:nowrap;
+  min-height:34px;
 }
-.rc-emoji{ font-size:15px; line-height:1; }
+.rc-name-text{ flex:none; white-space:nowrap; }
+/* 가장 긴 제목(⏰ 놀이·영상 마무리 예고 / Play & Screen Wrap-up)만 좁은 화면에서도 이모지와 한 줄에 들어가도록 미세 조정 */
+.routine-card[data-routine="wrapup"] .rc-name{
+  font-size:clamp(10px, calc(4.12vw - 2.5px), 14.2px);
+}
+.rc-emoji{ flex:none; font-size:15px; line-height:1; }
 .rc-badge{
   display:inline-flex; align-items:center; justify-content:center;
   padding:2px 8px; border-radius:999px;
@@ -616,14 +621,14 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
           <span class="rc-go" aria-hidden="true">▶</span>
         </button>
 
-        <button type="button" class="routine-card" data-routine="tidy">
+        <button type="button" class="routine-card" data-routine="ready">
           <span class="rc-art" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><use href="#art-tidy"/></svg>
+            <svg viewBox="0 0 120 120"><use href="#art-ready"/></svg>
           </span>
           <span class="rc-text">
-            <span class="rc-name"><span class="rc-emoji" aria-hidden="true">🧸</span><span class="rc-name-text">장난감 정리</span></span>
-            <span class="rc-badge">3분 · 3단계</span>
-            <span class="rc-hint">블록 → 인형 → 마무리 확인까지 1분씩!</span>
+            <span class="rc-name"><span class="rc-emoji" aria-hidden="true">👟</span><span class="rc-name-text">등원·외출 준비</span></span>
+            <span class="rc-badge">5분 · 4단계</span>
+            <span class="rc-hint">옷 → 양말 → 신발 → 가방, 75초씩!</span>
           </span>
           <span class="rc-go" aria-hidden="true">▶</span>
         </button>
@@ -640,14 +645,26 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
           <span class="rc-go" aria-hidden="true">▶</span>
         </button>
 
-        <button type="button" class="routine-card" data-routine="ready">
+        <button type="button" class="routine-card" data-routine="wrapup">
           <span class="rc-art" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><use href="#art-ready"/></svg>
+            <svg viewBox="0 0 120 120"><use href="#art-wrapup"/></svg>
           </span>
           <span class="rc-text">
-            <span class="rc-name"><span class="rc-emoji" aria-hidden="true">👟</span><span class="rc-name-text">등원·외출 준비</span></span>
-            <span class="rc-badge">5분 · 4단계</span>
-            <span class="rc-hint">옷 → 양말 → 신발 → 가방, 75초씩!</span>
+            <span class="rc-name"><span class="rc-emoji" aria-hidden="true">⏰</span><span class="rc-name-text">놀이·영상 마무리 예고</span></span>
+            <span class="rc-badge">5분 · 3단계</span>
+            <span class="rc-hint">3분도 돼요! 마지막 한 번 → 인사</span>
+          </span>
+          <span class="rc-go" aria-hidden="true">▶</span>
+        </button>
+
+        <button type="button" class="routine-card" data-routine="tidy">
+          <span class="rc-art" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><use href="#art-tidy"/></svg>
+          </span>
+          <span class="rc-text">
+            <span class="rc-name"><span class="rc-emoji" aria-hidden="true">🧸</span><span class="rc-name-text">장난감 정리</span></span>
+            <span class="rc-badge">3분 · 3단계</span>
+            <span class="rc-hint">블록 → 인형 → 마무리 확인까지 1분씩!</span>
           </span>
           <span class="rc-go" aria-hidden="true">▶</span>
         </button>
@@ -660,18 +677,6 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
             <span class="rc-name"><span class="rc-emoji" aria-hidden="true">🌙</span><span class="rc-name-text">잠자리 마무리</span></span>
             <span class="rc-badge">5분 · 4단계</span>
             <span class="rc-hint">세수 → 잠옷 → 이불 → 토닥토닥!</span>
-          </span>
-          <span class="rc-go" aria-hidden="true">▶</span>
-        </button>
-
-        <button type="button" class="routine-card" data-routine="wrapup">
-          <span class="rc-art" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><use href="#art-wrapup"/></svg>
-          </span>
-          <span class="rc-text">
-            <span class="rc-name"><span class="rc-emoji" aria-hidden="true">⏰</span><span class="rc-name-text">놀이·영상 마무리 예고</span></span>
-            <span class="rc-badge">5분 · 3단계</span>
-            <span class="rc-hint">3분도 돼요! 마지막 한 번 → 인사</span>
           </span>
           <span class="rc-go" aria-hidden="true">▶</span>
         </button>
