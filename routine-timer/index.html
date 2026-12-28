@@ -680,6 +680,8 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
   const ROUTINES = {
     brush: {
       total: 120,
+      // 단계(30초) 안 중간 응원 멘트: 12초에 m1, 22초에 m2
+      midCues: [ { at: 12, key: 'm1' }, { at: 22, key: 'm2' } ],
       emoji: '🦷',
       ko: {
         name: '양치하기',
@@ -708,6 +710,8 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
     },
     tidy: {
       total: 180,
+      // 단계(60초) 안 중간 응원 멘트: 20초에 m1, 40초에 m2
+      midCues: [ { at: 20, key: 'm1' }, { at: 40, key: 'm2' } ],
       emoji: '🧸',
       ko: {
         name: '장난감 정리',
@@ -856,7 +860,8 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
     endAt: 0,
     timerId: 0,
     lastTickSec: null,
-    duck: false          // 목소리 안내 중 BGM 덕킹 상태
+    duck: false,         // 목소리 안내 중 BGM 덕킹 상태
+    midFired: {}         // 단계별 중간 응원 큐 1회 재생 기록 ('단계:큐' → true)
   };
 
   let audioCtx = null;
@@ -1073,7 +1078,8 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
 
   /* ================= 배경음악(BGM) + 단계별 음성 안내 엔진 =================
      - BGM: 루틴별 자체 창작 루프 MP3 3종 (<audio loop>), running 중 자동 재생
-     - 음성: 단계 시작·완료 시 다정한 안내 MP3 (KR/EN 각 루틴별 4~7개, 필요할 때만 로드)
+     - 음성: 단계 시작·중간 응원·완료 시 다정한 선생님 말투 MP3 (KR/EN 각 루틴별 13/10/7개, 필요할 때만 로드)
+     - 중간 응원(midCues): 양치 12초·22초 / 정리 20초·40초에 단계 안에서 딱 1회 재생
      - 덕킹: 목소리가 나오는 동안 BGM volume 0.65 → 0.22 → (끝나면) 0.65 로 부드럽게
      - paused/done/뒤로 가기/소리 끔 = BGM·음성 즉시 정지 */
   const BGM_BASE_VOL = 0.65;
@@ -1081,6 +1087,7 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
   const VOICE_DELAY_START = 480;   // 시작 딩동 뒤 첫 단계 안내
   const VOICE_DELAY_STEP = 380;    // 단계 차임벨 뒤 안내
   const VOICE_DELAY_DONE = 520;    // 완료 팡파르 뒤 마무리 안내
+  const VOICE_DELAY_MID = 0;       // 중간 응원은 큐 시각에 바로
   const BGM_IDS = { brush: 'bgmBrush', tidy: 'bgmTidy', wash: 'bgmWash' };
   const bgm = {};
   const voicePool = {};
@@ -1109,11 +1116,18 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
   app.dataset.voiceState = 'idle';
 
   function currentBgm(){ return bgm[state.routine] || null; }
-  function voiceKey(routine, lang, step){ return routine + '_' + lang + '_' + step; }
+  function voiceKey(routine, lang, step, suffix){
+    return routine + '_' + lang + '_' + step + (suffix ? '_' + suffix : '');
+  }
   function voiceKeyList(routine, lang){
-    const n = ROUTINES[routine].ko.steps.length;
+    const R = ROUTINES[routine];
+    const n = R.ko.steps.length;
+    const cues = R.midCues || [];
     const out = [];
-    for (let i = 1; i <= n; i++) out.push(voiceKey(routine, lang, i));
+    for (let i = 1; i <= n; i++){
+      out.push(voiceKey(routine, lang, i));
+      for (let c = 0; c < cues.length; c++) out.push(voiceKey(routine, lang, i, cues[c].key));
+    }
     out.push(voiceKey(routine, lang, 'done'));
     return out;
   }
@@ -1581,6 +1595,7 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
     state.remaining = state.total;
     state.stepIndex = 0;
     state.lastTickSec = null;
+    state.midFired = {};
     setDuckMarker(false);
     app.dataset.status = 'idle';
     gauge.classList.remove('is-celebrating');
@@ -1623,6 +1638,7 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
       state.remaining = state.total;
       state.stepIndex = 0;
       state.lastTickSec = null;
+      state.midFired = {};
       playStart();
     }
     app.dataset.status = 'running';
@@ -1650,6 +1666,16 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
     app.dataset.status = 'running';
     state.endAt = Date.now() + state.remaining * 1000;
     state.status = 'running';
+    // 일시정지 전에 지나간 중간 응원 큐는 다시 울리지 않도록 기록만 남긴다
+    {
+      const cues = def().midCues || [];
+      const per = stepSec();
+      const idx = Math.min(def().ko.steps.length - 1, Math.floor((state.total - state.remaining) / per + 1e-9));
+      const stepElapsed = (state.total - state.remaining) - idx * per;
+      for (let ci = 0; ci < cues.length; ci++){
+        if (stepElapsed + 0.001 >= cues[ci].at) state.midFired[idx + ':' + ci] = true;
+      }
+    }
     requestWake();
     startBgm();                                                    // 배경음악 다시 시작
     renderTimerUI();
@@ -1705,10 +1731,28 @@ main{ flex:1; display:flex; flex-direction:column; min-height:0; }
     if (idx !== state.stepIndex){
       state.stepIndex = idx;
       state.lastTickSec = null;
+      state.midFired = {};
       playChime();
       renderTimerUI();
       scheduleVoice(stepVoiceClip(idx), VOICE_DELAY_STEP);   // 새 단계 목소리 안내 (현재 KR/EN)
     } else {
+      // 중간 응원 멘트(midCues): 단계 안 정해진 시각에 딱 1회, 달리기 중일 때만
+      const cues = def().midCues || [];
+      if (cues.length && state.status === 'running'){
+        const stepElapsed = elapsed - idx * per;
+        let fire = -1;
+        for (let ci = 0; ci < cues.length; ci++){
+          const mk = idx + ':' + ci;
+          if (state.midFired[mk]) continue;
+          if (stepElapsed + 0.001 >= cues[ci].at){
+            state.midFired[mk] = true;
+            fire = ci;               // 여러 큐를 건너뛰었으면 가장 최근 큐만 재생
+          }
+        }
+        if (fire >= 0 && state.sound){
+          scheduleVoice(voiceKey(state.routine, state.lang, idx + 1, cues[fire].key), VOICE_DELAY_MID);
+        }
+      }
       // 단계 길이가 10초 이상인 루틴만: 단계 끝 3초 부드러운 알림음
       if (per >= 10){
         const stepRem = (idx + 1) * per - elapsed;
