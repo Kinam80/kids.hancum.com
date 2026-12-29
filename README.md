@@ -50,6 +50,11 @@
   - 탭: 초기 색칠 패널만 표시 · 포스터/활동지 탭 전환 · 카드 24장(8/8/8) · PDF 링크 28개.
   - 콘솔 에러 0 · 페이지 에러 0 · 네트워크 실패 0 · HTTP 4xx/5xx 0.
 - 로컬 스크린샷: `work/kids_printables_v3243/local_shots/` (m390_ko · d1280_ko · m390_en 각 8장 — `*_04_print_a4.png`·`*_05_print_b4.png`는 실제 `emulate_media(media="print")` 캡처).
+- **커밋·배포**: `b9d1928`(코드·페이지·안전교육 에셋) → `2ecab68`(색칠 워크북 인쇄용 이미지 16MB) → `0064a95`(활동지·포스터 PDF) → `58f6334`(색칠 PDF·활동지 합본) → `48bc985`(색칠 8쪽 합본 23MB) → `a04db53`(포스터 8쪽 합본 19MB) → `f241446`(16쪽 합본 26MB) — **`main` = `gh-pages` = `f241446`**. 첫 푸시에서 대용량 파일 때문에 HTTP 413이 나 7개 커밋으로 나눠 올렸고(각 파일 26MB 이하), `main` → `gh-pages` 동기화 완료. 라이브 반영 70.1초.
+- **라이브 검증(`work/kids_printables_v3243/verify_live.py`, `https://kids.hancum.com/`, 390×844 KO 전체 + 1280×800 KO · 390×844 EN)**: **67/67 PASS** → `report_live.json` · **md5 20/20 라이브=로컬 일치**(index · version · style.css · print.css · app.js · data.js · print.js · sitemap · 안전교육 2 · 색칠 워크북 2 · 카드 아트 2 · 인쇄 이미지 5 · 구 페이지)
+  - 라이브 동선: 허브 v3.2.43(카드 9장 · 844/844 한 화면) → `🛡️ 안전 교육` → `/safety-education/` → `⬅` → `/#hub` → 다시 → `겨울철 안전 수칙` → 3장 · A4 인쇄 **1장 210×297mm** · B4 인쇄 **1장 257×364mm** · 3종 묶음 **3장** · 확대 모달 → `⬅` → `/safety-education/` → `⬅` → `/#hub` → `🎨 색칠 워크북` → `/coloring-workbook/` → `겨울방학 집콕 워크북` → 탭 3개 · 24장 · 색칠 8쪽 묶음 **8장** · 전체 24쪽 **24장** → `⬅` → `/coloring-workbook/` → `⬅` → `/#hub` / 구 `/printables/winter-safety/` → 새 주소 자동 이동 · 콘솔/페이지/네트워크/HTTP≥400 에러 0.
+  - **라이브 스크린샷(직접 열어 확인 완료)** — `work/kids_printables_v3243/live_shots/`: `live_hub_separate_cards_ko.png`(390×844, 안전 교육·색칠 워크북 카드 분리) · `live_safety_education_ko.png` · `live_coloring_workbook_ko.png` · `live_preview`/`live_winter_vacation_ko.png` · `live_print_preview_a4.png`(실제 print 캡처) · `live_print_preview_b4.png` · EN `live_hub_separate_cards_en.png` · 데스크톱 `d1280_ko_live_hub_separate_cards_ko.png`.
+- 미확인: 불보라님 **폰 실기 터치·실제 프린터 출력** 전입니다(라이브 헤드리스 크롬 클릭·`emulate_media(print)`·`printToPDF` 용지 크기·장 수 기준).
 
 ## v3.2.42 변경 — 🔙 전 화면 뒤로 가기 흐름 통일 + 해시·쿼리 딥링크 진입 (2026-12-29)
 - 불보라님 지적(2026-12-29 23:50 KST): 겨울 활동지에는 `대문으로`만 있고 뒤로 가기가 없으며, `생활 루틴 타이머`의 뒤로가기는 바로 닫힌 대문으로 튐 — **"뭐든 화면에 다 뒤로 가기 버튼을 만들고, 뒤로 가기 버튼을 누르면 그 바로 전 단계로 들어가게 해 줘. 바로 대문으로 가지 말고."** → `kids.hancum.com` 전 화면(대문·인사·허브·목록·동화·동요·꿈나라 동요·자장가·놀이방 4패널·활동지·생활 루틴 타이머)의 뒤로 가기 흐름을 한 번에 통일했습니다.
