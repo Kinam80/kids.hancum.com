@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.42)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.43)
+ *  · v3.2.43: 🛡️ 안전 교육 · 🎨 색칠 워크북 — 메뉴 허브 독립 카드 2장용 i18n 키 hub.safetyedu.title·sub·badge·aria / hub.coloringwb.title·sub·badge·aria(ko/en) 추가, 놀이방 중복 활동지 카드 키(pr.printables.*) 제거. version 문자열 3.2.43 갱신, 기존 40편·lists·stories·danceClips·playroom·lullaby 불변
  *  · v3.2.42: 🔙 뒤로 가기 흐름 통일 — 데이터 변경 없음(version 문자열만 3.2.42로 갱신). 기존 40편·lists·stories·danceClips·playroom·lullaby 불변
  *  · v3.2.41: 🖨️ 겨울 안전 활동지 · 색칠놀이 — 놀이방 안쪽 목록에 인쇄용 활동지 카드 1장(→ printables/winter-safety/)을 위한 i18n 키 pr.printables.title·pr.printables.sub(ko/en)만 추가. version 문자열 3.2.41 갱신, 기존 40편·lists·stories·danceClips·playroom·lullaby 불변
  *  · v3.2.40: 🌛 자장가 5곡 시리즈 — lullabyInst.tracks에 4번 「숲속 반딧불이 기타 자장가」·5번 「별빛 하프와 밤바다 파도」 추가
@@ -67,7 +68,7 @@
  */
 window.KIDS_DATA =
 {
-  "version": "3.2.42",
+  "version": "3.2.43",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -11124,6 +11125,14 @@ window.KIDS_DATA =
       "hub.routinetimer.title": "생활 루틴 타이머",
       "hub.routinetimer.sub": "6가지 생활 루틴",
       "hub.routinetimer.aria": "생활 루틴 타이머, 6가지 루틴",
+      "hub.safetyedu.title": "안전 교육",
+      "hub.safetyedu.sub": "겨울 안전 등",
+      "hub.safetyedu.badge": "3종",
+      "hub.safetyedu.aria": "안전 교육, 겨울 안전 등",
+      "hub.coloringwb.title": "색칠 워크북",
+      "hub.coloringwb.sub": "겨울방학 24쪽",
+      "hub.coloringwb.badge": "24쪽",
+      "hub.coloringwb.aria": "색칠 워크북, 겨울방학 24쪽",
       "nav.hub": "코너",
       "nav.hubAria": "놀이 코너로 돌아가기",
       "list.foot.story": "이야기를 콕 누르면 선생님이 읽어 줘요!",
@@ -11217,8 +11226,6 @@ window.KIDS_DATA =
       "pr.stickers.sub": "모은 스티커를 확인해요",
       "pr.rhythm.title": "리듬·박수 놀이",
       "pr.rhythm.sub": "박수·북·실로폰으로 신나게!",
-      "pr.printables.title": "겨울 안전 활동지 · 색칠놀이",
-      "pr.printables.sub": "A4 PDF 3종",
       "pr.cardAria": "{title}, {sub}",
       "sb.tapHint": "카드를 콕 누르면 발음이 들려요!",
       "sb.toast": "🔊 {ko} · {en}",
@@ -11337,6 +11344,14 @@ window.KIDS_DATA =
       "hub.routinetimer.title": "Routine Timer",
       "hub.routinetimer.sub": "6 daily routines",
       "hub.routinetimer.aria": "Routine Timer, 6 daily routines",
+      "hub.safetyedu.title": "Safety Education",
+      "hub.safetyedu.sub": "Winter safety & more",
+      "hub.safetyedu.badge": "3",
+      "hub.safetyedu.aria": "Safety Education, winter safety and more",
+      "hub.coloringwb.title": "Coloring Workbook",
+      "hub.coloringwb.sub": "24 winter pages",
+      "hub.coloringwb.badge": "24",
+      "hub.coloringwb.aria": "Coloring Workbook, 24 winter pages",
       "nav.hub": "Hub",
       "nav.hubAria": "Back to the play hub",
       "list.foot.story": "Tap a story and the teacher reads it to you!",
@@ -11430,8 +11445,6 @@ window.KIDS_DATA =
       "pr.stickers.sub": "See your collected stickers",
       "pr.rhythm.title": "Rhythm & Clap",
       "pr.rhythm.sub": "Clap, drum & xylophone fun!",
-      "pr.printables.title": "Winter Safety Printables & Coloring",
-      "pr.printables.sub": "3 A4 PDFs",
       "pr.cardAria": "{title}, {sub}",
       "sb.tapHint": "Tap a card to hear the word!",
       "sb.toast": "🔊 {ko} · {en}",

@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 앱 동작 v3.2.42
+/* 우리들의 어린이집 — 앱 동작 v3.2.43
+ *  · v3.2.43: 🛡️ 안전 교육 · 🎨 색칠 워크북 — 메뉴 허브 하단에 두 카드를 각각 독립 카드로 추가(안전 교육 → safety-education/, 색칠 워크북 → coloring-workbook/), 카드 aria·문구 ko/en 전환(hub.safetyedu.* · hub.coloringwb.*). 놀이방 안 중복 활동지 카드 제거(4가지 놀이로 복귀). 인쇄·워크북 페이지 언어는 kids.v3.lang 공유. 기존 40편·율동·자장가·KidsPlayer 로직 불변
  *  · v3.2.42: 🔙 뒤로 가기 흐름 통일 — 모든 화면의 `←`가 정확히 직전 단계로 간다(허브 `←`→닫힌 대문, 목록·자장가 `←`→허브, 동화·동요 `←`→목록, 놀이방 패널 `←`→놀이방 목록). 인사 화면에 `← 대문` 추가, 허브 버튼을 `⬅ 대문`으로 통일. URL 해시·쿼리 딥링크 진입(`#hub`·`#playroom`·`#lullaby` / `?view=hub`·`?view=playroom`) — 닫힌 대문 건너뛰고 바로 진입, 화면에 맞춰 주소 해시 유지. 기존 40편·율동·자장가·KidsPlayer 로직 불변
  *  · v3.2.41: 🖨️ 겨울 안전 활동지 · 색칠놀이 — 놀이방 그리드 끝에 카드 1장 추가(`🖨️ 겨울 안전 활동지 · 색칠놀이` / `A4 PDF 3종` → printables/winter-safety/), 대문 언어를 printablesWinter.lang으로 넘김. 대문 첫 화면(대문·허브) 새 버튼·행 0개, 기존 4가지 놀이·40편·율동·자장가·KidsPlayer 불변
  *  · v3.2.40: 🌛 자장가 5곡 시리즈 — 「숲속 반딧불이 기타 자장가」·「별빛 하프와 밤바다 파도」 추가(v2 볼륨업 +20% 음원). 3곡 시절 코드는 그대로 두고 데이터(lullabyInst.tracks 5곡)만 늘어 카드·전환·타이머가 자동 적용. 기존 40편·KidsPlayer 불변
@@ -563,6 +564,8 @@
     });
     if ($('#cardPlayroom')) $('#cardPlayroom').setAttribute('aria-label', t('hub.playroom.aria'));
     if ($('#cardRoutineTimer')) $('#cardRoutineTimer').setAttribute('aria-label', t('hub.routinetimer.aria'));
+    if ($('#cardSafetyEdu')) $('#cardSafetyEdu').setAttribute('aria-label', t('hub.safetyedu.aria'));
+    if ($('#cardColoringWB')) $('#cardColoringWB').setAttribute('aria-label', t('hub.coloringwb.aria'));
     // 언어 토글 상태
     $$('.lang-btn', $('#langToggle')).forEach(function (b) {
       var on = b.dataset.lang === state.lang;
@@ -660,7 +663,7 @@
   var introLine1 = $('#introLine1');
   var introLine2 = $('#introLine2');
   var autoHubTimer = null, fallbackTimer = null, line2Timer = null;
-  var TEACHER_QV = '?v=3.2.42';          // v3.2.11 립싱크 영상 캐시버스팅
+  var TEACHER_QV = '?v=3.2.43';          // v3.2.11 립싱크 영상 캐시버스팅
   var teacherClock = (audioHello && teacherVideo) ? new SyncClock(teacherVideo, audioHello, 'exact') : null;
   var teacherWarm = null;                 // 반대 언어 영상 미리 받기용 숨은 엘리먼트
 
@@ -820,6 +823,12 @@
   if (cardRoutineTimer) cardRoutineTimer.addEventListener('click', function (e) {
     if (state.locked) { e.preventDefault(); return; }
     try { localStorage.setItem('routineTimer.lang', state.lang); } catch (e2) {}
+  });
+
+  // v3.2.43: 안전 교육 · 색칠 워크북 카드 — 키즈 락 중에는 페이지 이동 잠금(언어는 kids.v3.lang 공유)
+  ['#cardSafetyEdu', '#cardColoringWB'].forEach(function (sel) {
+    var c = $(sel);
+    if (c) c.addEventListener('click', function (e) { if (state.locked) e.preventDefault(); });
   });
 
   $$('[data-go]').forEach(function (b) {
@@ -1408,7 +1417,7 @@
    * (= 같은 JS 실행, 같은 프레임)에 율동 클립과 율동 포인트를 함께 바꾼다.
    * → 가사 하이라이트 ↔ 율동 전환 오차 0.00초.
    */
-  var DANCE_QV = '?v=3.2.42';
+  var DANCE_QV = '?v=3.2.43';
   var danceVideo = $('#danceVideo');
   var danceClock = (danceVideo && P.audioEl) ? new SyncClock(danceVideo, P.audioEl, 'follow') : null;
   var danceToggle = $('#danceToggle');
@@ -2030,9 +2039,8 @@
       { id: 'soundboard', emoji: '🔊', titleKey: 'pr.soundboard.title', subKey: 'pr.soundboard.sub', cls: 'prc-soundboard' },
       { id: 'quiz', emoji: '⭕', titleKey: 'pr.quiz.title', subKey: 'pr.quiz.sub', cls: 'prc-quiz' },
       { id: 'stickers', emoji: '⭐', titleKey: 'pr.stickers.title', subKey: 'pr.stickers.sub', cls: 'prc-stickers' },
-      { id: 'rhythm', emoji: '👏', titleKey: 'pr.rhythm.title', subKey: 'pr.rhythm.sub', cls: 'prc-rhythm' },
-      // v3.2.41: 놀이방 안쪽 목록 끝에 인쇄용 활동지 카드 1장 (→ printables/winter-safety/) — 대문·허브에는 추가 없음
-      { id: 'printables', emoji: '🖨️', titleKey: 'pr.printables.title', subKey: 'pr.printables.sub', cls: 'prc-printables', href: 'printables/winter-safety/' }
+      { id: 'rhythm', emoji: '👏', titleKey: 'pr.rhythm.title', subKey: 'pr.rhythm.sub', cls: 'prc-rhythm' }
+      // v3.2.43: 겨울 안전 활동지는 메뉴 허브의 🛡️ 안전 교육 · 🎨 색칠 워크북 카드로 분리 → 놀이방은 다시 4가지 놀이
     ];
     cards.forEach(function (c) {
       var btn = document.createElement(c.href ? 'a' : 'button');
@@ -2040,7 +2048,6 @@
         btn.href = c.href;
         btn.addEventListener('click', function (e) {
           if (state.locked) { e.preventDefault(); return; }
-          try { localStorage.setItem('printablesWinter.lang', state.lang); } catch (e2) {}
         });
       } else {
         btn.type = 'button';
@@ -2670,7 +2677,7 @@
      ========================================================= */
   var instAudio = $('#instAudio');
   var INST_FADE_SEC = 20;
-  var INST_QV = '?v=3.2.42';
+  var INST_QV = '?v=3.2.43';
   var LULLABY_TRACKS = (D.lullabyInst && D.lullabyInst.tracks) || [];
   var inst = {
     track: Math.max(0, Math.min(LULLABY_TRACKS.length - 1, parseInt(lsGet('kids.v3.lullabyTrack', '0'), 10) || 0)),
