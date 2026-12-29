@@ -4074,3 +4074,17 @@ a.corner-card{ text-decoration:none; color:#fff; }
   .lullaby-desc{ font-size:10.5px; line-height:1.35; }
   .lt-name{ min-height:28px; }
 }
+
+/* =========================================================
+   v3.2.41 — 🖨️ 겨울 안전 활동지 · 색칠놀이 (놀이방 카드 1장)
+   · 놀이방 안쪽 목록 끝에 인쇄용 활동지 카드(→ printables/winter-safety/)
+   · 데스크톱 2열 그리드에서는 한 줄 전체(1 / -1), 모바일 1열은 그대로 전체 폭
+   ========================================================= */
+.playroom-card.prc-printables{
+  grid-column:1 / -1;
+  text-decoration:none;
+  color:inherit;
+  border-color:#CBC3FF;
+  background:linear-gradient(135deg,#F7F4FF,#E8E2FF);
+}
+.playroom-card.prc-printables .pc-emoji{ background:rgba(255,255,255,.94); }

@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.40)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.41)
+ *  · v3.2.41: 🖨️ 겨울 안전 활동지 · 색칠놀이 — 놀이방 안쪽 목록에 인쇄용 활동지 카드 1장(→ printables/winter-safety/)을 위한 i18n 키 pr.printables.title·pr.printables.sub(ko/en)만 추가. version 문자열 3.2.41 갱신, 기존 40편·lists·stories·danceClips·playroom·lullaby 불변
  *  · v3.2.40: 🌛 자장가 5곡 시리즈 — lullabyInst.tracks에 4번 「숲속 반딧불이 기타 자장가」·5번 「별빛 하프와 밤바다 파도」 추가
  *    (곡별 title·audio·duration·cover·alt·mood·desc·6악장 movements). hubSub ko '5곡 · 각 30분' / en '5 tracks · 30 min each',
  *    i18n lullaby.kicker·tracksLabel·tracksAria를 5곡에 맞게 갱신. 기존 곡 3곡·40편·lists·stories·danceClips·다른 코너 불변
@@ -65,7 +66,7 @@
  */
 window.KIDS_DATA =
 {
-  "version": "3.2.40",
+  "version": "3.2.41",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -11215,6 +11216,8 @@ window.KIDS_DATA =
       "pr.stickers.sub": "모은 스티커를 확인해요",
       "pr.rhythm.title": "리듬·박수 놀이",
       "pr.rhythm.sub": "박수·북·실로폰으로 신나게!",
+      "pr.printables.title": "겨울 안전 활동지 · 색칠놀이",
+      "pr.printables.sub": "A4 PDF 3종",
       "pr.cardAria": "{title}, {sub}",
       "sb.tapHint": "카드를 콕 누르면 발음이 들려요!",
       "sb.toast": "🔊 {ko} · {en}",
@@ -11426,6 +11429,8 @@ window.KIDS_DATA =
       "pr.stickers.sub": "See your collected stickers",
       "pr.rhythm.title": "Rhythm & Clap",
       "pr.rhythm.sub": "Clap, drum & xylophone fun!",
+      "pr.printables.title": "Winter Safety Printables & Coloring",
+      "pr.printables.sub": "3 A4 PDFs",
       "pr.cardAria": "{title}, {sub}",
       "sb.tapHint": "Tap a card to hear the word!",
       "sb.toast": "🔊 {ko} · {en}",
