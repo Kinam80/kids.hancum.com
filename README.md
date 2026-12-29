@@ -5,7 +5,7 @@
 상황별 동화와 노래를 한글·영어로 골라 보는 **초경량 정적 웹 놀이터**입니다.
 정적 HTML/CSS/JS만 사용하며, 선생님 인사는 수채화 인사 영상(무음·720×960·KO/EN 전용 립싱크 `assets/teacher_hello_ko.mp4`·`assets/teacher_hello_en.mp4`)으로 동작합니다.
 
-## 화면 흐름 (v3.2.40)
+## 화면 흐름 (v3.2.41)
 1. **대문** — 파스텔 어린이집 나무문 + `🚪 똑똑, 문 열기` 버튼 (문이 좌우로 열림)
 2. **선생님 인사** — 손 흔들기 영상 + **음성 RMS 엔벨로프에 1:1로 잠긴 입 모양**(조용하면 다문 미소, 말소리 피크면 크게 벌림) + `audio/teacher_hello.mp3` 나레이션(SyncClock 60ms 잠금) + 말풍선 페이드인 후 자동으로 허브로 이동
 3. **허브** — 4대 놀이 코너 카드(각 `10개`/`10곡`) + 하단 넓은 카드 세 장(**`🌛 자장가`** · **`⏱️ 생활 루틴 타이머`** · **`🎪 놀이방`**) — 데스크톱 3열, 모바일은 자장가·생활 루틴 타이머 한 줄 + 놀이방 전체 폭
@@ -17,9 +17,42 @@
    - ⭕ **안전 OX 퀴즈**: 기존 안전동화·안전동요 기반 12문제. O/X 선택 즉시 정답·해설 표시, 정답 시 칭찬 스티커 +1
    - ⭐ **칭찬 스티커판**: 동화·동요 완청, OX 퀴즈 정답 시 도장 적립(localStorage 영구 저장). 도장 그리드 + 받은 내역 + 초기화(2단계 확인)
    - 👏 **리듬·박수 놀이**: 짝짝짝 박수·북·탬버린 패드, 7음 실로폰 건반, 손유희 챈트 2종(`머리 어깨 무릎 발`, `곰 세 마리`) 자동 재생/박자 탭 + 바운스 피드백 (Web Audio 합성)
+   - 🖨️ **겨울 안전 활동지 · 색칠놀이 (`/printables/winter-safety/`)**: 목록 맨 아래 링크 카드 1장(`A4 PDF 3종`) — 인쇄용 전용 페이지로 이동 (대문·허브에는 추가 버튼·행 0개, v3.2.41)
 8. **🌛 자장가 (가사 없는 30분 연주곡 5곡 선택/전환 플레이어)** — 「달빛 자장가」·「구름 요람 오르골」·「포근한 밤의 피아노」·「숲속 반딧불이 기타 자장가」·「별빛 하프와 밤바다 파도」(각 30분) 전용 화면. 밤하늘·달·구름 배경, 5곡 선택 카드(3+2 가운데 정렬 · 곡별 썸네일·제목), 큰 재생/일시정지 · 진행 바(시킹) · `00:00 / 30:22` · 반복 재생 · 취침 타이머(끄기/10/20/30분 · 서서히 페이드아웃) · 6악장 바로가기. 가사·율동 문구 없음
 
 9. **⏱️ 생활 루틴 타이머 (`/routine-timer/`)** — 대문 허브 카드에서 들어가는 6가지 생활 루틴 타이머(양치하기·등원·외출 준비·손 씻기·**영상·놀이 끄기 예고**·장난감 정리·잠자리 마무리). 루틴별 배경음악·다정한 음성 안내·별 스티커·잠자리 완료 `🌙 자장가 들으러 가기` 링크. 검색 노출(index, follow) · sitemap 등록
+
+10. **🖨️ 겨울 안전 활동지 · 색칠놀이 (`/printables/winter-safety/`)** — 놀이방 안쪽 목록의 카드 1장으로 들어가는 인쇄용 전용 페이지. 미리보기(`preview_all_3pages_v4.webp`) + A4 PDF 4개 버튼(1쪽 활동지·2쪽 색칠 놀이·3쪽 색칠 완성본·3쪽 합본) + 가정·어린이집 인쇄 안내 + 저작권 안내 · KR/EN · index, follow · sitemap 등록
+
+## v3.2.41 변경 — 🖨️ 겨울 안전 활동지 · 색칠놀이 A4 PDF 3종 배포 + 놀이방 안쪽 카드 1장 (2026-12-29)
+- 불보라님 승인(2026-12-29 23:30 KST)에 따라 `work/winter_safety_printables_v4_20261229/`의 **겨울 안전 놀이 v4 최종 A4 PDF 3종 + 3쪽 합본**을 정식 배포했습니다. 불보라님이 "사이트가 너무 복잡해질까 봐 걱정"이라고 하셔서 **대문 첫 화면(대문·허브)에는 새 버튼·행 추가 0개**이고, 검색 전용 페이지 `/printables/winter-safety/`와 **놀이방 안쪽 목록의 카드 1장**만 더했습니다.
+- **새 페이지 `/printables/winter-safety/index.html`** (`index, follow` · canonical · OG · sitemap 등록): `🖨️ 겨울 안전 활동지 · 색칠놀이` — 미리보기 `preview_all_3pages_v4.webp`(원본 `preview_all_3pages_v4.png`, 워터마크 `우리들의 어린이집 · kids.hancum.com`) + **A4 PDF 다운로드 버튼 4개**(1쪽 활동지 · 2쪽 색칠 놀이 · 3쪽 색칠 완성본 · 3쪽 합본, `download` · `type="application/pdf"` · 크기 표기) + 가정·어린이집 인쇄 안내 5줄 + 저작권 안내 + `🏠 대문으로`(`../../`) + 개인정보처리방침 푸터(`https://hancum.com/privacy/`). **KR | EN 토글**(저장값 `printablesWinter.lang` → `kids.v3.lang` → ko, 대문에서 들어오면 대문 언어로 열림). 자체 CSS/JS 인라인 · 외부 요청 0 · 강제 다크 방어(`light only`) · 미리보기 그림 우클릭·드래그 차단.
+- **PDF 파일 배치 (`printables/winter-safety/`)** — 승인 원본 `work/winter_safety_printables_v4_20261229/`와 바이트 동일(재인코딩 0):
+
+| 파일 | 내용 | 크기 | md5 |
+|---|---|---|---|
+| `01_winter_safety_worksheet_A4.pdf` | 1쪽 겨울철 안전 수칙 활동지 (A4 · 1쪽) | 683,304 B | `3574b2f4044fd5c717e176a61a563fbe` |
+| `02_winter_safety_coloring_A4.pdf` | 2쪽 겨울 안전 색칠 놀이 (A4 · 1쪽) | 2,383,794 B | `b5f262b7588fd8fce7592d48994332da` |
+| `03_winter_safety_color_poster_A4.pdf` | 3쪽 겨울 안전 색칠 완성본 · 교실 게시용 (A4 · 1쪽) | 1,801,695 B | `622f6c4fb57fda594f544ca53afe0a50` |
+| `winter_safety_3pages_bundle_A4.pdf` | 1·2·3쪽 합본 (A4 · 3쪽) | 2,994,827 B | `f33881ae376c00fbac91caaf475fda74` |
+
+  - 미리보기 이미지(원본 PNG에서 변환, PIL WebP q84): `preview_all_3pages_v4.webp` 297,996 B · `preview_coloring_v4.webp` 178,302 B · `preview_color_poster_v4.webp` 169,368 B (+ `preview_all_3pages_v4.png` 원본 2,064,243 B, OG 이미지 겸용).
+- **놀이방 안쪽 목록 카드 1장 (`js/app.js` `renderPlayroomGrid`)**: 기존 4가지 카드(사운드 보드·안전 OX 퀴즈·칭찬 스티커판·리듬·박수 놀이) 아래에 **`🖨️ 겨울 안전 활동지 · 색칠놀이` / `A4 PDF 3종`** 링크 카드(`a.playroom-card.prc-printables`, `href="printables/winter-safety/"`) 추가. i18n `pr.printables.title`·`pr.printables.sub` ko/en 추가 — EN `Winter Safety Printables & Coloring` / `3 A4 PDFs`. 카드 클릭 시 대문 언어를 `printablesWinter.lang`으로 넘김. 데스크톱 1280×800은 2×2 + 전체 폭 1장(한 화면), 모바일 390×844는 1열 5장(한 화면·가로 넘침 0). 놀이방 제목·배지(`4가지 신나는 놀이`/`4가지`)와 기존 4패널은 그대로.
+- **대문·허브 불변**: `index.html`은 버전 문자열 11곳(`3.2.40`→`3.2.41`)만 바뀌었고 대문(`#view-gate`) 버튼 1개(`#btnOpenDoor`)+KR/EN 토글·허브 카드 7장(4대 코너 + 자장가 + 생활 루틴 타이머 + 놀이방)·`hub-wide-row` 3장 그대로. `js/data.js`는 version 문자열과 신규 i18n 2키씩만, 기존 40편·lists·stories·danceClips·playroom·lullaby 데이터 불변.
+- **버전·문서**: `version.json` 3.2.41(updated 2026-12-29) · `index.html` 11곳 · `js/app.js`(헤더·v3.2.41 주석·`TEACHER_QV`·`DANCE_QV`·`INST_QV`) · `js/data.js` · `css/style.css`(v3.2.41 `.prc-printables` 블록 추가, 기존 규칙 불변) · `sitemap.xml`(`/printables/winter-safety/` lastmod 2026-12-29) · `docs/SYNC_SPEC.md` · `templates/sync-template.json` · `scripts/check_sync.py` · `scripts/build_teacher_lipsync.py` · `README.md`.
+- **커밋**: `65f51d6`(v3.2.41 코드·PDF·페이지) — `main` = `gh-pages` = `65f51d6`(이후 README 커밋 포함). 라이브 반영 86.5초.
+- **사전 검사(`python3 scripts/check_sync.py`)**: **RESULT: PASS** — FAIL 0 · 곡 30/30 · 율동 있는 곡 18곡 · 클립 120종 · 동화 10/10 · WARN 4(레거시 null 그대로) → `work/winter_printables_v3241/check_sync_local.json`.
+- **로컬 QA(Playwright, `work/winter_printables_v3241/local_qa.py` → `report_local.json`)**: **74/74 PASS**
+  - 390×844 모바일 KO/EN + 1280×800 데스크톱: 대문 v3.2.41(버튼 3개=KR·EN 토글+`#btnOpenDoor`, 새 링크 0) · 허브 카드 7·넓은 카드 3 그대로 · `#cardPlayroom` 클릭 → 놀이방 5장(버튼 4 + 링크 1, 기존 `soundboard` 패널 열기·뒤로 가기 회귀 정상) · 카드 `🖨️ 겨울 안전 활동지 · 색칠놀이`/`A4 PDF 3종`/aria 일치 · 전체 폭·겹침 0·가로 넘침 0 · 카드 클릭 → `/printables/winter-safety/` 이동
+  - 활동지 페이지: 제목·h1 · 미리보기 `preview_all_3pages_v4.webp` 로드(naturalWidth 2882) · 다운로드 4장 href/download/type/크기 표기 일치 · 안내 5줄 · 저작권·프라이버시 링크 · 대문 링크 복귀 · EN 전환·저장 유지 · EN 대문 → 놀이방 → 활동지 EN 열림 · 콘솔/페이지/실패 요청(내비게이션 중단 제외)/HTTP≥400/외부 요청 0 · 페이지 자체 리소스는 미리보기 webp 1건뿐.
+  - 파일: PDF 4종 HEAD/GET 200 · `application/pdf` · Content-Length=실제 바이트 수 일치 · 승인 원본과 바이트 동일 · 미리보기 4종 200 · 금지어 6종 0.
+- **라이브 검증(`verify_live_v3241.py`, `https://kids.hancum.com/`, 390×844 KO/EN + 1280×800)**: **70/70 PASS** → `work/winter_printables_v3241/report_live.json`
+  - 반영 확인(version.json 3.2.41 · updated 2026-12-29, push 후 86.5초) · **md5 12종 라이브=로컬 일치**: `index.html` `36d0384a…` · `version.json` `392e2b4d…` · `js/app.js` `d16d4223…` · `js/data.js` `cd2283c4…` · `js/player.js` `4e328148…` · `css/style.css` `b6b47d4a…` · `sitemap.xml` `8a64142c…` · `printables/winter-safety/index.html` `c3e2ddda…`(23,900 B) · 미리보기 4종
+  - 라이브 PDF 4종: HEAD·GET 200 · `application/pdf` · Content-Length 683,304 / 2,383,794 / 1,801,695 / 2,994,827 일치 · 승인 원본과 바이트 동일(md5 `3574b2f4…`·`b5f262b7…`·`622f6c4f…`·`f33881ae…`).
+  - 라이브 화면: 대문 v3.2.41·허브 7/3 그대로(새 버튼 0) · 모바일 놀이방 5장(카드 전체 폭·겹침 0·가로 넘침 0) · 데스크톱 놀이방 2×2+전체 폭 1장 한 화면 · 카드 실제 클릭 → `/printables/winter-safety/` · 미리보기 webp 로드 · 다운로드 4장 메타(667 / 2,328 / 1,760 / 2,925 KB) 일치 · KR↔EN 전환 · `대문으로` → 라이브 홈 복귀 · 콘솔/페이지/실패/HTTP≥400 0 · 활동지 페이지 리소스 1건(미리보기 webp)만 · 금지어 6종 0.
+  - 금지어(`20년 차`·`광고 없는`·`#광고없는동요`·`20 years`·`ad-free`·`#adfree`) 라이브 HTML·로컬 파일 0건.
+  - 라이브 스크린샷(`work/winter_printables_v3241/live_shots/`): `live_home_ko.png`(1280×800 대문 v3.2.41) · `live_playroom_with_card.png`(390×844 놀이방 5장) · `live_printable_page_ko.png`(390×844 활동지 페이지) · `live_printable_page_ko_full.png` · `live_printable_page_en.png` · `live_playroom_with_card_desktop.png` · `live_hub_mobile_ko.png` · `live_hub_desktop_ko.png` · `live_printable_page_ko_desktop(_full).png`.
+- 미확인: 실제 프린터 인쇄 품질(A4 실제 크기·색감)·폰에서 PDF 다운로드 버튼을 눌러 저장되는 실기 동작은 불보라님 폰 확인 전입니다(파일은 승인 원본과 바이트 동일, 라이브 HTTP 200·Content-Type·크기 확인).
 
 ## v3.2.40 변경 — 🌛 자장가 5곡 시리즈 (「숲속 반딧불이 기타 자장가」·「별빛 하프와 밤바다 파도」 추가 · v2 볼륨 +20% 리마스터) (2026-12-29)
 - 불보라님 지시(2026-12-29): 새로 만든 30분 자장가 2곡을 듣고 **"두 곡 다 좋은데, 볼륨을 한 20% 정도만 조금 더 크게 키워서 수정해서 업로드해 줘"** → 두 곡을 **+20%(+1.59 dB) 볼륨업 리마스터**해 `자장가` 코너 4·5번 곡으로 올렸습니다.
@@ -632,8 +665,9 @@ assets/               그림·영상 (door.png, teacher_*.webp, teacher_hello_ko
                       card_*.webp, card_lullaby30.webp(자장가 코너)·card_lullaby30_sky.webp·card_lullaby30_lake.webp·card_lullaby30_firefly.webp·card_lullaby30_starlight.webp(자장가 5곡 커버), card_playroom.svg, story_{id}_{컷}.webp, cover_{safety|fun|lullaby}_{id}.webp)
 audio/                음성·동요·자장가 41종 (한국어 원본) + 30분 연주 자장가 5종(lullaby_30min_full.mp3 달빛 자장가 · lullaby_cloud_musicbox_30min.mp3 구름 요람 오르골 · lullaby_warm_night_piano_30min.mp3 포근한 밤의 피아노 · lullaby_firefly_guitar_30min.mp3 숲속 반딧불이 기타 자장가 · lullaby_starlight_harp_waves_30min.mp3 별빛 하프와 밤바다 파도)
 audio/en/             영어 전용 음성 41종 (teacher_hello 1 + story_* 10 + safety/fun/lullaby_* 30)
+printables/winter-safety/  겨울 안전 활동지 · 색칠놀이 A4 PDF 3종 + 미리보기 (index.html · PDF 4 · preview webp/png)
 CNAME                 kids.hancum.com
-version.json          버전 정보 (3.2.40)
+version.json          버전 정보 (3.2.41)
 ```
 
 ## ➕ 앞으로 편수 늘리기 (확장 방법)
