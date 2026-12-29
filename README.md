@@ -5,7 +5,7 @@
 상황별 동화와 노래를 한글·영어로 골라 보는 **초경량 정적 웹 놀이터**입니다.
 정적 HTML/CSS/JS만 사용하며, 선생님 인사는 수채화 인사 영상(무음·720×960·KO/EN 전용 립싱크 `assets/teacher_hello_ko.mp4`·`assets/teacher_hello_en.mp4`)으로 동작합니다.
 
-## 화면 흐름 (v3.2.41)
+## 화면 흐름 (v3.2.42)
 1. **대문** — 파스텔 어린이집 나무문 + `🚪 똑똑, 문 열기` 버튼 (문이 좌우로 열림)
 2. **선생님 인사** — 손 흔들기 영상 + **음성 RMS 엔벨로프에 1:1로 잠긴 입 모양**(조용하면 다문 미소, 말소리 피크면 크게 벌림) + `audio/teacher_hello.mp3` 나레이션(SyncClock 60ms 잠금) + 말풍선 페이드인 후 자동으로 허브로 이동
 3. **허브** — 4대 놀이 코너 카드(각 `10개`/`10곡`) + 하단 넓은 카드 세 장(**`🌛 자장가`** · **`⏱️ 생활 루틴 타이머`** · **`🎪 놀이방`**) — 데스크톱 3열, 모바일은 자장가·생활 루틴 타이머 한 줄 + 놀이방 전체 폭
@@ -22,7 +22,36 @@
 
 9. **⏱️ 생활 루틴 타이머 (`/routine-timer/`)** — 대문 허브 카드에서 들어가는 6가지 생활 루틴 타이머(양치하기·등원·외출 준비·손 씻기·**영상·놀이 끄기 예고**·장난감 정리·잠자리 마무리). 루틴별 배경음악·다정한 음성 안내·별 스티커·잠자리 완료 `🌙 자장가 들으러 가기` 링크. 검색 노출(index, follow) · sitemap 등록
 
-10. **🖨️ 겨울 안전 활동지 · 색칠놀이 (`/printables/winter-safety/`)** — 놀이방 안쪽 목록의 카드 1장으로 들어가는 인쇄용 전용 페이지. 미리보기(`preview_all_3pages_v4.webp`) + A4 PDF 4개 버튼(1쪽 활동지·2쪽 색칠 놀이·3쪽 색칠 완성본·3쪽 합본) + 가정·어린이집 인쇄 안내 + 저작권 안내 · KR/EN · index, follow · sitemap 등록
+10. **🖨️ 겨울 안전 활동지 · 색칠놀이 (`/printables/winter-safety/`)** — 놀이방 안쪽 목록의 카드 1장으로 들어가는 인쇄용 전용 페이지. 미리보기(`preview_all_3pages_v4.webp`) + A4 PDF 4개 버튼(1쪽 활동지·2쪽 색칠 놀이·3쪽 색칠 완성본·3쪽 합본) + 가정·어린이집 인쇄 안내 + 저작권 안내 · KR/EN · index, follow · sitemap 등록. 상단 좌측 `⬅ 뒤로`(`../../#playroom` → 놀이방 목록)
+11. **🔙 뒤로 가기 흐름 통일 (v3.2.42)** — 모든 화면의 `←`가 바로 직전 단계로 간다. 대문(닫힌 문)에는 뒤로가기 없음 · 인사 `⬅ 대문` → 닫힌 대문 · 허브 `⬅ 대문` → 닫힌 대문 · 목록 `⬅ 코너` → 허브 · 동화·동요 `⬅ 목록` → 목록 · 자장가 `⬅ 코너` → 허브 · 놀이방 목록 `⬅ 허브` → 허브 · 놀이방 4개 패널 `⬅ 놀이방` → 놀이방 목록. 생활 루틴 타이머는 타이머/완료 화면 `‹ 루틴 고르기` → 루틴 6종 선택 화면, 선택 화면 `‹ 허브` → 메뉴 허브(`../#hub`). 딥링크 진입 지원: `/#hub`·`/?view=hub` → 메뉴 허브, `/#playroom`·`/?view=playroom` → 놀이방 목록, `/#lullaby`·`/?view=lullaby` → 자장가 (닫힌 대문·인사 건너뜀)
+
+## v3.2.42 변경 — 🔙 전 화면 뒤로 가기 흐름 통일 + 해시·쿼리 딥링크 진입 (2026-12-29)
+- 불보라님 지적(2026-12-29 23:50 KST): 겨울 활동지에는 `대문으로`만 있고 뒤로 가기가 없으며, `생활 루틴 타이머`의 뒤로가기는 바로 닫힌 대문으로 튐 — **"뭐든 화면에 다 뒤로 가기 버튼을 만들고, 뒤로 가기 버튼을 누르면 그 바로 전 단계로 들어가게 해 줘. 바로 대문으로 가지 말고."** → `kids.hancum.com` 전 화면(대문·인사·허브·목록·동화·동요·꿈나라 동요·자장가·놀이방 4패널·활동지·생활 루틴 타이머)의 뒤로 가기 흐름을 한 번에 통일했습니다.
+- **메인 앱 (`index.html`·`js/app.js`·`css/style.css`)**:
+  - **인사 화면(`#view-intro`)**: 왼쪽 위 `⬅ 대문`(`#btnIntroBack`, `.intro-back`) 신규 — 클릭하면 닫힌 대문(`gate`)으로, 인사 타이머·영상 정지. 모바일 390×844에서 선생님 책·KR/EN 토글과 겹침 0, 데스크톱은 `⬅ 대문` 캡슐로 보임. `Escape`도 대문으로.
+  - **허브(`#view-hub`)**: 왼쪽 위 버튼을 `🏠 대문` → **`⬅ 대문`**(`#btnHubHome`, 글리프만 교체) — 클릭하면 닫힌 대문. 허브만 닫힌 대문으로 가고, 나머지 모든 화면은 절대 대문으로 튕기지 않음.
+  - **기존 `⬅` 버튼 전수 확인(동작 그대로)**: 상황별 목록(`⬅ 코너`) → 허브 · 안전동화/동요 플레이어(`⬅ 목록`) → 그 코너 목록 · 자장가(`⬅ 코너`) → 허브 · 놀이방 목록(`⬅ 허브`) → 허브 · 놀이방 4개 패널(사운드 보드·안전 OX 퀴즈·칭찬 스티커판·리듬·박수, `⬅ 놀이방`) → 놀이방 목록.
+  - **URL 해시·쿼리 딥링크 진입**: `/#hub`·`/?view=hub` → 닫힌 대문·인사 건너뛰고 메뉴 허브, `/#playroom`·`/?view=playroom` → 놀이방 목록, `/#lullaby`·`/?view=lullaby` → 자장가. `hashchange`로 같은 페이지에서 해시가 바뀌어도 바로 이동. 화면에 맞춰 주소 해시를 `history.replaceState`로 유지(대문·인사는 해시 없음, 허브 안의 목록·동화·동요는 `#hub`, 놀이방 `#playroom`, 자장가 `#lullaby`) → 새로고침해도 같은 단계. 딥링크로 들어오면 인사 오디오는 재생되지 않음.
+- **`/routine-timer/index.html` (생활 루틴 타이머)**:
+  - 루틴 6종 선택 화면 왼쪽 위에 원형 `‹` 뒤로 링크 **`#btnHubBack`**(`href="../#hub"`, aria `메뉴 허브로 돌아가기` / EN `Back to the menu hub`, 560px 이상에서는 `허브`/`Hub` 라벨 캡슐) 추가 → 메뉴 허브. 타이머 화면에서는 숨김(타이머의 `‹`는 루틴 고르기).
+  - 실행·완료 화면의 `‹ 루틴 고르기`(`#btnBack`) → 루틴 6종 선택 화면(기존 그대로, 완료 화면에서도 확인).
+  - `잠자리 마무리` 완료 `🌙 자장가 들으러 가기` 링크 href `https://kids.hancum.com/` → **`../#lullaby`**(자장가 화면으로 바로 진입). i18n `backHub`·`backHubAria` ko/en 추가.
+- **`/printables/winter-safety/index.html` (겨울 안전 활동지 · 색칠놀이)**: 상단 좌측 `🏠 대문으로` → **`⬅ 뒤로`**(EN `⬅ Back`, aria `놀이방으로 돌아가기` / `Back to the playroom`), href `../../` → **`../../#playroom`** → 누르면 바로 놀이방 목록(거기서 `⬅` 한 번이면 허브).
+- **버전·문서**: `version.json` 3.2.42(updated 2026-12-29) · `index.html` 11곳 · `js/app.js`(헤더·`TEACHER_QV`·`DANCE_QV`·`INST_QV`) · `js/data.js` · `css/style.css`(v3.2.42 `.intro-back` 블록 — 기존 규칙 불변) · `docs/SYNC_SPEC.md` · `templates/sync-template.json` · `scripts/check_sync.py` · `scripts/build_teacher_lipsync.py` · `README.md`. `js/data.js` 데이터·i18n 변경 0(버전 문자열만).
+- **커밋**: `25f901e`(v3.2.42 코드) — `main` = `gh-pages` = `25f901e`(이후 README 커밋 포함). 라이브 반영 64.1초.
+- **사전 검사(`python3 scripts/check_sync.py`)**: **RESULT: PASS** — FAIL 0 · WARN 4(레거시 null 그대로) → `work/kids_backflow_v3242/check_sync_local.json`.
+- **로컬 QA(Playwright, `work/kids_backflow_v3242/local_qa_v3242.py` → `report_local.json`)**: **222/222 PASS** (390×844 KO · 1280×800 KO · 390×844 EN)
+  - 대문 → 문 열기 → 인사 `⬅ 대문` → 닫힌 대문(허브로 안 튐) · 인사 버튼이 책·KR/EN 토글과 겹침 0 · 인사 → 허브 `⬅ 대문` aria/글리프 · 허브 카드 7장 그대로 · 390×844 한 화면(844/844).
+  - 4대 코너(안전동화·안전동요·신나는 동요·꿈나라 동요) + 자장가: 목록 → 첫 항목 → 상세 → `⬅` → 목록 → `⬅` → 허브 (왕복마다 정확한 화면·대문 튕김 0).
+  - 놀이방: 카드 5장 · 4개 패널(사운드 보드·OX 퀴즈·칭찬 스티커판·리듬·박수) 각각 `⬅ 놀이방` → 놀이방 목록(그리드) · 놀이방 목록 `⬅ 허브` → 허브.
+  - 활동지: 상단 좌측 `⬅ 뒤로`(aria·href `../../#playroom`) · 🏠 대문으로 0 · 클릭 → 놀이방 목록(`/#playroom`) → `⬅` → 허브(`/#hub`) → `⬅` → 닫힌 대문(`/`).
+  - 생활 루틴 타이머: 선택 화면 `‹ 허브`(`#btnHubBack`, href `../#hub`, aria) · 390×844·1280×800 한 화면 핏(가로 넘침 0) · 루틴 진입 → 타이머 화면에서 허브 링크 숨김 · `‹ 루틴 고르기` → 선택 화면 · 잠자리 완료(시간 가속) 화면 `⬅` → 선택 화면 · `🌙 자장가` href `../#lullaby` → 클릭 → `/#lullaby` 자장가 화면 · 선택 화면 `‹ 허브` → 메뉴 허브(`/#hub`).
+  - 딥링크: `/#hub`·`/?view=hub` → 허브, `/#playroom`·`/?view=playroom` → 놀이방 목록, `/#lullaby`·`/?view=lullaby` → 자장가 (모두 닫힌 대문·인사 건너뜀, 주소는 `#hub`·`#playroom`·`#lullaby`로 정규화) · 같은 페이지 `hashchange` 전환 · `#playroom` 새로고침 → 놀이방 유지 · 콘솔/페이지/HTTP≥400 에러 0.
+- **라이브 검증(`verify_live_v3242.py`, `https://kids.hancum.com/`, 390×844 KO/EN + 1280×800 KO)**: **157/157 PASS** → `work/kids_backflow_v3242/report_live.json`
+  - 반영 대기 64.1초(version.json 3.2.42 · updated 2026-12-29) · **md5 8종 라이브=로컬 일치**: `index.html` `295d94d6…` · `version.json` `169262d6…` · `js/app.js` `9556368b…` · `js/data.js` `d60f2281…` · `js/player.js` `4e328148…` · `css/style.css` `c24006b2…` · `routine-timer/index.html` `c9fda5bc…` · `printables/winter-safety/index.html` `1aa7475c…`
+  - 라이브 동선: 대문 v3.2.42 → 문 열기 → 인사 `⬅ 대문` → 닫힌 대문 → 다시 허브 → 놀이방 → 활동지 `⬅ 뒤로` → 놀이방 → `⬅` → 허브 → `⬅` → 닫힌 대문 / 허브 → 생활 루틴 타이머 → 루틴 → `‹ 루틴 고르기` → 선택 → `‹ 허브` → 허브 / 4대 코너·자장가·놀이방 4패널 왕복 / 딥링크 5종 / EN(허브 `Home`·활동지 `Back`·루틴 aria `Back to the menu hub`) 모두 PASS · 콘솔/페이지/HTTP≥400 에러 0.
+  - 라이브 스크린샷(`work/kids_backflow_v3242/live_shots/`): `live_printable_back_btn.png`(390×844 활동지 `⬅ 뒤로`) · `live_routine_back_btn.png`(390×844 루틴 선택 `‹` 원형) · `live_hub_after_back.png`(390×844 활동지→놀이방→`⬅` 허브 도착) · `m_ko_live_intro_back_btn.png` · `live_printable_back_btn_desktop.png` · `live_hub_after_back_desktop.png` · `live_routine_back_btn_desktop.png`(1280×800 `‹ 허브`) · `m_en_live_hub.png` · `live_playroom_after_printable_back.png` · `live_deeplink_playroom.png`.
+- 미확인: 불보라님 폰 실기 터치 확인 전입니다(라이브 헤드리스 크롬 390×844·1280×800 클릭 검증).
 
 ## v3.2.41 변경 — 🖨️ 겨울 안전 활동지 · 색칠놀이 A4 PDF 3종 배포 + 놀이방 안쪽 카드 1장 (2026-12-29)
 - 불보라님 승인(2026-12-29 23:30 KST)에 따라 `work/winter_safety_printables_v4_20261229/`의 **겨울 안전 놀이 v4 최종 A4 PDF 3종 + 3쪽 합본**을 정식 배포했습니다. 불보라님이 "사이트가 너무 복잡해질까 봐 걱정"이라고 하셔서 **대문 첫 화면(대문·허브)에는 새 버튼·행 추가 0개**이고, 검색 전용 페이지 `/printables/winter-safety/`와 **놀이방 안쪽 목록의 카드 1장**만 더했습니다.
