@@ -4088,3 +4088,19 @@ a.corner-card{ text-decoration:none; color:#fff; }
   background:linear-gradient(135deg,#F7F4FF,#E8E2FF);
 }
 .playroom-card.prc-printables .pc-emoji{ background:rgba(255,255,255,.94); }
+
+/* =========================================================
+   v3.2.42 — 🔙 전 화면 뒤로 가기 흐름 통일
+   · 인사 화면 왼쪽 위 `⬅ 대문` (기존 언어 토글과 좌우 대칭)
+   · 허브 왼쪽 위 버튼은 `⬅ 대문` (기존 🏠 → ⬅ 글리프만 교체)
+   · 코너 화면들의 기존 `⬅` 버튼은 그대로 유지
+   ========================================================= */
+.view-intro .intro-back{
+  position:absolute;
+  top:10px;
+  left:14px;
+  z-index:6;
+}
+@media (max-width:760px){
+  .view-intro .intro-back{ top:8px; left:12px; }
+}

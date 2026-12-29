@@ -106,6 +106,26 @@ svg{ display:block; }
   justify-content:space-between;
   gap:8px;
 }
+.brand-group{ display:flex; align-items:center; gap:6px; min-width:0; }
+/* v3.2.42: 루틴 선택 화면 왼쪽 위 ← 메뉴 허브 (타이머 화면에서는 숨김 — 타이머의 ←는 루틴 고르기) */
+.hub-back{
+  flex:none;
+  display:inline-flex; align-items:center; justify-content:center; gap:3px;
+  min-width:38px; height:38px; padding:0 9px 0 6px;
+  border-radius:999px;
+  background:#fff; border:2px solid #FFE0C4; box-shadow:0 3px 0 #F0D2B8;
+  font-size:12px; font-weight:900; color:#7A5340; line-height:1; white-space:nowrap;
+  text-decoration:none;
+  transition:transform .1s ease, box-shadow .1s ease;
+}
+.hub-back .chev{ font-size:18px; line-height:0; margin-top:-2px; }
+.hub-back .hub-back-label{ display:none; }
+.hub-back:active{ transform:translateY(2px); box-shadow:0 1px 0 #F0D2B8; }
+.app[data-view="timer"] .hub-back{ display:none; }
+@media (min-width:560px){
+  .hub-back{ padding:0 12px 0 9px; }
+  .hub-back .hub-back-label{ display:inline; }
+}
 .brand{
   display:flex; align-items:center; gap:6px; min-width:0;
   font-weight:900; font-size:15px; letter-spacing:-.02em; color:var(--ink);
@@ -576,9 +596,14 @@ html[lang="en"] .routine-card[data-routine="wrapup"] .rc-name{
 
   <!-- ============ 공용 상단 바 ============ -->
   <header class="topbar">
-    <div class="brand">
-      <span class="brand-ico" aria-hidden="true">⏱️</span>
-      <span class="brand-name" data-ui="brand">생활 루틴 타이머</span>
+    <div class="brand-group">
+      <a class="hub-back" id="btnHubBack" href="../#hub" aria-label="메뉴 허브로 돌아가기">
+        <span class="chev" aria-hidden="true">‹</span><span class="hub-back-label" data-ui="backHub">허브</span>
+      </a>
+      <div class="brand">
+        <span class="brand-ico" aria-hidden="true">⏱️</span>
+        <span class="brand-name" data-ui="brand">생활 루틴 타이머</span>
+      </div>
     </div>
     <div class="top-actions">
       <button type="button" class="sound-btn" id="btnSound" aria-pressed="true" aria-label="소리 켜짐 — 누르면 끄기" title="소리 켜짐 — 누르면 끄기">
@@ -726,7 +751,7 @@ html[lang="en"] .routine-card[data-routine="wrapup"] .rc-name{
           <button type="button" class="dur-btn is-active" data-sec="300" aria-pressed="true"><span data-ui="dur5">5분</span></button>
           <button type="button" class="dur-btn" data-sec="180" aria-pressed="false"><span data-ui="dur3">3분</span></button>
         </div>
-        <a class="link-btn" id="btnLullaby" href="https://kids.hancum.com/" hidden><span class="lk-ico" aria-hidden="true">🌙</span><span data-ui="lullabyLink">자장가 들으러 가기</span></a>
+        <a class="link-btn" id="btnLullaby" href="../#lullaby" hidden><span class="lk-ico" aria-hidden="true">🌙</span><span data-ui="lullabyLink">자장가 들으러 가기</span></a>
         <div class="controls">
           <button type="button" class="btn-ghost" id="btnReset" disabled>
             <span aria-hidden="true">↺</span><span id="btnResetLabel" data-ui="reset">다시하기</span>
@@ -1056,6 +1081,8 @@ html[lang="en"] .routine-card[data-routine="wrapup"] .rc-name{
       selectSub: '루틴을 고르면 큰 타이머가 시작돼요',
       hint: '👩‍🏫 부모님·선생님과 함께 사용해요. 신나는 배경음악과 다정한 목소리로 단계를 알려 줘요.',
       back: '루틴 고르기',
+      backHub: '허브',
+      backHubAria: '메뉴 허브로 돌아가기',
       timeLeft: '남은 시간',
       start: '시작',
       pause: '일시정지',
@@ -1085,6 +1112,8 @@ html[lang="en"] .routine-card[data-routine="wrapup"] .rc-name{
       selectSub: 'Pick a routine and the big timer is ready',
       hint: '👩‍🏫 Use together with a parent or teacher. Cheerful music and a kind voice guide each step.',
       back: 'Routines',
+      backHub: 'Hub',
+      backHubAria: 'Back to the menu hub',
       timeLeft: 'Time left',
       start: 'Start',
       pause: 'Pause',
@@ -1124,6 +1153,7 @@ html[lang="en"] .routine-card[data-routine="wrapup"] .rc-name{
   const langToggle = $('langToggle');
   const langBtns = document.querySelectorAll('.lang-btn');
   const btnBack = $('btnBack');
+  const btnHubBack = $('btnHubBack');
   const timerEmoji = $('timerEmoji');
   const timerName = $('timerName');
   const stepCount = $('stepCount');
@@ -1929,6 +1959,7 @@ html[lang="en"] .routine-card[data-routine="wrapup"] .rc-name{
       if (typeof u[k] === 'string') el.textContent = u[k];
     }
     updateSoundBtn();
+    if (btnHubBack) btnHubBack.setAttribute('aria-label', u.backHubAria);
     renderSelect();
     if (state.view === 'timer'){
       ensureVoice(state.routine, lang);   // 실행 중 KR↔EN 전환 시 다음 단계부터 새 언어 음성

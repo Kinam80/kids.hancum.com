@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.41)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.42)
+ *  · v3.2.42: 🔙 뒤로 가기 흐름 통일 — 데이터 변경 없음(version 문자열만 3.2.42로 갱신). 기존 40편·lists·stories·danceClips·playroom·lullaby 불변
  *  · v3.2.41: 🖨️ 겨울 안전 활동지 · 색칠놀이 — 놀이방 안쪽 목록에 인쇄용 활동지 카드 1장(→ printables/winter-safety/)을 위한 i18n 키 pr.printables.title·pr.printables.sub(ko/en)만 추가. version 문자열 3.2.41 갱신, 기존 40편·lists·stories·danceClips·playroom·lullaby 불변
  *  · v3.2.40: 🌛 자장가 5곡 시리즈 — lullabyInst.tracks에 4번 「숲속 반딧불이 기타 자장가」·5번 「별빛 하프와 밤바다 파도」 추가
  *    (곡별 title·audio·duration·cover·alt·mood·desc·6악장 movements). hubSub ko '5곡 · 각 30분' / en '5 tracks · 30 min each',
@@ -66,7 +67,7 @@
  */
 window.KIDS_DATA =
 {
-  "version": "3.2.41",
+  "version": "3.2.42",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",

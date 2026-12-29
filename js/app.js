@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 앱 동작 v3.2.41
+/* 우리들의 어린이집 — 앱 동작 v3.2.42
+ *  · v3.2.42: 🔙 뒤로 가기 흐름 통일 — 모든 화면의 `←`가 정확히 직전 단계로 간다(허브 `←`→닫힌 대문, 목록·자장가 `←`→허브, 동화·동요 `←`→목록, 놀이방 패널 `←`→놀이방 목록). 인사 화면에 `← 대문` 추가, 허브 버튼을 `⬅ 대문`으로 통일. URL 해시·쿼리 딥링크 진입(`#hub`·`#playroom`·`#lullaby` / `?view=hub`·`?view=playroom`) — 닫힌 대문 건너뛰고 바로 진입, 화면에 맞춰 주소 해시 유지. 기존 40편·율동·자장가·KidsPlayer 로직 불변
  *  · v3.2.41: 🖨️ 겨울 안전 활동지 · 색칠놀이 — 놀이방 그리드 끝에 카드 1장 추가(`🖨️ 겨울 안전 활동지 · 색칠놀이` / `A4 PDF 3종` → printables/winter-safety/), 대문 언어를 printablesWinter.lang으로 넘김. 대문 첫 화면(대문·허브) 새 버튼·행 0개, 기존 4가지 놀이·40편·율동·자장가·KidsPlayer 불변
  *  · v3.2.40: 🌛 자장가 5곡 시리즈 — 「숲속 반딧불이 기타 자장가」·「별빛 하프와 밤바다 파도」 추가(v2 볼륨업 +20% 음원). 3곡 시절 코드는 그대로 두고 데이터(lullabyInst.tracks 5곡)만 늘어 카드·전환·타이머가 자동 적용. 기존 40편·KidsPlayer 불변
  *  · v3.2.39: 허브 대문에 `생활 루틴 타이머` / `Routine Timer` 카드(#cardRoutineTimer → /routine-timer/) 정식 등록 — 카드 aria를 i18n(hub.routinetimer.aria)으로 ko/en 전환, 카드 클릭 시 대문 언어를 routineTimer.lang으로 넘겨 EN 대문에서는 루틴 타이머도 EN으로 열림, 캐시버스터만 갱신. 기존 코너·40편·율동·자장가·KidsPlayer 로직 불변
@@ -440,6 +441,47 @@
     if (slot && toggle && toggle.parentNode !== slot) slot.appendChild(toggle);
   }
 
+  /* =========================================================
+     v3.2.42 뒤로 가기 흐름 통일 — URL 해시·쿼리 딥링크
+     · #hub / ?view=hub           → 닫힌 대문·인사 건너뛰고 바로 메뉴 허브
+     · #playroom / ?view=playroom → 바로 놀이방 목록
+     · #lullaby / ?view=lullaby   → 바로 자장가
+     · 화면에 맞춰 주소 해시를 바꿔 새로고침해도 같은 단계로 돌아온다
+       (대문·인사는 해시 없음, 허브 안의 목록·동화·동요는 #hub)
+     ========================================================= */
+  function deepLinkView() {
+    var v = '';
+    var m = String(location.search || '').match(/[?&]view=([a-z]+)/i);
+    if (m && m[1]) v = m[1].toLowerCase();
+    if (!v) v = String(location.hash || '').replace(/^#\/?/, '').split(/[?&]/)[0].toLowerCase();
+    if (v === 'home' || v === 'hub' || v === 'menu') return 'hub';
+    if (v === 'playroom' || v === 'play') return 'playroom';
+    if (v === 'lullaby' || v === 'lullabies') return 'lullaby';
+    if (v === 'gate' || v === 'door') return 'gate';
+    return '';
+  }
+
+  function syncViewUrl(name) {
+    try {
+      var parts = String(location.search || '').replace(/^\?/, '').split('&').filter(function (p) { return p && !/^view=/i.test(p); });
+      var q = parts.length ? ('?' + parts.join('&')) : '';
+      var h = '';
+      if (name === 'hub' || name === 'list' || name === 'story' || name === 'song') h = '#hub';
+      else if (name === 'playroom') h = '#playroom';
+      else if (name === 'lullaby') h = '#lullaby';
+      var next = location.pathname + q + h;
+      if (next !== (location.pathname + location.search + location.hash)) history.replaceState(history.state, '', next);
+    } catch (e) {}
+  }
+
+  function openDeepLink() {
+    var target = deepLinkView();
+    if (!target || target === 'gate' || state.locked) return false;
+    if (target === 'playroom') state.playroomPanel = null;
+    goTo(target);
+    return true;
+  }
+
   function showView(name) {
     if (currentView === 'intro') { clearIntroTimers(); pauseTeacherVideo(false); }
     if (currentView === 'playroom' && name !== 'playroom') stopChant();
@@ -451,6 +493,7 @@
     currentView = name;
     document.body.dataset.view = name;
     document.body.dataset.currentView = name;
+    syncViewUrl(name);
     placeLangToggle(name);
     try { views[name].scrollTop = 0; } catch (e) {}
     updateMiniPlayer();
@@ -469,6 +512,16 @@
     else if (name === 'playroom') { if (state.playroomPanel == null) renderPlayroom(); else renderPlayroom(); }
   }
 
+  // v3.2.42: 주소 해시가 바뀌면(예: /#hub) 같은 페이지에서도 바로 그 화면으로 이동
+  window.addEventListener('hashchange', function () {
+    if (state.locked) return;
+    var target = deepLinkView();
+    if (!target) return;
+    if (target === 'gate') { if (currentView !== 'gate') goTo('gate'); return; }
+    if (target === 'playroom') { state.playroomPanel = null; if (currentView !== 'playroom') goTo('playroom'); return; }
+    if (currentView !== target) goTo(target);
+  });
+
   /* =========================================================
      언어 전환 · 한글 뜻 보기
      ========================================================= */
@@ -481,6 +534,7 @@
     $('#btnOpenDoor').setAttribute('aria-label', t('gate.openAria'));
     $('#btnPlayroomBack').setAttribute('aria-label', state.playroomPanel ? t('playroom.backGridAria') : t('playroom.backHubAria'));
     $('#btnHubHome').setAttribute('aria-label', t('hub.homeAria'));
+    if ($('#btnIntroBack')) $('#btnIntroBack').setAttribute('aria-label', t('hub.homeAria'));
     $('#miniPlayer').setAttribute('aria-label', t('mini.aria'));
     $('#miniPlay').setAttribute('aria-label', t('mini.playAria'));
     $('#miniPrev').setAttribute('aria-label', t('mini.prevAria'));
@@ -606,7 +660,7 @@
   var introLine1 = $('#introLine1');
   var introLine2 = $('#introLine2');
   var autoHubTimer = null, fallbackTimer = null, line2Timer = null;
-  var TEACHER_QV = '?v=3.2.41';          // v3.2.11 립싱크 영상 캐시버스팅
+  var TEACHER_QV = '?v=3.2.42';          // v3.2.11 립싱크 영상 캐시버스팅
   var teacherClock = (audioHello && teacherVideo) ? new SyncClock(teacherVideo, audioHello, 'exact') : null;
   var teacherWarm = null;                 // 반대 언어 영상 미리 받기용 숨은 엘리먼트
 
@@ -745,6 +799,8 @@
      3. 허브 (4대 놀이 코너 + 놀이방)
      ========================================================= */
   $('#btnHubHome').addEventListener('click', function () { goTo('gate'); });
+  // v3.2.42: 인사 화면 ← → 닫힌 대문 (인사는 잠시 뒤 자동으로 허브로 넘어가므로 직전 단계는 대문)
+  $('#btnIntroBack').addEventListener('click', function () { if (!state.locked) goTo('gate'); });
 
   $$('.corner-card[data-corner]').forEach(function (card) {
     card.addEventListener('click', function () {
@@ -1352,7 +1408,7 @@
    * (= 같은 JS 실행, 같은 프레임)에 율동 클립과 율동 포인트를 함께 바꾼다.
    * → 가사 하이라이트 ↔ 율동 전환 오차 0.00초.
    */
-  var DANCE_QV = '?v=3.2.41';
+  var DANCE_QV = '?v=3.2.42';
   var danceVideo = $('#danceVideo');
   var danceClock = (danceVideo && P.audioEl) ? new SyncClock(danceVideo, P.audioEl, 'follow') : null;
   var danceToggle = $('#danceToggle');
@@ -2589,7 +2645,8 @@
     if (e.key !== 'Escape') return;
     if (state.locked) { e.preventDefault(); return; }
     if (state.sleepOpen) { closeSleepPanel(); return; }
-    if (currentView === 'story' || currentView === 'song') goTo('list');
+    if (currentView === 'intro') goTo('gate');
+    else if (currentView === 'story' || currentView === 'song') goTo('list');
     else if (currentView === 'lullaby') goTo('hub');
     else if (currentView === 'list') goTo('hub');
     else if (currentView === 'playroom') { if (state.playroomPanel) closePlayroomPanel(); else goTo('hub'); }
@@ -2613,7 +2670,7 @@
      ========================================================= */
   var instAudio = $('#instAudio');
   var INST_FADE_SEC = 20;
-  var INST_QV = '?v=3.2.41';
+  var INST_QV = '?v=3.2.42';
   var LULLABY_TRACKS = (D.lullabyInst && D.lullabyInst.tracks) || [];
   var inst = {
     track: Math.max(0, Math.min(LULLABY_TRACKS.length - 1, parseInt(lsGet('kids.v3.lullabyTrack', '0'), 10) || 0)),
@@ -3080,6 +3137,9 @@
   updateSleepUI();
   updateMiniPlayer();
   document.body.dataset.stickerCount = String(stickers.length);
+
+  // v3.2.42: 주소에 #hub·#playroom·#lullaby(?view=...)가 있으면 닫힌 대문을 건너뛰고 바로 그 화면으로
+  openDeepLink();
 
   // QA/디버그용 읽기 전용 노출 (비밀 아님 — 현재 앱 상태)
   window.KidsApp = {
