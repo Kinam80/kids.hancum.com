@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.43)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.44)
+ *  · v3.2.44: 🛡️ 안전 교육 6종 — 1월 난방·화재 예방(화재 대피 v2) 3종을 /safety-education/jan-fire-safety/ 에 추가. hub.safetyedu.sub·badge·aria(ko/en)를 6종으로 갱신("겨울 안전·화재 대피 6종"/"6종"). version 문자열 3.2.44 갱신, 기존 40편·lists·stories·danceClips·playroom·lullaby 불변
  *  · v3.2.43: 🛡️ 안전 교육 · 🎨 색칠 워크북 — 메뉴 허브 독립 카드 2장용 i18n 키 hub.safetyedu.title·sub·badge·aria / hub.coloringwb.title·sub·badge·aria(ko/en) 추가, 놀이방 중복 활동지 카드 키(pr.printables.*) 제거. version 문자열 3.2.43 갱신, 기존 40편·lists·stories·danceClips·playroom·lullaby 불변
  *  · v3.2.42: 🔙 뒤로 가기 흐름 통일 — 데이터 변경 없음(version 문자열만 3.2.42로 갱신). 기존 40편·lists·stories·danceClips·playroom·lullaby 불변
  *  · v3.2.41: 🖨️ 겨울 안전 활동지 · 색칠놀이 — 놀이방 안쪽 목록에 인쇄용 활동지 카드 1장(→ printables/winter-safety/)을 위한 i18n 키 pr.printables.title·pr.printables.sub(ko/en)만 추가. version 문자열 3.2.41 갱신, 기존 40편·lists·stories·danceClips·playroom·lullaby 불변
@@ -68,7 +69,7 @@
  */
 window.KIDS_DATA =
 {
-  "version": "3.2.43",
+  "version": "3.2.44",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -11126,9 +11127,9 @@ window.KIDS_DATA =
       "hub.routinetimer.sub": "6가지 생활 루틴",
       "hub.routinetimer.aria": "생활 루틴 타이머, 6가지 루틴",
       "hub.safetyedu.title": "안전 교육",
-      "hub.safetyedu.sub": "겨울 안전 등",
-      "hub.safetyedu.badge": "3종",
-      "hub.safetyedu.aria": "안전 교육, 겨울 안전 등",
+      "hub.safetyedu.sub": "겨울 안전·화재 대피 6종",
+      "hub.safetyedu.badge": "6종",
+      "hub.safetyedu.aria": "안전 교육, 겨울 안전과 화재 대피 6종",
       "hub.coloringwb.title": "색칠 워크북",
       "hub.coloringwb.sub": "겨울방학 24쪽",
       "hub.coloringwb.badge": "24쪽",
@@ -11345,9 +11346,9 @@ window.KIDS_DATA =
       "hub.routinetimer.sub": "6 daily routines",
       "hub.routinetimer.aria": "Routine Timer, 6 daily routines",
       "hub.safetyedu.title": "Safety Education",
-      "hub.safetyedu.sub": "Winter safety & more",
-      "hub.safetyedu.badge": "3",
-      "hub.safetyedu.aria": "Safety Education, winter safety and more",
+      "hub.safetyedu.sub": "Winter & fire safety, 6 items",
+      "hub.safetyedu.badge": "6",
+      "hub.safetyedu.aria": "Safety Education, 6 winter and fire safety printables",
       "hub.coloringwb.title": "Coloring Workbook",
       "hub.coloringwb.sub": "24 winter pages",
       "hub.coloringwb.badge": "24",

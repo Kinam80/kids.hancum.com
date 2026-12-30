@@ -1,5 +1,5 @@
 /* =========================================================
-   kids.hancum.com v3.2.43 — 인쇄 공통 동작
+   kids.hancum.com v3.2.44 — 인쇄 공통 동작
    · A4(210×297mm) / B4(257×364mm) 용지 선택 (localStorage 'kids.print.paper')
    · 🖨️ 바로 인쇄하기: #printStage 전용 레이어에 1장씩 채우고 window.print()
      → @media print 에서 #printStage만 보이고 정확히 1장씩 출력

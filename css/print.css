@@ -1,5 +1,5 @@
 /* =========================================================
-   kids.hancum.com v3.2.43 — 인쇄용 공통 스타일
+   kids.hancum.com v3.2.44 — 인쇄용 공통 스타일
    · 안전 교육 / 색칠 워크북 목록·상세 페이지 공용
    · A4(210×297mm) / B4(257×364mm) 용지 선택
    · 🖨️ 바로 인쇄하기 → #printStage 전용 레이어(정확히 1장씩)
@@ -332,6 +332,8 @@ button:focus-visible, a:focus-visible{
   }
 }
 .cat-cc-winter{ background:linear-gradient(135deg,#EEF7FF,#FFF7E6 55%,#FFEEDC); border-color:#CDE6FF; }
+/* v3.2.44: 1월 난방·화재 예방 카테고리 카드(따뜻한 살구빛) */
+.cat-cc-fire{ background:linear-gradient(135deg,#FFF3E8,#FFF8EC 55%,#FFE7D8); border-color:#FFD8C2; }
 .cat-cc-vacation{ background:linear-gradient(135deg,#F3FBF6,#FFF7E6 55%,#FFEFF4); border-color:#C9EEDC; }
 .cat-thumb{
   flex:none;
