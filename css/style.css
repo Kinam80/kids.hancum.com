@@ -4142,7 +4142,32 @@ a.corner-card{ text-decoration:none; color:#fff; }
   .hub-wide-row .card-playroom .card-title{ font-size:19px; }
   .hub-wide-row .card-playroom .card-sub{ font-size:12px; }
   .hub-wide-row .card-playroom .card-count{ top:8px; right:10px; }
-  .hub-wide-row .card-playroom .card-art img{ object-position:center 76%; }
+  /* 슬림 카드는 아트 대신 파스텔 배너로 (56px 높이에서 그림이 띠처럼 잘리지 않게) */
+  .hub-wide-row .card-playroom{
+    background:linear-gradient(90deg,#FFF3DE 0%,#FFE7EE 34%,#EAF5FF 68%,#E9F8F0 100%);
+    display:flex; align-items:center;
+  }
+  .hub-wide-row .card-playroom .card-art{ display:none; }
+  .hub-wide-row .card-playroom .card-label{
+    position:relative;
+    inset:auto;
+    width:auto;
+    padding:0 0 0 18px;
+    background:none;
+    color:#5C4033;
+    text-shadow:none;
+    flex:0 1 auto;
+  }
+  .hub-wide-row .card-playroom .card-title{ color:#5C4033; text-shadow:none; }
+  .hub-wide-row .card-playroom .card-sub{ color:#8A6A58; text-shadow:none; opacity:1; }
+  .hub-wide-row .card-playroom::after{
+    content:"🎪   🎵   ⭐   👏";
+    margin-left:auto;
+    padding-right:58px;
+    font-size:20px;
+    letter-spacing:6px;
+    opacity:.85;
+  }
   .card-safetyedu .card-label, .card-coloringwb .card-label{ padding:16px 14px 8px; }
   .card-safetyedu .card-title, .card-coloringwb .card-title{
     font-size:clamp(16px, 1.5vw, 19px); gap:4px; line-height:1.15; word-break:keep-all;
