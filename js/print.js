@@ -1,6 +1,8 @@
 /* =========================================================
-   kids.hancum.com v3.2.45 — 인쇄 공통 동작
+   kids.hancum.com v3.2.46 — 인쇄 공통 동작
    · A4(210×297mm) / B4(257×364mm) 용지 선택 (localStorage 'kids.print.paper')
+   · v3.2.46: [data-orient="landscape"] 도안은 같은 용지의 가로 방향(297×210mm · 364×257mm)으로 출력
+     (CSS named page ps-land / ps-port + --ps-hl 높이) — 생활 위생 순서판 부착판 1~3 가로
    · 🖨️ 바로 인쇄하기: #printStage 전용 레이어에 1장씩 채우고 window.print()
      → @media print 에서 #printStage만 보이고 정확히 1장씩 출력
    · 미리보기 클릭 → 확대 모달(크게 보기 + 바로 인쇄 + PDF 저장)
@@ -13,8 +15,8 @@
   'use strict';
   var PAPER_KEY = 'kids.print.paper';
   var PAPER = {
-    A4: { label: 'A4', mm: '210×297', page: '210mm 297mm', cut: '296.5mm' },
-    B4: { label: 'B4', mm: '257×364', page: '257mm 364mm', cut: '363.5mm' }
+    A4: { label: 'A4', mm: '210×297', page: '210mm 297mm', pageL: '297mm 210mm', cut: '296.5mm', cutL: '209.5mm' },
+    B4: { label: 'B4', mm: '257×364', page: '257mm 364mm', pageL: '364mm 257mm', cut: '363.5mm', cutL: '256.5mm' }
   };
   var state = { paper: 'A4' };
 
@@ -41,10 +43,17 @@
   function applyPaper(p, persist){
     state.paper = PAPER[p] ? p : 'A4';
     ensurePageRule();
-    pageStyle.textContent = '@page { size: ' + PAPER[state.paper].page + '; margin: 0; }';
+    var pp = PAPER[state.paper];
+    pageStyle.textContent =
+      '@page { size: ' + pp.page + '; margin: 0; }\n' +
+      '@page ps-port { size: ' + pp.page + '; margin: 0; }\n' +
+      '@page ps-land { size: ' + pp.pageL + '; margin: 0; }\n' +
+      '#printStage .ps-page { page: ps-port; }\n' +
+      '#printStage .ps-page.is-landscape { page: ps-land; }';
     document.body.classList.toggle('paper-a4', state.paper === 'A4');
     document.body.classList.toggle('paper-b4', state.paper === 'B4');
-    document.documentElement.style.setProperty('--ps-h', PAPER[state.paper].cut);
+    document.documentElement.style.setProperty('--ps-h', pp.cut);
+    document.documentElement.style.setProperty('--ps-hl', pp.cutL);
     $$('[data-paper-switch] .paper-btn').forEach(function(b){
       var on = b.getAttribute('data-paper') === state.paper;
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -101,7 +110,7 @@
     el.innerHTML = '';
     var waits = items.map(function(it, i){
       var page = document.createElement('div');
-      page.className = 'ps-page';
+      page.className = 'ps-page' + (it.orient === 'landscape' ? ' is-landscape' : '');
       page.setAttribute('data-index', String(i + 1));
       var img = document.createElement('img');
       img.alt = it.title || '';
@@ -130,7 +139,8 @@
     return {
       src: el.getAttribute('data-src') || '',
       title: el.getAttribute('data-title') || '',
-      pdf: el.getAttribute('data-pdf') || ''
+      pdf: el.getAttribute('data-pdf') || '',
+      orient: el.getAttribute('data-orient') || ''
     };
   }
 
@@ -210,7 +220,7 @@
     var one = t.closest('[data-print-src]');
     if (one){
       e.preventDefault();
-      printImages([{ src: one.getAttribute('data-print-src'), title: one.getAttribute('data-print-title') || '' }]);
+      printImages([{ src: one.getAttribute('data-print-src'), title: one.getAttribute('data-print-title') || '', orient: one.getAttribute('data-orient') || '' }]);
       return;
     }
 
@@ -229,7 +239,8 @@
       openModal({
         src: zm.getAttribute('data-zoom-src'),
         title: zm.getAttribute('data-zoom-title') || '',
-        pdf: zm.getAttribute('data-zoom-pdf') || ''
+        pdf: zm.getAttribute('data-zoom-pdf') || '',
+        orient: zm.getAttribute('data-zoom-orient') || zm.getAttribute('data-orient') || ''
       });
     }
   });

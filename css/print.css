@@ -1,9 +1,10 @@
 /* =========================================================
-   kids.hancum.com v3.2.45 — 인쇄용 공통 스타일
+   kids.hancum.com v3.2.46 — 인쇄용 공통 스타일
    · 안전 교육 / 색칠 워크북 목록·상세 페이지 공용
    · A4(210×297mm) / B4(257×364mm) 용지 선택
    · 🖨️ 바로 인쇄하기 → #printStage 전용 레이어(정확히 1장씩)
    · 미리보기 클릭 → 확대 모달
+   · v3.2.46: 가로 도안(.sheet-card.is-landscape · data-orient="landscape") 카드·인쇄 높이(--ps-hl)
    ========================================================= */
 :root, html, body{
   color-scheme: light only !important;
@@ -337,6 +338,8 @@ button:focus-visible, a:focus-visible{
 .cat-cc-vacation{ background:linear-gradient(135deg,#F3FBF6,#FFF7E6 55%,#FFEFF4); border-color:#C9EEDC; }
 /* v3.2.45: 2027 새해 하얀 아기 양 워크북 카테고리 카드(새해 살구·분홍빛) */
 .cat-cc-newyear{ background:linear-gradient(135deg,#FFF4EC,#FFF9EE 55%,#FFEEF2); border-color:#FFD9C6; }
+/* v3.2.46: 생활 위생 순서판 카테고리 카드(맑은 하늘·민트빛) */
+.cat-cc-hygiene{ background:linear-gradient(135deg,#EAF8FF,#FFF9EE 55%,#EAF6F1); border-color:#BFE4F4; }
 .cat-thumb{
   flex:none;
   width:92px;
@@ -466,6 +469,8 @@ button:focus-visible, a:focus-visible{
 .wtab[data-tab="activity"][aria-selected="true"]{ background:linear-gradient(180deg,#5FC79A,#2E9E77); }
 /* v3.2.45: 정답지 탭 + 4탭 구성(색칠 놀이 · 컬러 포스터 · 활동지 · 정답지) */
 .wtab[data-tab="answer"][aria-selected="true"]{ background:linear-gradient(180deg,#B79BE8,#8A66CC); }
+/* v3.2.46: 생활 위생 순서판 — 부착판 탭 색(맑은 하늘) */
+.wtab[data-tab="boards"][aria-selected="true"]{ background:linear-gradient(180deg,#7ECDE8,#3FA6CC); }
 .wtabs.wtabs-4{ grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px; }
 .wtabs-4 .wtab{ padding:7px 2px; font-size:clamp(10.5px, 3vw, 14px); }
 
@@ -552,6 +557,9 @@ button:focus-visible, a:focus-visible{
   border:2px solid #FFE6CC;
   background:#fff;
 }
+/* v3.2.46: 가로 부착판(297×210mm) 카드 — 2칸 폭 + 가로 비율 */
+.sheet-card.is-landscape{ grid-column:span 2; }
+.sheet-card.is-landscape .sheet-preview img{ aspect-ratio:297 / 210; object-fit:contain; }
 .sheet-zoom{
   position:absolute;
   right:14px;
@@ -820,6 +828,10 @@ button:focus-visible, a:focus-visible{
     break-after:page !important;
     page-break-after:always !important;
     background:#fff !important;
+  }
+  /* v3.2.46: 가로 도안 페이지 높이(A4 209.5mm · B4 256.5mm) */
+  #printStage .ps-page.is-landscape{
+    height:var(--ps-hl, 209.5mm) !important;
   }
   #printStage .ps-page:last-child{
     break-after:auto !important;
