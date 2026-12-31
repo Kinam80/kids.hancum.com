@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.44)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.45)
+ *  · v3.2.45: 🐑 2027 새해 하얀 아기 양 워크북(16쪽 + 교사용 정답지 1쪽)을 /coloring-workbook/newyear-2027-lamb/ 에 추가 · /coloring-workbook/ 목록 2카드(하얀 아기 양 16쪽 + 겨울방학 24쪽). 데이터 변경 없음(version 문자열만 3.2.45로 갱신, 허브 i18n·기존 40편·lists·stories·danceClips·playroom·lullaby 불변)
  *  · v3.2.44: 🛡️ 안전 교육 6종 — 1월 난방·화재 예방(화재 대피 v2) 3종을 /safety-education/jan-fire-safety/ 에 추가. hub.safetyedu.sub·badge·aria(ko/en)를 6종으로 갱신("겨울 안전·화재 대피 6종"/"6종"). version 문자열 3.2.44 갱신, 기존 40편·lists·stories·danceClips·playroom·lullaby 불변
  *  · v3.2.43: 🛡️ 안전 교육 · 🎨 색칠 워크북 — 메뉴 허브 독립 카드 2장용 i18n 키 hub.safetyedu.title·sub·badge·aria / hub.coloringwb.title·sub·badge·aria(ko/en) 추가, 놀이방 중복 활동지 카드 키(pr.printables.*) 제거. version 문자열 3.2.43 갱신, 기존 40편·lists·stories·danceClips·playroom·lullaby 불변
  *  · v3.2.42: 🔙 뒤로 가기 흐름 통일 — 데이터 변경 없음(version 문자열만 3.2.42로 갱신). 기존 40편·lists·stories·danceClips·playroom·lullaby 불변
@@ -69,7 +70,7 @@
  */
 window.KIDS_DATA =
 {
-  "version": "3.2.44",
+  "version": "3.2.45",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",

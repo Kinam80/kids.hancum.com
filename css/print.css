@@ -1,5 +1,5 @@
 /* =========================================================
-   kids.hancum.com v3.2.44 — 인쇄용 공통 스타일
+   kids.hancum.com v3.2.45 — 인쇄용 공통 스타일
    · 안전 교육 / 색칠 워크북 목록·상세 페이지 공용
    · A4(210×297mm) / B4(257×364mm) 용지 선택
    · 🖨️ 바로 인쇄하기 → #printStage 전용 레이어(정확히 1장씩)
@@ -335,6 +335,8 @@ button:focus-visible, a:focus-visible{
 /* v3.2.44: 1월 난방·화재 예방 카테고리 카드(따뜻한 살구빛) */
 .cat-cc-fire{ background:linear-gradient(135deg,#FFF3E8,#FFF8EC 55%,#FFE7D8); border-color:#FFD8C2; }
 .cat-cc-vacation{ background:linear-gradient(135deg,#F3FBF6,#FFF7E6 55%,#FFEFF4); border-color:#C9EEDC; }
+/* v3.2.45: 2027 새해 하얀 아기 양 워크북 카테고리 카드(새해 살구·분홍빛) */
+.cat-cc-newyear{ background:linear-gradient(135deg,#FFF4EC,#FFF9EE 55%,#FFEEF2); border-color:#FFD9C6; }
 .cat-thumb{
   flex:none;
   width:92px;
@@ -462,6 +464,10 @@ button:focus-visible, a:focus-visible{
 .wtab[data-tab="coloring"][aria-selected="true"]{ background:linear-gradient(180deg,#7FB9F0,#4B90D6); }
 .wtab[data-tab="posters"][aria-selected="true"]{ background:linear-gradient(180deg,#FFB648,#EE8A22); }
 .wtab[data-tab="activity"][aria-selected="true"]{ background:linear-gradient(180deg,#5FC79A,#2E9E77); }
+/* v3.2.45: 정답지 탭 + 4탭 구성(색칠 놀이 · 컬러 포스터 · 활동지 · 정답지) */
+.wtab[data-tab="answer"][aria-selected="true"]{ background:linear-gradient(180deg,#B79BE8,#8A66CC); }
+.wtabs.wtabs-4{ grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px; }
+.wtabs-4 .wtab{ padding:7px 2px; font-size:clamp(10.5px, 3vw, 14px); }
 
 .wtab-panel{
   display:flex;
