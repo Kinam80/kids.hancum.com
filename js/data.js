@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.46)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.47)
+ *  · v3.2.47: 🎨 색칠 워크북 허브 카드 문구를 실제 구성(워크북 3종 · 56쪽)으로 갱신 — hub.coloringwb.sub "겨울방학 24쪽"→"워크북 3종 · 56쪽", badge "24쪽"→"56쪽", aria "색칠 워크북, 워크북 3종 56쪽" (en "24 winter pages"→"3 workbooks · 56 pages", "24"→"56", "Coloring Workbook, 3 workbooks, 56 pages"). 워크북 3종 = 겨울방학 24쪽 + 2027 새해 하얀 아기 양 16쪽 + 생활 위생 순서판 5종+활동지 16쪽 = 56쪽. version 문자열 3.2.47 갱신, 기존 40편·lists·stories·danceClips·playroom·lullaby 불변
  *  · v3.2.46: 🧼 생활 위생 순서판 5종 + 활동지 16쪽을 /coloring-workbook/hygiene-boards/ 에 추가 · /coloring-workbook/ 목록 3카드(하얀 아기 양 16쪽 + 겨울방학 24쪽 + 생활 위생 순서판 16쪽). 데이터 변경 없음(version 문자열만 3.2.46으로 갱신, 허브 i18n·기존 40편·lists·stories·danceClips·playroom·lullaby 불변)
  *  · v3.2.45: 🐑 2027 새해 하얀 아기 양 워크북(16쪽 + 교사용 정답지 1쪽)을 /coloring-workbook/newyear-2027-lamb/ 에 추가 · /coloring-workbook/ 목록 2카드(하얀 아기 양 16쪽 + 겨울방학 24쪽). 데이터 변경 없음(version 문자열만 3.2.45로 갱신, 허브 i18n·기존 40편·lists·stories·danceClips·playroom·lullaby 불변)
  *  · v3.2.44: 🛡️ 안전 교육 6종 — 1월 난방·화재 예방(화재 대피 v2) 3종을 /safety-education/jan-fire-safety/ 에 추가. hub.safetyedu.sub·badge·aria(ko/en)를 6종으로 갱신("겨울 안전·화재 대피 6종"/"6종"). version 문자열 3.2.44 갱신, 기존 40편·lists·stories·danceClips·playroom·lullaby 불변
@@ -71,7 +72,7 @@
  */
 window.KIDS_DATA =
 {
-  "version": "3.2.46",
+  "version": "3.2.47",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -11133,9 +11134,9 @@ window.KIDS_DATA =
       "hub.safetyedu.badge": "6종",
       "hub.safetyedu.aria": "안전 교육, 겨울 안전과 화재 대피 6종",
       "hub.coloringwb.title": "색칠 워크북",
-      "hub.coloringwb.sub": "겨울방학 24쪽",
-      "hub.coloringwb.badge": "24쪽",
-      "hub.coloringwb.aria": "색칠 워크북, 겨울방학 24쪽",
+      "hub.coloringwb.sub": "워크북 3종 · 56쪽",
+      "hub.coloringwb.badge": "56쪽",
+      "hub.coloringwb.aria": "색칠 워크북, 워크북 3종 56쪽",
       "nav.hub": "코너",
       "nav.hubAria": "놀이 코너로 돌아가기",
       "list.foot.story": "이야기를 콕 누르면 선생님이 읽어 줘요!",
@@ -11352,9 +11353,9 @@ window.KIDS_DATA =
       "hub.safetyedu.badge": "6",
       "hub.safetyedu.aria": "Safety Education, 6 winter and fire safety printables",
       "hub.coloringwb.title": "Coloring Workbook",
-      "hub.coloringwb.sub": "24 winter pages",
-      "hub.coloringwb.badge": "24",
-      "hub.coloringwb.aria": "Coloring Workbook, 24 winter pages",
+      "hub.coloringwb.sub": "3 workbooks · 56 pages",
+      "hub.coloringwb.badge": "56",
+      "hub.coloringwb.aria": "Coloring Workbook, 3 workbooks, 56 pages",
       "nav.hub": "Hub",
       "nav.hubAria": "Back to the play hub",
       "list.foot.story": "Tap a story and the teacher reads it to you!",

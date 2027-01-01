@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 앱 동작 v3.2.46
+/* 우리들의 어린이집 — 앱 동작 v3.2.47
+ *  · v3.2.47: 🎨 색칠 워크북 허브 카드 문구를 실제 구성(워크북 3종 · 56쪽)으로 갱신 — 앱 로직 변경 없음(js/data.js i18n·index.html 정적 문구만). 캐시 버스터 ?v=3.2.47 갱신, version 문자열만 3.2.47로 갱신. 기존 40편·lists·stories·danceClips·playroom·lullaby 불변
  *  · v3.2.46: 🧼 생활 위생 순서판 5종 + 활동지 16쪽을 /coloring-workbook/hygiene-boards/ 에 추가. 앱 로직 변경 없음(색칠 워크북 목록 3카드·새 상세 페이지는 정적 HTML/CSS). 인쇄 공통(print.js/print.css)에 가로 도안(data-orient="landscape" · named page ps-land / --ps-hl) 지원 추가. 캐시 버스터 ?v=3.2.46 갱신, version 문자열만 3.2.46으로 갱신. 기존 40편·lists·stories·danceClips·playroom·lullaby 불변
  *  · v3.2.45: 🐑 2027 새해 하얀 아기 양 워크북(16쪽 + 정답지 1쪽)을 /coloring-workbook/newyear-2027-lamb/ 에 추가. 앱 로직 변경 없음(색칠 워크북 목록 2카드·새 상세 페이지는 정적 HTML/CSS, 허브 문구 변경 없음). 캐시 버스터 ?v=3.2.45 갱신, version 문자열만 3.2.45로 갱신. 기존 40편·lists·stories·danceClips·playroom·lullaby 불변
  *  · v3.2.44: 🛡️ 안전 교육 6종 — 1월 난방·화재 예방(화재 대피 v2) 3종 추가(/safety-education/jan-fire-safety/). 앱 로직 변경 없음(허브 안전 교육 카드 문구·배지 3종→6종은 data.js i18n·index.html만). 캐시 버스터 ?v=3.2.44 갱신, 기존 40편·율동·자장가·KidsPlayer 로직 불변
@@ -666,7 +667,7 @@
   var introLine1 = $('#introLine1');
   var introLine2 = $('#introLine2');
   var autoHubTimer = null, fallbackTimer = null, line2Timer = null;
-  var TEACHER_QV = '?v=3.2.46';          // v3.2.11 립싱크 영상 캐시버스팅
+  var TEACHER_QV = '?v=3.2.47';          // v3.2.11 립싱크 영상 캐시버스팅
   var teacherClock = (audioHello && teacherVideo) ? new SyncClock(teacherVideo, audioHello, 'exact') : null;
   var teacherWarm = null;                 // 반대 언어 영상 미리 받기용 숨은 엘리먼트
 
@@ -1420,7 +1421,7 @@
    * (= 같은 JS 실행, 같은 프레임)에 율동 클립과 율동 포인트를 함께 바꾼다.
    * → 가사 하이라이트 ↔ 율동 전환 오차 0.00초.
    */
-  var DANCE_QV = '?v=3.2.46';
+  var DANCE_QV = '?v=3.2.47';
   var danceVideo = $('#danceVideo');
   var danceClock = (danceVideo && P.audioEl) ? new SyncClock(danceVideo, P.audioEl, 'follow') : null;
   var danceToggle = $('#danceToggle');
@@ -2680,7 +2681,7 @@
      ========================================================= */
   var instAudio = $('#instAudio');
   var INST_FADE_SEC = 20;
-  var INST_QV = '?v=3.2.46';
+  var INST_QV = '?v=3.2.47';
   var LULLABY_TRACKS = (D.lullabyInst && D.lullabyInst.tracks) || [];
   var inst = {
     track: Math.max(0, Math.min(LULLABY_TRACKS.length - 1, parseInt(lsGet('kids.v3.lullabyTrack', '0'), 10) || 0)),
