@@ -5,7 +5,7 @@
 상황별 동화와 노래를 한글·영어로 골라 보는 **초경량 정적 웹 놀이터**입니다.
 정적 HTML/CSS/JS만 사용하며, 선생님 인사는 수채화 인사 영상(무음·720×960·KO/EN 전용 립싱크 `assets/teacher_hello_ko.mp4`·`assets/teacher_hello_en.mp4`)으로 동작합니다.
 
-## 화면 흐름 (v3.2.47)
+## 화면 흐름 (v3.2.48)
 1. **대문** — 파스텔 어린이집 나무문 + `🚪 똑똑, 문 열기` 버튼 (문이 좌우로 열림)
 2. **선생님 인사** — 손 흔들기 영상 + **음성 RMS 엔벨로프에 1:1로 잠긴 입 모양**(조용하면 다문 미소, 말소리 피크면 크게 벌림) + `audio/teacher_hello.mp3` 나레이션(SyncClock 60ms 잠금) + 말풍선 페이드인 후 자동으로 허브로 이동
 3. **허브** — 상단 2×2 놀이 코너 카드(안전동화·안전동요·신나는 동요·꿈나라 동요, 각 `10개`/`10곡`) + 선생님 영역 + 하단 2×2 넓은 카드(**`🌛 자장가`** · **`⏱️ 생활 루틴 타이머`** / **`🛡️ 안전 교육`** · **`🎨 색칠 워크북`**) + 맨 아래 전체 폭 슬림 **`🎪 놀이방`** — 데스크톱은 하단 4카드 한 줄 + 놀이방 슬림 줄, 모바일 390×844는 세로 스크롤 없이 한 화면에 딱 맞게(푸터·개인정보처리방침 보존)
@@ -26,6 +26,30 @@
 11. **🎨 색칠 워크북 (`/coloring-workbook/`)** — 메뉴 허브의 `🎨 색칠 워크북` 카드(부제 `워크북 3종 · 56쪽` · 배지 `56쪽` · v3.2.47)로 들어가는 색칠 워크북 목록 페이지. 카드 3장: **`2027 새해 하얀 아기 양 워크북 (16쪽)`** → `/coloring-workbook/newyear-2027-lamb/` (v3.2.45 · 탭 4개: 색칠 놀이 6 / 교실용 컬러 포스터 6 / 소근육·두뇌 활동지 4 / 교사·부모용 정답지 1 = 17장 · 전체 16쪽 한 번에 인쇄 · 합본 PDF 5종) + `겨울방학 집콕 워크북 (24쪽)` → `/coloring-workbook/winter-vacation/` (탭 3개: 색칠 놀이 8 / 교실용 컬러 포스터 8 / 소근육·두뇌 활동지 8) + **`생활 위생 순서판 5종 + 활동지 (16쪽)`** → `/coloring-workbook/hygiene-boards/` (v3.2.46 · 탭 3개: 부착판 5 / 활동지 10 / 교사용 정답 1 · 16쪽 전체 인쇄 · 합본 PDF) · `⬅ 뒤로` → 메뉴 허브 `../#hub` · KR/EN · `index, follow` · sitemap 등록 · 하위 상세 `⬅ 뒤로` → `../`(색칠 워크북 목록)
 12. **🖨️ 인쇄 공통 (`css/print.css` · `js/print.js`)** — **A4(210×297mm) / B4(257×364mm)** 용지 선택 토글(저장값 `kids.print.paper`, `@page { size: 210mm 297mm | 257mm 364mm; margin: 0 }` 동적 주입 · v3.2.46: 가로 도안 `data-orient="landscape"`는 같은 용지의 가로 방향 named page `ps-land`(297×210mm · 364×257mm, `--ps-hl`)로 출력) · 도안 카드마다 고해상도 미리보기(클릭 → 확대 모달 + `🖨️ 바로 인쇄하기` + `📄 PDF 저장`) · 큰 주 버튼 **`🖨️ 바로 인쇄하기`**(`#printStage` 전용 레이어에 1장씩 채워 `@media print`에서 UI 전부 숨기고 정확히 1장만 출력) · 묶음 버튼(**3종 전체**, **색칠 8쪽**, **포스터 8쪽**, **활동지 8쪽**, **전체 24쪽**) · 보조 `📄 PDF 저장`(원본 PDF 유지) · 구 `/printables/winter-safety/`는 메타 리프레시·안내 링크로 `/safety-education/winter-safety/`로 연결(기존 PDF 링크 유지)
 13. **🔙 뒤로 가기 흐름 통일 (v3.2.42)** — 모든 화면의 `←`가 바로 직전 단계로 간다. 대문(닫힌 문)에는 뒤로가기 없음 · 인사 `⬅ 대문` → 닫힌 대문 · 허브 `⬅ 대문` → 닫힌 대문 · 목록 `⬅ 코너` → 허브 · 동화·동요 `⬅ 목록` → 목록 · 자장가 `⬅ 코너` → 허브 · 놀이방 목록 `⬅ 허브` → 허브 · 놀이방 4개 패널 `⬅ 놀이방` → 놀이방 목록. 생활 루틴 타이머는 타이머/완료 화면 `‹ 루틴 고르기` → 루틴 6종 선택 화면, 선택 화면 `‹ 허브` → 메뉴 허브(`../#hub`). 딥링크 진입 지원: `/#hub`·`/?view=hub` → 메뉴 허브, `/#playroom`·`/?view=playroom` → 놀이방 목록, `/#lullaby`·`/?view=lullaby` → 자장가 (닫힌 대문·인사 건너뜀)
+
+## v3.2.48 변경 — 📊 W1 측정·SEO 기초 배포 (트래커 9/9 · 공유 버튼 · YouTube 링크 · JSON-LD) (2027-01-01)
+
+성장 계획(W1)의 안전 기초 항목만 반영했다. 방침 04항 갱신 전이라 새 이벤트(인쇄 클릭·재방문 플래그)와 `hancum.com/privacy/` 파일은 건드리지 않았다.
+
+- **트래커 9/9**: 대문(`/`)에만 있던 `<script src="https://api.hancum.com/static/hancum-track.js" defer></script>` 를 하위 8개 HTML 페이지(생활 루틴 타이머 1 · 안전 교육 3 · 색칠 워크북 4)에 같은 태그 그대로 추가. 스크립트 자체는 v1.1 그대로이고, 보내는 이벤트는 기존 `page_view`·`outbound_click` 만. (`printables/winter-safety/` 는 `noindex` 안내 리다이렉트 페이지라 9페이지에서 제외 — `print.css?v=` 만 3.2.48로 갱신)
+- **금지 명칭 삭제**: `/safety-education/winter-safety/` `<meta name="keywords">` 에 남아 있던 금지 명칭 1건 삭제(키워드 13 → 12개). 나머지 8페이지와 사이트 파일 전체(README 제외)에서 금지 문구 6종 + 금지 명칭 1종 0건 재확인.
+- **SEO 기초**:
+  - `/routine-timer/` 에 **canonical** + **Open Graph** 7종(og:title·og:description·og:type·og:url·og:site_name·og:locale·og:image) 추가. og:image 는 기존 `assets/card_routinetimer.svg` 를 로컬 크로미움으로 1200×600 렌더한 `assets/og_routinetimer.webp`(13,854 B · 비용 0).
+  - 9페이지 모두 **hreflang** `ko`·`x-default`(자기 URL) 추가. 영문은 같은 URL 안의 JS 토글이라 별도 EN URL 이 없어 `hreflang="en"` 은 넣지 않았다 — 운영 규칙 "EN은 URL화할 때만 hreflang 추가".
+  - 9페이지 모두 **JSON-LD**: 대문 `WebSite`+`Organization`+`WebPage`, 목록 허브 2곳 `CollectionPage`+`ItemList`(카드 3장·2장의 실제 제목·링크 그대로), 상세 5곳 `LearningResource`(학습 자료 유형·무료 접근·게시자·상위 목록), `/routine-timer/` `WebApplication`(EducationalApplication · 0원 Offer), 그리고 9페이지 모두 `BreadcrumbList`. Organization `sameAs` = YouTube 채널.
+  - `sitemap.xml` 은 공개 URL 9개 그대로, `lastmod` 를 9개 모두 `2027-01-01` 로 갱신.
+- **사이트 → YouTube**: 9페이지 푸터에 `📺 유튜브` 링크(`https://www.youtube.com/@우리들의어린이집?sub_confirmation=1`, 새 창·`rel="noopener"`) 추가 — 대문은 화면별 푸터 8곳. 클릭하면 트래커가 `outbound_click`(label `www.youtube.com`)으로 자동 집계(로컬 QA 확인).
+- **공유 버튼 (`js/kids-share.js` 신규)**: 푸터의 버튼 하나 — `navigator.share` 가 있으면 공유 창, 없으면 링크 복사(`navigator.clipboard` → `execCommand` 폴백) + 「링크를 복사했어요!」 토스트(2.2초). 공유 링크에는 트래커가 share 유입으로 읽는 `?c=share` 를 붙인다(`/coloring-workbook/?c=share` · `/?c=share#hub` → `ref=share`). 링크 문자열만 만들 뿐 외부 전송 0, 라벨은 `html[lang]` 을 따라 한/영 전환(EN `📺 YouTube` · `🔗 Copy link`).
+- **버전** — `version.json` 3.2.48(updated 2027-01-01) · `?v=3.2.48` 캐시 버스터(전 페이지 + `printables/winter-safety/`) · `js/app.js` QV 3곳 · `js/data.js` version · `css/print.css`·`js/print.js` 헤더 · `docs/SYNC_SPEC.md` · `templates/sync-template.json` · `scripts/check_sync.py`·`build_teacher_lipsync.py` 주석 · `README.md`.
+- **사전 검사(`python3 scripts/check_sync.py`)**: **RESULT: PASS** — FAIL 0 · WARN 4(레거시 null 그대로).
+- **정적 검증(`work/kids_w1_20270101/validate_static.py` → `report_static.json`)**: **319/319 PASS** — 9페이지 canonical/OG/hreflang/JSON-LD(파싱·타입·자기 URL)·트래커 1개·공유 버튼·YouTube 링크·`3.2.47` 잔존 0·금지어 0, sitemap 9 URL/lastmod, version.json·data.js·app.js QV.
+- **로컬 QA(Playwright, `work/kids_w1_20270101/qa_local.py` → `report_local.json`)**: **365/365 PASS** — 390×844 9페이지: `window.hancumTrack` 함수 · `page_view` path/site/qa · 실제 `api.hancum.com/api` 요청 0건 · JSON-LD · 공유 버튼(navigator.share 스텁 → `?c=share` URL, 클립보드 폴백 → 클립보드 값 일치 + 토스트) · YouTube 클릭 → `outbound_click` · `?c=share` 진입 시 `ref=share` · EN 라벨 · 콘솔/페이지/HTTP≥400 에러 0 · 가로 넘침 0 · 허브 390×844 한 화면 핏 유지 · 금지어 0.
+- **로컬 스크린샷**: `work/kids_w1_20270101/local_shots/local_m390_hub.png` · `local_m390_coloring.png` · `local_m390_routine.png` · `local_d1280_hub.png`.
+- **커밋·배포**: 코드 커밋 **`ad21645`** — **`main` = `gh-pages` = `ad21645`**.
+- **라이브 검증(`work/kids_w1_20270101/verify_live.py` → `report_live.json`)**: **484/484 PASS** — 9 URL HTTP 200 · 각 페이지 `hancum-track.js` 태그 1개·`kids-share.js`·canonical·OG·hreflang 2개·JSON-LD 파싱·YouTube 링크·공유 버튼·금지어 0 · `version.json` 3.2.48 · sitemap 9 URL lastmod 2027-01-01 · **md5 22/22 로컬=라이브**(`md5_live.json`) · 라이브 트래커 스크립트 = 로컬 사본.
+  - 라이브 390×844 9페이지 Playwright: 트래커 스크립트 200 · `window.hancumTrack` · `page_view`(site `kids.hancum.com` · path 일치 · qa=true) · `api.hancum.com/api` 실제 요청 **0건** · 공유 URL `?c=share` · 클립보드 복사 일치 · 허브 390×844 한 화면 핏 · 콘솔/페이지/HTTP≥400 에러 0 · `/?c=share#hub` → `ref=share`.
+  - **라이브 스크린샷(390×844)**: `work/kids_w1_20270101/live_m390_hub.png` · `live_m390_coloring.png` · `live_m390_routine.png`.
+- 미확인·다음 단계: 불보라님 **폰 실기 터치·공유 시트 확인** 전(헤드리스 크롬 기준 — 안드로이드 크롬의 `navigator.share` 실제 공유 창은 스텁으로만 확인). Search Console·네이버 서치어드바이저 제출/색인은 로그인 필요라 이번 범위 밖(W1 T05 중 사이트 작업만 함). 인쇄 클릭·재방문 플래그(방침 04항 개정 후)와 `hreflang="en"`(EN URL화 후)은 넣지 않았다.
 
 ## v3.2.47 변경 — 🎨 허브 `색칠 워크북` 카드 문구를 실제 구성(워크북 3종 · 56쪽)으로 수정 (2027-01-01)
 - **저장소 실제 파일로 쪽수 확인**: 겨울방학 집콕 워크북 **24쪽**(`coloring-workbook/winter-vacation/` · `.sheet-card` 24장 · 인쇄 이미지 24장) + 2027 새해 하얀 아기 양 워크북 **16쪽**(`newyear-2027-lamb/` · 인쇄 16쪽 + 교사용 정답지 1쪽 = `.sheet-card` 17장) + 생활 위생 순서판 5종 + 활동지 **16쪽**(`hygiene-boards/` · `.sheet-card` 16장 · 부착판 5 + 활동지 10 + 교사용 정답 1) = **워크북 3종 · 총 56쪽**.
@@ -882,7 +906,7 @@ version.json          버전 정보 (3.2.41)
 - 동화 컷·동요 표지·목록 썸네일에 은은한 워터마크 `우리들의 어린이집 · kids.hancum.com`
 - 모든 화면 하단에 저작권·무단 사용 금지 문구 고정 표기
 - `<audio>`에는 `controlsList="nodownload noplaybackrate"` 적용
-- 방문·유입 기록: `https://api.hancum.com/static/hancum-track.js`
+- 방문·유입 기록: `https://api.hancum.com/static/hancum-track.js` — v3.2.48부터 9개 페이지 전체(대문 + 하위 8)에 부착
 
 ## 🧪 체험판 샘플 — ⏱️ 생활 루틴 타이머 (`routine-timer/`, noindex · 대문 미수정)
 
