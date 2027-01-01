@@ -39,6 +39,11 @@
 - **사전 검사(`python3 scripts/check_sync.py`)**: **RESULT: PASS** — FAIL 0 · WARN 4(레거시 null 그대로).
 - **로컬 QA(Playwright, `work/hub_card_fix_20270101/qa_local.py` → `report_local.json`)**: **120/120 PASS** (390×844 KO · 390×844 EN · 1280×800 · 1366×768 · 1920×1080 KO) — 카드 부제·배지·aria 문구 1:1 · 부제 한 줄 · 배지가 제목·부제 가림 0 · 카드·라벨 안에 들어감 · 390×844 한 화면 핏 유지(스크롤 0) · 목록 3카드(16+24+16=56) · 금지어 0 · 구 문구 0 · 콘솔/페이지/HTTP≥400 에러 0.
 - **로컬 스크린샷**: `work/hub_card_fix_20270101/local_shots/local_m390_hub.png` · `local_m390_hub_en.png` · `local_d1280_hub.png` · `local_d1366_hub.png` · `local_d1920_hub.png` · `local_m390_list.png`.
+- **커밋·배포**: 코드 커밋 **`a59b9d5`** — **`main` = `gh-pages` = `a59b9d5`**.
+- **라이브 검증(`work/hub_card_fix_20270101/verify_live.py` → `report_live.json`)**: **90/90 PASS** · **md5 16/16 로컬=라이브 일치**(`md5_live.json` — version·index·data.js·app.js·print.js·print.css·목록/상세 4페이지·안전 교육 3페이지·printables·sync-template·SYNC_SPEC) · `https://kids.hancum.com/` HTTP 200 · `version.json` 3.2.47 · 라이브 `js/data.js` 새 i18n 6값(구 값 0).
+  - 라이브 390×844 KO/EN · 1280×800 KO: 카드 배지 `56쪽`/`56` · 부제 `워크북 3종 · 56쪽`/`3 workbooks · 56 pages` · aria 일치 · 부제 한 줄 · 배지 가림 0 · 390×844 한 화면 핏 유지 · 카드 탭 → `/coloring-workbook/` 3카드(16·24·16쪽) · 금지어 0 · 구 문구 0 · 콘솔/페이지/네트워크/HTTP≥400 에러 0.
+  - **라이브 스크린샷**: `work/hub_card_fix_20270101/live_m390_hub.png`(390×844 KO 허브 — 로컬 캡처와 픽셀 동일) · `live_shots/live_m390_hub_en.png` · `live_shots/live_d1280_hub.png`.
+- 미확인: 불보라님 **폰 실기 터치 확인** 전(헤드리스 크롬·Playwright 기준). 참고로 `safety-education/winter-safety/index.html` meta keywords에 이전부터 있던 `무료 활동지` 1건은 이번 범위(다른 페이지) 밖이라 손대지 않았다.
 
 ## v3.2.46 변경 — 🧼 생활 위생 순서판 5종 + 활동지 16쪽 — 색칠 워크북 신규 상세 페이지 · 가로 도안 인쇄 (2027-01-01)
 - 불보라님 승인 v4 완성본(`work/hygiene_boards_20261231/`)만 배포. **로컬 v4 원본 수정 0건**(배포한 PDF 12종 md5 = 원본과 일치), `2027 정미년 설날 워크북` 파일 0건, 기존 3개 페이지(하얀 아기 양·겨울방학·안전 교육 6종) 그대로 유지. 스레드 게시 없음.
