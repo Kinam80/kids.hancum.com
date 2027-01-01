@@ -157,6 +157,30 @@ img{
 }
 .copyright-foot .privacy-link a:hover,
 .copyright-foot .privacy-link a:focus-visible{ color:#C9654D; }
+/* v3.2.48: 푸터 링크(유튜브·공유) — 개인정보처리방침 옆 한 줄 */
+.copyright-foot .foot-links{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:0 2px;
+}
+.copyright-foot .foot-links .foot-dot{ opacity:.55; padding:0 2px; }
+.copyright-foot .foot-links .share-btn{
+  display:inline-block;
+  padding:3px 6px;
+  font:inherit;
+  font-weight:700;
+  color:inherit;
+  background:none;
+  border:none;
+  border-radius:6px;
+  text-decoration:underline;
+  text-underline-offset:2px;
+  cursor:pointer;
+}
+.copyright-foot .foot-links .share-btn:hover,
+.copyright-foot .foot-links .share-btn:focus-visible{ color:#C9654D; }
 .view-intro .copyright-foot,
 .view-hub .copyright-foot,
 .view-list .copyright-foot,
@@ -4211,3 +4235,26 @@ a.corner-card{ text-decoration:none; color:#fff; }
   .card-safetyedu .card-sub, .card-coloringwb .card-sub{ font-size:11px; line-height:1.2; word-break:keep-all; }
   .card-count-safetyedu, .card-count-coloringwb{ top:7px; right:7px; min-width:32px; height:25px; padding:0 7px; font-size:11px; }
 }
+
+/* v3.2.48: 공유/링크 복사 안내 토스트 (js/kids-share.js 가 body 에 1개 생성) */
+.kids-share-toast{
+  position:fixed;
+  left:50%;
+  bottom:calc(20px + env(safe-area-inset-bottom));
+  z-index:9999;
+  max-width:calc(100vw - 32px);
+  padding:10px 18px;
+  border-radius:999px;
+  background:#5C4033;
+  color:#FFF8EC;
+  font-size:14px;
+  font-weight:800;
+  line-height:1.3;
+  text-align:center;
+  box-shadow:0 10px 24px rgba(92,64,51,.28);
+  opacity:0;
+  transform:translate(-50%, 10px);
+  pointer-events:none;
+  transition:opacity .18s ease, transform .18s ease;
+}
+.kids-share-toast.is-on{ opacity:1; transform:translate(-50%, 0); }

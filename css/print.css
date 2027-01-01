@@ -1,5 +1,5 @@
 /* =========================================================
-   kids.hancum.com v3.2.47 — 인쇄용 공통 스타일
+   kids.hancum.com v3.2.48 — 인쇄용 공통 스타일
    · 안전 교육 / 색칠 워크북 목록·상세 페이지 공용
    · A4(210×297mm) / B4(257×364mm) 용지 선택
    · 🖨️ 바로 인쇄하기 → #printStage 전용 레이어(정확히 1장씩)
@@ -673,6 +673,37 @@ button:focus-visible, a:focus-visible{
   text-decoration:underline;
   text-underline-offset:2px;
 }
+/* v3.2.48: 푸터 링크(유튜브·공유) — 개인정보처리방침 옆 한 줄 */
+.pp-foot .foot-links{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:0 2px;
+}
+.pp-foot .foot-links .foot-dot{ opacity:.55; padding:0 2px; }
+.pp-foot .foot-links a,
+.pp-foot .foot-links .share-btn{
+  display:inline-block;
+  padding:2px 5px;
+  color:#8A6A58;
+  font-size:11.5px;
+  font-weight:800;
+  text-decoration:underline;
+  text-underline-offset:2px;
+  border-radius:6px;
+}
+.pp-foot .foot-links .share-btn{
+  font-family:inherit;
+  line-height:inherit;
+  background:none;
+  border:none;
+  cursor:pointer;
+}
+.pp-foot .foot-links a:hover,
+.pp-foot .foot-links a:focus-visible,
+.pp-foot .foot-links .share-btn:hover,
+.pp-foot .foot-links .share-btn:focus-visible{ color:#C9654D; }
 
 /* ---------- 확대 모달 ---------- */
 .pz-modal{
@@ -852,3 +883,26 @@ button:focus-visible, a:focus-visible{
 @media (prefers-reduced-motion: reduce){
   *{ transition:none !important; animation:none !important; }
 }
+
+/* v3.2.48: 공유/링크 복사 안내 토스트 (js/kids-share.js 가 body 에 1개 생성) */
+.kids-share-toast{
+  position:fixed;
+  left:50%;
+  bottom:calc(20px + env(safe-area-inset-bottom));
+  z-index:9999;
+  max-width:calc(100vw - 32px);
+  padding:10px 18px;
+  border-radius:999px;
+  background:#5C4033;
+  color:#FFF8EC;
+  font-size:14px;
+  font-weight:800;
+  line-height:1.3;
+  text-align:center;
+  box-shadow:0 10px 24px rgba(92,64,51,.28);
+  opacity:0;
+  transform:translate(-50%, 10px);
+  pointer-events:none;
+  transition:opacity .18s ease, transform .18s ease;
+}
+.kids-share-toast.is-on{ opacity:1; transform:translate(-50%, 0); }

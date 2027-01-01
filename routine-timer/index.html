@@ -9,6 +9,14 @@
 <meta name="theme-color" content="#FFE9D2">
 <title>⏱️ 생활 루틴 타이머 — 우리들의 어린이집</title>
 <meta name="description" content="양치하기·등원·외출 준비·손 씻기·영상·놀이 끄기 예고·장난감 정리·잠자리 마무리까지 6가지 생활 루틴 타이머. 단계마다 다정한 목소리와 신나는 배경음악으로 아이 스스로 할 수 있게 도와줘요.">
+<link rel="canonical" href="https://kids.hancum.com/routine-timer/">
+<meta property="og:title" content="⏱️ 생활 루틴 타이머 — 우리들의 어린이집">
+<meta property="og:description" content="양치하기·등원·외출 준비·손 씻기·영상·놀이 끄기 예고·장난감 정리·잠자리 마무리까지 6가지 생활 루틴 타이머. 단계마다 다정한 목소리와 신나는 배경음악으로 아이 스스로 할 수 있게 도와줘요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kids.hancum.com/routine-timer/">
+<meta property="og:site_name" content="우리들의 어린이집">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://kids.hancum.com/assets/og_routinetimer.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%8F%B1%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <style>
 :root, html, body {
@@ -589,7 +597,127 @@ html[lang="en"] .routine-card[data-routine="wrapup"] .rc-name{
   .confetti, .star-burst{ display:none; }
   .ring-fill, .dot, .routine-card, .btn-main, .btn-ghost, .sound-btn{ transition:none; }
 }
+
+/* ---------- v3.2.48: 푸터 링크(유튜브·공유) + 공유 안내 토스트 ---------- */
+.copyright-foot .foot-links{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:0 2px;
+  margin-top:2px;
+  pointer-events:auto;
+  font-size:10.5px;
+  font-weight:800;
+}
+.copyright-foot .foot-links .foot-dot{ opacity:.55; padding:0 2px; }
+.copyright-foot .foot-links a,
+.copyright-foot .foot-links .share-btn{
+  display:inline-block;
+  padding:2px 5px;
+  color:#8A6A58;
+  font-weight:800;
+  text-decoration:underline;
+  text-underline-offset:2px;
+  border-radius:6px;
+}
+.copyright-foot .foot-links .share-btn{
+  font-family:inherit;
+  line-height:inherit;
+  background:none;
+  border:none;
+  cursor:pointer;
+}
+.copyright-foot .foot-links a:hover,
+.copyright-foot .foot-links a:focus-visible,
+.copyright-foot .foot-links .share-btn:hover,
+.copyright-foot .foot-links .share-btn:focus-visible{ color:#C9654D; }
+.kids-share-toast{
+  position:fixed;
+  left:50%;
+  bottom:calc(20px + env(safe-area-inset-bottom));
+  z-index:9999;
+  max-width:calc(100vw - 32px);
+  padding:10px 18px;
+  border-radius:999px;
+  background:#5C4033;
+  color:#FFF8EC;
+  font-family:var(--font);
+  font-size:14px;
+  font-weight:800;
+  line-height:1.3;
+  text-align:center;
+  box-shadow:0 10px 24px rgba(92,64,51,.28);
+  opacity:0;
+  transform:translate(-50%, 10px);
+  pointer-events:none;
+  transition:opacity .18s ease, transform .18s ease;
+}
+.kids-share-toast.is-on{ opacity:1; transform:translate(-50%, 0); }
 </style>
+
+<link rel="alternate" hreflang="ko" href="https://kids.hancum.com/routine-timer/">
+<link rel="alternate" hreflang="x-default" href="https://kids.hancum.com/routine-timer/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://kids.hancum.com/routine-timer/#app",
+      "url": "https://kids.hancum.com/routine-timer/",
+      "name": "생활 루틴 타이머",
+      "description": "양치하기·등원·외출 준비·손 씻기·영상·놀이 끄기 예고·장난감 정리·잠자리 마무리까지 6가지 생활 루틴 타이머. 단계마다 다정한 목소리와 신나는 배경음악으로 아이 스스로 할 수 있게 도와줘요.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript. Requires HTML5.",
+      "inLanguage": [
+        "ko",
+        "en"
+      ],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "image": "https://kids.hancum.com/assets/og_routinetimer.webp",
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://kids.hancum.com/#organization",
+        "name": "우리들의 어린이집",
+        "alternateName": "Our Little Daycare",
+        "url": "https://kids.hancum.com/",
+        "sameAs": [
+          "https://www.youtube.com/@우리들의어린이집"
+        ]
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "우리들의 어린이집",
+        "url": "https://kids.hancum.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "우리들의 어린이집",
+          "item": "https://kids.hancum.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "생활 루틴 타이머",
+          "item": "https://kids.hancum.com/routine-timer/"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="app" id="app" data-view="select" data-status="idle" data-routine="brush">
@@ -769,6 +897,7 @@ html[lang="en"] .routine-card[data-routine="wrapup"] .rc-name{
 
   <footer class="copyright-foot">
     <p id="copyrightText"><span data-ui="copyright">© 우리들의 어린이집 (kids.hancum.com)</span></p>
+    <p class="foot-links"><a href="https://hancum.com/privacy/" target="_blank" rel="noopener">개인정보처리방침</a><span class="foot-dot" aria-hidden="true">·</span><a class="yt-link" data-kids-yt href="https://www.youtube.com/@우리들의어린이집?sub_confirmation=1" target="_blank" rel="noopener">📺 유튜브</a><span class="foot-dot" aria-hidden="true">·</span><button type="button" class="share-btn" data-kids-share>🔗 공유</button></p>
   </footer>
 </div>
 
@@ -2284,5 +2413,7 @@ html[lang="en"] .routine-card[data-routine="wrapup"] .rc-name{
   })();
 })();
 </script>
+<script src="../js/kids-share.js?v=3.2.48" defer></script>
+<script src="https://api.hancum.com/static/hancum-track.js" defer></script>
 </body>
 </html>
