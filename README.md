@@ -5,7 +5,7 @@
 상황별 동화와 노래를 한글·영어로 골라 보는 **초경량 정적 웹 놀이터**입니다.
 정적 HTML/CSS/JS만 사용하며, 선생님 인사는 수채화 인사 영상(무음·720×960·KO/EN 전용 립싱크 `assets/teacher_hello_ko.mp4`·`assets/teacher_hello_en.mp4`)으로 동작합니다.
 
-## 화면 흐름 (v3.2.51)
+## 화면 흐름 (v3.2.52)
 1. **대문** — 파스텔 어린이집 나무문 + `🚪 똑똑, 문 열기` 버튼 (문이 좌우로 열림)
 2. **선생님 인사** — 손 흔들기 영상 + **음성 RMS 엔벨로프에 1:1로 잠긴 입 모양**(조용하면 다문 미소, 말소리 피크면 크게 벌림) + `audio/teacher_hello.mp3` 나레이션(SyncClock 60ms 잠금) + 말풍선 페이드인 후 자동으로 허브로 이동
 3. **허브** — 상단 2×2 놀이 코너 카드(안전동화 `11개` · 안전동요·신나는 동요·꿈나라 동요 `10곡`씩) + 선생님 영역 + 하단 2×2 넓은 카드(**`🌛 자장가`** · **`⏱️ 생활 루틴 타이머`** / **`🛡️ 안전 교육`** · **`🎨 색칠 워크북`**) + 맨 아래 전체 폭 슬림 **`🎪 놀이방`** — 데스크톱은 하단 4카드 한 줄 + 놀이방 슬림 줄, 모바일 390×844는 세로 스크롤 없이 한 화면에 딱 맞게(푸터·개인정보처리방침 보존) — v3.2.50: 360×780·390×844·412×915·430×932 모두 **세로 겹침 0px·스크롤 0**(짧은 화면은 자연 스크롤), 761~1023px은 하단 wide 카드 2열 + 놀이방 전체 폭
@@ -26,6 +26,40 @@
 11. **🎨 색칠 워크북 (`/coloring-workbook/`)** — 메뉴 허브의 `🎨 색칠 워크북` 카드(부제 `워크북 4종 · 71쪽` · 배지 `71쪽` · v3.2.49)로 들어가는 색칠 워크북 목록 페이지. 카드 4장: **`2027 정미년 설날 워크북 (15쪽)`** → `/coloring-workbook/seollal-2027/` (v3.2.49 · 탭 4개: 컬러 완성본 6 / 활동지 6 / 정답지·가이드 2 / 부록 포토존 1(1·4·9장 분할) · 전체 15쪽 한 번에 인쇄 · A4/B4 합본 PDF — 용지 토글과 링크 동시 전환) + `2027 새해 하얀 아기 양 워크북 (16쪽)` → `/coloring-workbook/newyear-2027-lamb/` (v3.2.45 · 탭 4개: 색칠 놀이 6 / 교실용 컬러 포스터 6 / 소근육·두뇌 활동지 4 / 교사·부모용 정답지 1 = 17장 · 전체 16쪽 한 번에 인쇄 · 합본 PDF 5종) + `겨울방학 집콕 워크북 (24쪽)` → `/coloring-workbook/winter-vacation/` (탭 3개: 색칠 놀이 8 / 교실용 컬러 포스터 8 / 소근육·두뇌 활동지 8) + **`생활 위생 순서판 5종 + 활동지 (16쪽)`** → `/coloring-workbook/hygiene-boards/` (v3.2.46 · 탭 3개: 부착판 5 / 활동지 10 / 교사용 정답 1 · 16쪽 전체 인쇄 · 합본 PDF) · `⬅ 뒤로` → 메뉴 허브 `../#hub` · KR/EN · `index, follow` · sitemap 등록 · 하위 상세 `⬅ 뒤로` → `../`(색칠 워크북 목록)
 12. **🖨️ 인쇄 공통 (`css/print.css` · `js/print.js`)** — **A4(210×297mm) / B4(257×364mm)** 용지 선택 토글(저장값 `kids.print.paper`, `@page { size: 210mm 297mm | 257mm 364mm; margin: 0 }` 동적 주입 · v3.2.46: 가로 도안 `data-orient="landscape"`는 같은 용지의 가로 방향 named page `ps-land`(297×210mm · 364×257mm, `--ps-hl`)로 출력) · 도안 카드마다 고해상도 미리보기(클릭 → 확대 모달 + `🖨️ 바로 인쇄하기` + `📄 PDF 저장`) · 큰 주 버튼 **`🖨️ 바로 인쇄하기`**(`#printStage` 전용 레이어에 1장씩 채워 `@media print`에서 UI 전부 숨기고 정확히 1장만 출력) · 묶음 버튼(**3종 전체**, **색칠 8쪽**, **포스터 8쪽**, **활동지 8쪽**, **전체 24쪽**) · 보조 `📄 PDF 저장`(원본 PDF 유지) · 구 `/printables/winter-safety/`는 메타 리프레시·안내 링크로 `/safety-education/winter-safety/`로 연결(기존 PDF 링크 유지) · v3.2.49: **A4/B4 토글과 PDF 다운로드 링크 동시 전환**(`[data-pdf-a4]` → `data-pdf-a4`/`data-pdf-b4`·`data-label-a4`/`data-label-b4`, `href`·`download`·문구) · `[data-print-paper="A4"]` 도안은 용지 선택과 무관하게 A4 100% 인쇄 후 `afterprint`에 원래 용지로 복원(설날 포토존 타일)
 13. **🔙 뒤로 가기 흐름 통일 (v3.2.42)** — 모든 화면의 `←`가 바로 직전 단계로 간다. 대문(닫힌 문)에는 뒤로가기 없음 · 인사 `⬅ 대문` → 닫힌 대문 · 허브 `⬅ 대문` → 닫힌 대문 · 목록 `⬅ 코너` → 허브 · 동화·동요 `⬅ 목록` → 목록 · 자장가 `⬅ 코너` → 허브 · 놀이방 목록 `⬅ 허브` → 허브 · 놀이방 4개 패널 `⬅ 놀이방` → 놀이방 목록. 생활 루틴 타이머는 타이머/완료 화면 `‹ 루틴 고르기` → 루틴 6종 선택 화면, 선택 화면 `‹ 허브` → 메뉴 허브(`../#hub`). 딥링크 진입 지원: `/#hub`·`/?view=hub` → 메뉴 허브, `/#playroom`·`/?view=playroom` → 놀이방 목록, `/#lullaby`·`/?view=lullaby` → 자장가 (닫힌 대문·인사 건너뜀)
+14. **📊 인쇄 클릭·재방문 측정 (v3.2.52 · `js/kids-analytics.js`)** — 10개 페이지 모두 `hancum-track.js` 바로 뒤에서 인쇄 버튼·PDF 링크 클릭을 기존 `window.hancumTrack()` 으로 `print_click` · `pdf_download`(라벨 `{슬러그}_{용지}_{범위}`)로, 날짜가 바뀐 뒤 첫 방문을 `return_visit`(라벨 `d1` · `d2_7` · `d8plus`)로 기록한다. 재방문 플래그는 localStorage `kids:revisit:v1`(최초·마지막 방문일·방문 일수 — KST 날짜 3개뿐 · ID·IP·쿠키 없음). QA 모드(`?qa=1` · `hancum_qa=1` · webdriver)에서는 전송·저장 0.
+
+## v3.2.52 변경 — 📊 인쇄 클릭·재방문 측정 코드 배포 (`js/kids-analytics.js` · print_click · pdf_download · return_visit) (2027-01-02)
+
+불보라 님 승인(2027-01-02)으로 `kids.hancum.com`에 인쇄 클릭·재방문율 측정 코드를 적용하고 `v3.2.52`로 라이브 배포했다. 개인정보처리방침 `1.3`(시행 2027-01-01 · `https://hancum.com/privacy/` 03항 재방문 익명 플래그 · 04항 인쇄 클릭 이벤트) 범위 안에서만 동작하며 `hancum.com/privacy/`는 수정하지 않았다(이미 라이브 반영).
+
+- **새 스크립트 `js/kids-analytics.js` (v3.2.52 · 10,486 B · md5 `809fa9ad31c2b7013b1e7ad44204b0f7`)**
+  - 새 전송 경로 없음 — 기존 트래커 `window.hancumTrack(이벤트, 라벨)`(hancum-track.js v1.1) 만 호출한다. 자체 `fetch`/`sendBeacon`/XHR/쿠키 0.
+  - 10개 HTML 페이지(대문 1 + 색칠 워크북 5 + 안전 교육 3 + 생활 루틴 타이머 1) 모두 `hancum-track.js` 바로 뒤에 `<script src="…/js/kids-analytics.js?v=3.2.52" defer>` 로 부착. (`printables/winter-safety/` 는 1초 리다이렉트 안내 스텁 · 트래커 없음 → 제외)
+- **인쇄 클릭 — `print_click` / `pdf_download`** (라벨 `{페이지슬러그}_{용지}_{범위}`)
+  - 페이지 슬러그 = 경로 마지막 칸: `home`(대문) · `coloring-workbook` · `hygiene-boards` · `seollal-2027` · `winter-vacation` · `newyear-2027-lamb` · `safety-education` · `jan-fire-safety` · `winter-safety` · `routine-timer`
+  - `print_click` 범위: `all`(전체 묶음) · `boards`/`activity`/`answer`/`coloring`/`posters`(탭 묶음 `#panel-…`) · `photozone4`/`photozone9`(설날 포토존 타일 묶음) · `single`(낱장 바로 인쇄) · `modal`(크게 보기 안 바로 인쇄 `#pzPrint`) · `browser`(브라우저 단축키 Ctrl+P · 메뉴 인쇄 — 인쇄 버튼이 부른 `window.print()` 가 아닌 `beforeprint` 일 때 1회)
+  - `pdf_download` 범위: `bundle`(합본) · `coloring`/`posters`/`activity`/`answer`(묶음 PDF) · `single`(낱장 `a.sheet-pdf`) · `modal`(크게 보기 안 `#pzPdf`) · `file`(기타 `.pdf` 링크)
+  - 용지: 그 도안이 실제로 쓰는 용지 — `data-print-paper`(설날 포토존 카드·타일은 A4 100% 고정) > 현재 고른 용지(`KidsPrint.getPaper()` ← localStorage `kids.print.paper`) · PDF 는 링크 파일명(`_A4`/`_B4`) 기준. 묶음은 `print.js` `printImages` 와 같은 규칙으로 '먼저 `data-print-paper` 가 붙은 항목'이 기준(설날 전체 15쪽은 15번 포토존 카드 때문에 A4 로 출력되므로 `seollal-2027_a4_all`).
+  - 예: `hygiene-boards_a4_single` · `hygiene-boards_b4_boards` · `seollal-2027_a4_photozone4` · `seollal-2027_b4_bundle` · `winter-vacation_a4_coloring` · `newyear-2027-lamb_a4_answer` · `jan-fire-safety_a4_browser`
+  - `js/print.js`(v3.2.52): `printImages` 가 `window.print()` 직전에 `window.__kidsPrintIntent` 를 1 올린다 → 측정 스크립트는 `beforeprint` 때 이 값이 올라 있으면(인쇄 버튼이 부른 인쇄 — 클릭 때 이미 1회 기록) 중복 기록하지 않고, 그대로면 `browser` 로 1회 기록한다. 이미지 로딩이 오래 걸려도 중복·누락 없음.
+- **재방문 익명 플래그 — `return_visit`** (개인정보 1.3 03항)
+  - localStorage `kids:revisit:v1` = `{"first":"YYYY-MM-DD","last":"YYYY-MM-DD","days":N}` — KST 날짜 3개(최초 방문일·마지막 방문일·방문 일수)뿐. 개인 식별 정보·IP·영구 방문자 ID(`vid`)·쿠키 없음.
+  - 날짜가 바뀐 뒤 그날 첫 페이지에서 1회만 `return_visit` 전송, 라벨은 직전 방문과의 날짜 차이 — `d1`(다음 날) · `d2_7`(2~7일 뒤) · `d8plus`(8일 이상). 같은 날 다시 열면 이벤트 없음(방문 일수 그대로). 첫 방문은 플래그만 만들고 이벤트 없음.
+  - 깨진 값·`days` 누락은 첫 방문/1일차로 보정, 기기 시계가 뒤로 간 경우(마지막 방문일이 미래)는 이벤트 없이 날짜만 맞춤.
+- **QA 제외 — `?qa=1` · `hancum_qa=1`(쿠키/localStorage) · `navigator.webdriver` · headless UA**: hancum-track.js v1.1 과 같은 순서로 판정. QA 모드에서는 `print_click`/`pdf_download`/`return_visit` 을 아예 호출하지 않고 `kids:revisit:v1` 도 저장하지 않는다(전송 0 · 더미 기록 0). `?qa=0` 이면 해제 후 정상 동작.
+- **버전** — `version.json` **3.2.52**(updated 2027-01-02) · 10페이지 `?v=3.2.52` 42곳 · `ver-badge`/`gate-ver` 4곳(index) · `js/app.js` 헤더·QV 3곳 · `js/data.js` version·헤더·`?v=` 77곳 · `js/print.js`·`css/print.css`·`js/kids-share.js` 헤더 · `docs/SYNC_SPEC.md` · `templates/sync-template.json` · `scripts/check_sync.py` · `scripts/build_teacher_lipsync.py` · `printables/winter-safety/index.html` print.css 쿼리. 과거 체인지로그(`· v3.2.51:` 줄)는 그대로.
+- **정적 검증(`work/kids_analytics_20270102/validate_static.py` → `static_report.json`)**: **108/108 PASS** — 10페이지 kids-analytics 태그 1개·트래커 바로 뒤·스크립트 순서(share < track < analytics)·상대 경로 실제 파일·3.2.51 잔존 0 · kids-analytics.js 자체 네트워크 0·쿠키 쓰기 0·저장 키 1개·3필드·QA 가드 · 버전 표기 17곳 · data.js JSON 파싱.
+- **사전 검사(`scripts/check_sync.py` → `check_sync_local.json`)**: **RESULT: PASS** — FAIL 0 · WARN 4(레거시 null 그대로) · 동화 11/11 · 곡 30/30.
+- **로컬 Playwright QA(`qa_v3252.py local` → `qa_report_local.json`)**: **98/98 PASS** — `api.hancum.com/api/*` 네트워크 요청 **0건**(sendBeacon/fetch 를 가로채 `window.__track` 에만 모으고 라우트로도 차단).
+  - 재방문: 첫 방문 플래그·같은 날 재로드/다른 페이지 0건 · 어제→오늘 `d1` · 4일 뒤 `d2_7` · 10일 뒤 `d8plus` · 깨진 값/`days` 누락/시계 역행 보정 · 하루 1회.
+  - 인쇄: 6개 인쇄 페이지에서 `print_click` 28건 · `pdf_download` 15건(낱장·전체·탭 묶음·포토존 4/9·모달·브라우저 인쇄·합본/묶음/낱장/모달 PDF) — 페이로드가 모두 정확히 1건, `print.js` 가 부른 `window.print()` 뒤에도 중복 0.
+  - QA: `?qa=1` · `navigator.webdriver=true` · `localStorage.hancum_qa=1` 세 경로 모두 전송 0 · 저장 0(인쇄 자체는 정상 동작) · `?qa=0` 해제 후 `return_visit d1` 정상 기록.
+  - 10페이지 스캔: `KidsAnalytics.version 3.2.52` · 슬러그 일치 · `page_view` 1건(qa=false) · 콘솔/페이지 에러 0 · HTTP 4xx/5xx 0.
+- **커밋·배포**: **`558e747`** — `main` = `gh-pages` = `558e747`(20:34:16 KST 푸시 → **20:36:06 KST** 라이브 `version.json` 3.2.52 · 약 1분 50초).
+- **md5 로컬=라이브 22/22**(`md5_live_v3252.json`) — 커밋 22개 파일 전부 HTTP 200 · md5 일치(HTML 11 · js 4 · css 1 · docs/템플릿/스크립트/version 6).
+- **라이브 검증(`qa_v3252.py live` → `qa_report_live.json`)**: **102/102 PASS** — 실서버 더미 POST **0건**(같은 가로채기 + 라우트 차단 · `api.hancum.com/api/*` 요청 0) · 10페이지 스캔 · 라이브 실동작: 어제→오늘 시드 후 재방문 `return_visit d1` · 낱장 인쇄 `print_click hygiene-boards_a4_single` · 합본 PDF `pdf_download hygiene-boards_a4_bundle` · 콘솔 에러 0.
+- **라이브 대표 스크린샷**: `work/kids_analytics_20270102/shots/live_check_hub_390x844.png`(대문 v3.2.52) · `live_check_hygiene_390x844.png` · `live_check_hygiene_toolbar.png`(인쇄 용지·전체 인쇄·합본 PDF) · `live_check_hygiene_after.png`.
+- **서버(`api.hancum.com`) 측 후속 — 권기남(@kwonginam1) 님 전달용**: 클라이언트는 기존 트래커 규격(`hancumTrack(event,label)`)만 사용했다. `print_click` · `pdf_download` · `return_visit` 은 기존 범용 집계(`events_by_name` · `labels` · `top_labels` · 범용 퍼널)에 이벤트 이름/라벨로 그대로 들어간다. 다만 대시보드의 **D1·D7 재방문율(`visitors.d1_returned`·`d7_returned`)** 은 영구 `vid` 기준 집계라 kids 는 지금 구조상 0 이다(현재 요약 응답 `sites.kids.hancum.com.funnel.all.visitors = {"unique":0,…}` · mbti 만 `mbti:vid:v1` 을 보냄). 해결책 2가지 중 선택 필요: ① 대시보드에서 `return_visit` 라벨(`d1`·`d2_7`·`d8plus`)을 읽어 재방문 요약 카드 표시(서버 집계만 추가 · 클라이언트 변경 0) ② `hancum-track.js` v1.2 가 익명 `vid`(무작위 20자)를 payload 에 싣도록 확장(전 사이트 공용이라 적용 범위 결정 필요). 라벨 최대 길이 32자(`newyear-2027-lamb_a4_photozone9`).
 
 ## v3.2.51 변경 — 🛡️ 안전동화 11편(snow·rain 분리 · fire v2 · toyfood 4등분 포도 · WARN 1·2조) 한/영 TTS 8편 재녹음 + 허브 말풍선 꼬리·놀이방 SVG·저작권 푸터 줄바꿈 (2027-01-02)
 
@@ -948,7 +982,7 @@ audio/                음성·동요·자장가 48종 (한국어 원본 — 안�
 audio/en/             영어 전용 음성 43종 (teacher_hello 1 + story_* 12(옛 rainsnow 포함) + safety/fun/lullaby_* 30)
 printables/winter-safety/  겨울 안전 활동지 · 색칠놀이 A4 PDF 3종 + 미리보기 (index.html · PDF 4 · preview webp/png)
 CNAME                 kids.hancum.com
-version.json          버전 정보 (3.2.51)
+version.json          버전 정보 (3.2.52)
 ```
 
 ## ➕ 앞으로 편수 늘리기 (확장 방법)
@@ -1014,6 +1048,7 @@ version.json          버전 정보 (3.2.51)
 - 모든 화면 하단에 저작권·무단 사용 금지 문구 고정 표기
 - `<audio>`에는 `controlsList="nodownload noplaybackrate"` 적용
 - 방문·유입 기록: `https://api.hancum.com/static/hancum-track.js` — v3.2.48부터 9개 페이지 전체(대문 + 하위 8)에 부착
+- 인쇄 클릭·재방문 측정(v3.2.52): `js/kids-analytics.js` — 10개 페이지 전체에 부착. 이벤트 `print_click` · `pdf_download` (라벨 `{페이지슬러그}_{용지}_{범위}` — 예 `hygiene-boards_b4_boards` · `seollal-2027_a4_photozone4` · `jan-fire-safety_a4_browser`) · `return_visit`(라벨 `d1` · `d2_7` · `d8plus`). 저장은 localStorage `kids:revisit:v1` = `{"first":"YYYY-MM-DD","last":"YYYY-MM-DD","days":N}` 뿐 — 개인 식별 정보·IP·영구 방문자 ID·쿠키 없음, QA 모드에서는 저장·전송 0. (hancum.com/privacy/ 1.3 03항 재방문 익명 플래그 · 04항 인쇄 클릭 이벤트 범위 · 방침 페이지는 수정하지 않음)
 
 ## 🧪 체험판 샘플 — ⏱️ 생활 루틴 타이머 (`routine-timer/`, noindex · 대문 미수정)
 
