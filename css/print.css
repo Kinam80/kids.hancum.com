@@ -1,10 +1,11 @@
 /* =========================================================
-   kids.hancum.com v3.2.48 — 인쇄용 공통 스타일
+   kids.hancum.com v3.2.49 — 인쇄용 공통 스타일
    · 안전 교육 / 색칠 워크북 목록·상세 페이지 공용
    · A4(210×297mm) / B4(257×364mm) 용지 선택
    · 🖨️ 바로 인쇄하기 → #printStage 전용 레이어(정확히 1장씩)
    · 미리보기 클릭 → 확대 모달
    · v3.2.46: 가로 도안(.sheet-card.is-landscape · data-orient="landscape") 카드·인쇄 높이(--ps-hl)
+   · v3.2.49: 2027 정미년 설날 워크북 — 카드 색(.cat-cc-seollal) · 부록 포토존 탭(.ptz-tabs/.ptz-tab/.ptz-panel)
    ========================================================= */
 :root, html, body{
   color-scheme: light only !important;
@@ -340,6 +341,8 @@ button:focus-visible, a:focus-visible{
 .cat-cc-newyear{ background:linear-gradient(135deg,#FFF4EC,#FFF9EE 55%,#FFEEF2); border-color:#FFD9C6; }
 /* v3.2.46: 생활 위생 순서판 카테고리 카드(맑은 하늘·민트빛) */
 .cat-cc-hygiene{ background:linear-gradient(135deg,#EAF8FF,#FFF9EE 55%,#EAF6F1); border-color:#BFE4F4; }
+/* v3.2.49: 2027 정미년 설날 워크북 카테고리 카드(설빛·홍매화빛) */
+.cat-cc-seollal{ background:linear-gradient(135deg,#FFF0E4,#FFF9EC 55%,#FFE7E3); border-color:#FFCFBE; }
 .cat-thumb{
   flex:none;
   width:92px;
@@ -471,8 +474,100 @@ button:focus-visible, a:focus-visible{
 .wtab[data-tab="answer"][aria-selected="true"]{ background:linear-gradient(180deg,#B79BE8,#8A66CC); }
 /* v3.2.46: 생활 위생 순서판 — 부착판 탭 색(맑은 하늘) */
 .wtab[data-tab="boards"][aria-selected="true"]{ background:linear-gradient(180deg,#7ECDE8,#3FA6CC); }
+/* v3.2.49: 2027 정미년 설날 워크북 — 부록 포토존 탭 색(홍매화) */
+.wtab[data-tab="photozone"][aria-selected="true"]{ background:linear-gradient(180deg,#FF9C8A,#E4634E); }
 .wtabs.wtabs-4{ grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px; }
 .wtabs-4 .wtab{ padding:7px 2px; font-size:clamp(10.5px, 3vw, 14px); }
+
+/* ---------- v3.2.49: 부록 포토존 — 크기 선택 탭(1장 / 2×2·4장 / 3×3·9장) ---------- */
+.ptz-tabs{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0,1fr));
+  gap:6px;
+}
+.ptz-tab{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1px;
+  min-height:50px;
+  padding:7px 4px;
+  border-radius:16px;
+  background:#fff;
+  border:3px solid #FFE0C2;
+  box-shadow:0 5px 12px rgba(122,83,64,.1);
+  font-weight:900;
+  font-size:clamp(11.5px, 3.1vw, 14px);
+  color:#8A6A58;
+  line-height:1.2;
+  word-break:keep-all;
+}
+.ptz-tab small{ font-size:10px; font-weight:800; opacity:.82; }
+.ptz-tab[aria-selected="true"]{
+  background:linear-gradient(180deg,#FF9C8A,#E4634E);
+  color:#fff;
+  border-color:transparent;
+  box-shadow:0 6px 0 rgba(0,0,0,.12), 0 10px 18px rgba(122,83,64,.18);
+}
+.ptz-panel{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.ptz-info{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px 10px;
+  flex-wrap:wrap;
+  padding:9px 12px;
+  background:#FFFDF8;
+  border:3px solid #FFE6CC;
+  border-radius:18px;
+  font-size:12.5px;
+  font-weight:800;
+  color:#8A6A58;
+  line-height:1.4;
+  word-break:keep-all;
+}
+.ptz-info b{ color:#5C4033; font-size:13.5px; font-weight:900; }
+.ptz-actions{ display:flex; justify-content:flex-end; }
+.ptz-actions .btn-print{ width:auto; flex:0 1 320px; min-height:46px; padding:9px 14px; font-size:14px; border-radius:15px; }
+.ptz-preview{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  margin:0;
+  padding:10px;
+  background:#FFFDF8;
+  border:3px solid #FFE6CC;
+  border-radius:20px;
+}
+.ptz-preview img{
+  display:block;
+  width:auto;
+  max-width:min(100%, 340px);
+  height:auto;
+  aspect-ratio:620 / 877;
+  object-fit:contain;
+  border-radius:12px;
+  border:2px solid #FFE6CC;
+  background:#fff;
+}
+.ptz-preview figcaption{ font-size:11.5px; font-weight:800; color:#8A6A58; text-align:center; }
+.ptz-note{
+  margin:0;
+  padding:8px 10px;
+  border-radius:14px;
+  background:#FFF6E8;
+  font-size:11.5px;
+  font-weight:700;
+  color:#8A6A58;
+  line-height:1.45;
+  word-break:keep-all;
+}
 
 .wtab-panel{
   display:flex;
@@ -818,6 +913,13 @@ button:focus-visible, a:focus-visible{
   .sheet-actions .btn-print{ min-height:38px; font-size:12px; padding:7px 4px; border-radius:11px; gap:4px; }
   .sheet-pdf{ font-size:10.5px; }
   .wtab{ min-height:50px; border-radius:15px; }
+  .ptz-tab{ min-height:46px; border-radius:14px; padding:6px 2px; font-size:10.5px; }
+  .ptz-tab small{ font-size:9px; }
+  .ptz-info{ padding:8px 10px; border-radius:15px; font-size:11px; }
+  .ptz-info b{ font-size:12px; }
+  .ptz-actions .btn-print{ flex:1 1 100%; min-height:42px; font-size:13px; }
+  .ptz-preview{ padding:8px; border-radius:16px; }
+  .ptz-note{ font-size:10.5px; padding:7px 9px; }
   .wtab-panel-head{ padding:8px 10px; border-radius:16px; }
   .wtab-panel-actions .btn-print{ flex:1 1 100%; min-height:42px; font-size:13px; }
   .pp-guide{ padding:11px 10px 9px; border-radius:20px; }

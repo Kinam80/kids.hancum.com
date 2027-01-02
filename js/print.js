@@ -1,8 +1,12 @@
 /* =========================================================
-   kids.hancum.com v3.2.48 — 인쇄 공통 동작
+   kids.hancum.com v3.2.49 — 인쇄 공통 동작
    · A4(210×297mm) / B4(257×364mm) 용지 선택 (localStorage 'kids.print.paper')
    · v3.2.46: [data-orient="landscape"] 도안은 같은 용지의 가로 방향(297×210mm · 364×257mm)으로 출력
      (CSS named page ps-land / ps-port + --ps-hl 높이) — 생활 위생 순서판 부착판 1~3 가로
+   · v3.2.49: A4/B4 토글과 함께 PDF 다운로드 링크도 바뀐다 — [data-pdf-a4] 요소의 href·download·문구를
+     data-pdf-a4 / data-pdf-b4 · data-label-a4 / data-label-b4 로 전환 (예: 설날 워크북 합본 PDF A4/B4)
+   · v3.2.49: [data-print-paper="A4"] 도안은 고른 용지와 상관없이 그 용지 100% 크기로 인쇄
+     (설날 포토존 타일 — 이음매 10mm 겹침이 맞도록 A4 고정, 인쇄가 끝나면 원래 용지로 되돌림)
    · 🖨️ 바로 인쇄하기: #printStage 전용 레이어에 1장씩 채우고 window.print()
      → @media print 에서 #printStage만 보이고 정확히 1장씩 출력
    · 미리보기 클릭 → 확대 모달(크게 보기 + 바로 인쇄 + PDF 저장)
@@ -58,9 +62,23 @@
       var on = b.getAttribute('data-paper') === state.paper;
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    applyPdfLinks(state.paper);
     if (persist !== false){
       try { localStorage.setItem(PAPER_KEY, state.paper); } catch(e){}
     }
+  }
+  /* v3.2.49: A4/B4 토글에 맞춰 PDF 다운로드 링크(href · download · 문구)도 함께 바꾼다 */
+  function applyPdfLinks(p){
+    var key = (PAPER[p] ? p : 'A4').toLowerCase();
+    $$('[data-pdf-a4]').forEach(function(a){
+      var href = a.getAttribute('data-pdf-' + key) || a.getAttribute('data-pdf-a4') || '';
+      var label = a.getAttribute('data-label-' + key);
+      if (href){
+        a.setAttribute('href', href);
+        a.setAttribute('download', href.split('/').pop());
+      }
+      if (label) a.textContent = label;
+    });
   }
   function fillSwitch(box){
     if (box.querySelector('.paper-btn')) return;
@@ -123,8 +141,23 @@
     return Promise.all(waits).then(function(){ return true; });
   }
   function printImages(items){
+    items = (items || []).filter(function(it){ return it && it.src; });
+    var want = '', prev = state.paper, restore = false;
+    for (var i = 0; i < items.length; i++){
+      if (items[i].paper && PAPER[items[i].paper]){ want = items[i].paper; break; }
+    }
+    if (want && want !== prev){
+      applyPaper(want, false);
+      restore = true;
+      window.addEventListener('afterprint', function(){
+        if (restore){ restore = false; applyPaper(prev, false); }
+      }, { once: true });
+    }
     fillStage(items).then(function(ok){
-      if (!ok) return;
+      if (!ok){
+        if (restore){ restore = false; applyPaper(prev, false); }
+        return;
+      }
       requestAnimationFrame(function(){
         setTimeout(function(){ window.print(); }, 80);
       });
@@ -140,7 +173,8 @@
       src: el.getAttribute('data-src') || '',
       title: el.getAttribute('data-title') || '',
       pdf: el.getAttribute('data-pdf') || '',
-      orient: el.getAttribute('data-orient') || ''
+      orient: el.getAttribute('data-orient') || '',
+      paper: el.getAttribute('data-print-paper') || ''
     };
   }
 
@@ -220,7 +254,7 @@
     var one = t.closest('[data-print-src]');
     if (one){
       e.preventDefault();
-      printImages([{ src: one.getAttribute('data-print-src'), title: one.getAttribute('data-print-title') || '', orient: one.getAttribute('data-orient') || '' }]);
+      printImages([{ src: one.getAttribute('data-print-src'), title: one.getAttribute('data-print-title') || '', orient: one.getAttribute('data-orient') || '', paper: one.getAttribute('data-print-paper') || '' }]);
       return;
     }
 
@@ -240,7 +274,8 @@
         src: zm.getAttribute('data-zoom-src'),
         title: zm.getAttribute('data-zoom-title') || '',
         pdf: zm.getAttribute('data-zoom-pdf') || '',
-        orient: zm.getAttribute('data-zoom-orient') || zm.getAttribute('data-orient') || ''
+        orient: zm.getAttribute('data-zoom-orient') || zm.getAttribute('data-orient') || '',
+        paper: zm.getAttribute('data-print-paper') || ''
       });
     }
   });
@@ -274,6 +309,7 @@
     closeZoom: closeModal,
     refreshAria: function(){
       $$('[data-paper-switch]').forEach(function(b){ b.setAttribute('aria-label', s('paperAria')); });
-    }
+    },
+    refreshPaperLinks: function(){ applyPdfLinks(state.paper); }
   };
 })();

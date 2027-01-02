@@ -1,4 +1,4 @@
-/*! kids.hancum.com v3.2.48 — 공유 버튼 · 푸터 링크 한/영 라벨
+/*! kids.hancum.com v3.2.49 — 공유 버튼 · 푸터 링크 한/영 라벨
  *  · [data-kids-share] 버튼: Web Share API(navigator.share) → 없으면 링크 복사(클립보드 → execCommand 폴백)
  *  · 공유 링크에는 hancum-track.js 가 share 유입으로 읽는 ?c=share 를 붙인다 (링크 문자열만 만들 뿐 외부 전송 0)
  *  · [data-kids-yt] 라벨은 document.documentElement.lang 를 따라 한/영 전환
