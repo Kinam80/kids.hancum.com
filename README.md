@@ -5,12 +5,12 @@
 상황별 동화와 노래를 한글·영어로 골라 보는 **초경량 정적 웹 놀이터**입니다.
 정적 HTML/CSS/JS만 사용하며, 선생님 인사는 수채화 인사 영상(무음·720×960·KO/EN 전용 립싱크 `assets/teacher_hello_ko.mp4`·`assets/teacher_hello_en.mp4`)으로 동작합니다.
 
-## 화면 흐름 (v3.2.50)
+## 화면 흐름 (v3.2.51)
 1. **대문** — 파스텔 어린이집 나무문 + `🚪 똑똑, 문 열기` 버튼 (문이 좌우로 열림)
 2. **선생님 인사** — 손 흔들기 영상 + **음성 RMS 엔벨로프에 1:1로 잠긴 입 모양**(조용하면 다문 미소, 말소리 피크면 크게 벌림) + `audio/teacher_hello.mp3` 나레이션(SyncClock 60ms 잠금) + 말풍선 페이드인 후 자동으로 허브로 이동
-3. **허브** — 상단 2×2 놀이 코너 카드(안전동화·안전동요·신나는 동요·꿈나라 동요, 각 `10개`/`10곡`) + 선생님 영역 + 하단 2×2 넓은 카드(**`🌛 자장가`** · **`⏱️ 생활 루틴 타이머`** / **`🛡️ 안전 교육`** · **`🎨 색칠 워크북`**) + 맨 아래 전체 폭 슬림 **`🎪 놀이방`** — 데스크톱은 하단 4카드 한 줄 + 놀이방 슬림 줄, 모바일 390×844는 세로 스크롤 없이 한 화면에 딱 맞게(푸터·개인정보처리방침 보존) — v3.2.50: 360×780·390×844·412×915·430×932 모두 **세로 겹침 0px·스크롤 0**(짧은 화면은 자연 스크롤), 761~1023px은 하단 wide 카드 2열 + 놀이방 전체 폭
-4. **상황별 목록** — 코너 카드를 누르면 10개 항목을 고르는 카드 목록
-5. **안전동화 (플립북)** — 컷 그림 + 자막 + 컷별 낭독 동기화 + 안전 약속 + `◀ 이전 동화 / 1/10 / 다음 동화 ▶` + 도구(재생 모드·슬립·키즈 락)
+3. **허브** — 상단 2×2 놀이 코너 카드(안전동화 `11개` · 안전동요·신나는 동요·꿈나라 동요 `10곡`씩) + 선생님 영역 + 하단 2×2 넓은 카드(**`🌛 자장가`** · **`⏱️ 생활 루틴 타이머`** / **`🛡️ 안전 교육`** · **`🎨 색칠 워크북`**) + 맨 아래 전체 폭 슬림 **`🎪 놀이방`** — 데스크톱은 하단 4카드 한 줄 + 놀이방 슬림 줄, 모바일 390×844는 세로 스크롤 없이 한 화면에 딱 맞게(푸터·개인정보처리방침 보존) — v3.2.50: 360×780·390×844·412×915·430×932 모두 **세로 겹침 0px·스크롤 0**(짧은 화면은 자연 스크롤), 761~1023px은 하단 wide 카드 2열 + 놀이방 전체 폭
+4. **상황별 목록** — 코너 카드를 누르면 항목을 고르는 카드 목록(안전동화 **11편** · 동요 10곡씩)
+5. **안전동화 (플립북)** — 컷 그림 + 자막 + 컷별 낭독 동기화 + 안전 약속 + `◀ 이전 동화 / 1/11 / 다음 동화 ▶` + 도구(재생 모드·슬립·키즈 락)
 6. **안전동요 · 신나는 동요 · 꿈나라 동요 (공용 플레이어)** — 표지(또는 가사에 맞춘 **율동 영상** / 꿈나라 동요는 **그림 장면 컷**·`같이 율동해요` 말풍선 없음) + 가사 하이라이트/줄 탭 점프 + 재생 바 + 이전/다음 곡 + 도구
 7. **놀이방** — 내부 4가지 코너
    - 🔊 **사운드 보드**: 동물·탈것·과일·색깔 4개 카테고리 × 6단어. 카드를 누르면 현재 언어에 맞는 발음(Web Speech API `speechSynthesis`) + Web Audio 효과음 + 시각 피드백/토스트
@@ -26,6 +26,32 @@
 11. **🎨 색칠 워크북 (`/coloring-workbook/`)** — 메뉴 허브의 `🎨 색칠 워크북` 카드(부제 `워크북 4종 · 71쪽` · 배지 `71쪽` · v3.2.49)로 들어가는 색칠 워크북 목록 페이지. 카드 4장: **`2027 정미년 설날 워크북 (15쪽)`** → `/coloring-workbook/seollal-2027/` (v3.2.49 · 탭 4개: 컬러 완성본 6 / 활동지 6 / 정답지·가이드 2 / 부록 포토존 1(1·4·9장 분할) · 전체 15쪽 한 번에 인쇄 · A4/B4 합본 PDF — 용지 토글과 링크 동시 전환) + `2027 새해 하얀 아기 양 워크북 (16쪽)` → `/coloring-workbook/newyear-2027-lamb/` (v3.2.45 · 탭 4개: 색칠 놀이 6 / 교실용 컬러 포스터 6 / 소근육·두뇌 활동지 4 / 교사·부모용 정답지 1 = 17장 · 전체 16쪽 한 번에 인쇄 · 합본 PDF 5종) + `겨울방학 집콕 워크북 (24쪽)` → `/coloring-workbook/winter-vacation/` (탭 3개: 색칠 놀이 8 / 교실용 컬러 포스터 8 / 소근육·두뇌 활동지 8) + **`생활 위생 순서판 5종 + 활동지 (16쪽)`** → `/coloring-workbook/hygiene-boards/` (v3.2.46 · 탭 3개: 부착판 5 / 활동지 10 / 교사용 정답 1 · 16쪽 전체 인쇄 · 합본 PDF) · `⬅ 뒤로` → 메뉴 허브 `../#hub` · KR/EN · `index, follow` · sitemap 등록 · 하위 상세 `⬅ 뒤로` → `../`(색칠 워크북 목록)
 12. **🖨️ 인쇄 공통 (`css/print.css` · `js/print.js`)** — **A4(210×297mm) / B4(257×364mm)** 용지 선택 토글(저장값 `kids.print.paper`, `@page { size: 210mm 297mm | 257mm 364mm; margin: 0 }` 동적 주입 · v3.2.46: 가로 도안 `data-orient="landscape"`는 같은 용지의 가로 방향 named page `ps-land`(297×210mm · 364×257mm, `--ps-hl`)로 출력) · 도안 카드마다 고해상도 미리보기(클릭 → 확대 모달 + `🖨️ 바로 인쇄하기` + `📄 PDF 저장`) · 큰 주 버튼 **`🖨️ 바로 인쇄하기`**(`#printStage` 전용 레이어에 1장씩 채워 `@media print`에서 UI 전부 숨기고 정확히 1장만 출력) · 묶음 버튼(**3종 전체**, **색칠 8쪽**, **포스터 8쪽**, **활동지 8쪽**, **전체 24쪽**) · 보조 `📄 PDF 저장`(원본 PDF 유지) · 구 `/printables/winter-safety/`는 메타 리프레시·안내 링크로 `/safety-education/winter-safety/`로 연결(기존 PDF 링크 유지) · v3.2.49: **A4/B4 토글과 PDF 다운로드 링크 동시 전환**(`[data-pdf-a4]` → `data-pdf-a4`/`data-pdf-b4`·`data-label-a4`/`data-label-b4`, `href`·`download`·문구) · `[data-print-paper="A4"]` 도안은 용지 선택과 무관하게 A4 100% 인쇄 후 `afterprint`에 원래 용지로 복원(설날 포토존 타일)
 13. **🔙 뒤로 가기 흐름 통일 (v3.2.42)** — 모든 화면의 `←`가 바로 직전 단계로 간다. 대문(닫힌 문)에는 뒤로가기 없음 · 인사 `⬅ 대문` → 닫힌 대문 · 허브 `⬅ 대문` → 닫힌 대문 · 목록 `⬅ 코너` → 허브 · 동화·동요 `⬅ 목록` → 목록 · 자장가 `⬅ 코너` → 허브 · 놀이방 목록 `⬅ 허브` → 허브 · 놀이방 4개 패널 `⬅ 놀이방` → 놀이방 목록. 생활 루틴 타이머는 타이머/완료 화면 `‹ 루틴 고르기` → 루틴 6종 선택 화면, 선택 화면 `‹ 허브` → 메뉴 허브(`../#hub`). 딥링크 진입 지원: `/#hub`·`/?view=hub` → 메뉴 허브, `/#playroom`·`/?view=playroom` → 놀이방 목록, `/#lullaby`·`/?view=lullaby` → 자장가 (닫힌 대문·인사 건너뜀)
+
+## v3.2.51 변경 — 🛡️ 안전동화 11편(snow·rain 분리 · fire v2 · toyfood 4등분 포도 · WARN 1·2조) 한/영 TTS 8편 재녹음 + 허브 말풍선 꼬리·놀이방 SVG·저작권 푸터 줄바꿈 (2027-01-02)
+
+불보라 님 승인(2027-01-02)으로 수정·재제작 완료 산출물을 그대로 배포했다. 원본 산출물(`safety_fix_fire_20270102` · `safety_fix_toyfood_20270102` · `safety_fix_warn1_20270102` · `safety_fix_warn2_20270102` · `safety_split_snow_rain_20270102`)은 수정 없이 바이트 그대로 복사(md5 일치).
+
+- **안전동화 10편 → 11편** (`js/data.js` `stories`)
+  - `rainsnow` → **`snow` ❄️ 「눈 오는 날, 빙판길 조심조심!」**(5컷) · **`rain` ☔ 「비 오는 날, 우산 쓰고 조심조심!」**(5컷) 2편으로 분리. `assets/story_snow_1..5.webp` · `assets/story_rain_1..5.webp` 신규 10장(1024×576 · rain 1컷은 기존 `story_rainsnow_1` 재활용). 옛 `assets/story_rainsnow_*` · `audio/story_rainsnow.mp3` · `audio/en/story_rainsnow.mp3` 는 옛 링크/캐시 호환용으로 그대로 보존.
+  - **`fire` v2 전면 재제작 5컷** — 교실→복도→비상계단→놀이터 한 흐름, 대본·교훈·상황·ALT 갱신(`fire_story_v2_script.json`). `assets/story_fire_1..5.webp` 교체.
+  - **`toyfood` 5컷** — 통포도 → 4등분 포도(`fixed/story_toyfood_1..5.webp`), 대본·교훈 변경 없음 → 음성 재녹음 없음.
+  - **WARN 1조 10컷** — seatbelt 3·5, crosswalk 2·3·4, home 1~5. 대본·ALT: seatbelt 컷5(`차가 멈췄는지 꼭 확인하고` + ALT), crosswalk 교훈·컷2(`빨간 불이 환하게 켜져 있어요!`)·컷4(`차가 멈췄는지 꼭 확인해요` + ALT)·컷5(`차를 보면서 건너요`), home 컷4 ALT(닫힌 높은 벽장).
+  - **WARN 2조 9컷** — stranger 2·3·4·5, lost 3·4·5, water 1·2. 대본·ALT: stranger 교훈(`싫어요! 안 돼요! 도와주세요!`)·컷2·컷3·컷5 + ALT, lost 교훈(`안내데스크 직원·경찰 … 낯선 사람은 따라가지 않아요`)·컷3·컷4 + ALT, water 교훈(가랑이 끈·아쿠아슈즈)·컷2(`가랑이 끈까지 꼭 채워요`) + 컷1·컷2 ALT.
+  - 이미지 합계: 교체 **29장** + 신규 **10장** = 웹 배포 WebP **39장**(1024×576). 수정한 편의 컷 이미지·썸네일 URL 전부에 `?v=3.2.51` 캐시 버스터.
+- **한/영 음성 재녹음 8편 + 싱크 실측** — `fire`·`snow`·`rain`·`seatbelt`·`crosswalk`·`stranger`·`lost`·`water`
+  - 컷별 `speech` TTS(ko `ko-kr-storyteller-9` / en `Sulafat`) → 44.1kHz mono WAV 디코드 → LEAD 0.40s·GAP 0.55s 이어 붙이기 → 2-pass `loudnorm`(I=-15 LUFS · TP=-1.5 · linear) → libmp3lame 96k MP3. `starts`/`startsEn` 는 이어 붙인 WAV 클립 경계에서 그대로 계산(컷 전환 오차 0ms), `total`/`totalEn` 은 ffprobe 실측.
+  - 실측 길이(KO / EN): crosswalk **34.52 / 30.38s** · water **31.51 / 30.34s** · fire **48.72 / 42.99s** · stranger **33.95 / 31.03s** · seatbelt **32.55 / 29.49s** · lost **32.39 / 27.94s** · snow **52.68 / 47.28s** · rain **39.69 / 33.76s** — 16개 파일 통합 라우드니스 -15.3~-15.8 LUFS · 44.1kHz mono 96k.
+  - 재녹음 82클립(41컷×2언어) · 음원 경로 `?v=3.2.51` · 대본 변경 없는 `toyfood`·`home`·`playground` 음원·타이밍 불변.
+- **허브 UI 2곳 + 저작권 푸터 수정**
+  - 말풍선 `하나 골라 볼까요?` 의 `라` 받침 가림: `.teacher-bubble` 에 `isolation:isolate` + 모바일 `padding:5px 12px`, 꼬리 `.teacher-bubble::after` 에 `z-index:-1` · `bottom:-8px`. 꼬리가 항상 글자 뒤에 그려져 어떤 뷰포트에서도 글자를 가리지 않음(확대 크롭 확인).
+  - `assets/card_playroom.svg` 의 `<!-- 말풍선 -->` 그룹(빈 말풍선 ABC + 점 2개) 제거, `index.html` 에 `?v=3.2.51` 캐시 버스터.
+  - 저작권 푸터 `…자체 창작 콘텐츠입니다.<br>무단 복제, 전재, AI 학습, 상업적 재배포를 금지합니다.` — `index.html`(8곳, `data-i18n-html="copyright.text"`) · `js/data.js` i18n ko/en(EN `…daycare teacher.<br>Unauthorized…`) · 하위 페이지 8개(`UI.copyright` + `copy.textContent`→`innerHTML`) · `printables/winter-safety/index.html` · 400px 이하에서 첫 문장이 한 줄에 들어가 두 줄로 시작하도록 `.copyright-foot p{font-size:9.2px;letter-spacing:-.02em}`. 데스크톱(761px~)에서는 2줄로 늘어난 높이를 푸터 여백·줄높이로 보정해 1280×800 한 화면 핏 유지(스크롤 0).
+- **개수 표기 11편 / 41가지** — `index.html` meta·OG·JSON-LD(`안전동화 11편` · `모두 41가지`)·카드 배지 `11개`·카드 부제 `11가지 상황 안전동화`·목록 기본 `11개`·동화 `1 / 11`·`hub.foot` → `카드를 콕 누르면 재미가 쏙쏙!`(숫자 제거), `data.js` `corners.story.hubSub`·`i18n hub.story.sub` ko/en(EN `11 safety stories`), `hub.foot` en `Tap a card for a world of fun!`.
+- **버전** — `version.json` **3.2.51**(updated 2027-01-02) · `index.html` `?v=3.2.51` 12곳 · `js/app.js` QV 3곳·헤더 · `js/data.js` version·헤더 · `js/print.js`·`css/print.css`·`js/kids-share.js` 헤더 · `docs/SYNC_SPEC.md` · `templates/sync-template.json` · `scripts/check_sync.py`·`build_teacher_lipsync.py` · `css/style.css`(v3.2.51 블록) · 하위 페이지 공용 스크립트 `?v=3.2.51` · `routine-timer/index.html` 공용 스크립트 `?v=3.2.51`. (sitemap `/` lastmod 는 이미 2027-01-02)
+- **사전 검사(`scripts/check_sync.py` → `work/kids_v3251_deploy_20270102/check_sync_local.json`)**: **RESULT: PASS** — FAIL 0 · WARN 4(레거시 null 그대로) · **동화 11/11 PASS** · 곡 30/30 PASS.
+- **로컬 검증(`work/kids_v3251_deploy_20270102/qa_v3251.py local` → `qa_report_local.json`)**: **98/98 PASS** — 데스크톱 허브(`check_hub.py` → `check_hub_local_ko.json`) 1280×800·1440×900·390×844·412×915 **겹침 0 · 화면밖 0 · 스크롤 0**(1366×768은 18px 자연 스크롤) — 390×844·412×915 KO/EN 허브 겹침 0 · 화면 밖 0 · 한 화면 핏(KO 스크롤 0) · 말풍선 `isolation:isolate`/꼬리 `z-index:-1`/글자 온전 · 놀이방 SVG `?v=3.2.51` 로드 · 저작권 `<br>` 2줄(390·412 모두 첫 문장 1줄 + 둘째 줄 `무단 복제…` 1줄) · 목록 `11개`·snow/rain 분리·썸네일 11/11 로드 · snow·rain·fire·toyfood 1컷 1024 로드·전 컷 넘김 1024·KO 음원 길이 일치·이미지/한영 음원 HTTP 200 · 옛 rainsnow 에셋/음원 200 · 콘솔/페이지/HTTP≥400/요청 실패 0 · api.hancum.com/api 실제 요청 0.
+- **로컬 스크린샷**: `work/kids_v3251_deploy_20270102/shots/local_hub_390x844.png` · `local_hub_412x915.png` · `local_list_390x844.png` · `local_story_{snow,rain,fire,toyfood}_390x844.png` · `local_zoom_{bubble,playroom,copyright}_390x844.png` 등.
+__LIVE_LINES__
 
 ## v3.2.50 변경 — 🩹 대문(허브) 세로 겹침 3곳 수정 (부제·선생님 말풍선·하단 문구) (2027-01-02)
 
@@ -870,9 +896,9 @@
 - **영어 음원 추가·교체 방법**: `audio/en/` 폴더에 영어 MP3를 넣고 `js/data.js`에서 해당 항목의 `audio.en` 값(예: `audio/en/story_crosswalk.mp3`)과 영어 시각표(`startsEn`/`timesEn`)를 새 음원에 맞춰 바꾸면 끝입니다. (시각표가 없거나 줄 수가 맞지 않으면 한국어 시각표를 쓰지 않고 안전하게 비활성/균등 배분으로 동작합니다.)
 - 파일 구조: `js/player.js`(전역 오디오 컨트롤러), `js/app.js`(화면·i18n·놀이방), `js/data.js`(콘텐츠·i18n·놀이방 데이터), `css/style.css`
 
-## 4대 코너 × 10개 = 40가지 콘텐츠
+## 4대 코너(안전동화 11편 + 동요 30곡) = 41가지 콘텐츠
 
-### 🛡️ 안전동화 (10편 · 각 5~6컷)
+### 🛡️ 안전동화 (11편 · 각 5~6컷)
 | # | 상황 | 제목 |
 |---|---|---|
 | 1 | 신호등·횡단보도 | 횡단보도는 손을 번쩍! |
@@ -883,8 +909,9 @@
 | 6 | 통학버스·안전벨트 | 안전벨트 딸깍! |
 | 7 | 집안 전기·뜨거운 물 조심 | 집에서는 조심조심! |
 | 8 | 길 잃었을 때(미아 예방) | 길을 잃으면 이렇게! |
-| 9 | 비·눈 오는 날 미끄럼 조심 | 비 오는 날, 눈 오는 날 조심조심! |
-| 10 | 장난감·음식 삼킴·위생 안전 | 입에 쏙? 안 돼요! |
+| 9 | 눈 오는 날 빙판길 안전 | 눈 오는 날, 빙판길 조심조심! ❄️ (v3.2.51 · rainsnow에서 분리) |
+| 10 | 비 오는 날 우산·빗길 안전 | 비 오는 날, 우산 쓰고 조심조심! ☔ (v3.2.51 · rainsnow에서 분리) |
+| 11 | 장난감·음식 삼킴·위생 안전 | 입에 쏙? 안 돼요! |
 
 ### 🚦 안전동요 (10곡)
 1 보글보글 손 씻기송 · 2 치카치카 반짝반짝 · 3 딸깍! 안전벨트송 · 4 차 조심 길 조심 · 5 한 걸음 천천히 · 6 불조심 119 · 7 몰라요, 안 돼요! · 8 골고루 냠냠 · 9 정리정돈 쓱싹쓱싹 · 10 미끄럼 조심 조심
@@ -914,11 +941,11 @@ docs/SYNC_SPEC.md     싱크 규격서(골든 싱크 4계층 · 끼워 넣기 3�
 templates/sync-template.json  싱크 템플릿 스키마(4계층을 한 마스터 타임라인에)
 assets/               그림·영상 (door.png, teacher_*.webp, teacher_hello_ko.mp4·teacher_hello_en.mp4·teacher_hello.mp4(=KO 복사본)·teacher_base_8s.mp4·teacher_lipsync_check.png — v3.2.11 립싱크, dance_<동작>.mp4·webp(공용 8동작 + 치카치카 전용 tb_* 6동작 + 손 씻기 전용 hw_* 6동작 + 공룡 전용 dino_* 6동작 + 교통안전 전용 road_* 6동작 + 숲속동물 전용 forest_* 8동작 — v3.2.9 forest_jump 7친구 단체컷 교체),
                       card_*.webp, card_lullaby30.webp(자장가 코너)·card_lullaby30_sky.webp·card_lullaby30_lake.webp·card_lullaby30_firefly.webp·card_lullaby30_starlight.webp(자장가 5곡 커버), card_playroom.svg, story_{id}_{컷}.webp, cover_{safety|fun|lullaby}_{id}.webp)
-audio/                음성·동요·자장가 41종 (한국어 원본) + 30분 연주 자장가 5종(lullaby_30min_full.mp3 달빛 자장가 · lullaby_cloud_musicbox_30min.mp3 구름 요람 오르골 · lullaby_warm_night_piano_30min.mp3 포근한 밤의 피아노 · lullaby_firefly_guitar_30min.mp3 숲속 반딧불이 기타 자장가 · lullaby_starlight_harp_waves_30min.mp3 별빛 하프와 밤바다 파도)
-audio/en/             영어 전용 음성 41종 (teacher_hello 1 + story_* 10 + safety/fun/lullaby_* 30)
+audio/                음성·동요·자장가 48종 (한국어 원본 — 안전동화 12편(옛 rainsnow 포함)·동요 30곡·선생님 인사 1) + 30분 연주 자장가 5종(lullaby_30min_full.mp3 달빛 자장가 · lullaby_cloud_musicbox_30min.mp3 구름 요람 오르골 · lullaby_warm_night_piano_30min.mp3 포근한 밤의 피아노 · lullaby_firefly_guitar_30min.mp3 숲속 반딧불이 기타 자장가 · lullaby_starlight_harp_waves_30min.mp3 별빛 하프와 밤바다 파도)
+audio/en/             영어 전용 음성 43종 (teacher_hello 1 + story_* 12(옛 rainsnow 포함) + safety/fun/lullaby_* 30)
 printables/winter-safety/  겨울 안전 활동지 · 색칠놀이 A4 PDF 3종 + 미리보기 (index.html · PDF 4 · preview webp/png)
 CNAME                 kids.hancum.com
-version.json          버전 정보 (3.2.41)
+version.json          버전 정보 (3.2.51)
 ```
 
 ## ➕ 앞으로 편수 늘리기 (확장 방법)

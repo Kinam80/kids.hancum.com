@@ -19,7 +19,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://kids.hancum.com/safety-education/jan-fire-safety/imgs/page_03_poster.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../../css/print.css?v=3.2.50">
+<link rel="stylesheet" href="../../css/print.css?v=3.2.51">
 
 <link rel="alternate" hreflang="ko" href="https://kids.hancum.com/safety-education/jan-fire-safety/">
 <link rel="alternate" hreflang="x-default" href="https://kids.hancum.com/safety-education/jan-fire-safety/">
@@ -188,12 +188,12 @@
   </section>
 
   <footer class="pp-foot" aria-label="저작권 안내">
-    <p id="copyText">© 우리들의 어린이집 (kids.hancum.com) | 현직 교사 노하우 기반 자체 창작 콘텐츠입니다. 무단 복제, 전재, AI 학습, 상업적 재배포를 금지합니다.</p>
+    <p id="copyText">© 우리들의 어린이집 (kids.hancum.com) | 현직 교사 노하우 기반 자체 창작 콘텐츠입니다.<br>무단 복제, 전재, AI 학습, 상업적 재배포를 금지합니다.</p>
     <p class="privacy-link foot-links"><a id="privacyLink" href="https://hancum.com/privacy/" target="_blank" rel="noopener">개인정보처리방침</a><span class="foot-dot" aria-hidden="true">·</span><a class="yt-link" data-kids-yt href="https://www.youtube.com/@우리들의어린이집?sub_confirmation=1" target="_blank" rel="noopener">📺 유튜브</a><span class="foot-dot" aria-hidden="true">·</span><button type="button" class="share-btn" data-kids-share>🔗 공유</button></p>
   </footer>
 </div>
 
-<script src="../../js/print.js?v=3.2.50"></script>
+<script src="../../js/print.js?v=3.2.51"></script>
 <script>
 (function(){
   'use strict';
@@ -228,7 +228,7 @@
       g5: '활동지 정답은 1. O · 2. X · 3. O · 4. X예요. 색연필·가위는 어른과 함께 사용해 주세요.',
       noteTitle: '📄 저작권 안내',
       noteBody: '© 우리들의 어린이집 (kids.hancum.com)이 직접 만든 활동지예요. 가정과 어린이집·유치원에서 자유롭게 인쇄해 사용할 수 있어요. 파일 자체를 재판매하거나 다른 곳에 다시 올려 배포하지는 말아 주세요.',
-      copyright: '© 우리들의 어린이집 (kids.hancum.com) | 현직 교사 노하우 기반 자체 창작 콘텐츠입니다. 무단 복제, 전재, AI 학습, 상업적 재배포를 금지합니다.',
+      copyright: '© 우리들의 어린이집 (kids.hancum.com) | 현직 교사 노하우 기반 자체 창작 콘텐츠입니다.<br>무단 복제, 전재, AI 학습, 상업적 재배포를 금지합니다.',
       privacy: '개인정보처리방침'
     },
     en: {
@@ -261,7 +261,7 @@
       g5: 'Quiz answers: 1. O · 2. X · 3. O · 4. X. Use colored pencils and scissors with an adult.',
       noteTitle: '📄 Copyright',
       noteBody: '© Created by Our Little Daycare (kids.hancum.com). Free to print for home, daycare and preschool use. Please do not resell the files or upload them elsewhere.',
-      copyright: '© Our Little Daycare (kids.hancum.com) | Original content created by a current daycare teacher. Unauthorized copying, reposting, AI training, or commercial redistribution is prohibited.',
+      copyright: '© Our Little Daycare (kids.hancum.com) | Original content created by a current daycare teacher.<br>Unauthorized copying, reposting, AI training, or commercial redistribution is prohibited.',
       privacy: 'Privacy Policy'
     }
   };
@@ -286,7 +286,7 @@
       b.setAttribute('aria-label', t['t' + (i + 1)] + ' — ' + (lang === 'en' ? 'view larger' : '크게 보기'));
     });
     var copy = document.getElementById('copyText');
-    if (copy) copy.textContent = t.copyright;
+    if (copy) copy.innerHTML = t.copyright;
     var priv = document.getElementById('privacyLink');
     if (priv) priv.textContent = t.privacy;
     document.querySelectorAll('.lang-btn').forEach(function(b){
@@ -313,7 +313,7 @@
   });
 })();
 </script>
-<script src="../../js/kids-share.js?v=3.2.50" defer></script>
+<script src="../../js/kids-share.js?v=3.2.51" defer></script>
 <script src="https://api.hancum.com/static/hancum-track.js" defer></script>
 </body>
 </html>

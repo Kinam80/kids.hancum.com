@@ -1,7 +1,8 @@
-/* 우리들의 어린이집 — 앱 동작 v3.2.50
- *  · v3.2.50: 🩹 대문(허브) 세로 겹침 3곳(맨 위 부제·선생님 말풍선·맨 아래 문구) 수정 — 앱 로직 변경 없음(css/style.css 레이아웃만). 캐시 버스터 ?v=3.2.50 갱신, version 문자열만 3.2.50으로 갱신
- *  · v3.2.49: 🧧 2027 정미년 설날 워크북 v2(15쪽) 배포 — 앱 로직 변경 없음(새 상세 페이지·허브 카드는 정적 HTML/CSS, 대문 카드 문구 4종 71쪽은 js/data.js i18n). 인쇄 공통 print.js 에 v3.2.49 기능 추가(A4/B4 토글과 함께 PDF 다운로드 링크 전환 [data-pdf-a4], 포토존 타일 A4 고정 [data-print-paper]). 캐시 버스터 ?v=3.2.50 갱신, version 문자열만 3.2.49로 갱신
- *  · v3.2.48: 📊 W1 측정·SEO 기초 — 앱 로직 변경 없음(허브·재생·뒤로가기·딥링크 그대로). 대문 푸터 8곳에 YouTube 링크·공유 버튼(js/kids-share.js 공용) 추가, head 에 JSON-LD·hreflang 정적 추가. 캐시 버스터 ?v=3.2.50 갱신, version 문자열만 3.2.48로 갱신
+/* 우리들의 어린이집 — 앱 동작 v3.2.51
+ *  · v3.2.51: 🛡️ 안전동화 11편(snow·rain 분리) + fire v2·toyfood·WARN 1·2조 이미지/대본 갱신, 한/영 TTS 8편 재녹음 · 허브 말풍선 꼬리 글자 가림 수정·놀이방 SVG 빈 말풍선 제거·저작권 푸터 <br> 줄바꿈. 앱 로직 변경 없음(데이터·CSS·SVG·HTML), 캐시 버스터 ?v=3.2.51 갱신
+ *  · v3.2.51: 🩹 대문(허브) 세로 겹침 3곳(맨 위 부제·선생님 말풍선·맨 아래 문구) 수정 — 앱 로직 변경 없음(css/style.css 레이아웃만). 캐시 버스터 ?v=3.2.51 갱신, version 문자열만 3.2.51으로 갱신
+ *  · v3.2.49: 🧧 2027 정미년 설날 워크북 v2(15쪽) 배포 — 앱 로직 변경 없음(새 상세 페이지·허브 카드는 정적 HTML/CSS, 대문 카드 문구 4종 71쪽은 js/data.js i18n). 인쇄 공통 print.js 에 v3.2.49 기능 추가(A4/B4 토글과 함께 PDF 다운로드 링크 전환 [data-pdf-a4], 포토존 타일 A4 고정 [data-print-paper]). 캐시 버스터 ?v=3.2.51 갱신, version 문자열만 3.2.49로 갱신
+ *  · v3.2.48: 📊 W1 측정·SEO 기초 — 앱 로직 변경 없음(허브·재생·뒤로가기·딥링크 그대로). 대문 푸터 8곳에 YouTube 링크·공유 버튼(js/kids-share.js 공용) 추가, head 에 JSON-LD·hreflang 정적 추가. 캐시 버스터 ?v=3.2.51 갱신, version 문자열만 3.2.48로 갱신
  *  · v3.2.47: 🎨 색칠 워크북 허브 카드 문구를 실제 구성(워크북 3종 · 56쪽)으로 갱신 — 앱 로직 변경 없음(js/data.js i18n·index.html 정적 문구만). 캐시 버스터 ?v=3.2.47 갱신, version 문자열만 3.2.47로 갱신. 기존 40편·lists·stories·danceClips·playroom·lullaby 불변
  *  · v3.2.46: 🧼 생활 위생 순서판 5종 + 활동지 16쪽을 /coloring-workbook/hygiene-boards/ 에 추가. 앱 로직 변경 없음(색칠 워크북 목록 3카드·새 상세 페이지는 정적 HTML/CSS). 인쇄 공통(print.js/print.css)에 가로 도안(data-orient="landscape" · named page ps-land / --ps-hl) 지원 추가. 캐시 버스터 ?v=3.2.46 갱신, version 문자열만 3.2.46으로 갱신. 기존 40편·lists·stories·danceClips·playroom·lullaby 불변
  *  · v3.2.45: 🐑 2027 새해 하얀 아기 양 워크북(16쪽 + 정답지 1쪽)을 /coloring-workbook/newyear-2027-lamb/ 에 추가. 앱 로직 변경 없음(색칠 워크북 목록 2카드·새 상세 페이지는 정적 HTML/CSS, 허브 문구 변경 없음). 캐시 버스터 ?v=3.2.45 갱신, version 문자열만 3.2.45로 갱신. 기존 40편·lists·stories·danceClips·playroom·lullaby 불변
@@ -670,7 +671,7 @@
   var introLine1 = $('#introLine1');
   var introLine2 = $('#introLine2');
   var autoHubTimer = null, fallbackTimer = null, line2Timer = null;
-  var TEACHER_QV = '?v=3.2.50';          // v3.2.11 립싱크 영상 캐시버스팅
+  var TEACHER_QV = '?v=3.2.51';          // v3.2.11 립싱크 영상 캐시버스팅
   var teacherClock = (audioHello && teacherVideo) ? new SyncClock(teacherVideo, audioHello, 'exact') : null;
   var teacherWarm = null;                 // 반대 언어 영상 미리 받기용 숨은 엘리먼트
 
@@ -843,7 +844,7 @@
   });
 
   /* =========================================================
-     4. 상황별 목록 (10개 카드)
+     4. 상황별 목록 (코너별 카드 — 안전동화 11편, 안전동요·신나는 동요·꿈나라 동요 10곡씩)
      ========================================================= */
   var listView = views.list;
   var listGrid = $('#listGrid');
@@ -1424,7 +1425,7 @@
    * (= 같은 JS 실행, 같은 프레임)에 율동 클립과 율동 포인트를 함께 바꾼다.
    * → 가사 하이라이트 ↔ 율동 전환 오차 0.00초.
    */
-  var DANCE_QV = '?v=3.2.50';
+  var DANCE_QV = '?v=3.2.51';
   var danceVideo = $('#danceVideo');
   var danceClock = (danceVideo && P.audioEl) ? new SyncClock(danceVideo, P.audioEl, 'follow') : null;
   var danceToggle = $('#danceToggle');
@@ -2684,7 +2685,7 @@
      ========================================================= */
   var instAudio = $('#instAudio');
   var INST_FADE_SEC = 20;
-  var INST_QV = '?v=3.2.50';
+  var INST_QV = '?v=3.2.51';
   var LULLABY_TRACKS = (D.lullabyInst && D.lullabyInst.tracks) || [];
   var inst = {
     track: Math.max(0, Math.min(LULLABY_TRACKS.length - 1, parseInt(lsGet('kids.v3.lullabyTrack', '0'), 10) || 0)),

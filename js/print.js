@@ -1,5 +1,5 @@
 /* =========================================================
-   kids.hancum.com v3.2.50 — 인쇄 공통 동작
+   kids.hancum.com v3.2.51 — 인쇄 공통 동작
    · A4(210×297mm) / B4(257×364mm) 용지 선택 (localStorage 'kids.print.paper')
    · v3.2.46: [data-orient="landscape"] 도안은 같은 용지의 가로 방향(297×210mm · 364×257mm)으로 출력
      (CSS named page ps-land / ps-port + --ps-hl 높이) — 생활 위생 순서판 부착판 1~3 가로

@@ -923,8 +923,11 @@ p{ margin:0; }
   margin-bottom:6px;
 }
 
+/* v3.2.51: 말풍선 꼬리(::after)가 글자 위에 겹쳐 '라' 받침을 가리던 문제 — isolation:isolate + 꼬리 z-index:-1 로
+   텍스트를 항상 위에 그린다. 모바일 padding 도 5px 12px 로 여유 확보 */
 .teacher-bubble{
   position:relative;
+  isolation:isolate;
   background:#fff;
   border:3px solid #FFE0C4;
   color:#7A5340;
@@ -938,8 +941,9 @@ p{ margin:0; }
 .teacher-bubble::after{
   content:"";
   position:absolute;
+  z-index:-1;
   left:50%;
-  bottom:-9px;
+  bottom:-8px;
   width:14px;
   height:14px;
   background:#fff;
@@ -4225,7 +4229,7 @@ a.corner-card{ text-decoration:none; color:#fff; }
   .view-hub .hub-stage .corner-card:not(.hub-wide-row .corner-card){ aspect-ratio:auto; height:138px; }
   .view-hub .hub-teacher{ margin:0; gap:4px; }
   .view-hub .hub-teacher img{ height:86px; border-radius:999px 999px 18px 18px; border-width:3px; }
-  .view-hub .teacher-bubble{ font-size:11.5px; padding:4px 10px; }
+  .view-hub .teacher-bubble{ font-size:11.5px; padding:5px 12px; }
   .view-hub .hub-foot{ font-size:12px; padding-bottom:2px; }
   /* 하단 wide 2×2 + 놀이방 슬림 */
   .hub-wide-row{ row-gap:8px; column-gap:8px; }
@@ -4322,4 +4326,23 @@ a.corner-card{ text-decoration:none; color:#fff; }
   .card-safetyedu .card-sub, .card-coloringwb .card-sub{ font-size:10.5px; }
   .card-routinetimer .card-title{ font-size:13px; }
   .card-routinetimer .card-sub{ font-size:10.5px; }
+}
+
+/* =========================================================
+   v3.2.51 — 허브 말풍선 꼬리 가림 · 놀이방 SVG · 저작권 푸터 <br>
+   · .teacher-bubble{} 위 기본 규칙에 isolation:isolate, 꼬리 ::after 에 z-index:-1 · bottom:-8px
+     — 꼬리(흰 마름모)가 '라' 받침 위에 덮여 글자를 가리던 문제 제거(텍스트가 항상 위).
+     모바일 .view-hub .teacher-bubble padding 4px 10px → 5px 12px.
+   · 저작권 푸터 문구에 <br> 를 넣어 둘째 줄이 '무단 복제, 전재, …' 로 시작.
+     400px 이하에서도 첫 문장이 한 줄에 들어가 두 줄로 보이도록 글자 크기·자간만 미세 조정.
+   ========================================================= */
+@media (max-width:400px){
+  .copyright-foot p{ font-size:9.2px; letter-spacing:-.02em; }
+}
+/* 데스크톱(761px~) — 저작권 2줄(<br>)로 늘어난 16px 만큼 푸터 여백·줄높이를 다듬어 1280×800 한 화면 핏 유지 */
+@media (min-width:761px){
+  .view-hub .hub-foot{ padding-top:6px; padding-bottom:6px; }
+  .view-hub .copyright-foot{ padding-top:4px; padding-bottom:4px; }
+  .view-hub .copyright-foot p{ line-height:1.28; }
+  .view-hub .copyright-foot .privacy-link{ margin-top:0; }
 }
