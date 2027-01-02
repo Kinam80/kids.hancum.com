@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.49)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.50)
+ *  · v3.2.50: 🩹 대문(허브) 세로 겹침 3곳 수정 — 데이터 변경 없음(version 문자열만 3.2.50으로 갱신). 레이아웃은 css/style.css v3.2.50 블록(.hub-stage flex:1 0 auto · dvh clamp · wide 카드 안 간격)에서만 수정
  *  · v3.2.49: 🧧 2027 정미년 설날 워크북 v2(15쪽)를 /coloring-workbook/seollal-2027/ 에 추가 · /coloring-workbook/ 목록 4카드(설날 15 + 하얀 아기 양 16 + 겨울방학 24 + 생활 위생 16). 허브 색칠 워크북 카드 문구를 실제 합계(워크북 4종 · 71쪽)로 갱신 — hub.coloringwb.sub "워크북 3종 · 56쪽"→"워크북 4종 · 71쪽", badge "56쪽"→"71쪽", aria "색칠 워크북, 워크북 4종 71쪽" (en "3 workbooks · 56 pages"→"4 workbooks · 71 pages", "56"→"71", "Coloring Workbook, 4 workbooks, 71 pages"). version 문자열만 3.2.49로 갱신, 기존 40편·lists·stories·danceClips·playroom·lullaby 불변
  *  · v3.2.48: 📊 W1 측정·SEO 기초 — 데이터 변경 없음(version 문자열만 3.2.48로 갱신). hancum-track.js 9/9 부착·공유 버튼(js/kids-share.js · ?c=share)·YouTube 링크·JSON-LD·hreflang 은 정적 HTML/JS. 기존 40편·lists·stories·danceClips·playroom·lullaby 불변
  *  · v3.2.47: 🎨 색칠 워크북 허브 카드 문구를 실제 구성(워크북 3종 · 56쪽)으로 갱신 — hub.coloringwb.sub "겨울방학 24쪽"→"워크북 3종 · 56쪽", badge "24쪽"→"56쪽", aria "색칠 워크북, 워크북 3종 56쪽" (en "24 winter pages"→"3 workbooks · 56 pages", "24"→"56", "Coloring Workbook, 3 workbooks, 56 pages"). 워크북 3종 = 겨울방학 24쪽 + 2027 새해 하얀 아기 양 16쪽 + 생활 위생 순서판 5종+활동지 16쪽 = 56쪽. version 문자열 3.2.47 갱신, 기존 40편·lists·stories·danceClips·playroom·lullaby 불변
@@ -74,7 +75,7 @@
  */
 window.KIDS_DATA =
 {
-  "version": "3.2.49",
+  "version": "3.2.50",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",

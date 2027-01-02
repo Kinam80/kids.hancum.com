@@ -761,7 +761,7 @@ p{ margin:0; }
 }
 
 .hub-credit{
-  margin:2px 16px 0;
+  margin:4px 16px 2px;
   text-align:center;
   font-weight:800;
   font-size:clamp(11.5px, 1.3vw, 14px);
@@ -769,8 +769,11 @@ p{ margin:0; }
   word-break:keep-all;
 }
 
+/* v3.2.50: flex:1 0 auto — 짧은 화면(모바일 주소창 포함 dvh)에서 flex-shrink 가 격자 높이를 줄여
+   align-content:center 탓에 카드가 위(부제)·아래(하단 문구/푸터)로 삐져나와 겹치던 원인 제거.
+   줄어들지 않고(auto) 남는 공간만 채우며, 화면보다 길면 .view 의 자연 스크롤로 이어진다. */
 .hub-stage{
-  flex:1;
+  flex:1 0 auto;
   width:100%;
   max-width:1240px;
   margin:0 auto;
@@ -779,7 +782,7 @@ p{ margin:0; }
   grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
   align-items:center;
   gap:clamp(14px, 2.4vw, 34px);
-  min-height:0;
+  overflow:visible;
 }
 
 .hub-col{
@@ -914,7 +917,7 @@ p{ margin:0; }
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:8px;
+  gap:11px;            /* v3.2.50: 말풍선 꼬리(약 10px)가 선생님 머리에 닿지 않도록 여백 확보 */
   align-self:end;
   justify-self:center;
   margin-bottom:6px;
@@ -959,7 +962,7 @@ p{ margin:0; }
 }
 
 .hub-foot{
-  padding: 2px 16px calc(12px + env(safe-area-inset-bottom));
+  padding: 8px 16px calc(12px + env(safe-area-inset-bottom));
   text-align:center;
   font-weight:800;
   color:#A98068;
@@ -4146,7 +4149,7 @@ a.corner-card{ text-decoration:none; color:#fff; }
 @media (min-width:761px){
   /* 상단 2×2 카드 컴팩트 (372×202) */
   .view-hub .hub-stage .corner-card{ aspect-ratio:16 / 8.7; }
-  .hub-teacher{ gap:6px; margin-bottom:2px; }
+  .hub-teacher{ gap:11px; margin-bottom:2px; }
   .hub-teacher img{ height:min(17vh, 145px); }
   .teacher-bubble{ padding:6px 12px; font-size:clamp(12px, 1.3vw, 14px); }
   /* 하단 wide 줄: 4카드 한 줄 + 놀이방 슬림 전체 폭 */
@@ -4258,3 +4261,65 @@ a.corner-card{ text-decoration:none; color:#fff; }
   transition:opacity .18s ease, transform .18s ease;
 }
 .kids-share-toast.is-on{ opacity:1; transform:translate(-50%, 0); }
+
+/* =========================================================
+   v3.2.50 — 대문(허브) 세로 겹침 0 수정
+   · 원인: .hub-stage 가 flex:1(flex-shrink:1) + min-height:0 이라 화면이 짧으면
+     (모바일 주소창 포함 dvh ≈ 800px) 격자 박스가 줄어들고, align-content:center 인
+     격자 내용이 위아래로 삐져나와 부제·선생님 말풍선·하단 문구와 겹쳤음.
+   · 해결: ① .hub-stage{flex:1 0 auto} (위 기본 규칙) ② 여백 확보(부제 margin·말풍선 gap·
+     하단 문구 padding) ③ 카드 높이를 dvh 에 비례해 줄이는 clamp 로 390×844 등에서도 한 화면 핏 유지.
+   · 자체 카드 안 겹침: 안전 교육/색칠 워크북 제목↔부제(1.6px), 생활 루틴 타이머 제목↔배지(390·360),
+     자장가 부제↔배지 간격 보정.
+   ========================================================= */
+@media (max-width:760px){
+  .view-hub .hub-credit{ margin:4px 10px 2px; line-height:1.3; }
+  .view-hub .hub-stage{ padding:5px 10px 4px; }
+  /* 상단 2×2 카드 — 화면 높이(dvh)에 비례해 줄어들어 390×844·360×780 에서도 자연스럽게 한 화면에 들어옴 */
+  .view-hub .hub-stage .corner-card:not(.hub-wide-row .corner-card){ aspect-ratio:auto; height:138px; height:clamp(108px, 15.1dvh, 138px); }
+  .view-hub .hub-teacher{ margin:2px 0 0; gap:11px; }
+  .view-hub .hub-teacher img{ height:86px; height:clamp(64px, 9.4dvh, 86px); }
+  .view-hub .hub-foot{ padding:7px 12px calc(5px + env(safe-area-inset-bottom)); }
+  /* 하단 wide 카드 — 높이는 콘텐츠(배지+제목+부제)가 겹치지 않는 78px 유지, 놀이방 슬림만 dvh 비례 */
+  .hub-wide-row .corner-card{ height:78px; }
+  .hub-wide-row .card-playroom{ height:68px; height:clamp(52px, 7.5dvh, 68px); }
+  /* wide 카드 안: 제목↔부제 1.6px 겹침 제거 */
+  .card-lullabyinst .card-sub{ margin-top:1px; }
+  .card-routinetimer .card-label{ padding-bottom:4px; }
+  .card-routinetimer .card-sub{ margin-top:2px; }
+  .card-safetyedu .card-sub, .card-coloringwb .card-sub{ margin-top:3px; }
+  /* wide 카드 배지: 조금 낮추고 작게 해 제목 줄과 겹치지 않게 */
+  .card-lullabyinst .card-count{ top:5px; right:6px; height:24px; min-width:40px; padding:0 8px; }
+  .card-routinetimer .card-count{ top:5px; right:6px; height:24px; min-width:28px; padding:0 7px; }
+  .card-safetyedu .card-count, .card-coloringwb .card-count{ top:5px; right:6px; height:24px; min-width:30px; padding:0 6px; }
+}
+/* 영어(EN)는 제목·부제가 한글보다 길어 좁은 wide 카드에서 배지와 부딪힘 → 영문일 때만 살짝 작게 */
+@media (max-width:760px){
+  html[lang="en"] .card-lullabyinst .card-title{ font-size:15px; }
+  html[lang="en"] .card-lullabyinst .card-sub{ font-size:11px; }
+  html[lang="en"] .card-routinetimer .card-title{ font-size:13px; }
+  html[lang="en"] .card-routinetimer .card-sub{ font-size:10.5px; }
+  /* 영문 제목(Safety Education·Coloring Workbook)은 배지 폭(36px)을 비워 두고 두 줄로 접히게 */
+  html[lang="en"] .card-safetyedu .card-title, html[lang="en"] .card-coloringwb .card-title{ font-size:13px; max-width:calc(100% - 36px); }
+  html[lang="en"] .card-safetyedu .card-sub, html[lang="en"] .card-coloringwb .card-sub{ font-size:10.5px; }
+}
+/* 761~1023px(태블릿 세로·작은 가로) — wide 카드를 4열로 두면 카드 폭이 ~170px 로 좁아져
+   '생활 루틴 타이머'·'색칠 워크북' 제목이 오른쪽 배지 밑으로 파고들었음 → 모바일과 같은 2열 + 놀이방 전체 폭으로 */
+@media (min-width:761px) and (max-width:1023px){
+  .hub-wide-row{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  .hub-wide-row .card-playroom{ grid-column:1 / -1; }
+}
+@media (max-width:380px){
+  .view-hub .hub-header{ gap:8px; padding:6px 10px 2px; }
+  .view-hub .hub-title{ font-size:14.5px; }
+  .view-hub .lang-btn{ min-width:30px; padding:4px 5px; }
+  .view-hub .hub-credit{ font-size:10px; }
+  /* 360×780 처럼 좁고 짧은 화면도 스크롤 없이 한 화면에 들어오도록 조금 더 줄임 */
+  .view-hub .hub-stage .corner-card:not(.hub-wide-row .corner-card){ height:clamp(108px, 14.4dvh, 130px); }
+  .view-hub .hub-teacher img{ height:clamp(62px, 8.9dvh, 86px); }
+  .hub-wide-row .card-playroom{ height:clamp(50px, 7dvh, 68px); }
+  .card-safetyedu .card-title, .card-coloringwb .card-title{ font-size:14.5px; }
+  .card-safetyedu .card-sub, .card-coloringwb .card-sub{ font-size:10.5px; }
+  .card-routinetimer .card-title{ font-size:13px; }
+  .card-routinetimer .card-sub{ font-size:10.5px; }
+}
