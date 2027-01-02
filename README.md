@@ -51,7 +51,10 @@
 - **사전 검사(`scripts/check_sync.py` → `work/kids_v3251_deploy_20270102/check_sync_local.json`)**: **RESULT: PASS** — FAIL 0 · WARN 4(레거시 null 그대로) · **동화 11/11 PASS** · 곡 30/30 PASS.
 - **로컬 검증(`work/kids_v3251_deploy_20270102/qa_v3251.py local` → `qa_report_local.json`)**: **98/98 PASS** — 데스크톱 허브(`check_hub.py` → `check_hub_local_ko.json`) 1280×800·1440×900·390×844·412×915 **겹침 0 · 화면밖 0 · 스크롤 0**(1366×768은 18px 자연 스크롤) — 390×844·412×915 KO/EN 허브 겹침 0 · 화면 밖 0 · 한 화면 핏(KO 스크롤 0) · 말풍선 `isolation:isolate`/꼬리 `z-index:-1`/글자 온전 · 놀이방 SVG `?v=3.2.51` 로드 · 저작권 `<br>` 2줄(390·412 모두 첫 문장 1줄 + 둘째 줄 `무단 복제…` 1줄) · 목록 `11개`·snow/rain 분리·썸네일 11/11 로드 · snow·rain·fire·toyfood 1컷 1024 로드·전 컷 넘김 1024·KO 음원 길이 일치·이미지/한영 음원 HTTP 200 · 옛 rainsnow 에셋/음원 200 · 콘솔/페이지/HTTP≥400/요청 실패 0 · api.hancum.com/api 실제 요청 0.
 - **로컬 스크린샷**: `work/kids_v3251_deploy_20270102/shots/local_hub_390x844.png` · `local_hub_412x915.png` · `local_list_390x844.png` · `local_story_{snow,rain,fire,toyfood}_390x844.png` · `local_zoom_{bubble,playroom,copyright}_390x844.png` 등.
-__LIVE_LINES__
+- **커밋·배포**: **`565826a`** — `main` = `gh-pages` = `565826a`, 라이브 반영 **약 2분**(16:50:05 푸시 → 16:52:00 KST `version.json` 3.2.51)
+- **라이브 검증(`qa_v3251.py live` → `qa_report_live.json`)**: **98/98 PASS** — 390×844·412×915 KO/EN 허브 겹침 0 · 화면 밖 0 · KO 스크롤 0 · 말풍선 isolation/z-index/글자 · 놀이방 SVG `?v=3.2.51` · 저작권 `<br>` 2줄 · 목록 `11개`·snow/rain 분리 · snow·rain·fire·toyfood 1컷 1024·전 컷 1024·KO 음원 길이 일치(52.68/39.69/48.72/31.34s)·이미지/한영 음원 HTTP 200 · 옛 rainsnow 200 · 콘솔/페이지/HTTP≥400/요청 실패 0 · api.hancum.com/api 실제 요청 0
+- **md5 로컬=라이브 79/79**(`md5_live_v3251.json`) — 커밋 79개 파일 전부 HTTP 200 · md5 일치(index·data.js·app.js·style.css·card_playroom.svg·webp 39·mp3 16·하위 HTML 9·문서 등)
+- **라이브 대표 스크린샷**: `work/kids_v3251_deploy_20270102/shots/live_hub_390x844.png` · `live_hub_412x915.png` · **`qa_hub_bubble_playroom_zoom.png`**(말풍선·놀이방 카드 라이브 390·412 확대) · `live_list_390x844.png` · `live_story_{snow,rain,fire,toyfood}_390x844.png`
 
 ## v3.2.50 변경 — 🩹 대문(허브) 세로 겹침 3곳 수정 (부제·선생님 말풍선·하단 문구) (2027-01-02)
 
