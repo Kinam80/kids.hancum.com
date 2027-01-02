@@ -5,7 +5,7 @@
 상황별 동화와 노래를 한글·영어로 골라 보는 **초경량 정적 웹 놀이터**입니다.
 정적 HTML/CSS/JS만 사용하며, 선생님 인사는 수채화 인사 영상(무음·720×960·KO/EN 전용 립싱크 `assets/teacher_hello_ko.mp4`·`assets/teacher_hello_en.mp4`)으로 동작합니다.
 
-## 화면 흐름 (v3.2.48)
+## 화면 흐름 (v3.2.49)
 1. **대문** — 파스텔 어린이집 나무문 + `🚪 똑똑, 문 열기` 버튼 (문이 좌우로 열림)
 2. **선생님 인사** — 손 흔들기 영상 + **음성 RMS 엔벨로프에 1:1로 잠긴 입 모양**(조용하면 다문 미소, 말소리 피크면 크게 벌림) + `audio/teacher_hello.mp3` 나레이션(SyncClock 60ms 잠금) + 말풍선 페이드인 후 자동으로 허브로 이동
 3. **허브** — 상단 2×2 놀이 코너 카드(안전동화·안전동요·신나는 동요·꿈나라 동요, 각 `10개`/`10곡`) + 선생님 영역 + 하단 2×2 넓은 카드(**`🌛 자장가`** · **`⏱️ 생활 루틴 타이머`** / **`🛡️ 안전 교육`** · **`🎨 색칠 워크북`**) + 맨 아래 전체 폭 슬림 **`🎪 놀이방`** — 데스크톱은 하단 4카드 한 줄 + 놀이방 슬림 줄, 모바일 390×844는 세로 스크롤 없이 한 화면에 딱 맞게(푸터·개인정보처리방침 보존)
@@ -23,9 +23,50 @@
 9. **⏱️ 생활 루틴 타이머 (`/routine-timer/`)** — 대문 허브 카드에서 들어가는 6가지 생활 루틴 타이머(양치하기·등원·외출 준비·손 씻기·**영상·놀이 끄기 예고**·장난감 정리·잠자리 마무리). 루틴별 배경음악·다정한 음성 안내·별 스티커·잠자리 완료 `🌙 자장가 들으러 가기` 링크. 검색 노출(index, follow) · sitemap 등록
 
 10. **🛡️ 안전 교육 (`/safety-education/`)** — 메뉴 허브의 `🛡️ 안전 교육` 카드(배지 `6종`)로 들어가는 안전 교육 활동지 목록 페이지. 현재 **`1월 난방·화재 예방 (3종)`** 카드 → `/safety-education/jan-fire-safety/`(활동지 1 + 화재 대피 색칠 도안 1 + 교실용 컬러 포스터 1 · v3.2.44)와 **`겨울철 안전 수칙 (3종)`** 카드 → `/safety-education/winter-safety/`(활동지 1 + 색칠 도안 1 + 교실용 컬러 포스터 1) = **6종** (앞으로 봄·여름·교통 등 카드 추가 구조 · `⬅ 뒤로` → 메뉴 허브 `../#hub`) · KR/EN · `index, follow` · sitemap 등록 · 하위 상세 `⬅ 뒤로` → `../`(안전 교육 목록)
-11. **🎨 색칠 워크북 (`/coloring-workbook/`)** — 메뉴 허브의 `🎨 색칠 워크북` 카드(부제 `워크북 3종 · 56쪽` · 배지 `56쪽` · v3.2.47)로 들어가는 색칠 워크북 목록 페이지. 카드 3장: **`2027 새해 하얀 아기 양 워크북 (16쪽)`** → `/coloring-workbook/newyear-2027-lamb/` (v3.2.45 · 탭 4개: 색칠 놀이 6 / 교실용 컬러 포스터 6 / 소근육·두뇌 활동지 4 / 교사·부모용 정답지 1 = 17장 · 전체 16쪽 한 번에 인쇄 · 합본 PDF 5종) + `겨울방학 집콕 워크북 (24쪽)` → `/coloring-workbook/winter-vacation/` (탭 3개: 색칠 놀이 8 / 교실용 컬러 포스터 8 / 소근육·두뇌 활동지 8) + **`생활 위생 순서판 5종 + 활동지 (16쪽)`** → `/coloring-workbook/hygiene-boards/` (v3.2.46 · 탭 3개: 부착판 5 / 활동지 10 / 교사용 정답 1 · 16쪽 전체 인쇄 · 합본 PDF) · `⬅ 뒤로` → 메뉴 허브 `../#hub` · KR/EN · `index, follow` · sitemap 등록 · 하위 상세 `⬅ 뒤로` → `../`(색칠 워크북 목록)
-12. **🖨️ 인쇄 공통 (`css/print.css` · `js/print.js`)** — **A4(210×297mm) / B4(257×364mm)** 용지 선택 토글(저장값 `kids.print.paper`, `@page { size: 210mm 297mm | 257mm 364mm; margin: 0 }` 동적 주입 · v3.2.46: 가로 도안 `data-orient="landscape"`는 같은 용지의 가로 방향 named page `ps-land`(297×210mm · 364×257mm, `--ps-hl`)로 출력) · 도안 카드마다 고해상도 미리보기(클릭 → 확대 모달 + `🖨️ 바로 인쇄하기` + `📄 PDF 저장`) · 큰 주 버튼 **`🖨️ 바로 인쇄하기`**(`#printStage` 전용 레이어에 1장씩 채워 `@media print`에서 UI 전부 숨기고 정확히 1장만 출력) · 묶음 버튼(**3종 전체**, **색칠 8쪽**, **포스터 8쪽**, **활동지 8쪽**, **전체 24쪽**) · 보조 `📄 PDF 저장`(원본 PDF 유지) · 구 `/printables/winter-safety/`는 메타 리프레시·안내 링크로 `/safety-education/winter-safety/`로 연결(기존 PDF 링크 유지)
+11. **🎨 색칠 워크북 (`/coloring-workbook/`)** — 메뉴 허브의 `🎨 색칠 워크북` 카드(부제 `워크북 4종 · 71쪽` · 배지 `71쪽` · v3.2.49)로 들어가는 색칠 워크북 목록 페이지. 카드 4장: **`2027 정미년 설날 워크북 (15쪽)`** → `/coloring-workbook/seollal-2027/` (v3.2.49 · 탭 4개: 컬러 완성본 6 / 활동지 6 / 정답지·가이드 2 / 부록 포토존 1(1·4·9장 분할) · 전체 15쪽 한 번에 인쇄 · A4/B4 합본 PDF — 용지 토글과 링크 동시 전환) + `2027 새해 하얀 아기 양 워크북 (16쪽)` → `/coloring-workbook/newyear-2027-lamb/` (v3.2.45 · 탭 4개: 색칠 놀이 6 / 교실용 컬러 포스터 6 / 소근육·두뇌 활동지 4 / 교사·부모용 정답지 1 = 17장 · 전체 16쪽 한 번에 인쇄 · 합본 PDF 5종) + `겨울방학 집콕 워크북 (24쪽)` → `/coloring-workbook/winter-vacation/` (탭 3개: 색칠 놀이 8 / 교실용 컬러 포스터 8 / 소근육·두뇌 활동지 8) + **`생활 위생 순서판 5종 + 활동지 (16쪽)`** → `/coloring-workbook/hygiene-boards/` (v3.2.46 · 탭 3개: 부착판 5 / 활동지 10 / 교사용 정답 1 · 16쪽 전체 인쇄 · 합본 PDF) · `⬅ 뒤로` → 메뉴 허브 `../#hub` · KR/EN · `index, follow` · sitemap 등록 · 하위 상세 `⬅ 뒤로` → `../`(색칠 워크북 목록)
+12. **🖨️ 인쇄 공통 (`css/print.css` · `js/print.js`)** — **A4(210×297mm) / B4(257×364mm)** 용지 선택 토글(저장값 `kids.print.paper`, `@page { size: 210mm 297mm | 257mm 364mm; margin: 0 }` 동적 주입 · v3.2.46: 가로 도안 `data-orient="landscape"`는 같은 용지의 가로 방향 named page `ps-land`(297×210mm · 364×257mm, `--ps-hl`)로 출력) · 도안 카드마다 고해상도 미리보기(클릭 → 확대 모달 + `🖨️ 바로 인쇄하기` + `📄 PDF 저장`) · 큰 주 버튼 **`🖨️ 바로 인쇄하기`**(`#printStage` 전용 레이어에 1장씩 채워 `@media print`에서 UI 전부 숨기고 정확히 1장만 출력) · 묶음 버튼(**3종 전체**, **색칠 8쪽**, **포스터 8쪽**, **활동지 8쪽**, **전체 24쪽**) · 보조 `📄 PDF 저장`(원본 PDF 유지) · 구 `/printables/winter-safety/`는 메타 리프레시·안내 링크로 `/safety-education/winter-safety/`로 연결(기존 PDF 링크 유지) · v3.2.49: **A4/B4 토글과 PDF 다운로드 링크 동시 전환**(`[data-pdf-a4]` → `data-pdf-a4`/`data-pdf-b4`·`data-label-a4`/`data-label-b4`, `href`·`download`·문구) · `[data-print-paper="A4"]` 도안은 용지 선택과 무관하게 A4 100% 인쇄 후 `afterprint`에 원래 용지로 복원(설날 포토존 타일)
 13. **🔙 뒤로 가기 흐름 통일 (v3.2.42)** — 모든 화면의 `←`가 바로 직전 단계로 간다. 대문(닫힌 문)에는 뒤로가기 없음 · 인사 `⬅ 대문` → 닫힌 대문 · 허브 `⬅ 대문` → 닫힌 대문 · 목록 `⬅ 코너` → 허브 · 동화·동요 `⬅ 목록` → 목록 · 자장가 `⬅ 코너` → 허브 · 놀이방 목록 `⬅ 허브` → 허브 · 놀이방 4개 패널 `⬅ 놀이방` → 놀이방 목록. 생활 루틴 타이머는 타이머/완료 화면 `‹ 루틴 고르기` → 루틴 6종 선택 화면, 선택 화면 `‹ 허브` → 메뉴 허브(`../#hub`). 딥링크 진입 지원: `/#hub`·`/?view=hub` → 메뉴 허브, `/#playroom`·`/?view=playroom` → 놀이방 목록, `/#lullaby`·`/?view=lullaby` → 자장가 (닫힌 대문·인사 건너뜀)
+
+## v3.2.49 변경 — 🧧 2027 정미년 설날 워크북 v2(15쪽) 배포 · 허브 4종 71쪽 · A4/B4 PDF 동시 전환 · 포토존 1/4/9장 (2027-01-02)
+
+불보라 님 최종 승인(2027-01-02 09:32 KST)에 따라 v2 확정본(`work/seollal_2027_full_20270102/`)만 배포했다. 원본 수정 0건(복사본 md5 = 원본). `2027 정미년 설날 워크북` 외 다른 콘텐츠·문구는 그대로.
+
+- **새 페이지 `/coloring-workbook/seollal-2027/`** (`index, follow` · canonical · OG 7종 · hreflang `ko`/`x-default` · JSON-LD `LearningResource`+`BreadcrumbList` · sitemap · `hancum-track.js` · `js/kids-share.js` · 푸터 `개인정보처리방침 · 📺 유튜브 · 🔗 링크 복사` · KR/EN)
+  - 탭 4개(`.wtabs-4`): **`🎨 컬러 완성본` 6쪽(01~06)** · **`✂️ 활동지` 6쪽(07~12)** · **`🔑 정답지·가이드` 2쪽(13~14)** · **`📸 부록 포토존` 1쪽(15)**
+  - 카드 15장 · 인쇄용 PNG 15장(300dpi 2480×3508) · 썸네일 webp 420×594 15장: 01 정미년 붉은 아기 양의 설빔(v2) · 02 새해 복 많이 받으세요! · 03 김이 모락모락 떡국 한 그릇(v2) · 04 복이 가득한 전통 복주머니(v2) · 05 신나는 윷놀이 세트 · 06 하늘에 뜬 방패연과 전통 팽이(v2) · 07 방패연 연줄 따라 선긋기(v2) · 08 복주머니와 떡국 고명 오리기(v2) · 09 아기 양이 떡국을 먹으러 가는 길(v2) · 10 설날 소품 세어 보기(v2) · 11 설날 그림 짝 찾기(v2) · 12 설날 놀이 칭찬 스티커판(v2) · 13 정답지(v2) · 14 교사·가정 활용 가이드 · 15 정미년 설날 포토존(v2)
+  - 상단 도구줄: A4(210×297mm)/B4(257×364mm) 토글 · `🖨️ 전체 15쪽 한 번에 인쇄하기`(`.sheet-item` 15장) · 합본 PDF 링크 **`📚 전체 15쪽 합본 PDF · A4 (22MB)` ↔ `· B4 (32MB)`** — **용지를 바꾸면 `@page` 규격과 PDF 링크(`href`·`download`·문구)가 동시에 바뀐다**
+  - 탭 묶음 인쇄: 컬러 완성본 6쪽(`is-blue`) · 활동지 6쪽(`is-green`) · 정답지·가이드 2쪽 · 개별 쪽 `🖨️ 바로 인쇄하기` · 확대 모달(2480px · A4/B4 토글). 인쇄는 `@page { size: 210mm 297mm | 257mm 364mm; margin: 0 }` + `#printStage` 1쪽=1페이지(`break-after: page`, 여백 0)
+  - **부록 포토존 3가지 크기 선택 탭(`.ptz-tabs`/`.ptz-tab`)**: `🖼️ A4 1장 미니 (21×29.7cm)` · `🧩 2×2 · 4장 (A2급 · 42×59.4cm)` · `🏫 3×3 · 9장 (교실 벽면급 · 63×89.1cm)` — 탭마다 완성 크기 안내 · 완성 미리보기 webp(620×877) · 타일 카드(썸네일 420×594 · `🔍 크게 보기` 확대 모달 · `🖨️ 바로 인쇄하기`) · 묶음 인쇄(`4장 한 번에 인쇄하기 (A4 100%)` / `9장 한 번에 인쇄하기 (A4 100%)`)
+  - 포토존 타일 13장(2×2 ①~④ · 3×3 ①~⑨, A4 300dpi 2480×3508) — 번호·10mm 겹침 점선·풀칠선 유지. 타일 인쇄는 이음매가 정확히 맞도록 `data-print-paper="A4"` 로 **용지 선택과 무관하게 A4 100% 고정**(인쇄 후 원래 용지로 복원)
+  - 합본 PDF 2종: `pdf/seollal_2027_workbook_A4.pdf`(15쪽 210×297mm · 21.9MB · md5 `ead044bac5f4`) · `pdf/seollal_2027_workbook_B4.pdf`(15쪽 257×364mm · 32.2MB · md5 `3dbc60c49305`) — 모두 GitHub 단일 파일 100MB 제한 미만
+  - 문구: 금지어 5종 0건(`만 3~5세`·`무료 활동지`·`20년 차`·`광고 없는`·`#광고없는동요`) · `⬅ 뒤로` → `../`(색칠 워크북 목록)
+- **인쇄 공통 v3.2.49 (`js/print.js` · `css/print.css`)**
+  - `applyPdfLinks()` — `[data-pdf-a4]` 요소의 `data-pdf-a4`/`data-pdf-b4`·`data-label-a4`/`data-label-b4` 를 A4/B4 선택에 맞춰 전환(`KidsPrint.refreshPaperLinks()` — KR/EN 언어 전환도 반영). 기존 페이지는 해당 속성이 없어 동작 변화 0
+  - `[data-print-paper="A4"]` 를 가진 개별·묶음·확대 모달 인쇄는 잠시 A4 용지로 바꿔 인쇄하고 `afterprint` 뒤 원래 용지로 복원
+  - `css/print.css`: `.cat-cc-seollal`(목록 카드 색) · `.wtab[data-tab="photozone"]` · `.ptz-tabs`/`.ptz-tab`/`.ptz-panel`/`.ptz-info`/`.ptz-actions`/`.ptz-preview`/`.ptz-note`(확대 모달 `.pz-*` 와 이름 분리)
+- **목록 `/coloring-workbook/index.html`** — 카드 4장(설날 → 하얀 아기 양 → 겨울방학 → 생활 위생): **`🧧 설날 · 15쪽` `2027 정미년 설날 워크북 (15쪽)`** → `seollal-2027/` (`.cat-cc-seollal` · 썸네일 `seollal-2027/thumbs/01_seollal_red_lamb_poster_v2.webp` · 칩 `🎨 컬러 6`·`✂️ 활동지 6`·`📸 포토존 1`). meta description·keywords·og:image(설날 01)·og:description·JSON-LD `ItemList` 4장으로 갱신
+- **대문 허브 카드** — `🎨 색칠 워크북` 문구를 실제 합계 **`워크북 4종 · 71쪽`**(배지 `71쪽` · aria `색칠 워크북, 워크북 4종 71쪽`, EN `4 workbooks · 71 pages`/`71`)으로 갱신(설날 15 + 하얀 아기 양 16 + 겨울방학 24 + 생활 위생 16 = 71). `index.html` 정적 3곳 + `js/data.js` `hub.coloringwb.*` ko/en 6값
+- **버전·문서** — `version.json` **3.2.49**(updated 2027-01-02) · `?v=3.2.49` 캐시 버스터(전 페이지 + `printables/winter-safety/`) · `js/app.js` QV 3곳·헤더 · `js/data.js` version·헤더 · `js/print.js`·`css/print.css`·`js/kids-share.js` 헤더 · `docs/SYNC_SPEC.md` · `templates/sync-template.json` · `scripts/check_sync.py`·`build_teacher_lipsync.py` · `sitemap.xml`(설날 URL 추가 · `/`·`/coloring-workbook/`·설날 `lastmod 2027-01-02`, 10 URL) · `README.md`
+- **사전 검사(`python3 scripts/check_sync.py`)**: **RESULT: PASS** — FAIL 0 · WARN 4(레거시 null 그대로)
+- **정적 검증(`work/seollal_web_v3249/validate_static.py` → `report_static.json`)**: **121/121 PASS** — 10페이지 3.2.48 잔존 0·canonical/OG/hreflang/JSON-LD/트래커 1·공유 스크립트·푸터, 설날 상세(탭 4·카드 15·타일 13·포토존 탭 3·`data-pdf-a4/b4`·`data-print-paper` 28곳·금지어 0), 목록 4카드·JSON-LD 4장, 대문 71쪽·data.js ko/en, sitemap 10 URL, print.js/print.css 기능, 에셋 60종 md5·PDF 15쪽/규격
+- **로컬 QA(Playwright `work/seollal_web_v3249/qa_local.py` → `report_local.json`)**: **89/89 PASS** (390×844 KO · 1280×800 KO · 390×844 EN)
+  - 목록: 카드 4장(15·16·24·16쪽) · 썸네일 4장 420×594 · 설날 카드 문구/aria/alt · JSON-LD 4장 · 금지어 0 · 가로 넘침 0 → 카드 탭 → `/coloring-workbook/seollal-2027/`
+  - 상세: 탭 4개 한 줄 균등 · 패널 6/6/2/1 = `.sheet-item` 15장 · 카드 제목 15개·이미지/인쇄 경로 1:1 · 썸네일 15장 로드 · 트래커·공유·푸터
+  - A4/B4: B4 → `257mm 364mm`·`--ps-h` 363.5mm·PDF 링크 `B4.pdf`/`B4 (32MB)` 동시 전환 / A4 → `210mm 297mm`·296.5mm·`A4.pdf`/`A4 (22MB)`
+  - 인쇄: 01 개별 **A4 1장 210×297** · 전체 15쪽 **15장 모두 210×297(01~15 순서)** · 컬러 6쪽 · 활동지 6쪽 · 정답지·가이드 2쪽 · B4에서 03 개별 **1장 257×364** · 확대 모달(2480px·PDF 숨김·A4/B4)
+  - 포토존: 1/4/9장 탭 라벨·`21×29.7cm`/`42×59.4cm`/`63×89.1cm` · 4장 타일 4장(썸네일 420×594·확대 모달 2480px) · **B4 상태에서 4장 묶음 인쇄 → @page A4 296.5mm 강제·PDF 4장 A4** · `afterprint` 후 B4 복원 · 9장 타일 9장 로드·묶음 인쇄 PDF 9장 A4
+  - EN: h1·탭·카드·합본 PDF 문구(A4/B4)·포토존 탭·타일·캡션 번역 · 금지어 0
+  - 대문 허브: 배지 `71쪽`·부제 `워크북 4종 · 71쪽`·aria · `v3.2.49` · 카드 넘침 0 · 390×844 한 화면 핏 · EN `71`/`4 workbooks · 71 pages`
+  - 회귀: 생활 위생 상세(16장·3탭·가로 A4 1장 297×210) · 하얀 아기 양 상세(17장·4탭·A4 1장 210×297) · 콘솔/페이지/네트워크/HTTP≥400 에러 0
+  - **트래커 목 차단**: 테스트 동안 `navigator.sendBeacon`/`fetch`(api.hancum.com) JS 차단 + `https://api.hancum.com/api/**` 라우트 → **`api.hancum.com/api` 도달 0건** · `window.hancumTrack` 함수 로드 확인
+  - 로컬 스크린샷: `work/seollal_web_v3249/local_shots/local_m390_seollal_top.png` · `local_m390_seollal_photozone.png` · `local_m390_coloring_hub.png` · `local_d1280_seollal_top.png` · `local_d1280_seollal_photozone.png` · `local_m390_print_01.png`
+- **커밋·배포(7커밋, 용량 분할 푸시)**: `d7ae5ae`(페이지·허브·대문·print.js/css·버전) → `0066ec8`(썸네일 30) → `d846c7b`(인쇄 PNG 01~06) → `7ade2af`(인쇄 PNG 07~15) → `bc4b5b1`(포토존 타일 13) → `41f1c76`(PDF A4) → **`ceb0b0e`**(PDF B4) — **`main` = `gh-pages` = `ceb0b0e`**, 라이브 반영 약 122초(09:56 KST)
+- **라이브 검증(`work/seollal_web_v3249/verify_live.py` → `report_live.json`)**: **46/46 PASS** · **md5 69/69 로컬=라이브**(에셋 60 + version·index·목록·설날 페이지·print.js·print.css·data.js·app.js·sitemap)
+  - 라이브 390×844 KO: 목록 4카드 → 설날 상세(탭 4·카드 15·썸네일 15) → A4/B4 + PDF 링크 전환 → 01 인쇄 PDF 1장 210×297 → 전체 15쪽 PDF 15장 210×297 → 포토존 4장(B4 상태에서 A4 강제) PDF 4장 A4 · 9장 PDF 9장 A4 · 타일 ⑤ 확대 모달 → EN → `⬅` 목록 → `⬅` 허브(4종 71쪽·v3.2.49·390×844 한 화면 핏) → 기존 3개 상세(16·17·24장) 회귀 · 콘솔/페이지/네트워크/HTTP≥400 에러 0
+  - 라이브 PDF: A4 15쪽 210×297mm · B4 15쪽 257×364mm (다운로드 md5 = 로컬) · 라이브 `hancum-track.js` = 로컬 사본(md5 `e8c6559e1f21`), **`api.hancum.com/api` 도달 0건**
+  - 라이브 데스크톱 1280×800: 설날 상세 h1·가로 넘침 0·탭 4 균등·포토존 4장 패널
+  - **라이브 스크린샷(390×844)**: `work/seollal_web_v3249/live_shots/live_m390_seollal_top.png` · `live_m390_seollal_photozone.png` · `live_m390_coloring_hub.png` (+ `live_d1280_seollal_top.png` · `live_d1280_seollal_photozone.png`)
+- 미확인: 불보라님 **폰 실기 터치·실제 프린터 출력**(포토존 4·9장 인쇄·10mm 겹쳐 붙이기 실물 포함) 전 — 헤드리스 크롬 클릭·`printToPDF` 기준.
 
 ## v3.2.48 변경 — 📊 W1 측정·SEO 기초 배포 (트래커 9/9 · 공유 버튼 · YouTube 링크 · JSON-LD) (2027-01-01)
 
