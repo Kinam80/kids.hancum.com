@@ -5,10 +5,10 @@
 상황별 동화와 노래를 한글·영어로 골라 보는 **초경량 정적 웹 놀이터**입니다.
 정적 HTML/CSS/JS만 사용하며, 선생님 인사는 수채화 인사 영상(무음·720×960·KO/EN 전용 립싱크 `assets/teacher_hello_ko.mp4`·`assets/teacher_hello_en.mp4`)으로 동작합니다.
 
-## 화면 흐름 (v3.2.49)
+## 화면 흐름 (v3.2.50)
 1. **대문** — 파스텔 어린이집 나무문 + `🚪 똑똑, 문 열기` 버튼 (문이 좌우로 열림)
 2. **선생님 인사** — 손 흔들기 영상 + **음성 RMS 엔벨로프에 1:1로 잠긴 입 모양**(조용하면 다문 미소, 말소리 피크면 크게 벌림) + `audio/teacher_hello.mp3` 나레이션(SyncClock 60ms 잠금) + 말풍선 페이드인 후 자동으로 허브로 이동
-3. **허브** — 상단 2×2 놀이 코너 카드(안전동화·안전동요·신나는 동요·꿈나라 동요, 각 `10개`/`10곡`) + 선생님 영역 + 하단 2×2 넓은 카드(**`🌛 자장가`** · **`⏱️ 생활 루틴 타이머`** / **`🛡️ 안전 교육`** · **`🎨 색칠 워크북`**) + 맨 아래 전체 폭 슬림 **`🎪 놀이방`** — 데스크톱은 하단 4카드 한 줄 + 놀이방 슬림 줄, 모바일 390×844는 세로 스크롤 없이 한 화면에 딱 맞게(푸터·개인정보처리방침 보존)
+3. **허브** — 상단 2×2 놀이 코너 카드(안전동화·안전동요·신나는 동요·꿈나라 동요, 각 `10개`/`10곡`) + 선생님 영역 + 하단 2×2 넓은 카드(**`🌛 자장가`** · **`⏱️ 생활 루틴 타이머`** / **`🛡️ 안전 교육`** · **`🎨 색칠 워크북`**) + 맨 아래 전체 폭 슬림 **`🎪 놀이방`** — 데스크톱은 하단 4카드 한 줄 + 놀이방 슬림 줄, 모바일 390×844는 세로 스크롤 없이 한 화면에 딱 맞게(푸터·개인정보처리방침 보존) — v3.2.50: 360×780·390×844·412×915·430×932 모두 **세로 겹침 0px·스크롤 0**(짧은 화면은 자연 스크롤), 761~1023px은 하단 wide 카드 2열 + 놀이방 전체 폭
 4. **상황별 목록** — 코너 카드를 누르면 10개 항목을 고르는 카드 목록
 5. **안전동화 (플립북)** — 컷 그림 + 자막 + 컷별 낭독 동기화 + 안전 약속 + `◀ 이전 동화 / 1/10 / 다음 동화 ▶` + 도구(재생 모드·슬립·키즈 락)
 6. **안전동요 · 신나는 동요 · 꿈나라 동요 (공용 플레이어)** — 표지(또는 가사에 맞춘 **율동 영상** / 꿈나라 동요는 **그림 장면 컷**·`같이 율동해요` 말풍선 없음) + 가사 하이라이트/줄 탭 점프 + 재생 바 + 이전/다음 곡 + 도구
@@ -26,6 +26,42 @@
 11. **🎨 색칠 워크북 (`/coloring-workbook/`)** — 메뉴 허브의 `🎨 색칠 워크북` 카드(부제 `워크북 4종 · 71쪽` · 배지 `71쪽` · v3.2.49)로 들어가는 색칠 워크북 목록 페이지. 카드 4장: **`2027 정미년 설날 워크북 (15쪽)`** → `/coloring-workbook/seollal-2027/` (v3.2.49 · 탭 4개: 컬러 완성본 6 / 활동지 6 / 정답지·가이드 2 / 부록 포토존 1(1·4·9장 분할) · 전체 15쪽 한 번에 인쇄 · A4/B4 합본 PDF — 용지 토글과 링크 동시 전환) + `2027 새해 하얀 아기 양 워크북 (16쪽)` → `/coloring-workbook/newyear-2027-lamb/` (v3.2.45 · 탭 4개: 색칠 놀이 6 / 교실용 컬러 포스터 6 / 소근육·두뇌 활동지 4 / 교사·부모용 정답지 1 = 17장 · 전체 16쪽 한 번에 인쇄 · 합본 PDF 5종) + `겨울방학 집콕 워크북 (24쪽)` → `/coloring-workbook/winter-vacation/` (탭 3개: 색칠 놀이 8 / 교실용 컬러 포스터 8 / 소근육·두뇌 활동지 8) + **`생활 위생 순서판 5종 + 활동지 (16쪽)`** → `/coloring-workbook/hygiene-boards/` (v3.2.46 · 탭 3개: 부착판 5 / 활동지 10 / 교사용 정답 1 · 16쪽 전체 인쇄 · 합본 PDF) · `⬅ 뒤로` → 메뉴 허브 `../#hub` · KR/EN · `index, follow` · sitemap 등록 · 하위 상세 `⬅ 뒤로` → `../`(색칠 워크북 목록)
 12. **🖨️ 인쇄 공통 (`css/print.css` · `js/print.js`)** — **A4(210×297mm) / B4(257×364mm)** 용지 선택 토글(저장값 `kids.print.paper`, `@page { size: 210mm 297mm | 257mm 364mm; margin: 0 }` 동적 주입 · v3.2.46: 가로 도안 `data-orient="landscape"`는 같은 용지의 가로 방향 named page `ps-land`(297×210mm · 364×257mm, `--ps-hl`)로 출력) · 도안 카드마다 고해상도 미리보기(클릭 → 확대 모달 + `🖨️ 바로 인쇄하기` + `📄 PDF 저장`) · 큰 주 버튼 **`🖨️ 바로 인쇄하기`**(`#printStage` 전용 레이어에 1장씩 채워 `@media print`에서 UI 전부 숨기고 정확히 1장만 출력) · 묶음 버튼(**3종 전체**, **색칠 8쪽**, **포스터 8쪽**, **활동지 8쪽**, **전체 24쪽**) · 보조 `📄 PDF 저장`(원본 PDF 유지) · 구 `/printables/winter-safety/`는 메타 리프레시·안내 링크로 `/safety-education/winter-safety/`로 연결(기존 PDF 링크 유지) · v3.2.49: **A4/B4 토글과 PDF 다운로드 링크 동시 전환**(`[data-pdf-a4]` → `data-pdf-a4`/`data-pdf-b4`·`data-label-a4`/`data-label-b4`, `href`·`download`·문구) · `[data-print-paper="A4"]` 도안은 용지 선택과 무관하게 A4 100% 인쇄 후 `afterprint`에 원래 용지로 복원(설날 포토존 타일)
 13. **🔙 뒤로 가기 흐름 통일 (v3.2.42)** — 모든 화면의 `←`가 바로 직전 단계로 간다. 대문(닫힌 문)에는 뒤로가기 없음 · 인사 `⬅ 대문` → 닫힌 대문 · 허브 `⬅ 대문` → 닫힌 대문 · 목록 `⬅ 코너` → 허브 · 동화·동요 `⬅ 목록` → 목록 · 자장가 `⬅ 코너` → 허브 · 놀이방 목록 `⬅ 허브` → 허브 · 놀이방 4개 패널 `⬅ 놀이방` → 놀이방 목록. 생활 루틴 타이머는 타이머/완료 화면 `‹ 루틴 고르기` → 루틴 6종 선택 화면, 선택 화면 `‹ 허브` → 메뉴 허브(`../#hub`). 딥링크 진입 지원: `/#hub`·`/?view=hub` → 메뉴 허브, `/#playroom`·`/?view=playroom` → 놀이방 목록, `/#lullaby`·`/?view=lullaby` → 자장가 (닫힌 대문·인사 건너뜀)
+
+## v3.2.50 변경 — 🩹 대문(허브) 세로 겹침 3곳 수정 (부제·선생님 말풍선·하단 문구) (2027-01-02)
+
+불보라 님 실제 Android 폰 스크린샷(`attachments/2027-01-02/32790-e3b587f40cc24471bacc2592bfa45ffa.jpg`, 11:33 KST)에서 지적한 대문(허브 `/#hub`) 겹침 3곳과, 전수 점검에서 함께 나온 카드 안 텍스트 겹침을 레이아웃(CSS)만으로 수정했다. 콘텐츠·문구·앱 로직·음원·에셋 변경 **0건**.
+
+- **원인(재현·측정으로 확정)**
+  - `.hub-stage{flex:1; min-height:0}` — `flex:1` = `flex-grow:1 · flex-shrink:1 · flex-basis:0%`. 화면 높이가 콘텐츠(≈812px)보다 짧으면 격자 박스가 **줄어들고**, `align-content:center` 인 격자 내용이 그 박스 위아래로 **똑같이 삐져나와** 위로는 부제(`.hub-credit`)를, 아래로는 하단 문구(`.hub-foot`)·푸터를 카드가 덮었다.
+  - 헤드리스 실측: 412×915(주소창 없는 dvh)에서는 겹침 0이지만 **같은 폭에서 높이가 815px 아래로 내려가면 즉시 겹침 시작**(800px → 6px, 780px → 16px, 720px → 46px …). 휴대폰 크롬은 주소창을 뺀 **실제 dvh ≈ 800px 안팎**이라 스크린샷과 같은 상태가 됐다(부제 절반 가림·놀이방 카드가 `카드를 콕 누르면 10가지가 쏙쏙!`을 덮음).
+  - 말풍선은 `.hub-teacher{gap:4px}`(모바일) vs 꼬리 `::after` 길이 약 10px → 꼬리가 선생님 머리에 닿았고, `bubble→teacherImg` 간격 4px뿐이었다.
+- **수정 CSS (`css/style.css`)**
+  - `.hub-stage{ flex:1 0 auto; overflow:visible; }` (기존 `flex:1; min-height:0`) — **줄어들지 않음**. 남는 공간은 그대로 채워 중앙 정렬을 유지하고, 화면보다 길면 `.view{overflow-y:auto}` 자연 스크롤로 이어진다(겹침 0).
+  - 여백: `.hub-credit{margin:4px 16px 2px}` · `.hub-foot{padding:8px 16px calc(12px + env(safe-area-inset-bottom))}` · `.hub-teacher{gap:11px}`(데스크톱 761px 이상도 11px) · 모바일 `.view-hub .hub-stage{padding:5px 10px 4px}` · `.view-hub .hub-teacher{margin:2px 0 0}` · `.view-hub .hub-foot{padding:7px 12px calc(5px + env(safe-area-inset-bottom))}`.
+  - 모바일(≤760px) 카드 높이를 **dvh 비례 clamp** 로: 상단 4카드 `height:clamp(108px, 15.1dvh, 138px)` · 선생님 `clamp(64px, 9.4dvh, 86px)` · 놀이방 `clamp(52px, 7.5dvh, 68px)` · wide 4카드 `78px` 고정(카드 안 배지+제목+부제가 들어가는 최소 높이). 915px 이상은 v3.2.49와 같은 138/86/68px, 844px → 127/79/63px, 780px → 118/73/58px.
+  - ≤380px: `.hub-title 14.5px`(한 줄) · `.lang-btn` 축소 · `.hub-header` padding 6/10/2 · 상단 카드 `clamp(108px, 14.4dvh, 130px)` · 선생님 `clamp(62px, 8.9dvh, 86px)` · 놀이방 `clamp(50px, 7dvh, 68px)` · wide 제목·부제 소폭 축소.
+- **전수 점검에서 함께 잡은 카드 안 겹침(모두 `getBoundingClientRect` 실측)**
+  - `🛡️ 안전 교육` · `🎨 색칠 워크북` 제목↔부제 글자 상자 **1.6px 겹침**(`line-height:1.12` 탓에 제목 글리프 상자가 부제 위로) → 모바일 `.card-sub{margin-top:3px}`.
+  - `⏱️ 생활 루틴 타이머` 제목이 `6` 배지 밑으로 파고듦(390×844 8×3.8px, 360×780 23×3.8px) → `.card-label{padding-bottom:4px}` · `.card-sub{margin-top:2px}` · 배지 `top:5px; right:6px; height:24px; min-width:28px` · ≤380 제목 13px.
+  - `🌛 자장가` 부제↔`30분` 배지·제목 간격 → `.card-sub{margin-top:1px}` · 배지 `top:5px; right:6px; height:24px; min-width:40px`.
+  - 761~1023px(태블릿 세로·작은 가로) wide 카드 4열(카드 폭 ~170px)에서 `생활 루틴 타이머`·`색칠 워크북` 제목이 배지와 겹침 → `.hub-wide-row{grid-template-columns:repeat(2,minmax(0,1fr))}` + 놀이방 전체 폭(모바일과 같은 2열).
+  - 영어(EN)는 제목·부제가 더 길어(390×844 EN 10건·360×780 EN 40건이 원래 겹침) → `html[lang="en"]`일 때만 wide 카드 제목·부제를 살짝 줄이고 `🎨/🛡️` 영문 제목은 `max-width:calc(100% - 36px)`로 접어 배지 폭을 비움.
+- **사전 검사(`python3 scripts/check_sync.py --json work/kids_hub_fix_v3250/check_sync_local.json`)**: **RESULT: PASS** — FAIL 0 · WARN 4(레거시 null 그대로)
+- **로컬 검증(`work/kids_hub_fix_v3250/check_hub.py`, Playwright `getBoundingClientRect` 텍스트 글리프(Range)·배지·구조 박스 전수 충돌 검사)**: **KO 4/4 · EN 4/4 뷰포트 겹침 0건 · 화면 밖 0**
+  - 360×780 · 390×844 · 412×915 · 430×932 (KO): 전부 **겹침 0 · 가로넘침 0 · `viewScrollable 0`(한 화면 핏)** → `report_local_ko.json`
+  - 같은 4뷰포트 EN: 전부 겹침 0 (EN은 글이 길어 360·390에서 자연 스크롤 19/13px) → `report_local_en.json`
+  - 추가 스윕 17종(KO): 320×568 · 375×667 · 412×800 · 412×760 · 390×740 · 360×700 · 412×600 · 844×390 · 932×430 · 768×1024 · 900×700 · 1000×700 · 1024×768 · 1280×800 · 1280×700 · 1366×768 · 1440×900 — **전부 겹침 0** → `report_local_sweep.json` (짧은 화면은 자연 스크롤: 412×800·768×1024·1280×800·1440×900 스크롤 0 · 412×760 12px · 390×740 22px · 360×700 39px · 412×600 146px · 844×390 363px — 수정 전에는 스크롤 대신 겹침이 났다)
+  - 간격 실측(KO): 부제→첫 카드 17.2/23.4/42.7/51.2px · 말풍선→선생님 11px · 놀이방→하단 문구 14.2/20.5/39.7/48.2px (수정 전 360×780은 −32.5px 겹침)
+  - 회귀: 대문(닫힌 문)·목록 화면 박스 겹침 0 · `#hub` 딥링크→목록 이동 정상 · 게이트 `v3.2.50` 표기 확인
+  - 로컬 스크린샷: `work/kids_hub_fix_v3250/local_shots/local_{360x780,390x844,412x915,430x932}.png` · EN `local_en_*.png`
+- **버전·문서** — `version.json` **3.2.50**(updated 2027-01-02) · `?v=3.2.50` 캐시 버스터(전 페이지 11개) · `js/app.js` QV 3곳·헤더 · `js/data.js` version·헤더 · `js/print.js`·`css/print.css`·`js/kids-share.js` 헤더 · `docs/SYNC_SPEC.md` · `templates/sync-template.json` · `scripts/check_sync.py`·`build_teacher_lipsync.py` · `css/style.css`(v3.2.50 블록) · `README.md` (sitemap은 `/` lastmod 이미 2027-01-02라 변경 없음)
+- **커밋·배포(1커밋)**: **`af1b8da`** — `main` = `gh-pages` = `af1b8da`, 라이브 반영 **약 2분**(11:54:54 푸시 → 11:56:31 KST `version.json` 3.2.50)
+- **라이브 검증(`check_hub.py --base https://kids.hancum.com`, `work/kids_hub_fix_v3250/report_live_ko.json`·`report_live_en.json`·`report_live_short.json`)**: **KO 4/4 · EN 4/4 · 짧은 높이 4/4 겹침 0건 · 화면 밖 0 · 스크롤 0(360×780~430×932 KO)**
+  - 360×780 · 390×844 · 412×915 · 430×932 (KO 라이브): 겹침 0 · `viewScrollable 0` · 간격 17.2/23.4/42.7/51.2px(부제→카드) · 14.2/20.5/39.7/48.2px(놀이방→문구) · 말풍선→선생님 11px
+  - 같은 4뷰포트 EN 라이브: 겹침 0 · 412×800 · 412×760 · 390×740 · 360×700 라이브: 겹침 0
+  - md5 로컬=라이브 8/8: `css/style.css 0491001f8a58` · `index.html 2e0c9515eb6b` · `version.json f9966c05e3c6` · `js/data.js 094bcc4883f3` · `js/app.js 4c18ae7eecd5` · `js/kids-share.js 93dc53953f68` · `js/print.js 6d57ebf78b44` · `css/print.css 102e48d1f042`
+  - **라이브 스크린샷 2장**: `work/kids_hub_fix_v3250/live_shots/live_home_412x915.png`(불보라님 폰 비율) · `work/kids_hub_fix_v3250/live_shots/live_home_390x844.png` (+ `live_360x780.png` · `live_430x932.png` · `live_en_*.png`)
+- 미확인: 불보라님 **실제 Android 폰(주소창 포함 dvh ≈ 800px) 실기 확인** 전 — 헤드리스 크롬 412×915·412×800 등 실측 기준. 실기 폰트(시스템 글꼴 크기 설정)에 따라 글자 폭이 조금 다를 수 있으나, 배치·간격은 `dvh`·`flex` 기반이라 겹침 0 여유(모든 쌍 0.5px 초과 겹침 없음)는 유지된다.
 
 ## v3.2.49 변경 — 🧧 2027 정미년 설날 워크북 v2(15쪽) 배포 · 허브 4종 71쪽 · A4/B4 PDF 동시 전환 · 포토존 1/4/9장 (2027-01-02)
 
