@@ -1,5 +1,5 @@
 /* =========================================================
-   kids.hancum.com v3.2.51 — 인쇄 공통 동작
+   kids.hancum.com v3.2.52 — 인쇄 공통 동작
    · A4(210×297mm) / B4(257×364mm) 용지 선택 (localStorage 'kids.print.paper')
    · v3.2.46: [data-orient="landscape"] 도안은 같은 용지의 가로 방향(297×210mm · 364×257mm)으로 출력
      (CSS named page ps-land / ps-port + --ps-hl 높이) — 생활 위생 순서판 부착판 1~3 가로
@@ -14,6 +14,9 @@
        [data-print-src]  : 한 장 인쇄
        [data-print-group]: 묶음 인쇄(선택자 → [data-src] 수집)
        [data-zoom-src]   : 확대 모달
+   · v3.2.52: 인쇄 클릭·PDF 다운로드 측정은 js/kids-analytics.js 가
+     같은 버튼([data-print-src]·[data-print-group]·#pzPrint·a[href$=.pdf]) 클릭을 위임 받아 기록한다.
+     printImages 가 window.print() 직전에 window.__kidsPrintIntent 를 1 올려 ‘버튼 인쇄’와 ‘브라우저 인쇄’를 구분한다.
    ========================================================= */
 (function(){
   'use strict';
@@ -159,7 +162,11 @@
         return;
       }
       requestAnimationFrame(function(){
-        setTimeout(function(){ window.print(); }, 80);
+        setTimeout(function(){
+          /* v3.2.52: 인쇄 버튼이 부른 window.print() 임을 js/kids-analytics.js 에 알린다(단축키·메뉴 인쇄와 구분) */
+          try { window.__kidsPrintIntent = (window.__kidsPrintIntent || 0) + 1; } catch(e){}
+          window.print();
+        }, 80);
       });
     });
   }

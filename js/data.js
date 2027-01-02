@@ -1,4 +1,5 @@
-/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.51)
+/* 우리들의 어린이집 — 콘텐츠 데이터 (v3.2.52)
+ *  · v3.2.52: 📊 인쇄 클릭·재방문 측정(js/kids-analytics.js) — 콘텐츠 데이터 변경 없음(version 문자열만 3.2.52 · 전체 에셋 캐시 버스터 ?v=3.2.52).
  *  · v3.2.51: 🛡️ 안전동화 11편(v3.2.50 대비 +1) — rainsnow를 snow(❄️ 「눈 오는 날, 빙판길 조심조심!」)·rain(☔ 「비 오는 날, 우산 쓰고 조심조심!」) 2편으로 분리, fire v2 5컷 전면 재제작(교실→복도→비상계단→놀이터), toyfood 통포도→4등분 포도 5컷, seatbelt·crosswalk·home·stranger·lost·water 감사 수정 반영(이미지·대본·ALT·교훈), fire·snow·rain·seatbelt·crosswalk·stranger·lost·water 8편 한/영 TTS 재녹음(컷별 이어붙이기·loudnorm -15 LUFS·starts 0ms), 모든 수정 이미지·오디오 ?v=3.2.51 · corners.story.hubSub·hub.story.sub·hub.foot 11편 표기, copyright.text에 <br> 줄바꿈(무단 복제… 두 번째 줄 시작). 기존 rainsnow 에셋·음원은 옛 링크용으로 보존
  *  · v3.2.50: 🩹 대문(허브) 세로 겹침 3곳 수정 — 데이터 변경 없음(version 문자열만 3.2.50으로 갱신). 레이아웃은 css/style.css v3.2.50 블록(.hub-stage flex:1 0 auto · dvh clamp · wide 카드 안 간격)에서만 수정
  *  · v3.2.49: 🧧 2027 정미년 설날 워크북 v2(15쪽)를 /coloring-workbook/seollal-2027/ 에 추가 · /coloring-workbook/ 목록 4카드(설날 15 + 하얀 아기 양 16 + 겨울방학 24 + 생활 위생 16). 허브 색칠 워크북 카드 문구를 실제 합계(워크북 4종 · 71쪽)로 갱신 — hub.coloringwb.sub "워크북 3종 · 56쪽"→"워크북 4종 · 71쪽", badge "56쪽"→"71쪽", aria "색칠 워크북, 워크북 4종 71쪽" (en "3 workbooks · 56 pages"→"4 workbooks · 71 pages", "56"→"71", "Coloring Workbook, 4 workbooks, 71 pages"). version 문자열만 3.2.49로 갱신, 기존 40편·lists·stories·danceClips·playroom·lullaby 불변
@@ -75,7 +76,7 @@
  * 모든 그림·노래·낭독은 이 사이트를 위해 새로 만든 자체 창작물입니다.
  */
 window.KIDS_DATA = {
-  "version": "3.2.51",
+  "version": "3.2.52",
   "teacher": {
     "frames": [
       "assets/teacher_1.webp",
@@ -217,10 +218,10 @@ window.KIDS_DATA = {
         "ko": "횡단보도에서는 멈추고, 좌우를 살피고, 차가 멈췄는지 확인한 뒤 손을 번쩍 들어요!",
         "en": "At the crosswalk, stop, look both ways, check that the cars have stopped, and raise your hand high!"
       },
-      "thumb": "assets/story_crosswalk_1.webp?v=3.2.51",
+      "thumb": "assets/story_crosswalk_1.webp?v=3.2.52",
       "audio": {
-        "ko": "audio/story_crosswalk.mp3?v=3.2.51",
-        "en": "audio/en/story_crosswalk.mp3?v=3.2.51"
+        "ko": "audio/story_crosswalk.mp3?v=3.2.52",
+        "en": "audio/en/story_crosswalk.mp3?v=3.2.52"
       },
       "starts": [
         0.4,
@@ -233,7 +234,7 @@ window.KIDS_DATA = {
       "total": 34.52,
       "cuts": [
         {
-          "img": "assets/story_crosswalk_1.webp?v=3.2.51",
+          "img": "assets/story_crosswalk_1.webp?v=3.2.52",
           "alt": {
             "ko": "햇살 좋은 골목길을 신나게 걷는 하늘이",
             "en": "Haneul happily walking down a sunny alley"
@@ -244,7 +245,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_crosswalk_2.webp?v=3.2.51",
+          "img": "assets/story_crosswalk_2.webp?v=3.2.52",
           "alt": {
             "ko": "횡단보도 앞에서 빨간 불을 올려다보는 하늘이",
             "en": "Haneul looking up at the red light by the crosswalk"
@@ -255,7 +256,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_crosswalk_3.webp?v=3.2.51",
+          "img": "assets/story_crosswalk_3.webp?v=3.2.52",
           "alt": {
             "ko": "길가에 멈춰 서서 빨간 불을 기다리는 하늘이",
             "en": "Haneul standing still by the road, waiting for the red light"
@@ -266,7 +267,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_crosswalk_4.webp?v=3.2.51",
+          "img": "assets/story_crosswalk_4.webp?v=3.2.52",
           "alt": {
             "ko": "초록 불이 켜지자 고개를 돌려 멈춘 차량을 확인하는 하늘이",
             "en": "Haneul turning her head to check the stopped cars as the green light comes on"
@@ -277,7 +278,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_crosswalk_5.webp?v=3.2.51",
+          "img": "assets/story_crosswalk_5.webp?v=3.2.52",
           "alt": {
             "ko": "횡단보도를 건너며 손을 높이 든 하늘이",
             "en": "Haneul crossing the street with one hand held high"
@@ -288,7 +289,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_crosswalk_6.webp?v=3.2.51",
+          "img": "assets/story_crosswalk_6.webp?v=3.2.52",
           "alt": {
             "ko": "횡단보도를 안전하게 다 건너 웃는 하늘이",
             "en": "Haneul smiling after crossing safely"
@@ -324,10 +325,10 @@ window.KIDS_DATA = {
         "ko": "물놀이는 어른과 함께, 준비운동하고 구명조끼는 가랑이 끈까지 꼭 채우고, 아쿠아슈즈 신고 물가에서는 천천히 걸어요!",
         "en": "Play in the water with a grown-up, warm up, fasten your life jacket including the strap between your legs, wear aqua shoes, and walk slowly by the water!"
       },
-      "thumb": "assets/story_water_1.webp?v=3.2.51",
+      "thumb": "assets/story_water_1.webp?v=3.2.52",
       "audio": {
-        "ko": "audio/story_water.mp3?v=3.2.51",
-        "en": "audio/en/story_water.mp3?v=3.2.51"
+        "ko": "audio/story_water.mp3?v=3.2.52",
+        "en": "audio/en/story_water.mp3?v=3.2.52"
       },
       "starts": [
         0.4,
@@ -339,7 +340,7 @@ window.KIDS_DATA = {
       "total": 31.51,
       "cuts": [
         {
-          "img": "assets/story_water_1.webp?v=3.2.51",
+          "img": "assets/story_water_1.webp?v=3.2.52",
           "alt": {
             "ko": "아쿠아슈즈를 신은 하늘이가 엄마와 손을 잡고 수영장 데크를 천천히 걷고, 엄마가 구명조끼를 들고 있다",
             "en": "Haneul in aqua shoes walking slowly on the pool deck holding mom's hand while mom carries a life jacket"
@@ -350,7 +351,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_water_2.webp?v=3.2.51",
+          "img": "assets/story_water_2.webp?v=3.2.52",
           "alt": {
             "ko": "구명조끼의 가랑이 생명줄까지 채운 하늘이가 양팔을 높이 올려 준비운동을 하고, 옆에서 엄마가 지켜보는 장면",
             "en": "Haneul in a life jacket with the crotch strap buckled, stretching both arms up to warm up while mom steadies it beside her"
@@ -361,7 +362,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_water_3.webp?v=3.2.51",
+          "img": "assets/story_water_3.webp?v=3.2.52",
           "alt": {
             "ko": "얕은 물에서 구명조끼를 입고 엄마 손을 잡고 노는 하늘이",
             "en": "Haneul in a life jacket holding mom's hand in the shallow water"
@@ -372,7 +373,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_water_4.webp?v=3.2.51",
+          "img": "assets/story_water_4.webp?v=3.2.52",
           "alt": {
             "ko": "물가 미끄럼 주의 표지판 옆에서 엄마 손을 잡고 천천히 걷는 하늘이",
             "en": "Haneul holding mom's hand and walking slowly beside a slippery-floor caution sign"
@@ -383,7 +384,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_water_5.webp?v=3.2.51",
+          "img": "assets/story_water_5.webp?v=3.2.52",
           "alt": {
             "ko": "물놀이 후 수건을 두르고 엄마가 머리를 말려 주는 하늘이",
             "en": "Haneul wrapped in a towel while mom gently dries her hair after water play"
@@ -418,10 +419,10 @@ window.KIDS_DATA = {
         "ko": "불이 나면 \"불이야!\" 하고 알리고, 젖은 수건이나 소매로 코와 입을 가리고 낮게 낮게 계단으로 대피해요. 엘리베이터는 타지 않고, 밖에 나오면 어른이 119에 신고하고 다시는 들어가지 않아요!",
         "en": "If there is a fire, shout \"Fire!\", cover your nose and mouth with a wet towel or your sleeve, and stay low, low down the stairs. Never use the elevator. Once outside, a grown-up calls 119, and we never go back inside!"
       },
-      "thumb": "assets/story_fire_1.webp?v=3.2.51",
+      "thumb": "assets/story_fire_1.webp?v=3.2.52",
       "audio": {
-        "ko": "audio/story_fire.mp3?v=3.2.51",
-        "en": "audio/en/story_fire.mp3?v=3.2.51"
+        "ko": "audio/story_fire.mp3?v=3.2.52",
+        "en": "audio/en/story_fire.mp3?v=3.2.52"
       },
       "starts": [
         0.4,
@@ -433,7 +434,7 @@ window.KIDS_DATA = {
       "total": 48.72,
       "cuts": [
         {
-          "img": "assets/story_fire_1.webp?v=3.2.51",
+          "img": "assets/story_fire_1.webp?v=3.2.52",
           "alt": {
             "ko": "교실 벽의 빨간 비상벨과 천장의 연기 감지기에 불이 들어오고 천장에 옅은 연기가 번지는 가운데, 선생님이 진지한 표정으로 '불이야!' 하고 외치며 문을 가리키고 친구들이 진지하게 선생님께 모여 서 있는 장면",
             "en": "The red fire alarm bell and ceiling smoke detector flashing, faint smoke spreading along the ceiling; the teacher seriously shouting 'Fire!' and pointing to the door while Haneul and friends gather close to her, all with serious faces"
@@ -444,7 +445,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_fire_2.webp?v=3.2.51",
+          "img": "assets/story_fire_2.webp?v=3.2.52",
           "alt": {
             "ko": "선생님이 교실 문 손잡이를 잡아 문을 닫는 가운데, 하늘과 친구들이 젖은 파란 수건으로 코와 입을 가리고 낮게 몸을 숙여 복도로 나가는 장면. 복도 왼쪽 엘리베이터 문에는 빨간 X 표시가 있고, 오른쪽 끝 비상계단 문 위 초록 비상구 유도등 화살표가 그 문을 가리킴",
             "en": "The teacher closing the classroom door with her sleeve-covered hand; Haneul and friends walking out into the corridor, covering noses and mouths with damp blue towels, bodies bent low; the elevator doors marked with a red X; a green exit sign with its arrow pointing at the stairwell door at the right end"
@@ -455,7 +456,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_fire_3.webp?v=3.2.51",
+          "img": "assets/story_fire_3.webp?v=3.2.52",
           "alt": {
             "ko": "복도 천장 가득 회색 연기가 깔린 가운데, 선생님과 하늘·친구들이 젖은 파란 수건으로 코와 입을 가리고 손과 무릎을 낮춰 기어가듯 낮은 자세로 이동하는 장면. 오른쪽 끝 비상계단 문 위 초록 비상구 유도등의 흰 화살표가 그 문 쪽(오른쪽)을 정확히 가리킴",
             "en": "Gray smoke filling the corridor ceiling; the teacher and children crawling low with damp blue towels over noses and mouths; the green exit sign above the stairwell door at the right end with its white arrow pointing right toward that door"
@@ -466,7 +467,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_fire_4.webp?v=3.2.51",
+          "img": "assets/story_fire_4.webp?v=3.2.52",
           "alt": {
             "ko": "연기가 계단 위쪽에만 깔린 비상계단에서, 선생님이 젖은 수건으로 코와 입을 가리고 앞장서서 차분히 내려가고 하늘과 친구들이 한 줄로 뒤따르며 계단 난간을 맨손으로 잡지 않아 손이 모두 수건이나 자기 몸 쪽에 있는 장면. 모두 웃지 않고 진지한 표정. 아래층 벽 초록 비상구 유도등 화살표가 아래쪽 출구 문을 가리킴",
             "en": "In the stairwell with smoke only at the top, the teacher leads calmly down with a damp towel over her nose and mouth, and the children follow in single file without any bare hand on the metal handrail; every face is serious, none smiling; the green exit sign at the lower wall points down toward the exit door"
@@ -477,7 +478,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_fire_5.webp?v=3.2.51",
+          "img": "assets/story_fire_5.webp?v=3.2.52",
           "alt": {
             "ko": "어린이집 건물 2층 창에서 연기가 올라가는 가운데, 놀이터 집결지에 하늘과 친구들이 나란히 서서 인원을 확인받고 선생님이 한 손으로 휴대전화를 귀에 대 119에 신고하며 다른 손으로 아이들을 세는 장면. 아무도 건물로 다시 가지 않고 멀리 소방차가 오고 있음",
             "en": "Smoke rising from a second-floor window of the kindergarten building; Haneul and friends standing in a row at the playground assembly point being counted while the teacher calls 119 with a phone to her ear; nobody going back toward the building; a fire truck approaching in the distance"
@@ -606,10 +607,10 @@ window.KIDS_DATA = {
         "ko": "낯선 사람이 주는 것도, 함께 가자는 말도 '싫어요! 안 돼요! 도와주세요!' 하고 큰 소리로 외치고, 바로 어른에게 알려요!",
         "en": "If a stranger offers you something or asks you to come along, shout 'No! Stop! Help me!' and tell a grown-up right away!"
       },
-      "thumb": "assets/story_stranger_1.webp?v=3.2.51",
+      "thumb": "assets/story_stranger_1.webp?v=3.2.52",
       "audio": {
-        "ko": "audio/story_stranger.mp3?v=3.2.51",
-        "en": "audio/en/story_stranger.mp3?v=3.2.51"
+        "ko": "audio/story_stranger.mp3?v=3.2.52",
+        "en": "audio/en/story_stranger.mp3?v=3.2.52"
       },
       "starts": [
         0.4,
@@ -621,7 +622,7 @@ window.KIDS_DATA = {
       "total": 33.95,
       "cuts": [
         {
-          "img": "assets/story_stranger_1.webp?v=3.2.51",
+          "img": "assets/story_stranger_1.webp?v=3.2.52",
           "alt": {
             "ko": "울타리 안에서 선생님·친구들과 놀고 있는데 울타리 밖 모르는 어른이 사탕을 건네는 장면",
             "en": "A stranger outside the fence offering candy while Haneul plays inside with her teacher and friends"
@@ -632,7 +633,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_stranger_2.webp?v=3.2.51",
+          "img": "assets/story_stranger_2.webp?v=3.2.52",
           "alt": {
             "ko": "두 걸음 뒤로 물러서서 손바닥을 내미는 하늘이, 달려오는 선생님",
             "en": "Haneul stepping back and holding up a palm while the teacher runs to her"
@@ -643,7 +644,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_stranger_3.webp?v=3.2.51",
+          "img": "assets/story_stranger_3.webp?v=3.2.52",
           "alt": {
             "ko": "사탕을 들이미는 낯선 어른에게 손바닥을 들고 뒤로 물러서며 거절하는 하늘이, 하늘을 보호하며 손을 들어 막는 선생님",
             "en": "Haneul stepping back with her palm raised to refuse the stranger offering candy while the teacher shields her with a raised hand"
@@ -654,7 +655,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_stranger_4.webp?v=3.2.51",
+          "img": "assets/story_stranger_4.webp?v=3.2.52",
           "alt": {
             "ko": "무릎을 꿇고 앉은 선생님이 하늘의 두 손을 잡아 주고, 낯선 남성은 빈손으로 돌아가고 있다",
             "en": "The teacher kneeling down holding Haneul's hands while the stranger walks away empty-handed"
@@ -665,7 +666,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_stranger_5.webp?v=3.2.51",
+          "img": "assets/story_stranger_5.webp?v=3.2.52",
           "alt": {
             "ko": "집 소파에 나란히 앉아 연두 후디 차림으로 엄마에게 오늘 있었던 일을 이야기하는 하늘이",
             "en": "Haneul in her mint-green hoodie sitting on the sofa at home telling mom about what happened today"
@@ -700,10 +701,10 @@ window.KIDS_DATA = {
         "ko": "차를 타면 어른이 채워 주는 안전벨트를 딸깍! 내릴 때는 멈춘 뒤 좌우를 살펴요!",
         "en": "In a car, click the seat belt a grown-up buckles for you! Before getting off, wait until it stops and look both ways!"
       },
-      "thumb": "assets/story_seatbelt_1.webp?v=3.2.51",
+      "thumb": "assets/story_seatbelt_1.webp?v=3.2.52",
       "audio": {
-        "ko": "audio/story_seatbelt.mp3?v=3.2.51",
-        "en": "audio/en/story_seatbelt.mp3?v=3.2.51"
+        "ko": "audio/story_seatbelt.mp3?v=3.2.52",
+        "en": "audio/en/story_seatbelt.mp3?v=3.2.52"
       },
       "starts": [
         0.4,
@@ -715,7 +716,7 @@ window.KIDS_DATA = {
       "total": 32.55,
       "cuts": [
         {
-          "img": "assets/story_seatbelt_1.webp?v=3.2.51",
+          "img": "assets/story_seatbelt_1.webp?v=3.2.52",
           "alt": {
             "ko": "노란 통학버스 앞에 줄을 서는 하늘이와 친구들",
             "en": "Haneul and friends lining up in front of the yellow school bus"
@@ -726,7 +727,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_seatbelt_2.webp?v=3.2.51",
+          "img": "assets/story_seatbelt_2.webp?v=3.2.52",
           "alt": {
             "ko": "어린이 카시트에 앉아 선생님이 채워 주는 안전벨트를 확인하는 하늘이",
             "en": "Haneul sitting in a child car seat while the teacher buckles her seat belt"
@@ -737,7 +738,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_seatbelt_3.webp?v=3.2.51",
+          "img": "assets/story_seatbelt_3.webp?v=3.2.52",
           "alt": {
             "ko": "버스 좌석에 안전벨트를 단단히 매고 단정히 앉아 있는 하늘이와 친구들",
             "en": "Haneul and friends sitting neatly with their seat belts fastened"
@@ -748,7 +749,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_seatbelt_4.webp?v=3.2.51",
+          "img": "assets/story_seatbelt_4.webp?v=3.2.52",
           "alt": {
             "ko": "버스가 완전히 멈춘 뒤 선생님과 함께 내리는 하늘이",
             "en": "Haneul getting off with the teacher after the bus stops completely"
@@ -759,7 +760,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_seatbelt_5.webp?v=3.2.51",
+          "img": "assets/story_seatbelt_5.webp?v=3.2.52",
           "alt": {
             "ko": "횡단보도 앞 정지선 뒤에 멈춘 노란 통학버스 옆에서 선생님 손을 잡고 좌우를 살피는 하늘이",
             "en": "Haneul holding the teacher's hand and looking both ways at the crosswalk, beside the yellow school bus stopped behind the stop line"
@@ -794,7 +795,7 @@ window.KIDS_DATA = {
         "ko": "콘센트와 뜨거운 물건은 눈으로만 보고, 뒤로 물러나 어른을 불러요!",
         "en": "Only look at outlets and hot things with your eyes, then step back and call a grown-up!"
       },
-      "thumb": "assets/story_home_1.webp?v=3.2.51",
+      "thumb": "assets/story_home_1.webp?v=3.2.52",
       "audio": {
         "ko": "audio/story_home.mp3?v=3.2.18",
         "en": "audio/en/story_home.mp3?v=3.2.18"
@@ -809,7 +810,7 @@ window.KIDS_DATA = {
       "total": 28.81,
       "cuts": [
         {
-          "img": "assets/story_home_1.webp?v=3.2.51",
+          "img": "assets/story_home_1.webp?v=3.2.52",
           "alt": {
             "ko": "엄마 곁에서 안전마개가 끼워진 콘센트와 높은 곳의 주전자를 바라보는 하늘이",
             "en": "Haneul beside mom, looking at the safety-capped outlet and the kettle high out of reach"
@@ -820,7 +821,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_home_2.webp?v=3.2.51",
+          "img": "assets/story_home_2.webp?v=3.2.52",
           "alt": {
             "ko": "안전마개가 끼워진 콘센트에서 떨어져 엄마가 마른 수건으로 손을 닦아 주는 하늘이",
             "en": "Haneul staying back from the safety-capped outlet while mom dries her hands with a dry towel"
@@ -831,7 +832,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_home_3.webp?v=3.2.51",
+          "img": "assets/story_home_3.webp?v=3.2.52",
           "alt": {
             "ko": "노란 선 뒤에 서서 냄비가 있는 주방 너머로 엄마를 부르는 하늘이",
             "en": "Haneul standing behind the yellow safety line, calling mom from the kitchen doorway"
@@ -842,7 +843,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_home_4.webp?v=3.2.51",
+          "img": "assets/story_home_4.webp?v=3.2.52",
           "alt": {
             "ko": "뒤로 물러서서 다리미를 높은 벽장에 안전하게 치워 둔 모습을 보며 엄마를 부르는 하늘이",
             "en": "Haneul stepping back and calling mom while the iron is safely stored inside the high wall cabinet"
@@ -853,7 +854,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_home_5.webp?v=3.2.51",
+          "img": "assets/story_home_5.webp?v=3.2.52",
           "alt": {
             "ko": "낮은 책상에 앉아 그림을 그리며 웃는 하늘이와 곁에서 지켜보는 엄마",
             "en": "Haneul drawing at a low table while mom watches warmly"
@@ -888,10 +889,10 @@ window.KIDS_DATA = {
         "ko": "길을 잃으면 제자리에서 잠시 멈추고, 안내데스크 직원·경찰 같은 안전한 어른에게 도움을 청해요! 낯선 사람은 따라가지 않아요.",
         "en": "If you get lost, stop where you are for a moment and ask a safe adult—like an information desk staff member or a police officer—for help! Never follow a stranger."
       },
-      "thumb": "assets/story_lost_1.webp?v=3.2.51",
+      "thumb": "assets/story_lost_1.webp?v=3.2.52",
       "audio": {
-        "ko": "audio/story_lost.mp3?v=3.2.51",
-        "en": "audio/en/story_lost.mp3?v=3.2.51"
+        "ko": "audio/story_lost.mp3?v=3.2.52",
+        "en": "audio/en/story_lost.mp3?v=3.2.52"
       },
       "starts": [
         0.4,
@@ -903,7 +904,7 @@ window.KIDS_DATA = {
       "total": 32.39,
       "cuts": [
         {
-          "img": "assets/story_lost_1.webp?v=3.2.51",
+          "img": "assets/story_lost_1.webp?v=3.2.52",
           "alt": {
             "ko": "많은 사람들 사이에서 엄마를 찾지 못한 하늘이",
             "en": "Haneul in a crowd, unable to find mom"
@@ -914,7 +915,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_lost_2.webp?v=3.2.51",
+          "img": "assets/story_lost_2.webp?v=3.2.52",
           "alt": {
             "ko": "제자리에 서서 숨을 고르는 하늘이",
             "en": "Haneul standing in place and taking a breath"
@@ -925,7 +926,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_lost_3.webp?v=3.2.51",
+          "img": "assets/story_lost_3.webp?v=3.2.52",
           "alt": {
             "ko": "쇼핑몰 원형 안내데스크 앞에서 모자와 앞치마를 입은 남 직원 아저씨에게 말을 거는 하늘이",
             "en": "Haneul talking to the male staff member in a cap and apron at the round mall information desk"
@@ -936,7 +937,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_lost_4.webp?v=3.2.51",
+          "img": "assets/story_lost_4.webp?v=3.2.52",
           "alt": {
             "ko": "안내데스크에서 엄마 아빠 이름과 전화번호를 말하는 하늘이, 수화기를 들고 엄마에게 전화하는 남 직원",
             "en": "Haneul telling mom's and dad's names and phone number at the information desk while the male staff member calls mom on the phone"
@@ -947,7 +948,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_lost_5.webp?v=3.2.51",
+          "img": "assets/story_lost_5.webp?v=3.2.52",
           "alt": {
             "ko": "쇼핑몰 출입구에서 달려온 엄마와 꼭 안아 주는 하늘이, 같은 남 직원이 옆에서 웃으며 배웅한다",
             "en": "Mom rushing over and giving Haneul a big hug at the mall entrance while the same male staff member smiles beside them"
@@ -982,10 +983,10 @@ window.KIDS_DATA = {
         "ko": "눈 오는 날에는 주머니에 손을 넣지 말고 장갑을 끼고, 미끄럼 방지 겨울 부츠를 신어요. 빙판길에서는 펭귄처럼 팔을 살짝 벌리고 종종종 작은 걸음으로, 눈 쌓인 계단에서는 난간의 눈을 털고 꼭 잡고 내려가요. 주차장에서는 차 뒤에 절대 서지 않고, 차에서 떨어진 인도에서 엄마 손을 꼭 잡고 기다려요!",
         "en": "On a snowy day, keep your hands out of your pockets, wear gloves, and put on non-slip winter boots. On icy roads, spread your arms a little like a penguin and take tiny shuffling steps; on snowy stairs, clear the handrail and hold it tight. In a parking lot, never stand behind a car — hold Mom's hand and wait on the sidewalk away from the cars!"
       },
-      "thumb": "assets/story_snow_1.webp?v=3.2.51",
+      "thumb": "assets/story_snow_1.webp?v=3.2.52",
       "audio": {
-        "ko": "audio/story_snow.mp3?v=3.2.51",
-        "en": "audio/en/story_snow.mp3?v=3.2.51"
+        "ko": "audio/story_snow.mp3?v=3.2.52",
+        "en": "audio/en/story_snow.mp3?v=3.2.52"
       },
       "starts": [
         0.4,
@@ -997,7 +998,7 @@ window.KIDS_DATA = {
       "total": 52.68,
       "cuts": [
         {
-          "img": "assets/story_snow_1.webp?v=3.2.51",
+          "img": "assets/story_snow_1.webp?v=3.2.52",
           "alt": {
             "ko": "눈이 소복소복 내리는 집 현관 앞. 크림색 폼폼 비니와 빨간 목도리, 양손 장갑, 노란 패딩 점퍼 차림의 하늘이가 한 손으로 엄마 손을 잡고 다른 손으로는 문고리를 잡아 현관문을 열며 환하게 웃는다. 엄마는 베이지 패딩 코트와 베이지 목도리 차림으로 접은 남색 우산을 들고 있다. 담장 위 화분에는 눈이 덮인 겨울 상록 식물만 있고 꽃은 없다.",
             "en": "A snowy front porch. Haneul, in a cream pom-pom beanie, red scarf, gloves and bright yellow padded jacket, holds Mom's hand with one hand and opens the door handle with the other, smiling brightly. Mom wears a beige padded coat and beige scarf and carries a folded navy umbrella. The pots on the wall hold only snow-covered winter evergreens — no flowers."
@@ -1008,7 +1009,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_snow_2.webp?v=3.2.51",
+          "img": "assets/story_snow_2.webp?v=3.2.52",
           "alt": {
             "ko": "눈 내리는 골목길 한가운데 반짝이는 얼음판이 얼어 있다. 하늘이는 장갑 낀 오른팔을 펭귄 날개처럼 옆으로 뻗고, 왼손은 엄마 손을 꼭 잡은 채 무릎을 살짝 굽히고 작은 걸음으로 얼음판을 건넌다. 양손 모두 장갑을 끼고 주머니 밖에 있다. 엄마가 바로 옆에서 손을 잡고 천천히 함께 걷는다. 빨간 목도리·크림 비니·노란 패딩·청바지·갈색 부츠가 그대로이고, 화분에는 꽃이 없다.",
             "en": "A glassy ice patch covers the middle of the snowy alley. Haneul stretches her gloved right arm out sideways like a penguin's wing, holds Mom's hand with her left, bends her knees slightly and crosses the ice in tiny steps. Both gloved hands are out of her pockets. Mom walks slowly beside her, holding her hand. Red scarf, cream beanie, yellow padded jacket, jeans and brown boots stay the same; no flowers in the pots."
@@ -1019,7 +1020,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_snow_3.webp?v=3.2.51",
+          "img": "assets/story_snow_3.webp?v=3.2.52",
           "alt": {
             "ko": "눈이 수북이 쌓인 골목 계단. 양쪽 난간 위에 쌓였던 눈이 털려 금속 손잡이가 드러나 있다. 하늘(노란 패딩·빨간 목도리·크림 비니·장갑·청바지·갈색 부츠)이 오른손으로 난간을, 왼손으로 엄마 손을 꼭 잡고 한 계단씩 작은 걸음으로 내려간다. 엄마는 베이지 패딩 차림으로 반대쪽 난간을 잡고 함께 내려간다. 화분에는 꽃이 없다.",
             "en": "Snow-covered alley stairs. The snow on both handrails has been brushed away, showing the bare metal. Haneul (yellow padded jacket, red scarf, cream beanie, gloves, jeans, brown boots) holds the handrail with one hand and Mom's hand with the other, going down one small step at a time. Mom, in her beige padded coat, holds the other handrail as she goes down with her. No flowers in the pots."
@@ -1030,7 +1031,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_snow_4.webp?v=3.2.51",
+          "img": "assets/story_snow_4.webp?v=3.2.52",
           "alt": {
             "ko": "눈이 덮인 동네 주차장. 흰빛 소형차 한 대가 빨간 후미등을 켠 채 주차 칸에서 나오는 중이고, 차 바로 뒤쪽 눈밭에는 아무도 서 있지 않다. 오른쪽 인도에는 엄마와 하늘이가 차에서 떨어져 서 있다. 엄마가 하늘과 차 사이에 서서 한 손으로 하늘 손을 꼭 잡고, 다른 장갑 낀 손을 앞으로 들어 '잠깐 멈춤' 신호를 보낸다. 하늘은 장갑 낀 두 손을 주머니 밖에 둔 채 차분한 표정으로 차를 바라본다.",
             "en": "A snow-covered neighborhood parking lot. A light-colored compact car is pulling out of its parking space with its red tail lights on, and nobody is standing on the snowy ground right behind it. On the sidewalk at the right, Mom and Haneul stand well away from the car. Mom stands between the car and Haneul, holding the girl's hand tightly and raising her other gloved hand in a 'stop and wait' gesture. Haneul, both gloved hands out of her pockets, watches the car calmly."
@@ -1041,7 +1042,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_snow_5.webp?v=3.2.51",
+          "img": "assets/story_snow_5.webp?v=3.2.52",
           "alt": {
             "ko": "눈이 내리는 어린이집 현관 앞. 눈이 수북이 쌓인 노란 줄무늬 어닝 아래 유리문이 열려 있고, 하늘이(노란 패딩·빨간 목도리·크림 비니·장갑·청바지·갈색 부츠)가 발매트 위에서 장갑 낀 손을 들어 반갑게 손을 흔든다. 선생님(흰 블라우스·아이보리 앞치마·베이지 바지)이 허리를 굽혀 웃으며 손을 흔들어 맞이하고, 엄마가 하늘 뒤에서 미소로 지켜본다. 안쪽 밝은 교실에 알록달록한 가랜드가 걸려 있고, 문 옆 나무 신발장에는 겨울 부츠와 목도리·실내화가 놓여 있다. 담장 위 화분에는 눈 덮인 작은 소나무와 상록 관목만 있고 꽃은 없다.",
             "en": "The doorway of the daycare on a snowy day. Beneath a snow-laden yellow-and-white striped awning the glass door is open, and Haneul (yellow padded jacket, red scarf, cream beanie, gloves, jeans, brown boots) stands on the doormat waving her gloved hand cheerfully. The teacher (white blouse, ivory apron, beige trousers) bends forward with a warm wave, and Mom watches with a smile behind Haneul. Colourful paper bunting hangs in the bright classroom inside, and the little wooden shoe rack by the door holds winter boots, scarves and indoor slippers. The pots hold only snow-dusted little pines and evergreens — no flowers."
@@ -1076,10 +1077,10 @@ window.KIDS_DATA = {
         "ko": "비 오는 날에는 밝은 색 우산을 눈높이보다 살짝 높이 들어 앞이 잘 보이게 하고, 장화를 신어요. 물웅덩이나 배수로 뚜껑 위는 절대 뛰지 말고 옆으로 돌아서 걸어요. 횡단보도 앞에서는 한 걸음 물러서서 빨간불에 기다리고, 우산의 뾰족한 끝은 늘 아래로 향하게 해요!",
         "en": "On a rainy day, hold a bright-colored umbrella a little higher than eye level so you can see clearly ahead, and wear rain boots. Never jump on puddles or storm drain covers—walk around them. At a crosswalk, wait one step back from the curb on a red light, and always point the sharp tip of your umbrella down!"
       },
-      "thumb": "assets/story_rain_1.webp?v=3.2.51",
+      "thumb": "assets/story_rain_1.webp?v=3.2.52",
       "audio": {
-        "ko": "audio/story_rain.mp3?v=3.2.51",
-        "en": "audio/en/story_rain.mp3?v=3.2.51"
+        "ko": "audio/story_rain.mp3?v=3.2.52",
+        "en": "audio/en/story_rain.mp3?v=3.2.52"
       },
       "starts": [
         0.4,
@@ -1091,7 +1092,7 @@ window.KIDS_DATA = {
       "total": 39.69,
       "cuts": [
         {
-          "img": "assets/story_rain_1.webp?v=3.2.51",
+          "img": "assets/story_rain_1.webp?v=3.2.52",
           "alt": {
             "ko": "비가 내리는 집 현관 앞. 노란 우비에 후드를 쓴 하늘이가 노란 장화를 신고 밝은 노란 우산을 들어 올린 채 엄마와 손을 잡고 서 있다. 엄마는 코랄색 레인코트와 검정 장화 차림으로 남색 우산을 들고 있다. 담장 위 화분에 여름 꽃이 피어 있다.",
             "en": "Rainy front porch. Haneul in a yellow hooded raincoat and yellow boots holds a bright yellow umbrella and Mom's hand. Mom wears a coral raincoat and black rain boots and holds a navy umbrella. Summer flowers bloom in the pots on the wall."
@@ -1102,7 +1103,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_rain_2.webp?v=3.2.51",
+          "img": "assets/story_rain_2.webp?v=3.2.52",
           "alt": {
             "ko": "비 내리는 골목길을 엄마와 하늘이가 손을 잡고 걸어온다. 하늘이는 노란 우산을 머리 위로 높이 세워 얼굴과 앞길이 훤히 보이고, 웃으며 앞을 본다. 엄마도 남색 우산을 높이 들고 있다. 노란 우비 후드와 노란 장화, 코랄 레인코트·검정 장화가 그대로다. 오른쪽 길가에 빗물이 고인 물웅덩이와 배수로 뚜껑이 보인다.",
             "en": "Haneul and Mom walk hand in hand down the rainy alley. Haneul holds her yellow umbrella high above her head so her face and the road ahead are fully visible, smiling forward. Mom holds her navy umbrella high too. Yellow hooded raincoat, yellow boots, coral raincoat and black boots stay the same. A puddle and a drain grate sit at the roadside on the right."
@@ -1113,7 +1114,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_rain_3.webp?v=3.2.51",
+          "img": "assets/story_rain_3.webp?v=3.2.52",
           "alt": {
             "ko": "비 내리는 골목길, 도로 한가운데 큰 물웅덩이가 생기고 오른쪽 길가에 배수로 뚜껑(홈이 난 금속 그레이팅)이 있다. 하늘이는 물웅덩이를 밟지 않고 왼쪽의 마른 길로 돌아서 걸으며, 우산을 높이 세운 채 조심스러운 표정으로 물웅덩이를 내려다본다. 엄마가 손을 잡고 앞장서서 옆으로 안내한다. 뛰는 사람은 아무도 없다.",
             "en": "A big puddle fills the middle of the rainy alley, with a slotted metal storm drain cover at the right roadside. Haneul walks around it on the drier left side, umbrella held high, glancing down at the puddle with a careful face. Mom holds her hand and leads her around. Nobody is jumping."
@@ -1124,7 +1125,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_rain_4.webp?v=3.2.51",
+          "img": "assets/story_rain_4.webp?v=3.2.52",
           "alt": {
             "ko": "비 오는 골목 어귀의 흰 줄무늬 횡단보도. 그 앞 인도에서 엄마와 하늘이가 연석에서 한 걸음 물러선 자리에 나란히 서서 기다린다. 머리 위 신호등은 위쪽 빨간 서 있는 사람만 빨갛게 켜져 있고 아래 걷는 사람은 꺼진 회색이다. 하늘은 노란 우산을 바로 세워 들고 차분한 표정으로 신호등을 올려다본다. 횡단보도 건너편 정지선 너머로 승용차 한 대가 헤드라이트를 켜고 다가오고 있다.",
             "en": "A white-striped zebra crosswalk at the corner of the rainy alley. On the sidewalk before it, Mom and Haneul stand waiting one full step back from the curb. The pedestrian signal above shows only the red standing figure lit red, while the walking figure is grey and switched off. Haneul holds her yellow umbrella upright and looks up at the signal calmly. Beyond the crosswalk, a car approaches with its headlights on, waiting past the stop line."
@@ -1135,7 +1136,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_rain_5.webp?v=3.2.51",
+          "img": "assets/story_rain_5.webp?v=3.2.52",
           "alt": {
             "ko": "노란 줄무늬 어닝이 달린 어린이집 유리문 앞 현관. 발매트 위에 선 하늘이가 노란 우산을 접어 수직으로 들고 있는데, 뾰족한 끝이 바닥을 향해 아래로 향해 있다. 하늘은 웃으며 선생님을 올려다본다. 선생님(흰 블라우스·아이보리 앞치마·베이지 바지)이 문을 잡고 허리를 굽혀 반갑게 맞이한다. 뒤에 선 엄마는 접은 남색 우산을 뾰족한 끝을 아래로 향한 채 들고 있다. 안쪽으로 밝은 교실과 알록달록한 가랜드, 장화가 놓인 신발장이 보인다. 비가 내리고 발밑이 젖어 있다.",
             "en": "The glass entrance of the daycare under a yellow-and-white striped awning. On the doormat, Haneul holds her folded yellow umbrella straight up and down, its pointed tip aimed at the ground. Smiling, she looks up at the teacher (white blouse, ivory apron, beige trousers), who bends forward in the doorway and welcomes her with open hands. Behind her, Mom holds her folded navy umbrella with its tip pointing down too. Inside, a bright classroom with colourful paper bunting and a shoe rack of rain boots is visible. It is raining and the pavement is wet."
@@ -1170,7 +1171,7 @@ window.KIDS_DATA = {
         "ko": "작은 장난감은 바구니에 담고, 음식은 잘게 잘라 앉아서 꼭꼭 씹어 먹어요!",
         "en": "Put small toys in the basket, and cut food into small pieces, sit down, and chew well!"
       },
-      "thumb": "assets/story_toyfood_1.webp?v=3.2.51",
+      "thumb": "assets/story_toyfood_1.webp?v=3.2.52",
       "audio": {
         "ko": "audio/story_toyfood.mp3?v=3.2.18",
         "en": "audio/en/story_toyfood.mp3?v=3.2.18"
@@ -1185,7 +1186,7 @@ window.KIDS_DATA = {
       "total": 31.34,
       "cuts": [
         {
-          "img": "assets/story_toyfood_1.webp?v=3.2.51",
+          "img": "assets/story_toyfood_1.webp?v=3.2.52",
           "alt": {
             "ko": "장난감 선반의 뚜껑 통에 든 작은 구슬·블록과, 떨어진 식탁 위에 놓인 잘게 자른 포도",
             "en": "Small marbles and blocks in a lidded box on the toy shelf, and cut-up grapes on a separate snack table"
@@ -1196,7 +1197,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_toyfood_2.webp?v=3.2.51",
+          "img": "assets/story_toyfood_2.webp?v=3.2.52",
           "alt": {
             "ko": "구슬을 바구니에 담으며 고개를 가로저은 하늘이와 곁을 지켜보는 선생님",
             "en": "Haneul shaking her head gently as she puts marbles into a basket, watched by the teacher"
@@ -1207,7 +1208,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_toyfood_3.webp?v=3.2.51",
+          "img": "assets/story_toyfood_3.webp?v=3.2.52",
           "alt": {
             "ko": "의자에 바르게 앉아 잘게 자른 포도를 천천히 먹는 하늘이와 곁에 앉은 선생님",
             "en": "Haneul sitting properly on a chair, eating cut-up grapes slowly while the teacher sits beside her"
@@ -1218,7 +1219,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_toyfood_4.webp?v=3.2.51",
+          "img": "assets/story_toyfood_4.webp?v=3.2.52",
           "alt": {
             "ko": "작은 장난감을 입에 넣으려는 친구를 보고 선생님께 알리는 하늘이",
             "en": "Haneul raising her hand to tell the teacher that a friend is about to put a small toy in his mouth"
@@ -1229,7 +1230,7 @@ window.KIDS_DATA = {
           }
         },
         {
-          "img": "assets/story_toyfood_5.webp?v=3.2.51",
+          "img": "assets/story_toyfood_5.webp?v=3.2.52",
           "alt": {
             "ko": "정리된 장난감 상자 옆에서 비누로 손을 씻는 하늘이와 수건을 든 선생님",
             "en": "Haneul washing hands with soap at the sink beside the tidy toy boxes, with the teacher holding a towel"

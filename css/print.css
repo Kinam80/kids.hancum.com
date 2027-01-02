@@ -1,11 +1,12 @@
 /* =========================================================
-   kids.hancum.com v3.2.51 — 인쇄용 공통 스타일
+   kids.hancum.com v3.2.52 — 인쇄용 공통 스타일
    · 안전 교육 / 색칠 워크북 목록·상세 페이지 공용
    · A4(210×297mm) / B4(257×364mm) 용지 선택
    · 🖨️ 바로 인쇄하기 → #printStage 전용 레이어(정확히 1장씩)
    · 미리보기 클릭 → 확대 모달
    · v3.2.46: 가로 도안(.sheet-card.is-landscape · data-orient="landscape") 카드·인쇄 높이(--ps-hl)
    · v3.2.49: 2027 정미년 설날 워크북 — 카드 색(.cat-cc-seollal) · 부록 포토존 탭(.ptz-tabs/.ptz-tab/.ptz-panel)
+   · v3.2.52: 스타일 변경 없음 — 측정 스크립트 js/kids-analytics.js 만 추가
    ========================================================= */
 :root, html, body{
   color-scheme: light only !important;
